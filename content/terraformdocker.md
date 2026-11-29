@@ -1,5 +1,6 @@
 ---
 title: "Terraform with Docker Desktop"
+part: 1
 description: "I wrote one small Terraform file that pulls the public nginx image and runs it in Docker Desktop, then used plan, apply, a port change, a deleted container and destroy to see how Terraform works."
 date: "2026-11-29"
 categories: ["DevOps"]
@@ -81,6 +82,14 @@ There are only five kinds of block:
 | `resource` | A thing I want to exist: an image, and a container. |
 | `output` | A value Terraform prints when it finishes. |
 
+:::no-dumb-questions
+**Q: What language is this?**
+A: HCL, the HashiCorp Configuration Language. Terraform files end in `.tf` and are written in it, and the lock file `.terraform.lock.hcl` is HCL too.
+
+**Q: Is HCL a programming language?**
+A: Not in the usual sense. A program lists steps to carry out. HCL describes things I want to exist: blocks such as `resource`, each with named settings. Terraform works out the steps. That is why `plan` can show me what would happen before anything runs, and why running `apply` twice changes nothing the second time.
+:::
+
 The container refers to `docker_image.nginx.image_id`. That one line tells Terraform that the container depends on the image, so it creates the image first. I never write the order down.
 
 ## Step 1: `terraform init`
@@ -145,6 +154,11 @@ $ docker ps --filter name=terraform-demo
 terraform-demo-web  0.0.0.0:8080->80/tcp
 ```
 
+I also looked at Docker Desktop. The container Terraform created was listed there, published on port 8080 and using the `nginx:alpine` image:
+
+![](assets/images/terraformdocker/docker-desktop-container-8080.png)
+*Docker Desktop showed the container Terraform started. Docker Desktop shortens the name, and the port shows it is the one on 8080*
+
 Terraform also wrote a file called `terraform.tfstate`. That file is Terraform's memory. It lists the two resources it created and their IDs, and it is how Terraform knows next time what already exists.
 
 ```
@@ -190,7 +204,10 @@ docker_container.web: Creation complete after 0s
 Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
 ```
 
-`curl localhost:8081` returned the page, and `docker ps` showed `0.0.0.0:8081->80/tcp`.
+`curl localhost:8081` returned the page, and `docker ps` showed `0.0.0.0:8081->80/tcp`. Docker Desktop showed the same thing: a different container ID, now on port 8081.
+
+![](assets/images/terraformdocker/docker-desktop-container-8081.png)
+*After the replacement, Docker Desktop showed a new container ID and port 8081*
 
 ## Step 5: break it by hand
 
@@ -208,6 +225,22 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 ```
 
 Terraform refreshed its picture from Docker, saw the container was gone, and planned to put it back. One apply later the page was back at `localhost:8081`. This is why people use Terraform instead of clicking: if someone changes or deletes something by hand, the next plan shows it.
+
+:::fireside-chat Three witnesses disagree about the container
+**My file:** I say there should be one container called `terraform-demo-web`, published on port 8081.
+
+**State file:** I remember Terraform creating one.
+
+**Docker:** I just looked. There is no container with that name. Someone removed it.
+
+**State file:** Then my memory is out of date. I will believe Docker.
+
+**My file:** So the real world no longer matches what I describe.
+
+**Docker:** Correct. One container is missing.
+
+**State file:** Which is why the plan says `1 to add, 0 to change, 0 to destroy`.
+:::
 
 ## Step 6: `terraform destroy`
 
