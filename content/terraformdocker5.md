@@ -1,5 +1,5 @@
 ---
-title: "Terraform with Docker Desktop"
+title: "Terraform on Your Laptop"
 part: 5
 description: "Terraform environments on Kubernetes: dev, UAT and prod namespaces deployed from one shared module at pinned versions, with a change moving through UAT feedback to a release and a rollback."
 date: "2026-11-30"
@@ -466,16 +466,16 @@ I destroyed the environments one directory at a time, then the platform. Each `t
 
 ## Where a pipeline fits
 
-I ran every command by hand, and I did not build a pipeline in this post. The Stategraph article is about what a pipeline adds: a plan on every pull request, a saved plan as the reviewed artifact, and an approval step before the apply. With this layout, each environment directory could have its own plan job, and prod's apply could wait for a person to approve it. The article also covers state locking and what happens when a change spans several state files. Read it for those. My steps above are the manual version of that flow.
+I ran every command by hand, and I did not build a pipeline in this post. The Stategraph article is about what a pipeline adds: a plan on every pull request, a saved plan as the reviewed artifact, and an approval step before the apply. With this layout, each environment directory could have its own plan job, and prod's apply could wait for a person to approve it. The article also covers state locking and what happens when a change spans several state files. Read it for those. My steps above are the manual version of that flow. [Part 7](/posts/terraformdocker7/) builds the pipeline as a script, runs it with a gate before prod, and adds tests for the shared module.
 
 ## Where this falls short
 
-- **Local state.** Each directory's state is a file in that directory. A team keeps each state in a shared, locked place, usually with different credentials for each environment, so a person with dev access cannot touch prod.
+- **Local state.** Each directory's state is a file in that directory. A team keeps each state in a shared, locked place, usually with different credentials for each environment, so a person with dev access cannot touch prod. [Part 6](/posts/terraformdocker6/) does exactly that.
 - **One cluster for all three.** Namespaces separate the objects, and they do not separate the cluster. A problem with the cluster itself would affect dev, UAT and prod together. In practice prod often gets its own cluster, or its own account.
 - **No approval step.** Nothing stopped me from running prod's apply. A pipeline would add that gate.
 - **A few failed requests.** The rolling updates in UAT and prod lost 2 or 3 requests each, and I did not investigate why. A longer shutdown period for old pods is the usual place to look.
 - **The module and the environments share one repository.** I did that to keep the post small. Many teams keep the module in its own repository and pin to its tags, which keeps the version history of the blueprint separate from the history of the environments.
-- **Coupled directories.** The environments read the cluster's connection file by a path to the platform directory. Real setups pass this through a shared store or a managed cluster's own login.
+- **Coupled directories.** The environments read the cluster's connection file by a path to the platform directory. Real setups pass this through a shared store or a managed cluster's own login. [Part 7](/posts/terraformdocker7/) replaces the file path with a read of the platform's state.
 - **The image shortcut.** Terraform loads the web image into the node with `docker save`. A real cluster pulls from a registry.
 - **Duplication.** Each environment repeats the provider blocks and the module call. That is the price of separate directories, and keeping the real logic in the module keeps it small.
 - **A generated password in each state file.** The same warning as in Part 3 applies, three times over.

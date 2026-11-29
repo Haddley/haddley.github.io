@@ -15,5 +15,7 @@
   {"slug": "spring-boot", "title": "Spring Boot", "tags": ["spring-boot"]},
   {"slug": "dynamics-365-and-crm", "title": "Dynamics 365 and CRM", "tags": ["crm", "dynamics-365-sales", "dynamics-365"]},
   {"slug": "power-automate-and-integration", "title": "Power Automate and integration", "tags": ["power-automate", "integration"]},
-  {"slug": "sharepoint-graph-and-sign-in", "title": "SharePoint, Microsoft Graph and sign-in", "tags": ["sharepoint", "sharepoint-framework", "spfx", "microsoft-graph", "authentication"]}
+  {"slug": "sharepoint-graph-and-sign-in", "title": "SharePoint, Microsoft Graph and sign-in", "tags": ["sharepoint", "sharepoint-framework", "spfx", "microsoft-graph", "authentication"]},
+  {"slug": "terraform", "title": "Terraform", "tags": ["terraform"]},
+  {"slug": "kubernetes", "title": "Kubernetes", "tags": ["kubernetes", "kind"]}
 ]

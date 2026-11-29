@@ -1,5 +1,5 @@
 ---
-title: "Terraform with Docker Desktop"
+title: "Terraform on Your Laptop"
 part: 3
 description: "I added a SQL Server container to the C# web site with Terraform, wrote the database layer as T-SQL stored procedures, and watched what Terraform replaced, kept and refused to destroy."
 date: "2026-11-29"
@@ -263,7 +263,7 @@ resource "docker_container" "site" {
 ```
 
 :::watch-it
-The password is generated and stored by Terraform. It is marked sensitive, so the plan shows `(sensitive value)` instead of the text. But it is still written in plain text in the `terraform.tfstate` file. That file must never go into source control, and on a team it belongs in a protected shared store. This is a demo on my laptop, not a pattern for production.
+The password is generated and stored by Terraform. It is marked sensitive, so the plan shows `(sensitive value)` instead of the text. But it is still written in plain text in the `terraform.tfstate` file. That file must never go into source control, and on a team it belongs in a protected shared store. This is a demo on my laptop, not a pattern for production. [Part 6](/posts/terraformdocker6/) shows a shared store with a lock.
 :::
 
 ## Step 1: add the database layer
@@ -529,6 +529,6 @@ Destroy complete! Resources: 10 destroyed.
 - **A single database container.** One container on one laptop gives me data that survives replacement, not high availability or backups.
 - **Emulation.** On Apple silicon, the Intel-only image runs under emulation, which is slower than native.
 
-The workflow is the same one I used in Parts 1 and 2: plan, apply and destroy. The difference is that now it covers a stateful layer, and I had to think about which changes touch data and which do not.
+The workflow is the same one I used in Parts 1 and 2: plan, apply and destroy. The difference is that now it covers a stateful layer, and I had to think about which changes touch data and which do not. [Part 4](/posts/terraformdocker4/) moves the same site onto Kubernetes.
 
 *Everything in this post ran on Docker Desktop on my own machine, with Terraform 1.17.2, the `kreuzwerker/docker` provider 3.9.0, the `hashicorp/random` provider 3.9.1, Microsoft's public .NET 10 images and the public `mssql/server:2022-latest` image.*

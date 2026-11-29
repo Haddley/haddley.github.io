@@ -1,5 +1,5 @@
 ---
-title: "Terraform with Docker Desktop"
+title: "Terraform on Your Laptop"
 part: 2
 description: "I put a small C# web site into Terraform on Docker Desktop, then changed the title, changed the code and scaled to three copies, and watched Terraform apply only what changed each time."
 date: "2026-11-29"
@@ -304,6 +304,8 @@ Docker Desktop listed the same three containers, all from the same image, on por
 A: With `docker run` I have to remember the options, the ports and the environment for each copy. With Terraform they are written once. To go from three copies to five I change one number and read the plan.
 :::
 
+I used `count` for the copies here. [Part 7](/posts/terraformdocker7/) shows what `count` does when I remove a copy from the middle, and how `for_each` avoids it.
+
 ## Step 5: someone deletes a copy by hand
 
 I removed the second container with Docker, as if a colleague had cleaned up:
@@ -377,9 +379,9 @@ The file is also the documentation. Anyone can read `main.tf` and see what is ru
 
 I want to be honest about the limits of this demo:
 
-- **Replacement means a gap.** Terraform destroys the old container and then creates the new one, so for a moment the site is down. A real service would use rolling updates behind a load balancer.
+- **Replacement means a gap.** Terraform destroys the old container and then creates the new one, so for a moment the site is down. A real service would use rolling updates behind a load balancer. [Part 4](/posts/terraformdocker4/) shows rolling updates, using Kubernetes.
 - **Building images is not usually Terraform's job.** On a team, a build pipeline builds the image, pushes it to a registry, and Terraform deploys a specific version. I used the `build` block here because it makes the demo small enough to read.
-- **The state file is local.** It lives in my folder. A team would keep it in a shared, locked place.
+- **The state file is local.** It lives in my folder. A team would keep it in a shared, locked place, and [Part 6](/posts/terraformdocker6/) moves it into one.
 - **These are copies, not a real cluster.** Three containers on one laptop show the idea. They do not give me real availability.
 
 The workflow does not change when the target does. The same plan, apply and destroy would work for an Azure container app or a set of virtual machines. Only the provider and the resource types change.

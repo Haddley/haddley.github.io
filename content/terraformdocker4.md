@@ -1,5 +1,5 @@
 ---
-title: "Terraform with Docker Desktop"
+title: "Terraform on Your Laptop"
 part: 4
 description: "Terraform and Kubernetes together: Terraform created a Kubernetes cluster and the objects in it, then I deleted pods, deleted a Deployment, scaled, rolled out new code and broke a copy to see who fixed what."
 date: "2026-11-29"
@@ -531,6 +531,8 @@ The cluster, the namespace, the Deployment, the database container, the volume, 
 - **The database sits outside the cluster.** That was forced by the Intel-only image, but it is also common. Running a database inside Kubernetes needs persistent volumes and more care.
 - **One node, one laptop.** This shows how the pieces behave. It does not give real availability.
 - **The leftover network.** Terraform did not remove Docker's `kind` network, so I did.
-- **The secret is in the state file.** The same warning as in Part 3 applies.
+- **The secret is in the state file.** The same warning as in Part 3 applies, and [Part 6](/posts/terraformdocker6/) shows where the state can live instead.
+
+[Part 5](/posts/terraformdocker5/) takes this further: it runs dev, UAT and prod from one shared module on this kind of cluster, and moves a change through them.
 
 *Everything in this post ran on Docker Desktop on my own machine, with Terraform 1.17.2, the `tehcyx/kind` provider 0.13.0, the `hashicorp/kubernetes` provider 3.6.0, the `kreuzwerker/docker` provider 3.9.0, the `hashicorp/random` provider 3.9.1, a kind node running Kubernetes 1.37.0, and Microsoft's public .NET 10 and `mssql/server:2022-latest` images.*

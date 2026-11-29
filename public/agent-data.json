@@ -1,6 +1,78 @@
 {
   "posts": [
     {
+      "slug": "terraformdocker7",
+      "title": "Terraform on Your Laptop (Part 7)",
+      "description": "Five Terraform odds and ends, tried on the Kubernetes environments from the series: for_each instead of count, terraform test, a pipeline with an approval gate before prod, a data source that reads another directory's state, and terraform import.",
+      "date": "2026-11-30",
+      "categories": [
+        "DevOps"
+      ],
+      "tags": "terraform, kubernetes, for-each, terraform-test, ci-cd"
+    },
+    {
+      "slug": "terraformdocker6",
+      "title": "Terraform on Your Laptop (Part 6)",
+      "description": "Remote state and locking on a laptop, for the Kubernetes environments from Part 5: Terraform state moved from local files into PostgreSQL, one schema and one role per directory, tested with a lock clash, a refused credential, a killed apply and a teammate's fresh clone.",
+      "date": "2026-11-30",
+      "categories": [
+        "DevOps",
+        "SQL"
+      ],
+      "tags": "terraform, kubernetes, remote-state, state-locking, postgresql"
+    },
+    {
+      "slug": "terraformdocker5",
+      "title": "Terraform on Your Laptop (Part 5)",
+      "description": "Terraform environments on Kubernetes: dev, UAT and prod namespaces deployed from one shared module at pinned versions, with a change moving through UAT feedback to a release and a rollback.",
+      "date": "2026-11-30",
+      "categories": [
+        "DevOps"
+      ],
+      "tags": "terraform, kubernetes, modules, environments, uat"
+    },
+    {
+      "slug": "terraformdocker4",
+      "title": "Terraform on Your Laptop (Part 4)",
+      "description": "Terraform and Kubernetes together: Terraform created a Kubernetes cluster and the objects in it, then I deleted pods, deleted a Deployment, scaled, rolled out new code and broke a copy to see who fixed what.",
+      "date": "2026-11-29",
+      "categories": [
+        "DevOps"
+      ],
+      "tags": "terraform, kubernetes, kind, docker, infrastructure-as-code"
+    },
+    {
+      "slug": "terraformdocker3",
+      "title": "Terraform on Your Laptop (Part 3)",
+      "description": "I added a SQL Server container to the C# web site with Terraform, wrote the database layer as T-SQL stored procedures, and watched what Terraform replaced, kept and refused to destroy.",
+      "date": "2026-11-29",
+      "categories": [
+        "DevOps",
+        "SQL"
+      ],
+      "tags": "terraform, docker, sql-server, stored-procedures, csharp"
+    },
+    {
+      "slug": "terraformdocker2",
+      "title": "Terraform on Your Laptop (Part 2)",
+      "description": "I put a small C# web site into Terraform on Docker Desktop, then changed the title, changed the code and scaled to three copies, and watched Terraform apply only what changed each time.",
+      "date": "2026-11-29",
+      "categories": [
+        "DevOps"
+      ],
+      "tags": "terraform, docker, csharp, aspnet-core, infrastructure-as-code"
+    },
+    {
+      "slug": "terraformdocker",
+      "title": "Terraform on Your Laptop (Part 1)",
+      "description": "I wrote one small Terraform file that pulls the public nginx image and runs it in Docker Desktop, then used plan, apply, a port change, a deleted container and destroy to see how Terraform works.",
+      "date": "2026-11-29",
+      "categories": [
+        "DevOps"
+      ],
+      "tags": "terraform, docker, infrastructure-as-code, nginx, docker-desktop"
+    },
+    {
       "slug": "fabriclakehouse7",
       "title": "Microsoft Fabric (Part 7)",
       "description": "I rebuilt for DeepSeek Harness what one person needs from a Fabric data agent: example queries, running as the asker, and a callable endpoint. I did not build the controls that an organisation needs around an agent. I asked the harness both of the tutorial's own questions, found that the tutorial's repeat-purchase SQL is ambiguous, and watched the harness use its shell and my sign-in to get more rows than my tool returns, until I gave it an export tool.",
@@ -3511,5 +3583,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-11-27T22:52:30.224Z"
+  "generatedAt": "2026-11-29T22:49:11.632Z"
 }

@@ -1,5 +1,5 @@
 ---
-title: "Terraform with Docker Desktop"
+title: "Terraform on Your Laptop"
 part: 1
 description: "I wrote one small Terraform file that pulls the public nginx image and runs it in Docker Desktop, then used plan, apply, a port change, a deleted container and destroy to see how Terraform works."
 date: "2026-11-29"
@@ -17,6 +17,12 @@ Terraform is usually shown with a cloud account, a credit card and a long list o
 In this post I write one Terraform file. It pulls the public `nginx` image from Docker Hub, starts a container, and serves a web page. Then I change it, break it, and tear it down, to see what Terraform does each time.
 
 I ran everything below on a Mac with Docker Desktop and Terraform 1.17.2. You can [download main.tf](/assets/images/terraformdocker/main.tf) and follow along.
+
+## What you need
+
+- **Docker Desktop**, running. On my Mac, Terraform's Docker provider found it with no configuration.
+- **The Terraform command-line tool.** I used the macOS Arm build of version 1.17.2 from HashiCorp's download site. HashiCorp's [install page](https://developer.hashicorp.com/terraform/install) lists the other ways to get it. Check it works with `terraform version`.
+- **An empty folder**, with the `main.tf` below saved in it. Every command in this post runs in that folder.
 
 ## What Terraform does in one sentence
 
@@ -105,6 +111,29 @@ Terraform read my file, saw that I need the `kreuzwerker/docker` provider, and d
 
 I only run `init` once per folder, or again when I add a provider.
 
+### Two cheap checks
+
+Before the first plan, two commands catch most typing mistakes without touching Docker:
+
+```PROMPT
+terraform fmt
+terraform validate
+```
+
+`terraform fmt` rewrites my files into Terraform's standard layout and prints the names of any files it changed. My file was already tidy, so it printed nothing. When I made it untidy on purpose, it printed `main.tf` and fixed it. `terraform validate` checks that the file makes sense, and it said `Success! The configuration is valid.` To see it earn its place, I changed `image_id` to `imageid`, a typo, and ran it again:
+
+```
+Error: Unsupported attribute
+
+  on main.tf line 24, in resource "docker_container" "web":
+  24:   image = docker_image.nginx.imageid
+
+This object has no argument, nested block, or exported attribute named
+"imageid". Did you mean "image_id"?
+```
+
+Terraform named the line, the typo and the fix. I put the typo back. I do not repeat these two checks in the later posts, but they are worth running before any plan.
+
 ## Step 2: `terraform plan`
 
 ```PROMPT
@@ -176,6 +205,19 @@ A: Nothing happens. I ran `terraform plan` straight afterwards and it said: "No 
 
 **Q: Is the state file safe to delete?**
 A: No. Without it Terraform forgets what it made, and the next apply tries to create the same container again. Teams keep state in a shared, locked place. On my laptop a local file is fine.
+:::
+
+:::watch-it
+Keep `terraform.tfstate` out of git. It records every value Terraform handled, including generated passwords. A `.gitignore` for a Terraform folder looks like this:
+
+```
+.terraform/
+*.tfstate
+*.tfstate.backup
+tfplan
+```
+
+Do commit your `.tf` files and `.terraform.lock.hcl`, which pins the provider version. [Part 6](/posts/terraformdocker6/) moves the state somewhere shared and protected.
 :::
 
 ## Step 4: change one thing
@@ -273,8 +315,15 @@ The container was gone. I had set `keep_locally = true` on the image, so Terrafo
 
 ## Where to go next
 
-The same five blocks work for cloud resources. Only the provider changes: for Azure I would use the `azurerm` provider, and a resource group, a container app or a storage account would replace the Docker image and container. Running it on my laptop first meant I could learn the workflow, and the commands, without a bill.
+This was the smallest useful Terraform project: one file, one container. The rest of the series builds on it:
 
-The one change from here is where state lives. On a team, the state file moves to a shared and locked place, such as a storage account, so two people cannot apply at once. I plan to try that with Azure in a later post.
+- [Part 2](/posts/terraformdocker2/) runs a C# web site, changes it, and scales it to three copies.
+- [Part 3](/posts/terraformdocker3/) adds SQL Server with T-SQL stored procedures, and shows how to protect the data.
+- [Part 4](/posts/terraformdocker4/) puts the site on Kubernetes and asks who fixes what, Terraform or Kubernetes.
+- [Part 5](/posts/terraformdocker5/) runs dev, UAT and prod from one shared module, and moves a change through them.
+- [Part 6](/posts/terraformdocker6/) moves the state into a shared, locked database.
+- [Part 7](/posts/terraformdocker7/) collects the odds and ends: `for_each`, tests, a pipeline, data sources and import.
+
+The same five blocks work for cloud resources. Only the provider changes: for Azure I would use the `azurerm` provider, and a resource group, a container app or a storage account would replace the Docker image and container. I did not run Terraform against a cloud in this series. Everything here ran on my laptop, so I could learn the workflow without a bill.
 
 *Everything in this post ran against Docker Desktop on my own machine. The public image is `nginx:alpine` from Docker Hub, and the Terraform provider is `kreuzwerker/docker`.*

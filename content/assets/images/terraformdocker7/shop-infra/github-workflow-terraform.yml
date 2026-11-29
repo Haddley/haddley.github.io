@@ -1,0 +1,60 @@
+# The same stages as ci/pipeline.sh, written for GitHub Actions.
+# I ran the script on my laptop. I did not run this workflow on GitHub.
+name: terraform
+
+on:
+  pull_request:
+    paths: ["modules/**", "environments/**", "platform/**"]
+  push:
+    branches: [main]
+    paths: ["modules/**", "environments/**"]
+
+jobs:
+  check:
+    runs-on: self-hosted # needs Docker and the cluster, so a hosted runner would not do
+    strategy:
+      matrix:
+        include:
+          - { directory: environments/dev, secret: PG_CONN_STR_DEV }
+          - { directory: environments/uat, secret: PG_CONN_STR_UAT }
+          - { directory: environments/prod, secret: PG_CONN_STR_PROD }
+    env:
+      PG_CONN_STR: ${{ secrets[matrix.secret] }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - run: ci/pipeline.sh check ${{ matrix.directory }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ matrix.secret }}
+          path: |
+            ${{ matrix.directory }}/tfplan
+            ${{ matrix.directory }}/plan.txt
+
+  release:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: self-hosted
+    strategy:
+      max-parallel: 1 # dev, then uat, then prod
+      matrix:
+        include:
+          - { directory: environments/dev, secret: PG_CONN_STR_DEV, gate: preproduction }
+          - { directory: environments/uat, secret: PG_CONN_STR_UAT, gate: preproduction }
+          - { directory: environments/prod, secret: PG_CONN_STR_PROD, gate: production }
+    environment: ${{ matrix.gate }} # the "production" environment has required reviewers
+    env:
+      PG_CONN_STR: ${{ secrets[matrix.secret] }}
+      APPROVED: "yes" # reached only after the environment's reviewers approve
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan-${{ matrix.secret }}
+          path: ${{ matrix.directory }}
+      - run: ci/pipeline.sh release ${{ matrix.directory }}
