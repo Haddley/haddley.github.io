@@ -258,6 +258,9 @@ Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
 
 The rebuild took a second or two, because Docker reused the layers it already had.
 
+![](assets/images/terraformdocker2/change-flows.svg)
+*One edit to the code flows down the chain: the fingerprint changes, the image is rebuilt, and the container is replaced*
+
 ![](assets/images/terraformdocker2/step3-code-change.png)
 *Version 2.0 with the new card, and a new container ID. The title and colour from Step 2 stayed*
 

@@ -458,6 +458,9 @@ Apply complete! Resources: 2 added, 0 changed, 1 destroyed.
 ![](assets/images/terraformdocker3/docker-desktop-containers-db-back.png)
 *Docker Desktop with a new database container next to the three web containers that were never touched*
 
+![](assets/images/terraformdocker3/replace-keep-data.svg)
+*What Terraform replaced and what it kept: the web containers and the database container came and went, and the volume never changed*
+
 ## Step 6: try to destroy everything
 
 Destroying the demo would also destroy the volume, and with it all of the data. That is fine for a demo and a disaster for a real database, so I added a guard to the volume:

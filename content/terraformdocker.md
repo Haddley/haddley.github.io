@@ -22,6 +22,9 @@ I ran everything below on a Mac with Docker Desktop and Terraform 1.17.2. You ca
 
 I write down the things I want, and Terraform makes the real world match. If the real world already matches, it does nothing. If it does not, Terraform works out what to create, change or remove.
 
+![](assets/images/terraformdocker/how-terraform-works.svg)
+*The flow in this post: I write the file, Terraform shows a plan, and apply makes it so*
+
 :::brain-power
 Docker already has `docker run`. What does a file that describes the container give me that a command does not?
 :::
