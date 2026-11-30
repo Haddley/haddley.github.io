@@ -133,6 +133,25 @@ This is the interesting comparison. In Part 4 the Fabric agent gave this questio
 
 The credit meter appears in the Preview header. The F2 figure is my calculation, not my bill.
 
+## Where this fits in Microsoft's guidance
+
+Microsoft's article [Choose an architecture to connect Copilot Studio agents to Microsoft Fabric data](https://learn.microsoft.com/power-platform/architecture/key-concepts/copilot-studio-fabric/) compares four patterns for putting a Copilot Studio agent in front of Fabric or Power BI data. This series covers some of them.
+
+| Microsoft's pattern | Where it appears here |
+|---|---|
+| **1. A Fabric data agent, published directly** | [Part 4](/posts/fabriclakehouse4/). I asked the agent in Fabric and over MCP, with no Copilot Studio agent in the path |
+| **2. A Copilot Studio agent with a connected Fabric data agent** | This part. It is the closest match. Microsoft describes a connected agent, and I used the newer tool route from its Copilot Studio page |
+| **3. A Copilot Studio agent on the standard harness writing DAX through the Power BI connector** | Not tried |
+| **4. The same on the Microsoft Copilot harness, which Microsoft recommends** | Not tried |
+
+Patterns 3 and 4 need a governed semantic model with documented measures, and my AdventureWorks sample is a set of Lakehouse tables with none. Microsoft's advice to start with pattern 4 is for organisations that have such a model, so it does not apply to this series. The DeepSeek Harness in [Part 6](/posts/fabriclakehouse6/) is not one of the four patterns. Microsoft's page says that MCP and other integration options "continue to evolve", and that you should run your own evaluation pack in the channel your users use before adopting one.
+
+Three of Microsoft's points match what I saw:
+
+- **A baseline first.** Microsoft says to run the evaluation prompts against the Fabric data agent alone before adding orchestration, so that you know whether the data layer is right. Part 4 did that with the eight questions and their answer keys. Microsoft's name for such a set is golden prompts, described in [Evaluate analytical agents with an output contract and golden prompts](https://learn.microsoft.com/power-platform/architecture/key-concepts/copilot-studio-fabric/evaluate-analytical-agents).
+- **Each delegated call adds time.** The Fabric agent alone answered the monthly question in 16 seconds. The Copilot route took under a minute, though I did not time it properly.
+- **Two agents to keep aligned.** I wrote instructions for the Fabric agent and separate instructions and a description for the Copilot agent, and the Copilot agent's description and instructions decided whether it called the Fabric agent at all.
+
 ## Comparison with calling the same agent from DeepSeek Harness
 
 [Part 6](/posts/fabriclakehouse6/) asks the same eight questions through DeepSeek Harness (`dsh`) and a small MCP server of mine.
@@ -166,7 +185,8 @@ Microsoft's tips for a missing agent are that it must be published, you must be 
 - **Publish the Copilot agent** to Teams or Microsoft 365 Copilot. I used only Preview.
 - **Use the Evaluate tab.** The page recommends it before publishing.
 - **Try Maker authentication**, or more than one data agent.
-- **Try the older connected-agent route.**
+- **Try the older connected-agent route**, which is the one Microsoft's pattern 2 describes.
+- **Try patterns 3 and 4**, where Copilot Studio writes DAX through the Power BI connector. They need a governed semantic model, which this sample does not have.
 - **Check the Microsoft 365 Copilot licence.**
 
 :::bullet-points What I learned
@@ -179,6 +199,7 @@ Microsoft's tips for a missing agent are that it must be published, you must be 
 
 ## References
 
+- [Choose an architecture to connect Copilot Studio agents to Microsoft Fabric data (Microsoft Learn)](https://learn.microsoft.com/power-platform/architecture/key-concepts/copilot-studio-fabric/)
 - [Add a Fabric data agent as a tool in Microsoft Copilot Studio (Microsoft Learn)](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool)
 - [Consume a Fabric data agent in Microsoft Copilot Studio, the connected-agent route (Microsoft Learn)](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio)
 - [Connect to a Microsoft Fabric Data agent (Copilot Studio, Microsoft Learn)](https://learn.microsoft.com/microsoft-copilot-studio/add-agent-fabric-data-agent)

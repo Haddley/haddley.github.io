@@ -5,19 +5,19 @@ title: "Model Context Protocol"
 description: "I use the Model Context Protocol (MCP) to connect AI models to external data sources, tools, and documentation."
 posts: [fabriclakehouse5, fabriclakehouse6, fabriclakehouse7, bcmcp1, bcmcp2, bcmcp3, bcmcp6, bcmcp7, azurefoundryagent6, azurefoundryagent4]
 status: current
-checked: "2026-11-29"
-source_hash: "34bb9352a30a"
+checked: "2026-11-30"
+source_hash: "c262356234c7"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I use the Model Context Protocol (MCP) to connect AI models to external data sources, tools, and documentation. These implementations allow AI assistants to perform complex tasks like inventory lookups, data analysis, and automated posting while maintaining strict control over the tools they can access.
+**Summary.** I use the Model Context Protocol (MCP) to connect AI models to external data sources, tools, and documentation. These implementations allow me to create specialized agents that can perform specific actions, such as managing inventory or processing legal intake, while maintaining strict control over the tools available to the model.
 
 ## The idea
-- MCP servers provide a standardized way to expose functions and data to AI models.
-- Specific configurations limit the toolset available to an AI to improve performance and reduce token consumption.
-- Integrating multiple MCP servers allows an AI to consult different sources, such as internal data and external documentation, sequentially.
-- Custom tools can bridge the gap between AI-generated drafts and final actions by requiring human intervention.
-- MCP extensions simplify the process of turning standard code, such as Python functions, into usable tools for agents.
+- MCP servers provide a standardized way to expose tools and data to AI models.
+- Specific tool configurations limit the scope of the AI to improve accuracy and reduce token consumption.
+- Integrating multiple MCP servers allows an AI to consult different sources, such as official documentation, before processing data.
+- Custom tools can act as a bridge between AI-generated drafts and final actions by requiring human approval.
+- The Azure Functions MCP extension simplifies the process of turning Python functions into usable tools.
 
 ## Claims
 - The Azure Functions MCP extension simplifies the process of turning a Python function into a tool.
@@ -38,9 +38,9 @@ generated_by: gemma4:12b
   > "The function wrote a file to the `intakes` container." — azurefoundryagent4
 
 ## Where the posts differ
-- The Fabric agent uses a different approach to data access compared to the custom harness, which allows for more complex analysis via shell access.
-  > "It sees a tool with a name and a description, and the Fabric data agent behind it turns the question into SQL, runs it and returns the answer as a tool result." — fabriclakehouse5
-  > "In three of six runs, the harness needed more rows than my tool returns, so it used its shell: it copied my Azure sign-in files and ran `sqlcmd` itself." — fabriclakehouse7
+- The Fabric agent and the DeepSeek Harness differ in how they handle instruction constraints and missing data.
+  > "**The tutorial's instructions did not stop the harness.** It treated them as advice and looked at the data." — fabriclakehouse6
+  > "Question 3, California in 2023, found that the sales tables end in January 2014 and reported no sales, without inventing a figure." — fabriclakehouse6
 
 ## What I concluded
-The Model Context Protocol provides a robust framework for integrating AI agents with real-world systems and data. By carefully configuring these tools and implementing human-in-the-loop safeguards, I can create reliable and safe automated workflows.
+The Model Context Protocol provides a robust framework for building reliable AI agents by defining clear boundaries and specific tool sets. By combining MCP with careful configuration, I can ensure that AI models remain within their intended capabilities while interacting with complex systems.
