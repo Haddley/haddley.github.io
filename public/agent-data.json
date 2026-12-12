@@ -271,6 +271,17 @@
       "tags": "business-central, mcp, deepseek, configuration"
     },
     {
+      "slug": "grokbot",
+      "title": "Grok Bot (Part 1)",
+      "description": "Subscribing to X Premium, installing Grok Bot on macOS, connecting Gmail and Google Calendar, and teaching a bot named SlotKeeper to coordinate meeting requests with provisional holds and human approval gates",
+      "date": "2026-11-08",
+      "categories": [
+        "AI",
+        "macOS"
+      ],
+      "tags": "grok-bot, xai, agents, gmail, google-calendar, scheduling"
+    },
+    {
       "slug": "localagent2",
       "title": "Blog AI Assistant (Part 2)",
       "description": "How the blog assistant works now: a gatekeeper in front of a hosted Qwen3.5 9B, an agent loop that runs in the browser, and a checked wiki of the posts",
@@ -3583,5 +3594,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-11-30T15:36:50.630Z"
+  "generatedAt": "2026-12-12T07:02:17.824Z"
 }
