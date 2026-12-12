@@ -2,7 +2,7 @@
 title: "Grok Bot"
 part: 1
 description: "Subscribing to X Premium, installing Grok Bot on macOS, walking through onboarding, and connecting Gmail and Google Calendar so the desktop agent can use real tools"
-date: "2026-11-08"
+date: "2026-12-12"
 categories: ["AI", "macOS"]
 image: "/assets/images/grokbot/posts-meta.svg"
 tags: "grok-bot, xai, ai-agent, gmail, google-calendar"
