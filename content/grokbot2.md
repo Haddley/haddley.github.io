@@ -5,7 +5,7 @@ description: "Teaching Grok Bot a Hennepin County Library hold from a screen rec
 date: "2026-11-23"
 categories: ["AI", "macOS"]
 image: "/assets/images/grokbot2/posts-meta.svg"
-tags: "grok-bot, xai, agents, teach-a-task, bibliocommons, book-club"
+tags: "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
 hidden: false
 slug: "grokbot2"
 ---

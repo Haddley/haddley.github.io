@@ -4,6 +4,8 @@ Pages are checked by `node scripts/wiki-audit.mjs`. See [README.md](README.md) f
 
 | Page | Series | Status | One line |
 |---|---|---|---|
+| [grokbot](posts/grokbot.md) | Grok Bot, Part 1 | current | X Premium, macOS install, onboarding, Gmail and Calendar OAuth for xAI's desktop agent |
+| [grokbot2](posts/grokbot2.md) | Grok Bot, Part 2 | current | Teach a task library holds, Tough Guy book-club bot, monthly routine, vault login, December hold |
 | [attiny1](posts/attiny1.md) | ATtiny85, Part 1 | current | Programming a bare ATtiny85 with Claude Code; the surprises were the toolchain and fuses |
 | [3dprinting3](posts/3dprinting3.md) | 3D Printing, Part 3 | current | Two printed back halves for a rear light, measured from a photo |
 | [localagent](posts/localagent.md) | | partly-outdated | The blog's assistant: agent loop in the browser, WebLLM or hosted Ollama |

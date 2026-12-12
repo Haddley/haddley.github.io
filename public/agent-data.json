@@ -194,6 +194,17 @@
       "tags": "copilot-studio, connected-agents, clarification, evaluation, ai-agent"
     },
     {
+      "slug": "grokbot2",
+      "title": "Grok Bot (Part 2)",
+      "description": "Teaching Grok Bot a Hennepin County Library hold from a screen recording, creating Tough Guy for the Tough Guy Book Club, scheduling a monthly hold routine, packaging a template, and placing The City & The City after a vault sign-in on the December run",
+      "date": "2026-11-23",
+      "categories": [
+        "AI",
+        "macOS"
+      ],
+      "tags": "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
+    },
+    {
       "slug": "bcmcp7",
       "title": "Business Central and DeepSeek Harness (Part 7)",
       "description": "The rules the posting tool checks in code, the review card a person reads, what happens when the person approves, what happens when a rule fails, and what this design does not do.",
@@ -273,13 +284,13 @@
     {
       "slug": "grokbot",
       "title": "Grok Bot (Part 1)",
-      "description": "Subscribing to X Premium, installing Grok Bot on macOS, connecting Gmail and Google Calendar, and teaching a bot named SlotKeeper to coordinate meeting requests with provisional holds and human approval gates",
+      "description": "Subscribing to X Premium, installing Grok Bot on macOS, walking through onboarding, and connecting Gmail and Google Calendar so the desktop agent can use real tools",
       "date": "2026-11-08",
       "categories": [
         "AI",
         "macOS"
       ],
-      "tags": "grok-bot, xai, agents, gmail, google-calendar, scheduling"
+      "tags": "grok-bot, xai, ai-agent, gmail, google-calendar"
     },
     {
       "slug": "localagent2",
@@ -3594,5 +3605,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-12T07:02:17.824Z"
+  "generatedAt": "2026-12-12T21:23:08.382Z"
 }

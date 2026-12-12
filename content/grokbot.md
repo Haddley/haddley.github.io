@@ -5,7 +5,7 @@ description: "Subscribing to X Premium, installing Grok Bot on macOS, walking th
 date: "2026-11-08"
 categories: ["AI", "macOS"]
 image: "/assets/images/grokbot/posts-meta.svg"
-tags: "grok-bot, xai, agents, gmail, google-calendar"
+tags: "grok-bot, xai, ai-agent, gmail, google-calendar"
 hidden: false
 slug: "grokbot"
 ---
