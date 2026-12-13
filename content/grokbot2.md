@@ -10,14 +10,16 @@ hidden: false
 slug: "grokbot2"
 ---
 
-In [Part 1](/posts/grokbot/) I subscribed to Premium, installed Grok Bot on macOS, and connected Gmail and Google Calendar. This post is the first real job: teach a library hold from a screen recording, spin up a bot named Tough Guy for my book club, schedule a monthly routine, and publish the setup as a template other people can install.
+In [Part 1](/posts/grokbot/) I subscribed to Premium, installed the Grok Bot client on macOS, and connected Gmail and Google Calendar. This post is the first real job: teach a library hold from a screen recording, spin up a bot named Tough Guy for my book club, schedule a monthly routine, and publish the setup as a template other people can install.
+
+The screens labelled "Chief of Staff's computer" and "Tough Guy's computer" are views into the **shared cloud computer** for my account — a hosted Debian microVM — not windows on my Mac. Teach a task, browser holds, and routines all run there, which is why work continues when the laptop is closed.
 
 ## Teach a task on the library site
 
-Grok Bot can watch you work on its computer and turn the demo into a skill. I opened Chief of Staff's computer on the Hennepin County Library account page and used **Teach a task** while I signed in, checked what I had out, and searched the catalog.
+Grok Bot can watch you work on its cloud computer and turn the demo into a skill. I opened Chief of Staff's computer on the Hennepin County Library account page and used **Teach a task** while I signed in, checked what I had out, and searched the catalog.
 
 ![](assets/images/grokbot2/library-checked-out-teach-task.webp)
-*Chief of Staff's computer on the Hennepin Checked Out page, with Teach a task active*
+*Chief of Staff's computer (cloud microVM desktop) on the Hennepin Checked Out page, with Teach a task active*
 
 When the recording finished I told it to learn the task. It replayed the demo: sign-in, checked-out list, and a search for *John Dies at the End*. It saved a skill named **Library hold** and restated the rules it inferred — search the catalog, place the hold on the requested format, report queue position, ask before checking something out that is free now, and never place a second hold on a title I already hold.
 
@@ -35,10 +37,10 @@ I asked it to borrow the audiobook of *Reaper Man* by Terry Pratchett.
 ![](assets/images/grokbot2/ask-reaper-man.webp)
 *I typed the request into the same Chief of Staff chat*
 
-It opened the catalog on its computer, found the 2022 eAudiobook, saw all three copies checked out, placed a hold, and reported that I was number 51 in line. The library would email neil@haddley.com when it was my turn.
+It opened the catalog on the shared cloud computer, found the 2022 eAudiobook, saw all three copies checked out, placed a hold, and reported that I was number 51 in line. The library would email neil@haddley.com when it was my turn.
 
 ![](assets/images/grokbot2/reaper-man-hold-placed.webp)
-*Hold placed on Reaper Man eAudiobook — queue position 51, with the catalog still visible on the bot's computer*
+*Hold placed on Reaper Man eAudiobook — queue position 51, with the catalog still visible on the bot's cloud desktop*
 
 ## When the catalog has no audiobook
 
@@ -185,12 +187,13 @@ The 3 December automatic run was correct to stay quiet: the club page had not up
 
 ## What I took away
 
-Grok Bot's computer is not a gimmick. Teach a task turned a real Hennepin session into a skill I could reuse in chat. A dedicated bot still helped once the job had a standing schedule and its own name. The useful edits were the boring ones: no duplicate holds, ask before borrowing a free copy, audiobook first with eBook fallback, and a monthly cron that matches when the club actually posts. Packaging that as an unpublished template is the hand-off step — same skills, no personal vault data. The December run proved the loop end to end: quiet when the page is stale, vault sign-in when the session expires, hold placed, Libby shows **Placed Today**.
+The cloud computer is not a gimmick. Teach a task turned a real Hennepin session on the hosted desktop into a skill I could reuse in chat. A dedicated bot still helped once the job had a standing schedule and its own name, even though both bots share the same microVM. The useful edits were the boring ones: no duplicate holds, ask before borrowing a free copy, audiobook first with eBook fallback, and a monthly cron that matches when the club actually posts. Packaging that as an unpublished template is the hand-off step — same skills, no personal vault data. The December run proved the loop end to end: quiet when the page is stale, vault sign-in when the session expires, hold placed on the cloud browser, Libby shows **Placed Today**.
 
 :::bullet-points
-- Teach a task records a browser workflow into a skill other bots can call
+- Bot work runs on a shared cloud microVM; the macOS app is the chat and approval surface
+- Teach a task records a browser workflow on that computer into a skill other bots can call
 - Library hold on BiblioCommons: search, Place Hold, report queue, never double-hold
-- Tough Guy owns the book-club job; Chief of Staff kept the general skill
+- Tough Guy owns the book-club job; Chief of Staff kept the general skill; both share one computer
 - Monthly routine: Thursday after the first Wednesday, Sydney time, audiobook then eBook
 - A shareable template strips personal context and adds a getting-started interview
 - December check stayed quiet until the club page updated; vault fixed a bad PIN; Libby confirmed The City & The City

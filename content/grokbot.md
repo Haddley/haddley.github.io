@@ -1,16 +1,28 @@
 ---
 title: "Grok Bot"
 part: 1
-description: "Subscribing to X Premium, installing Grok Bot on macOS, walking through onboarding, and connecting Gmail and Google Calendar so the desktop agent can use real tools"
+description: "Subscribing to X Premium, installing the Grok Bot client on macOS, connecting Gmail and Google Calendar, and clarifying that bot work runs on a hosted cloud computer rather than on my Mac"
 date: "2026-12-12"
 categories: ["AI", "macOS"]
 image: "/assets/images/grokbot/posts-meta.svg"
-tags: "grok-bot, xai, ai-agent, gmail, google-calendar"
+tags: "grok-bot, xai, ai-agent, gmail, google-calendar, cloud-vm"
 hidden: false
 slug: "grokbot"
 ---
 
-Grok Bot is xAI's desktop agent for macOS. Each bot gets its own computer, can sign in to your tools, and keeps working while you are away. This post is the setup only: Premium, install, onboarding, and app connections. [Part 2](/posts/grokbot2/) is the first real job I gave it — a book-club library bot named Tough Guy.
+Grok Bot is xAI's always-on agent product. I chat with it from a macOS app (there are also Windows, Linux, iOS, and Android clients), but the bots do not run their work on my laptop. Each account gets a persistent **cloud computer** — a Firecracker microVM running Debian Linux in the US — where browser sessions, files, and shell commands live. All of my bots share that one computer. Closing the app or the laptop does not stop a background turn or a routine.
+
+This post is the setup only: Premium, install, onboarding, and app connections. [Part 2](/posts/grokbot2/) is the first real job I gave it — a book-club library bot named Tough Guy.
+
+:::no-dumb-questions
+**Q: Is Grok Bot a desktop agent?**
+
+A: The client is a desktop (or phone) app. The agent harness and the bot computer are in the cloud. Calling it only a "desktop agent" is misleading — it is a cloud agent with a desktop front end.
+
+**Q: Can it use my Mac as well?**
+
+A: Only if I allow it. Settings → Computer has an option for execution on this computer, and it asks each time by default. Optional routing through my machine is also there for sites that block cloud IP addresses. The default path is still the hosted computer.
+:::
 
 ## Premium unlocks Grok Bot
 
@@ -60,13 +72,13 @@ The app opened on a clean sign-in screen.
 ![](assets/images/grokbot/app-sign-in.webp)
 *Grok Bot desktop app — Sign in*
 
-Onboarding walked through the idea in three screens: meet the bot, it has its own computer and works like you, and you give each bot a job.
+Onboarding walked through the idea in three screens: meet the bot, it has its own computer and works like you, and you give each bot a job. "Own computer" here means the hosted cloud machine, not the Mac I installed the app on.
 
 ![](assets/images/grokbot/onboarding-meet.webp)
 *Meet Grok Bot*
 
 ![](assets/images/grokbot/onboarding-own-computer.webp)
-*Grok Bot has its own computer and works just like you*
+*Grok Bot has its own computer and works just like you — that computer is in the cloud*
 
 ![](assets/images/grokbot/onboarding-give-each-bot-a-job.webp)
 *Example jobs: Invoice Chaser, Weekly Standup, Sales Forecast*
@@ -118,16 +130,23 @@ When both were done, the list showed Connected · 1 Account on each row.
 Gmail consent is not read-only. Compose and send are in the grant. Calendar can create and edit events. The product design expects the bot to act, so the safety model has to live in the instructions you give it, not only in OAuth.
 :::
 
+## Where the work actually runs
+
+xAI's docs spell out the split. My device is for chat and approvals. SpaceXSI servers run the agent harness, connectors, conversations, memories, and routines. The bot computer is a dedicated microVM per member for browser use, shell commands, and files. Model providers and connected apps sit outside those boundaries. Routines fire from the servers on a schedule with no laptop involved. Idle computers hibernate and wake on the next tool call.
+
+So the macOS install is necessary, but it is not where the agent lives. I installed a client. The teammate works in the cloud.
+
 ## Ready for a job
 
-That is the install path: Premium on x.ai, the macOS app, a short onboarding quiz, and OAuth into the apps the bot will drive. The interesting part is what you teach it next — Teach a task recordings, named bots, skills, and scheduled routines.
+That is the install path: Premium on x.ai, the macOS client, a short onboarding quiz, OAuth into the apps the bot will drive, and a clear picture that work lands on the hosted computer. The interesting part is what you teach it next — Teach a task recordings, named bots, skills, and scheduled routines.
 
 In [Part 2](/posts/grokbot2/) I taught a bot from a screen recording of the Hennepin County Library site, spun up a dedicated bot called Tough Guy for my book club, and turned the whole thing into a shareable template.
 
 :::bullet-points
 - Premium on x.ai unlocks Grok Bot
-- The macOS app installs with a drag-to-Applications disk image
-- Onboarding covers the bot's own computer and named jobs
+- The macOS app is the client; bot work runs on a US-hosted Firecracker microVM
+- All bots on one account share one cloud computer, including browser sessions and files
+- Onboarding "own computer" means that cloud machine, not my laptop
 - Gmail and Calendar grants include write actions — plan the bot brief before you let it act
 - Setup ends here; real work starts when you name a bot and teach a task
 :::
