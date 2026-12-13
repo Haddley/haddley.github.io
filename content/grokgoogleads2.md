@@ -1,0 +1,232 @@
+---
+title: "Grok Google Ads Bot"
+part: 2
+description: "Night-watch digests, spend guards, draft→CONFIRM writes, audit log, optional Grok VM schedules — and how this differs from hiring an ad agency"
+date: "2025-12-14"
+categories: ["AI", "Python"]
+image: "/assets/images/grokgoogleads2/posts-meta.svg"
+tags: "grok, xai, google-ads, agents, control-plane, confirm, automation, fastapi"
+hidden: false
+slug: "grokgoogleads2"
+---
+
+# Phase 2: night watch — control plane, CONFIRM tokens, and the Grok VM
+
+**Part 2 of 4.** Previous: [Phase 1](/posts/grokgoogleads1/) · Next: [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/).
+
+A local CLI bot is great while you’re at the keyboard. It is a poor night watch:
+
+- Laptop closed → no digests  
+- “Just auto-optimize” → no seatbelt  
+- No shared audit trail for budget changes  
+
+Phase 2 adds three things:
+
+1. **Control plane** — small HTTP API you own (bank vault)  
+2. **CONFIRM protocol** — drafts + one-time tokens for every write  
+3. **Grok Bot VM (optional)** — schedules digests/guards against that API  
+
+![](assets/images/grokgoogleads2/confirm-flow.png)
+*Money moves stay human.*
+
+## Trust model (non-negotiable)
+
+```text
+READ   → automatic (digest, guard, lists, metrics)
+WRITE  → create draft → human sends exact CONFIRM token → execute once
+```
+
+| Action | Auto? | Needs CONFIRM? |
+|--------|-------|----------------|
+| Digests / guards / lists | Yes | No |
+| Pause / enable campaign | No | Yes |
+| Change daily budget | No | Yes |
+| Create new campaigns | Default deny | Yes + allow-list |
+
+Even after CONFIRM, policy caps still apply (`MAX_DAILY_BUDGET`, `MAX_BUDGET_JUMP_PCT`, allow-listed actions only).
+
+## Architecture
+
+```text
+Grok Bot VM (schedules + playbook)
+        │  HTTPS + Bearer token
+        ▼
+Control plane (FastAPI on your host)  ← kill-switchable
+        │  same Ads tools as Phase 1
+        ▼
+Google Ads API
+```
+
+![](assets/images/grokgoogleads2/architecture-overview.png)
+*VM is the operator; control plane is the vault.*
+
+Why not put OAuth mutate rights only inside the VM? You can — but a control plane you host is easier to audit, rate-limit, and shut off.
+
+## Screenshot honesty
+
+Shots below were **captured while running** a screenshot script against a live local uvicorn process with `DEMO_MODE=1`. The HTTP paths, draft store, reject/accept CONFIRM behavior, and audit log are real. Ads rows are synthetic until you attach live `google-ads.yaml`.
+
+## Step 1 — Boot the control plane
+
+```bash
+source .venv/bin/activate
+export DEMO_MODE=1
+export CONTROL_PLANE_TOKEN='choose-a-long-random-string'
+export GOOGLE_ADS_CUSTOMER_ID=8472933053
+uvicorn control_plane.app:app --host 127.0.0.1 --port 8765
+```
+
+![](assets/images/grokgoogleads2/p2-01-control-plane-boot.png)
+*Uvicorn up; `GET /v1/health` returns customer id.*
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/v1/health` | Liveness (no auth) |
+| GET | `/v1/digest?days=7` | Campaigns + performance + keywords |
+| GET | `/v1/guard` | Spend/CPA spikes + zero-conv sinks |
+| POST | `/v1/drafts` | Create mutation draft + token |
+| POST | `/v1/confirm` | Execute one draft |
+| GET | `/v1/audit` | Event trail |
+
+All routes except health require `Authorization: Bearer $CONTROL_PLANE_TOKEN`.
+
+## Step 2 — Daily digest (read-only)
+
+![](assets/images/grokgoogleads2/p2-02-digest.png)
+*`GET /v1/digest?days=7` — campaigns + 7-day performance bundle.*
+
+This is what a morning schedule should call before writing prose.
+
+## Step 3 — Spend guard
+
+![](assets/images/grokgoogleads2/p2-03-spend-guard.png)
+*`GET /v1/guard` compares 1-day vs 7-day averages and emits alerts.*
+
+Default thresholds (tune in code/playbook):
+
+- Spend ≥ 120% of 7-day daily average → warn  
+- Spend ≥ 150% → critical  
+- CPA ≥ 130% of 7-day CPA (with meaningful spend) → warn  
+- Campaign cost ≥ 30 with 0 conversions over 7d → info sink  
+
+Guards **never** pause by themselves. They only recommend drafts.
+
+## Step 4 — Create a draft (still no mutation)
+
+![](assets/images/grokgoogleads2/p2-04-create-draft.png)
+*`POST /v1/drafts` returns `confirm_token` like `CONFIRM d_9f37e1-5229`.*
+
+Nothing in Google Ads has changed yet. The draft expires (default 30 minutes) and is single-use.
+
+## Step 5 — Wrong token must fail
+
+![](assets/images/grokgoogleads2/p2-05-confirm-rejected.png)
+*`CONFIRM d_dead-beef` → HTTP 400 Unknown draft_id.*
+
+Also rejected: expired drafts, reused tokens, bad suffixes, non-allow-listed actions, budget jumps over `MAX_BUDGET_JUMP_PCT`.
+
+## Step 6 — Human CONFIRM executes once
+
+![](assets/images/grokgoogleads2/p2-06-confirm-executed.png)
+*Exact token → budget 120 → 150; `ok: true`.*
+
+This is the entire write-path philosophy in one screenshot.
+
+## Step 7 — Audit trail
+
+![](assets/images/grokgoogleads2/p2-07-audit-log.png)
+*`draft_created` → `confirm_accepted` → `draft_executed`.*
+
+In production, swap the in-memory draft store for SQLite/Postgres — the event shapes stay the same.
+
+## Step 8 — Optional Grok VM as night watch
+
+A [Grok Bot computer](https://docs.grok.com/grok-bot/computers) is useful when you want **persistence + schedules + optional browser**, not because Ads API needs a desktop.
+
+![](assets/images/grokgoogleads2/p2-08-vm-schedules.png)
+*Standing orders + cron-style schedules the VM should run.*
+
+Store on the VM (not in chat history):
+
+```text
+CONTROL_PLANE_URL=https://your-host
+CONTROL_PLANE_TOKEN=...
+```
+
+| When | Call | Output |
+|------|------|--------|
+| Daily 08:00 | `/v1/digest` | Morning summary + ≤3 drafts |
+| Every 4 hours | `/v1/guard` | Alert on warn/critical |
+| Monday 09:00 | digest 7d+28d | Weekly waste candidates as drafts |
+
+![](assets/images/grokgoogleads2/p2-09-digest-message.png)
+*Example morning message shape the VM should send you.*
+
+### Is the VM required?
+
+**No.** You can cron `curl` on any VPS against the same control plane. The VM shines if you already live in Grok Bot and want browser fallback for UI-only checks.
+
+## Step 9 — Kill switches
+
+![](assets/images/grokgoogleads2/p2-10-kill-switches.png)
+*How to shut the system down fast.*
+
+1. Rotate `CONTROL_PLANE_TOKEN`  
+2. Stop uvicorn  
+3. Pause Grok Bot schedules  
+4. Revoke Google Ads API access (last resort)  
+
+## Bot stack vs hiring an ad agency
+
+Phase 2 makes the bot feel “more like a team member.” It still is **not** an agency.
+
+![](assets/images/grokgoogleads2/bot-vs-agency.png)
+*Different products. Don’t buy one expecting the other.*
+
+| | **This stack** | **Ad agency** |
+|--|----------------|---------------|
+| Core job | Monitoring + guarded execution | Strategy + creative + media labor |
+| Metaphor | Junior ops analyst that never sleeps | Media team + studio |
+| Cost | APIs + your review time | Retainer and/or % of spend |
+| Money moves | Code: draft → your CONFIRM | Process: AM / weekly call |
+| Best at | Digests, speed, auditability | Positioning, ads, judgment |
+| Weak at | Original strategy & creative | 24/7 watch, full transparency |
+
+### Recommended hybrid
+
+| Layer | Owner |
+|-------|--------|
+| Strategy & creative | You or agency/freelancer |
+| Daily digests & guards | Grok VM + control plane |
+| Budget / pause | Bot drafts → **you CONFIRM** |
+| Monthly experiments | Human |
+
+> **Agency as brain. Bot as hands and night watch.**
+
+## Security checklist before any real spend
+
+- [ ] Strong unique `CONTROL_PLANE_TOKEN`  
+- [ ] TLS + private network / tunnel; do not expose the port naked without auth beyond bearer  
+- [ ] `DEMO_MODE=0` only after Ads OAuth verified  
+- [ ] Tight `MAX_DAILY_BUDGET` and `MAX_BUDGET_JUMP_PCT`  
+- [ ] Confirm allow-list is only the actions you want  
+- [ ] Test wrong-token and expired-draft paths on production build  
+- [ ] Know your four kill switches cold  
+
+## Series
+
+| Post | Topic |
+|------|--------|
+| [1](/posts/grokgoogleads1/) | Local Grok bot |
+| **You are here** | CONFIRM + VM |
+| [3](/posts/grokgoogleads3/) | SQLite · notify · Docker |
+| [4](/posts/grokgoogleads4/) | Recommend · hybrid |
+
+## Closing
+
+Phase 1 gave you a conversational ops surface.  
+Phase 2 gave you a **night watch with a seatbelt**.
+
+Grok reasons. Tools fetch. The control plane enforces. You still own every dollar that moves.
+
+*Screenshots captured from a real run of the companion repo’s demo pipeline.*

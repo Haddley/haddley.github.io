@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Grok Google Ads bot phase 1 motion</title>
+  <rect width="120" height="120" rx="22" fill="#0b1220"/>
+  <rect x="12" y="18" width="96" height="58" rx="8" fill="#121a2b" stroke="#3d5a80" stroke-width="1.5"/>
+  <circle cx="22" cy="28" r="3" fill="#f87171"/>
+  <circle cx="32" cy="28" r="3" fill="#fcd34d"/>
+  <circle cx="42" cy="28" r="3" fill="#86efac"/>
+  <path d="M20 42 H20" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M20 42 H20;M20 42 H90;M20 42 H90" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M20 50 H20" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M20 50 H20;M20 50 H70;M20 50 H70" keyTimes="0;0.55;1" dur="2.4s" begin="0.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M20 58 H20" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M20 58 H20;M20 58 H82;M20 58 H82" keyTimes="0;0.6;1" dur="2.4s" begin="0.35s" repeatCount="indefinite"/>
+  </path>
+  <rect x="18" y="108" width="18" height="0" rx="3" fill="#1a2744" stroke="#86efac" stroke-width="1.5">
+    <animate attributeName="y" values="108;86;86" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="0;22;22" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="42" y="108" width="18" height="0" rx="3" fill="#1a2744" stroke="#7dd3fc" stroke-width="1.5">
+    <animate attributeName="y" values="108;78;78" keyTimes="0;0.55;1" dur="2.4s" begin="0.1s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="0;30;30" keyTimes="0;0.55;1" dur="2.4s" begin="0.1s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="66" y="108" width="18" height="0" rx="3" fill="#1a2744" stroke="#c7d2fe" stroke-width="1.5">
+    <animate attributeName="y" values="108;70;70" keyTimes="0;0.6;1" dur="2.4s" begin="0.2s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="0;38;38" keyTimes="0;0.6;1" dur="2.4s" begin="0.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="90" y="108" width="18" height="0" rx="3" fill="#1a2744" stroke="#fcd34d" stroke-width="1.5">
+    <animate attributeName="y" values="108;82;82" keyTimes="0;0.65;1" dur="2.4s" begin="0.3s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="0;26;26" keyTimes="0;0.65;1" dur="2.4s" begin="0.3s" repeatCount="indefinite"/>
+  </rect>
+</svg>
