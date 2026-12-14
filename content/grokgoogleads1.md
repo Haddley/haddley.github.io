@@ -44,7 +44,7 @@ A human decides what changes. I ran every step myself against my real account. T
 
 ## This post: the local agent
 
-The local agent: a command-line program that takes plain-English requests. Grok can call **tools**, which are named functions (list campaigns, performance, keywords, pause, budget), and the agent returns numbers from your Google Ads account.
+The local agent is a command-line program that takes plain-English requests. Grok can call **tools**, which are named functions (list campaigns, performance, keywords, pause, budget). The program runs the tool that Grok picks and sends back the numbers from your Google Ads account, and Grok explains them.
 
 This is the foundation. Part 2 adds a control plane, which makes changes wait for a human `CONFIRM` code.
 
@@ -100,7 +100,7 @@ pip install -r requirements.txt
 
 > **Python versions:** `google-ads` 35.2.0 says it supports Python 3.10 to 3.14. I installed it on 3.12 and on 3.14, and the local agent ran against my real account on both. I did not try 3.10, 3.11, or 3.13. Python 3.15 does not work yet: pip refuses to install the package, because it sets an upper limit of below 3.15.
 
-My Mac defaults to Python 3.15, which `google-ads` does not support yet, so the `.venv` above could not install it. (My own `requirements.txt` also skipped `google-ads` on 3.14 and newer. That was a mistake, because 3.14 works, and I have fixed the file.) I built a second environment on Python 3.12 instead:
+My Mac defaults to Python 3.15, which `google-ads` does not support yet, so the `.venv` above could not install it. I built a second environment on Python 3.12 instead:
 
 ```bash
 python3.12 -m venv .venv312
@@ -127,10 +127,10 @@ GOOGLE_ADS_YAML=./google-ads.yaml
 
 1. Enable **Google Ads API** on a Google Cloud project  
 2. Create an OAuth client of type **Desktop** in that same project (OAuth is how Google lets a program act for you without your password)  
-3. Apply for **Explorer** access (Google's entry level for the API) on the project's Google Ads API Overview page, which production accounts need  
+3. Apply for **Explorer** access on the project's Google Ads API Overview page. It is Google's entry level for the API, and the default Test level cannot reach a real account  
 4. Run `python scripts/generate_google_ads_yaml.py`  
 
-`scripts/generate_google_ads_yaml.py` (in **The code**) writes a `google-ads.yaml` file, kept out of git, that holds a refresh token (a long-lived pass that lets the program act for you). If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
+`scripts/generate_google_ads_yaml.py` (in **The code**) writes a `google-ads.yaml` file that holds a refresh token (a long-lived pass that lets the program act for you). Never share or publish this file. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
 
 > **Update:** an earlier version of this list had a step "copy a developer token from the Google Ads API Center". Google ended developer tokens on 9 September 2026, so that step no longer exists. [Part 5](/posts/grokgoogleads5/) tells the story.
 
@@ -152,7 +152,7 @@ python -m bot.main
 ![](assets/images/grokgoogleads1/p1-03-list-campaigns.png)
 *“list my campaigns and status” against my real account. The IDs are masked. The REMOVED campaign is an old one that the Google Ads web page hides.*
 
-You should see IDs, names, status, channel, and daily budget. Behind the scenes the tool sends a GAQL query (Google Ads Query Language) for your customer.
+You should see IDs, names, status, channel, and daily budget. Behind the scenes the tool sends a GAQL query (Google Ads Query Language) for your account. Google Ads calls an account a *customer*, which is why the query uses your customer ID.
 
 ## Step 5 — Performance
 

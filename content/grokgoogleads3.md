@@ -18,7 +18,7 @@ The code for this post is at the end, in the section called **The code**.
 
 Part 2 showed the CONFIRM step working on my real account. Part 3 adds what a real setup would need: storage that survives a restart (SQLite, a small database kept in one file), alerts sent to a file or to Slack, and Docker, which packages the control plane in a **container** so it runs the same way anywhere and can be restarted without losing its record of changes.
 
-> **Note:** the `p3-01`, `p3-03`, and `p3-04` screenshots come from the same real-account capture as [Part 2](/posts/grokgoogleads2/), with keys and IDs hidden. I also ran the Docker setup for real on my Mac, first in demo mode and then against my real account with the read-only key (see the two sections below). I have not run the Slack webhook.
+> **Note:** the `p3-01`, `p3-03`, and `p3-04` screenshots come from the same real-account capture as [Part 2](/posts/grokgoogleads2/), with keys and IDs hidden. I also ran the Docker setup for real on my Mac, first with made-up Ads data and then against my real account with the read-only key (see the two sections below). I have not run the Slack webhook.
 
 ## What shipped
 
@@ -46,7 +46,7 @@ uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 ## Docker Compose
 
 ![](assets/images/grokgoogleads3/p3-02-docker-compose.png)
-*Docker Compose gives the container a `/data` folder for the SQLite file and the alert log, and shares the key file `google-ads.yaml` with it as read-only.*
+*Docker Compose gives the container a `/data` folder (a Docker **volume**, storage that outlives the container) for the SQLite file and the alert log, and shares the key file `google-ads.yaml` with it as read-only.*
 
 ```bash
 docker compose up --build -d
@@ -60,7 +60,7 @@ The container uses Python 3.12, which the Google Ads library supports (see [Part
 I ran the compose file on my Mac as written above. I used a clean copy of the project, made-up Ads data (an offline mode in my folder that the code in these posts leaves out), and a throwaway access token, so none of my real credentials were involved. The first build took 5 minutes 34 seconds, mostly downloading the base image and packages.
 
 ![](assets/images/grokgoogleads3/live-01-docker-compose-up.png)
-*The final setup. The image holds only the code, with no `.env` and no key file, and the container runs as an unprivileged user.*
+*The final setup. The Docker image (the packaged program) holds only the code, with no `.env` and no key file, and the container runs as an unprivileged user.*
 
 Then I called the API, made a draft, and restarted things:
 
@@ -70,7 +70,7 @@ Then I called the API, made a draft, and restarted things:
 The run found three problems in my own files:
 
 - **The port was open to the whole network.** The compose file published `8080:8080`, which listens on every network interface, with the access token as the only lock. It now publishes `127.0.0.1:8080:8080`, so only my Mac can reach it.
-- **There was no `.dockerignore`.** The Dockerfile copies only the folders it needs, so no secrets reached the image. But Docker still received the whole project folder as its build context: 459 MB, including `.env`, the key file, and two virtual environments. I added a `.dockerignore`. A second build from my real project folder then sent Docker 333 kB instead of about 459 MB, and the image still held only the code.
+- **There was no `.dockerignore`.** The Dockerfile copies only the folders it needs, so no secrets reached the image. But Docker still received the whole project folder as its build context (everything it is handed when it builds the image): 459 MB, including `.env`, the key file, and two virtual environments. I added a `.dockerignore`. A second build from my real project folder then sent Docker 333 kB instead of about 459 MB, and the image still held only the code.
 - **The container ran as root**, the all-powerful user inside a container. It now runs as an unprivileged user, `app` (uid 10001). My first version of that change crash-looped, because the code files I copied in kept their owner-only permissions (`600`) from my Mac, and the new user could not read them. The fix is one line: `RUN chmod -R a+rX /app`. The strict-permission key file, mounted read-only, was still readable. That was on Docker Desktop for Mac. On a Linux host a bind-mounted file (one shared from your computer into the container) keeps its real owner, so I expect a `600` file owned by someone else to be unreadable. I did not test that.
 
 ### Upgrading from the root version

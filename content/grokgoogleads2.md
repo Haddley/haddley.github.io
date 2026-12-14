@@ -16,7 +16,7 @@ slug: "grokgoogleads2"
 
 The code for this post is at the end, in the section called **The code**.
 
-The local agent from Part 1 is great while you are at the keyboard. It cannot watch the account while you are away, and it has no safeguards:
+The local agent from Part 1 is great while you are at the keyboard. It cannot watch the account while you are away, and its code has no approval step:
 
 - When the laptop is closed, nothing produces a daily summary (a **digest**) of the account  
 - If an AI is allowed to change things on its own, nothing stops a bad change  
@@ -74,7 +74,7 @@ Why not give the Grok Bot the write rights itself? A control plane you host is e
 
 ## About the screenshots
 
-As in [Part 1](/posts/grokgoogleads1/), these shots come from my real Google Ads account with the keys and IDs hidden. A script starts the control plane on a local port, with the drafts kept in a SQLite database file and a tight `MAX_DAILY_BUDGET=2` (my campaign spends $1 a day), and then calls it over HTTP.
+As in [Part 1](/posts/grokgoogleads1/), these shots come from my real Google Ads account with the keys and IDs hidden. A script starts the control plane on a local port, with the drafts kept in a SQLite database (a small database stored in one file) and a tight `MAX_DAILY_BUDGET=2` (my campaign spends $1 a day), and then calls it over HTTP.
 
 - Steps 1 to 3 and the other reads use the read-only Google login from [Part 5](/posts/grokgoogleads5/).
 - Steps 4 to 7 make **one real, tiny change** with my admin login: the daily budget of Search - Game Night goes from $1.00 to $1.10 through a `CONFIRM` code, and then back to $1.00 the same way.
@@ -94,7 +94,7 @@ uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 For Steps 4 to 6 the changes need an admin login, so point `GOOGLE_ADS_YAML` at your admin `google-ads.yaml` and restart.
 
 ![](assets/images/grokgoogleads2/p2-01-control-plane-boot.png)
-*Uvicorn up. `GET /v1/health` returns the version and the draft store, which is SQLite by default.*
+*The server (uvicorn) is running. `GET /v1/health` returns the version and the draft store, which is SQLite by default.*
 
 | Method | Path | Purpose |
 |--------|------|---------|
@@ -117,14 +117,14 @@ A digest is a short summary of the account. This is the data a morning summary w
 ## Step 3 — Spend guard
 
 ![](assets/images/grokgoogleads2/p2-03-spend-guard.png)
-*`GET /v1/guard` compares 1-day and 7-day averages. On my account: 0.89 spent so far today, a 7-day daily average of about 1.02, and no alerts.*
+*`GET /v1/guard` compares 1-day and 7-day averages. On my account: $0.89 spent so far today, a 7-day daily average of about $1.02, and no alerts.*
 
 Default limits (you can change them in the code):
 
 - Spending today is 120% or more of the 7-day daily average → warning  
 - Spending is 150% or more → critical  
 - Cost per conversion (CPA) is 130% or more of the 7-day CPA, once spend is meaningful → warning  
-- A campaign spent 30 or more over seven days with no conversions → a note  
+- A campaign spent 30 or more (in your account's currency) over seven days with no conversions → a note  
 
 Guards **never** pause by themselves. They only recommend drafts. In my screenshot `cpa_7d` is `None` because the account has no recorded conversions.
 
@@ -133,14 +133,14 @@ Guards **never** pause by themselves. They only recommend drafts. In my screensh
 ![](assets/images/grokgoogleads2/p2-04-create-draft.png)
 *`POST /v1/drafts` returns a one-time CONFIRM code (the API field is called `confirm_token`), here `CONFIRM d_ef56f8-a1ce`. The draft proposes Search - Game Night daily budget $1.00 → $1.10. I masked the campaign ID, and I show `expires_at` as minutes from now, because the raw value is a Unix timestamp.*
 
-Nothing in Google Ads has changed yet. The draft expires (default 30 minutes) and is single-use. A rise from $1.00 to $1.10 is 10 cents, which is why I chose it for the one real change.
+Nothing in Google Ads has changed yet. The code has two parts: the draft ID (`d_ef56f8`) and a four-character ending (`a1ce`), and both must match. The draft expires (default 30 minutes) and is single-use. A rise from $1.00 to $1.10 is 10 cents, which is why I chose it for the one real change.
 
 ## Step 5 — A wrong code must fail
 
 ![](assets/images/grokgoogleads2/p2-05-confirm-rejected.png)
 *`CONFIRM d_dead-beef` → HTTP 400 Unknown draft_id.*
 
-The code also rejects expired drafts, reused codes, codes with a wrong ending, actions that are not on the allow-list, and budget jumps over `MAX_BUDGET_JUMP_PCT`. I only tried the wrong-code case on the live account.
+The control plane also rejects expired drafts, reused codes, codes with a wrong ending, actions that are not on the allow-list, and budget jumps over `MAX_BUDGET_JUMP_PCT`. I only tried the wrong-code case on the live account.
 
 ## Step 6 — Your CONFIRM makes the change, once
 
@@ -172,7 +172,7 @@ A [Grok Bot](https://docs.grok.com/grok-bot/computers) is xAI's hosted agent. It
 | Monday 09:00 | 7-day and 28-day digests | A weekly list of possible wasted spend, as suggested drafts |
 
 ![](assets/images/grokgoogleads2/p2-09-digest-message.png)
-*The shape of morning message I want. My script fills a template I wrote with my real digest numbers, so the wording is mine, not Grok's. The bot's own scheduled messages are in [Part 5](/posts/grokgoogleads5/).*
+*The shape of the morning message I want. My script fills a template I wrote with my real digest numbers, so the wording is mine, not Grok's. The bot's own scheduled messages are in [Part 5](/posts/grokgoogleads5/).*
 
 ### Known limits of this design
 
@@ -184,21 +184,23 @@ Before I put a cloud agent in front of the control plane, I read what it returns
 
 I fixed none of these in the code. Until someone does, do not give a cloud agent the control plane's access token. In [Part 5](/posts/grokgoogleads5/) I used a different plan: the Grok Bot reads the account directly, with a key that Google itself limits to read-only.
 
-## Step 9 — Ways to shut it down fast
+## Step 9 — Kill switches
+
+A **kill switch** is a way to shut a system down fast when something goes wrong. Here are four, from the quickest to the last resort.
 
 ![](assets/images/grokgoogleads2/p2-10-kill-switches.png)
-*How to shut the system down fast.*
+*The four kill switches.*
 
-1. Change `CONTROL_PLANE_TOKEN` (any program holding the old one stops working)  
+1. Change `CONTROL_PLANE_TOKEN` and restart the server (any program holding the old token stops working)  
 2. Stop the server (uvicorn)  
 3. Pause Grok Bot schedules  
 4. Revoke Google Ads API access (last resort)  
 
-The read-only Grok Bot in [Part 5](/posts/grokgoogleads5/) has its own ways to shut it down.
+The read-only Grok Bot in [Part 5](/posts/grokgoogleads5/) has its own kill switches: pause its routines, or remove its read-only login from the Google Ads account. My [privacy page](/posts/grokgoogleadsprivacy/) lists the steps.
 
 ## This setup versus hiring an ad agency
 
-Part 2 makes the bot feel “more like a team member.” It still is **not** an agency.
+Between them, the Grok Bot and the control plane can feel “more like a team member.” They are still **not** an agency.
 
 ![](assets/images/grokgoogleads2/bot-vs-agency.png)
 *Different products. Do not buy one expecting the other.*
@@ -234,7 +236,7 @@ These are generalisations from my own use of the bot and from what I have read a
 - [ ] Test a wrong CONFIRM code and an expired draft on the setup you will actually use  
 - [ ] A cloud agent gets a **Read only** Google login, never your admin key. [Part 5](/posts/grokgoogleads5/) shows how to prove it  
 - [ ] Never give a cloud agent the control plane's access token until the CONFIRM code goes to you somewhere the agent cannot see (Step 8)  
-- [ ] Know the four ways to shut it down (Step 9)  
+- [ ] Know the four kill switches (Step 9)  
 
 ## Series
 

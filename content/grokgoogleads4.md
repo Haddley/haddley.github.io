@@ -50,7 +50,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 ## Case study: Search - Game Night
 
-I ran the Part 4 tools on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had about 710 impressions, 43 clicks, and $7.12 of spend, with no conversions. The screenshots above come from this campaign.
+I ran the Part 4 tools on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had 715 impressions, 43 clicks, and $7.12 of spend, with no conversions. The screenshots above come from this campaign.
 
 **What the tools found.** One keyword did all the work, and the other four had no impressions:
 
@@ -120,7 +120,7 @@ R = does the work, A = signs off, C = is consulted, I = is kept informed.
 | **4** | Get ranked suggestions without anything being changed automatically |
 | [5](/posts/grokgoogleads5/) | Run it on a real account with a read-only Grok Bot |
 
-## What we did *not* automate
+## What I did *not* automate
 
 Ad creative tests, landing-page improvements, automatic bidding for return on ad spend, and bids with no upper limit. Those stay with a human (or an agency) on purpose.
 

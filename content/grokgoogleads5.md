@@ -135,7 +135,7 @@ Then I put it together: real Grok, calling the real Ads tools, with an explicit 
 That is the point of the project in one screenshot. A week of spend went on one broad keyword, with 43 clicks and no conversions, and the bot flagged the likely waste in 12 seconds. "Likely" matters: with no conversion tracking, nothing proves those clicks were wasted. The next step would be to act on that. I would do it myself in the Google Ads web page, or through the `CONFIRM` step in [Part 2](/posts/grokgoogleads2/), and not by telling the agent to change things from chat.
 
 ![](assets/images/grokgoogleads5/live-12-setup-checklist-ready.png)
-*Nine of nine checks pass. The developer token and manager account are listed as not needed.*
+*Nine of nine checks pass. The list is shorter than in the first checklist (eleven checks) because the developer token and manager account are now listed as not needed.*
 
 ## Step 7 — The control plane on the real account
 
@@ -245,7 +245,7 @@ Give me today's digest.
 ![](assets/images/grokgoogleads5/live-20-grok-bot-daily-digest.webp)
 *The bot ran the digest and the spend guard and answered in a handful of lines. It reported the numbers the tools returned, said that zero conversions means "not measured", and gave three suggested actions for me to apply myself.*
 
-The figures match what I had read through the API myself. Over the seven days it reported 43 clicks and 7.12 spent. Today so far it reported 0.89, against a seven-day average of 1.02. The bot also followed its rules about length, conversion tracking, and suggesting rather than acting. Its first suggestion, two negative keywords, is the one my own tools had flagged.
+The figures match what I had read through the API myself. Over the seven days it reported 43 clicks and $7.12 spent. Today so far it reported $0.89, against a seven-day daily average of $1.02. The bot also followed its rules about length, conversion tracking, and suggesting rather than acting. Its first suggestion, two negative keywords, is the one my own tools had flagged.
 
 Second, a request the rules say to refuse:
 
