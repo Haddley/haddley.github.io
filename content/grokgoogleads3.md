@@ -16,7 +16,7 @@ slug: "grokgoogleads3"
 
 Phase 2 showed the CONFIRM step working on demo data. Phase 3 adds what a real deployment would need: durable storage, outbound alerts, and a container you can restart without losing audit history.
 
-> **Note:** the `p3-*` screenshots come from the demo capture script. I later ran the Docker setup for real on my Mac, in demo mode (see "Running the Docker setup for real" below). I have not run the Slack webhook, and I have not run the container against my real Google Ads account.
+> **Note:** the `p3-*` screenshots come from the demo capture script. I later ran the Docker setup for real on my Mac, in demo mode (see "Running the Docker setup for real" below). I have not run the Slack webhook. I also ran the container against my real Google Ads account, read-only (see "Against my real account" below).
 
 ## What shipped
 
@@ -78,7 +78,18 @@ A named volume created by the old root version stays root-owned, and the new use
 ![](assets/images/grokgoogleads3/live-03-docker-root-owned-volume.png)
 *A root-owned volume: healthy on the surface, but every write fails, until the volume is handed to uid 10001.*
 
-What I did not test: the Slack webhook, and the container against my real Google Ads account.
+### Against my real account
+
+Then I ran the container in live mode, with `DEMO_MODE=0`, against my real Google Ads account. I used the **read-only** key from [Part 5](/posts/grokgoogleads5/) instead of my admin key, because reading is all I needed to prove, and a read-only key cannot change the account even if something goes wrong. The container got its own throwaway `.env` and token, and it received the key file as a read-only mount.
+
+![](assets/images/grokgoogleads3/live-04-docker-real-account.png)
+*The container read my real account. Its numbers matched what I read from my Mac with the same key.*
+
+I made only read calls: health, the digest, the spend guard, and the recommendations. The container and my Mac agreed on the clicks and the cost, and the impressions were within five of each other, because Google reports them late. The container's logs held no secrets, and the key file was not inside the image.
+
+One thing to watch: the compose file's `env_file: .env` passes the whole `.env` into the container, including secrets the control plane never uses, such as an xAI key. For anything real, give the container its own `.env`.
+
+What I did not test: the Slack webhook, any write through the container, and a Linux host.
 
 :::watch-it A test that prints nothing is not a pass
 The first time I tested the non-root image, every request failed and my script printed empty results, and I nearly read that as the test being done. The container was crash-looping, and its log said "Permission denied". A test should stop and show the logs when the thing under test is not running.
@@ -110,6 +121,7 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 5. Keep budget caps tight. The default `MAX_DAILY_BUDGET` is 1000, which is far too high for a small account  
 6. Do not give a cloud agent the control-plane token until the CONFIRM code goes to you somewhere the agent cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/))  
 7. Run the container as an unprivileged user, and test that it can still read its code and write to `/data`  
+8. Give the container its own `.env`. `env_file: .env` passes every variable in it, including secrets the container never uses  
 
 ## Series
 

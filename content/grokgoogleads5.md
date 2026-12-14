@@ -275,7 +275,7 @@ Over five posts I built a Grok bot for one Google Ads campaign and ran it on my 
 
 - The local bot reads my account, and Grok picks sensible tools. In seconds it found one broad keyword that took all the spend, and the searches that keyword matched.
 - A Grok Bot on xAI's computer reads the account on a schedule with a Read only login. In my two tests it followed its rules, and Google refused a campaign change from its key.
-- The control plane's read-only endpoints work on the real account.
+- The control plane's read-only endpoints work on the real account, including inside a Docker container ([Part 3](/posts/grokgoogleads3/)).
 
 **What did not go to plan**
 
@@ -286,7 +286,7 @@ Over five posts I built a Grok bot for one Google Ads campaign and ran it on my 
 **What I did not test**
 
 - I never made a real change to the account. The write path, with its `CONFIRM` code, has only run on demo data.
-- I ran the Docker setup in demo mode ([Part 3](/posts/grokgoogleads3/)), but not against my real account, and I have not run the Slack notifications for real.
+- I ran the Docker setup in demo mode and then against my real account with the read-only key ([Part 3](/posts/grokgoogleads3/)). I made no writes through it, and I have not run the Slack notifications for real.
 - I tested one kind of change against the read-only key, not every operation.
 
 **What I would tell someone starting**
