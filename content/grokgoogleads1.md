@@ -10,9 +10,9 @@ hidden: false
 slug: "grokgoogleads1"
 ---
 
-# Phase 1: a local Grok agent that talks to Google Ads
+# Part 1: a local Grok agent that talks to Google Ads
 
-**Part 1 of 5.** Next: [Phase 2](/posts/grokgoogleads2/) · [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
+**Part 1 of 5.** Next: [Part 2](/posts/grokgoogleads2/) · [Part 3](/posts/grokgoogleads3/) · [Part 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
 ## Summary
 
@@ -40,16 +40,16 @@ A human decides what changes. I ran every step myself against my real account. T
 
 **What to expect:** my campaign spends $1 a day, so this is about checking that the machinery works, not about saving money. The numbers and screenshots are real, but they come from one small account, so they may not carry over to yours.
 
-## This post: Phase 1
+## This post: the local agent
 
 The local agent: a command-line program that takes plain-English requests. Grok calls structured **tools** (list campaigns, performance, keywords, pause, budget), and the agent returns numbers from your Google Ads account. (The repo also has an offline demo mode with made-up data, for testing without credentials. I did not use it for these screenshots.)
 
-Phase 1 is the foundation. Phase 2 adds always-on digests and a human `CONFIRM` step for money moves.
+This is the foundation. Part 2 adds a control plane, which makes changes wait for a human `CONFIRM` code.
 
 ![](assets/images/grokgoogleads1/roadmap-phases.png)
-*Roadmap: this post is Phase 1 — the local agent.*
+*The series in five parts. This post is Part 1, the local agent.*
 
-## Architecture (Phase 1)
+## How it fits together
 
 ```text
 You (terminal)
@@ -59,8 +59,10 @@ You (terminal)
                   → live Ads API   (or made-up demo data if DEMO_MODE=1)
 ```
 
+**Function calling** means that Grok can ask the program to run a named tool, such as `list_campaigns`, and the program sends the result back for Grok to explain.
+
 ![](assets/images/grokgoogleads1/architecture-overview.png)
-*The three paths to Google Ads in this series. Phase 1 is the top one: you, the local agent, Grok, and its tools. The Grok Bot and the control plane come later.*
+*The three paths to Google Ads in this series. Part 1 is the top one: you, the local agent, Grok, and its tools. The Grok Bot and the control plane come later.*
 
 ## About the screenshots
 
@@ -74,21 +76,21 @@ Every screenshot in Parts 1 to 4 comes from a real run against my real Google Ad
 
 My account has a 10-digit customer ID, which I hide in every screenshot. [Part 5](/posts/grokgoogleads5/) tells the full story of connecting the real account.
 
-The companion repo has a `google-ads/` project with `bot/`, `scripts/capture_case_study.py`, and a Phase 2 `control_plane/`.
+The companion repo has a `google-ads/` project with `bot/`, `scripts/capture_case_study.py`, and a Part 2 `control_plane/`.
 
 ## Step 1 — Scaffold
 
 ![](assets/images/grokgoogleads1/p1-01-project-scaffold.png)
-*Repo layout after Phase 1 scaffolding.*
+*The project layout after the Part 1 setup.*
 
 | File | Job |
 |------|-----|
-| `bot/main.py` | Rich CLI loop |
-| `bot/grok_client.py` | xAI OpenAI-compatible client + tool loop |
-| `bot/tools.py` | Function schemas Grok can call |
-| `bot/google_ads_ops.py` | Ads API ops (demo-aware) |
+| `bot/main.py` | The terminal chat loop (it uses the Rich library) |
+| `bot/grok_client.py` | Talks to xAI's API and runs the tools Grok asks for |
+| `bot/tools.py` | The descriptions of the tools Grok can call |
+| `bot/google_ads_ops.py` | The calls to Google Ads (they can use demo data instead) |
 | `bot/demo_data.py` | Synthetic campaigns for offline runs |
-| `bot/demo_router.py` | Offline NL → tools when no xAI key |
+| `bot/demo_router.py` | Picks a tool from plain English, without Grok, when there is no xAI key |
 
 ```bash
 cd google-ads
@@ -131,7 +133,7 @@ FORCE_DEMO_ROUTER=0          # 1 only when you lack an xAI key
 3. Apply for **Explorer** access on the project's Google Ads API Overview page, which production accounts need  
 4. Run `python scripts/generate_google_ads_yaml.py`  
 
-That writes gitignored `google-ads.yaml` with a refresh token. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
+That writes a `google-ads.yaml` file, kept out of git, that holds a refresh token (a long-lived pass that lets the program act for you). If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
 
 > **Update:** an earlier version of this list had a step "copy a developer token from the Google Ads API Center". Google ended developer tokens on 9 September 2026, so that step no longer exists. [Part 5](/posts/grokgoogleads5/) tells the story.
 
@@ -162,25 +164,25 @@ You should see IDs, names, status, channel, and daily budget. Behind the scenes 
 
 Try: “How did we perform last 7 days?” or “Performance last 30 days.” I add “Read-only: do not change anything” to my prompts as a habit. The account has no conversion tracking set up, so a count of 0 means none were recorded, not that nothing converted. Part 4 comes back to this.
 
-## Step 6 — Keyword cost sinks
+## Step 6 — Which keywords cost the most
 
 ![](assets/images/grokgoogleads1/p1-05-keyword-performance.png)
 *Top keywords by cost, last 7 days. One broad-match keyword took all 43 clicks and $7.12. The other four had no impressions.*
 
 This is a check people do by hand every week. The bot does it in one prompt. With one keyword taking all the spend, the next step would be to look at the search terms behind it, which is what [Part 4](/posts/grokgoogleads4/) does.
 
-## Step 7 — Mutate carefully (Phase 1 style)
+## Step 7 — Changing the account from chat
 
-Phase 1 lets the local agent change the live account straight from chat, with two tools: `set_campaign_status` (pause or enable) and `update_campaign_budget`. There is no second step. When Grok decides to call one of these tools, the change happens in Google Ads at once.
+Part 1 lets the local agent change the live account straight from chat, with two tools: `set_campaign_status` (pause or enable) and `update_campaign_budget`. There is no second step. When Grok decides to call one of these tools, the change happens in Google Ads at once.
 
 I did not use those two chat tools on my live campaign. I wanted my one real change to go through the safer path, so I made it in [Part 2](/posts/grokgoogleads2/): the daily budget of Search - Game Night went from $1.00 to $1.10 and back, with a `CONFIRM` code for each change.
 
 A budget cap sits in the code too: the agent refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
 
-:::watch-it In Phase 1 one chat message can change the live campaign
+:::watch-it In Part 1 one chat message can change the live campaign
 If I type “pause Search - Game Night”, Grok can call the pause tool, and the campaign is paused at once. The code does not show me what is about to change, and it does not ask me to confirm. The only safeguards are two instructions to Grok: the system prompt says to confirm the campaign and the exact change first, and the tool's description says “Use only when the user clearly asks.” Grok may well ask first, but nothing in the code makes it. Grok could also pick the wrong campaign, or treat a question I did not mean as a command.
 
-Phase 2 adds a second step. A change is first saved as a **draft**, and it happens only after I send a one-time `CONFIRM` code for that exact draft.
+Part 2 adds a second step. A change is first saved as a **draft**, and it happens only after I send a one-time `CONFIRM` code for that exact draft.
 :::
 
 If you do not want the agent to be able to change anything, set `GOOGLE_ADS_YAML` in `.env` to the read-only login file from [Part 5](/posts/grokgoogleads5/). Google refuses changes from that login, so a pause or budget request would fail. I ran every read in Parts 1 to 4 this way. Part 5 shows how I tested the limit, and that I tested only one kind of change.
@@ -189,7 +191,7 @@ If you do not want the agent to be able to change anything, set `GOOGLE_ADS_YAML
 
 Everything above needs a working connection to a real Google Ads account. Getting that connection was a story of its own, because several of my setup notes were out of date. So it has its own post: [Part 5](/posts/grokgoogleads5/). It covers the manager account I did not need, the developer token that no longer exists, Google Cloud's Explorer access, the refresh token, and the first real call.
 
-## What Phase 1 does *not* solve
+## What the local agent does *not* solve
 
 The local agent works well while you are at the keyboard. It cannot do these things:
 
@@ -202,7 +204,7 @@ The local agent works well while you are at the keyboard. It cannot do these thi
 
 Parts 2 to 5 address these.
 
-## Go-live checklist (Phase 1)
+## Go-live checklist (Part 1)
 
 How each item went is in [Part 5](/posts/grokgoogleads5/).
 
@@ -216,6 +218,6 @@ How each item went is in [Part 5](/posts/grokgoogleads5/).
 
 ## Next
 
-[Phase 2](/posts/grokgoogleads2/) adds the control plane, a separate program that holds the right to make changes and asks for a `CONFIRM` code first. It is not part of the local agent, and in this series the two are not connected: the agent still changes the account directly, as Step 7 shows. I call the control plane myself with `curl`. The summary at the top of this post lists all five parts.
+[Part 2](/posts/grokgoogleads2/) adds the control plane, a separate program that holds the right to make changes and asks for a `CONFIRM` code first. It is not part of the local agent, and in this series the two are not connected: the agent still changes the account directly, as Step 7 shows. I call the control plane myself with `curl`. The summary at the top of this post lists all five parts.
 
 *Screenshots are captured from real runs of the companion repo against my real Google Ads account, with keys, IDs, and email addresses hidden. Only the Python 3.12 shot is a plain terminal capture from my Mac.*

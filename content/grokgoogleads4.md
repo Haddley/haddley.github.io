@@ -1,7 +1,7 @@
 ---
 title: "Grok Google Ads Bot"
 part: 4
-description: "Search terms, ranked recommendations that materialize CONFIRM drafts, and a hybrid agency RACI so the bot stays hands-and-night-watch"
+description: "Search terms, ranked recommendations that can become CONFIRM drafts, a case study on my own campaign, and who does what when a bot and an agency share an account"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads4/posts-meta.svg"
@@ -10,33 +10,33 @@ hidden: false
 slug: "grokgoogleads4"
 ---
 
-# Phase 4: recommendations, search terms, and the hybrid agency model
+# Part 4: recommendations, search terms, and working with an agency
 
-**Part 4 of 5.** Previous: [Phase 3](/posts/grokgoogleads3/) · Next: [Going live](/posts/grokgoogleads5/).
+**Part 4 of 5.** Previous: [Part 3](/posts/grokgoogleads3/) · Next: [Going live](/posts/grokgoogleads5/).
 
-Phase 4 is where the night watch starts **suggesting work**—still without spending a dollar until you CONFIRM.
+Part 4 is where the control plane starts **suggesting work**: ranked ideas for what to change. Nothing is changed until you send a CONFIRM code.
 
 ## Search terms
 
 ![](assets/images/grokgoogleads4/p4-01-search-terms.png)
 *`GET /v1/search_terms?days=7` on my real campaign: the eight queries that cost the most, from the ones that triggered the ad.*
 
-Also exposed as a Grok tool (`search_term_report`). A common place for wasted spend to hide.
+A search term is the exact words someone typed into Google before they saw your ad. The report is also available as a Grok tool (`search_term_report`). Search terms are a common place for wasted spend to hide.
 
-## `/v1/recommend`
+## Recommendations (`/v1/recommend`)
 
 ![](assets/images/grokgoogleads4/p4-02-recommend.png)
 *`GET /v1/recommend` on my real campaign, with thresholds lowered for a $1 a day account. Three notes (two negative-keyword ideas and one keyword review), nothing draftable, and a warning that no conversions are recorded.*
 
-- Zero-conversion campaign sinks → draftable **pause**  
-- Elevated CPA → draftable **budget trim**  
-- Expensive keywords / search terms → **notes** for human/agency negatives  
+- A campaign that spent a lot with no conversions → a suggested **pause**  
+- A cost per conversion well above average → a suggested **budget cut**  
+- Expensive keywords or search terms → **notes** suggesting negative keywords (words you tell Google never to show your ad for) for you or an agency to add  
 
-Nothing executes. `draftable` is a shortlist for `/v1/drafts`.
+Nothing is changed. A suggestion is **draftable** when the control plane can turn it into a draft, which is a proposed change that waits for your CONFIRM code. The `draftable` list is the shortlist you could send to `/v1/drafts`.
 
-The thresholds behind these rules suit a bigger account. [Part 5](/posts/grokgoogleads5/) shows how I tuned them for a campaign that spends $1 a day. The "zero conversions" rules also only mean something once conversion tracking is on.
+The spending limits behind these rules suit a bigger account. [Part 5](/posts/grokgoogleads5/) shows how I tuned them for a campaign that spends $1 a day. The "zero conversions" rules also only mean something once conversion tracking is on.
 
-## Materialize drafts
+## Turn suggestions into drafts
 
 ![](assets/images/grokgoogleads4/p4-03-materialize-drafts.png)
 *`materialize=true` turns draftable proposals into real drafts with CONFIRM tokens, still with no Ads change. My account had nothing draftable, so no draft was created.*
@@ -48,7 +48,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 ## Case study: Search - Game Night
 
-I ran Phase 4 on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had about 710 impressions, 43 clicks, and $7.12 of spend, with no conversions. The screenshots above come from this campaign.
+I ran the Part 4 tools on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had about 710 impressions, 43 clicks, and $7.12 of spend, with no conversions. The screenshots above come from this campaign.
 
 **What the tools found.** One keyword did all the work, and the other four had no impressions:
 
@@ -88,7 +88,7 @@ Three things stood out:
 2. **They cannot judge intent.** "houma city" is plainly off-topic. Others, like "truth or dare game online", look like exactly what the ad is for. The tools cannot tell the difference, and neither can a keyword rule. That is why a human approves every change.
 3. **The money is small.** The two terms the bot flagged cost $1.23 in a week, so this case is a rehearsal, not a saving. It shows that the pipeline finds a real problem on a real account and will not act on it without me. When I wrote this, I had not applied any of the suggestions.
 
-## Hybrid agency RACI
+## Who does what: you, the bot, and an agency (RACI)
 
 ![](assets/images/grokgoogleads4/p4-04-hybrid-raci.png)
 *Who owns what when bot + human/agency share an account. In my case study above, "You" and "Agency" are both me.*
@@ -103,7 +103,7 @@ Three things stood out:
 
 R = does the work, A = signs off, C = is consulted, I = is kept informed.
 
-> Agency as brain. Bot as night watch. You apply the changes.
+> Agency plans. Bot watches. You apply the changes.
 
 ## Series map
 
@@ -112,16 +112,16 @@ R = does the work, A = signs off, C = is consulted, I = is kept informed.
 
 | Part | You can… |
 |------|----------|
-| [1](/posts/grokgoogleads1/) | Chat with Grok tools over Ads |
-| [2](/posts/grokgoogleads2/) | Gate writes with CONFIRM; schedule digests |
-| [3](/posts/grokgoogleads3/) | Run it on a box with disk + Slack |
-| **4** | Get ranked next actions without auto-spend |
+| [1](/posts/grokgoogleads1/) | Ask Grok about your account in plain English |
+| [2](/posts/grokgoogleads2/) | Make changes wait for a CONFIRM code |
+| [3](/posts/grokgoogleads3/) | Keep a record that survives restarts, send alerts, and run it in Docker |
+| **4** | Get ranked suggestions without anything being changed automatically |
 | [5](/posts/grokgoogleads5/) | Run it on a real account with a read-only Grok Bot |
 
 ## What we did *not* automate
 
-Creative testing, landing-page CRO, permanent auto-ROAS, unbounded bids. Those stay human (or agency) on purpose.
+Ad creative tests, landing-page improvements, automatic bidding for return on ad spend, and bids with no upper limit. Those stay with a human (or an agency) on purpose.
 
 ## Closing
 
-Grok reasons. Tools fetch. SQLite remembers. Notify pages you. Recommend proposes. **You still own every dollar that moves.**
+Grok reasons. Tools fetch. SQLite remembers. Alerts tell you. Recommendations suggest. **You still decide every dollar that moves.**

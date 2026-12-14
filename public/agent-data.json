@@ -3,7 +3,7 @@
     {
       "slug": "grokgoogleads5",
       "title": "Grok Google Ads Bot (Part 5)",
-      "description": "Connecting the bot to a real Google Ads account, and a Grok Bot on its own computer that Google itself stops from changing anything",
+      "description": "Connecting the local agent to a real Google Ads account, and a hosted Grok Bot whose read-only login Google itself stops from changing anything",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -14,7 +14,7 @@
     {
       "slug": "grokgoogleads4",
       "title": "Grok Google Ads Bot (Part 4)",
-      "description": "Search terms, ranked recommendations that materialize CONFIRM drafts, and a hybrid agency RACI so the bot stays hands-and-night-watch",
+      "description": "Search terms, ranked recommendations that can become CONFIRM drafts, a case study on my own campaign, and who does what when a bot and an agency share an account",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -25,7 +25,7 @@
     {
       "slug": "grokgoogleads3",
       "title": "Grok Google Ads Bot (Part 3)",
-      "description": "Making the Ads control plane easier to run for real: a durable SQLite audit, file or Slack notifications, and a Docker Compose setup",
+      "description": "Making the control plane easier to run: a record of drafts and changes that survives restarts (SQLite), alerts to a file or Slack, and a Docker setup",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -36,7 +36,7 @@
     {
       "slug": "grokgoogleads2",
       "title": "Grok Google Ads Bot (Part 2)",
-      "description": "Night-watch digests, spend guards, draft→CONFIRM writes, an audit log, an optional Grok Bot on a schedule — and how this differs from hiring an ad agency",
+      "description": "A small web server that holds the right to change my Google Ads account: drafts, CONFIRM codes, a spend guard, and an audit log. Also how this differs from hiring an ad agency",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -3670,5 +3670,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-14T04:26:18.722Z"
+  "generatedAt": "2026-12-14T04:51:21.140Z"
 }

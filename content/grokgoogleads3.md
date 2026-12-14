@@ -1,7 +1,7 @@
 ---
 title: "Grok Google Ads Bot"
 part: 3
-description: "Making the Ads control plane easier to run for real: a durable SQLite audit, file or Slack notifications, and a Docker Compose setup"
+description: "Making the control plane easier to run: a record of drafts and changes that survives restarts (SQLite), alerts to a file or Slack, and a Docker setup"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads3/posts-meta.svg"
@@ -10,28 +10,28 @@ hidden: false
 slug: "grokgoogleads3"
 ---
 
-# Phase 3: running it for real — SQLite, notify, Docker
+# Part 3: running it for real — a lasting record, alerts, and Docker
 
-**Part 3 of 5.** Previous: [Phase 2](/posts/grokgoogleads2/) · Next: [Phase 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
+**Part 3 of 5.** Previous: [Part 2](/posts/grokgoogleads2/) · Next: [Part 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
-Phase 2 showed the CONFIRM step working on my real account. Phase 3 adds what a real deployment would need: durable storage, outbound alerts, and a container you can restart without losing audit history.
+Part 2 showed the CONFIRM step working on my real account. Part 3 adds what a real setup would need: storage that survives a restart (SQLite, a small database kept in one file), alerts sent to a file or to Slack, and Docker, which packages the control plane in a **container** so it runs the same way anywhere and can be restarted without losing its record of changes.
 
 > **Note:** the `p3-01`, `p3-03`, and `p3-04` screenshots come from the same real-account capture as [Part 2](/posts/grokgoogleads2/), with keys and IDs hidden. I also ran the Docker setup for real on my Mac, first in demo mode and then against my real account with the read-only key (see the two sections below). I have not run the Slack webhook.
 
 ## What shipped
 
-| Capability | How |
-|------------|-----|
-| Durable drafts + audit | `DRAFT_STORE=sqlite` |
-| Notifications | `NOTIFY_FILE` and/or Slack webhook URL |
+| What it does | How |
+|--------------|-----|
+| Drafts and the record of changes survive restarts | set `DRAFT_STORE=sqlite` |
+| Alerts | write to a file (`NOTIFY_FILE`), and/or post to a Slack webhook (a web address that Slack gives you, which accepts messages) |
 | Send the digest and spend-guard alerts to you | add `?notify_out=true` to the request |
-| Confirm events notify | automatic on execute/fail |
-| Container deploy | Dockerfile + docker-compose.yml |
+| An alert whenever a CONFIRM runs | automatic, whether it succeeds or fails |
+| Run it in Docker | a `Dockerfile` and a `docker-compose.yml` |
 
-## SQLite health
+## Check that SQLite is in use
 
 ![](assets/images/grokgoogleads3/p3-01-sqlite-health.png)
-*`/v1/health` on my control plane: version, draft_store=sqlite, and DB stats, all zero at the start.*
+*`/v1/health` on my control plane: the version, `draft_store=sqlite`, and counts from the database, all zero at the start.*
 
 ```bash
 export DRAFT_STORE=sqlite
@@ -44,14 +44,14 @@ uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 ## Docker Compose
 
 ![](assets/images/grokgoogleads3/p3-02-docker-compose.png)
-*Compose mounts `/data` for SQLite + notification log and read-only `google-ads.yaml`.*
+*Docker Compose gives the container a `/data` folder for the SQLite file and the alert log, and shares the key file `google-ads.yaml` with it as read-only.*
 
 ```bash
 docker compose up --build -d
 curl -s http://127.0.0.1:8080/v1/health
 ```
 
-Image is Python 3.12 so the live Google Ads client installs cleanly.
+The container uses Python 3.12, which the Google Ads library supports (see [Part 1](/posts/grokgoogleads1/)).
 
 ## Running the Docker setup for real
 
@@ -67,9 +67,9 @@ Then I called the API, made a draft, and restarted things:
 
 The run found three problems in my own files:
 
-- **The port was open to the whole network.** The compose file published `8080:8080`, which listens on every network interface, with a bearer token as the only lock. It now publishes `127.0.0.1:8080:8080`, so only my Mac can reach it.
+- **The port was open to the whole network.** The compose file published `8080:8080`, which listens on every network interface, with the access token as the only lock. It now publishes `127.0.0.1:8080:8080`, so only my Mac can reach it.
 - **There was no `.dockerignore`.** The Dockerfile copies only the folders it needs, so no secrets reached the image. But Docker still received the whole project folder as its build context: 459 MB, including `.env`, the key file, and two virtual environments. I added a `.dockerignore`. A second build from my real project folder then sent Docker 333 kB instead of about 459 MB, and the image still held only the code.
-- **The container ran as root.** It now runs as an unprivileged user, `app` (uid 10001). My first version of that change crash-looped, because the code files I copied in kept their owner-only permissions (`600`) from my Mac, and the new user could not read them. The fix is one line: `RUN chmod -R a+rX /app`. The strict-permission key file, mounted read-only, was still readable. That was on Docker Desktop for Mac. On a Linux host a bind-mounted file keeps its real owner, so I expect a `600` file owned by someone else to be unreadable. I did not test that.
+- **The container ran as root**, the all-powerful user inside a container. It now runs as an unprivileged user, `app` (uid 10001). My first version of that change crash-looped, because the code files I copied in kept their owner-only permissions (`600`) from my Mac, and the new user could not read them. The fix is one line: `RUN chmod -R a+rX /app`. The strict-permission key file, mounted read-only, was still readable. That was on Docker Desktop for Mac. On a Linux host a bind-mounted file keeps its real owner, so I expect a `600` file owned by someone else to be unreadable. I did not test that.
 
 ### Upgrading from the root version
 
@@ -99,27 +99,24 @@ The first time I tested the non-root image, every request failed and my script p
 After Docker Desktop's engine crashed and restarted, a test volume I had removed was back, with its data. `docker compose down -v` would not remove it, because the volume had lost its Compose labels. I only noticed because I listed the volumes before my second run. Remove such a volume with `docker volume rm`, and list volumes after any cleanup.
 :::
 
-## Notify on digest
+## Send the digest to a file
 
 ![](assets/images/grokgoogleads3/p3-03-notify-digest.png)
-*`GET /v1/digest?days=7&notify_out=true` appends JSON to NOTIFY_FILE (or posts to Slack). Here the file holds my real seven-day numbers: $7.12 spent, 0 conversions, 2 campaigns.*
+*`GET /v1/digest?days=7&notify_out=true` adds one line of JSON (structured text) to the alert file, or posts to Slack. Here the file holds my real seven-day numbers: $7.12 spent, 0 conversions, 2 campaigns.*
 
-## Durable audit after CONFIRM
+## The record after a CONFIRM
 
 ![](assets/images/grokgoogleads3/p3-04-sqlite-audit.png)
 *The two budget changes from Part 2, read back from the SQLite audit table: draft → CONFIRM → executed, twice. The long resource name is masked.*
 
 ## Production checklist
 
-![](assets/images/grokgoogleads3/p3-05-prod-checklist.png)
-*Minimum bar before real spend.*
-
-1. Rotate `CONTROL_PLANE_TOKEN` off any demo default  
-2. TLS / private network  
-3. `DEMO_MODE=0` only after OAuth verified  
-4. Backup the SQLite DB  
+1. Change `CONTROL_PLANE_TOKEN` from any example value to a long random one  
+2. Use HTTPS (TLS) on a private network or tunnel  
+3. Turn off demo mode (`DEMO_MODE=0`) only after the Google sign-in (OAuth) works  
+4. Back up the SQLite file  
 5. Keep budget caps tight. The default `MAX_DAILY_BUDGET` is 1000, which is far too high for a small account  
-6. Do not give a cloud agent the control-plane token until the CONFIRM code goes to you somewhere the agent cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/))  
+6. Do not give a cloud agent the control plane's access token until the CONFIRM code goes to you somewhere the agent cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/))  
 7. Run the container as an unprivileged user, and test that it can still read its code and write to `/data`  
 8. Give the container its own `.env`. `env_file: .env` passes every variable in it, including secrets the container never uses  
 
@@ -127,8 +124,8 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 
 | Post | Topic |
 |------|--------|
-| [1](/posts/grokgoogleads1/) | Local Grok bot |
-| [2](/posts/grokgoogleads2/) | CONFIRM + VM |
-| **3** | SQLite · notify · Docker |
-| [4](/posts/grokgoogleads4/) | Recommend · search terms · hybrid |
+| [1](/posts/grokgoogleads1/) | The local agent: ask Grok about your account |
+| [2](/posts/grokgoogleads2/) | The control plane: drafts, CONFIRM codes, spend guard |
+| **3** | A record that survives restarts, alerts, and Docker |
+| [4](/posts/grokgoogleads4/) | Recommendations from search terms, with a case study |
 | [5](/posts/grokgoogleads5/) | Going live: real account, read-only Grok Bot |

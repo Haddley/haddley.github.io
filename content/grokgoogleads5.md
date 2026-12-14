@@ -1,7 +1,7 @@
 ---
 title: "Grok Google Ads Bot"
 part: 5
-description: "Connecting the bot to a real Google Ads account, and a Grok Bot on its own computer that Google itself stops from changing anything"
+description: "Connecting the local agent to a real Google Ads account, and a hosted Grok Bot whose read-only login Google itself stops from changing anything"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads5/posts-meta.svg"
@@ -12,17 +12,17 @@ slug: "grokgoogleads5"
 
 # Going live: a real Google Ads account and a read-only Grok Bot
 
-**Part 5 of 5.** Previous: [Phase 4](/posts/grokgoogleads4/).
+**Part 5 of 5.** Previous: [Part 4](/posts/grokgoogleads4/).
 
 I first built [Parts 1 to 4](/posts/grokgoogleads1/) against demo data. Once the real account was connected, I captured their screenshots again on it, so those posts now show real output. This post is the story of connecting the real things. It is mostly a story of setup notes that turned out to be out of date. By the end:
 
 - The local agent from Part 1 reads my real Google Ads account through the API.
-- The control plane from Part 2 runs on that account, with its thresholds tuned for a campaign that spends $1 a day.
+- The control plane from Part 2 runs on that account, with its spending limits tuned for a campaign that spends $1 a day.
 - A Grok Bot on xAI's computer sends me reports, using a key that Google itself limits to read-only. I tested the limit instead of trusting it.
 
 ## Step 1 — Real Grok, demo Ads data
 
-My `.env` already held my xAI API key, with `DEMO_MODE=1` and `FORCE_DEMO_ROUTER=0`. That makes the bot use the real Grok API while the Ads tools still return demo data. I asked for the campaign list:
+My `.env` already held my xAI API key, with `DEMO_MODE=1` and `FORCE_DEMO_ROUTER=0`. That makes the local agent use the real Grok API while the Ads tools still return demo data. I asked for the campaign list:
 
 ![](assets/images/grokgoogleads5/live-02-grok-live-demo-data.png)
 *A real xAI call with function calling: Grok chose the list-campaigns tool, read the demo account, and answered in 4.5 seconds.*
@@ -34,7 +34,7 @@ Then I wrote `scripts/check_setup.py`. It tests each credential and prints a che
 
 ## Step 2 — My real campaign
 
-I opened my real Google Ads account in Chrome, read-only. It has one campaign, **Search - Game Night**, at $1.00 a day. It has one ad group, **Free Party Games**, and one ad that sends people to this site.
+I opened my real Google Ads account in Chrome, read-only. It has one campaign, **Search - Game Night**, at $1.00 a day. It has one ad group, **Free Party Games**, and one ad that sends people to my free party-games site.
 
 ![](assets/images/grokgoogleads5/live-04-focus-campaign-game-night.png)
 *The real account, read from the Google Ads web page (customer ID masked). One broad-match keyword took all 857 impressions, 46 clicks, and $8.23 in seven days, with zero conversions.*
@@ -43,10 +43,10 @@ That keyword, "games to play with family over video call", is the kind of cost s
 
 ## Step 3 — A manager account I did not need
 
-The setup notes said the Google Ads API needs a **manager account** and a **developer token**. My Google user had no manager account, so I opened Google's sign-up form and matched my campaign account: United States, Central Time, US dollars. The form warns that these settings cannot be changed, and its dropdowns are fiddly: my first clicks landed on Estonia, Denver, Phoenix, and New York before I got Chicago. So I read every value back before I submitted.
+The setup notes said the Google Ads API needs a **manager account** (a Google Ads account that manages other accounts) and a **developer token** (a key that identifies your program to Google). My Google user had no manager account, so I opened Google's sign-up form and matched my campaign account: United States, Central Time, US dollars. The form warns that these settings cannot be changed, and its dropdowns are fiddly: my first clicks landed on Estonia, Denver, Phoenix, and New York before I got Chicago. So I read every value back before I submitted.
 
 ![](assets/images/grokgoogleads5/live-05-manager-account-form.png)
-*The manager sign-up form, filled in and not yet submitted. The reCAPTCHA is the one step I cannot do for myself, so a human has to tick it.*
+*The manager sign-up form, filled in and not yet submitted. The reCAPTCHA has to be ticked by a person.*
 
 I ticked the reCAPTCHA and submitted, and Google created the manager account, **Haddley MCC**.
 
@@ -81,7 +81,7 @@ The notes were right when they were written and wrong by the time I followed the
 
 ## Step 4 — Google Cloud: Explorer access
 
-Cloud Console asked me to sign in again with my password, which is a step I leave to myself. Once I was in, I found the project that already owned my Desktop OAuth client, which I had named **Grok Bot**. (OAuth is the way Google lets a program act for you without knowing your password, and an OAuth client is that program's registration.) The Google Ads API was enabled on it, but its access level was **Test**, which cannot touch a production account.
+Cloud Console asked me to sign in again. I typed my password myself. Once I was in, I found the project that already owned my Desktop OAuth client, which I had named **Grok Bot**. (OAuth is the way Google lets a program act for you without knowing your password, and an OAuth client is that program's registration.) The Google Ads API was enabled on it, but its access level was **Test**, which cannot touch a production account.
 
 I opened **Access levels** and pressed **Apply for access** for Explorer. There was no form and no terms page: that one click submitted the application. Within a minute the level read **Explorer**, with 2,880 operations a day on production accounts. That is plenty for one campaign that spends $1 a day.
 
@@ -130,7 +130,7 @@ Then I put it together: real Grok, calling the real Ads tools, with an explicit 
 ![](assets/images/grokgoogleads5/live-11-grok-with-live-ads.png)
 *Grok picked the performance and search-term tools, read my account, and named the terms that looked like waste. It changed nothing.*
 
-That is the point of the project in one screenshot. A week of spend went on one broad keyword, with 43 clicks and no conversions, and the bot flagged the likely waste in 12 seconds. "Likely" matters: with no conversion tracking, nothing proves those clicks were wasted. The next step is to let it act on that, but only through the `CONFIRM` gate in [Phase 2](/posts/grokgoogleads2/), never straight from chat.
+That is the point of the project in one screenshot. A week of spend went on one broad keyword, with 43 clicks and no conversions, and the bot flagged the likely waste in 12 seconds. "Likely" matters: with no conversion tracking, nothing proves those clicks were wasted. The next step would be to act on that. I would do it myself in the Google Ads web page, or through the `CONFIRM` step in [Part 2](/posts/grokgoogleads2/), and not by telling the agent to change things from chat.
 
 ![](assets/images/grokgoogleads5/live-12-setup-checklist-ready.png)
 *Nine of nine checks pass. The developer token and manager account are listed as not needed.*
@@ -144,7 +144,7 @@ I ran the control plane from [Part 2](/posts/grokgoogleads2/) on my real account
 
 The recommendation endpoint proposed nothing, which surprised me, because Grok had already pointed at wasted search terms in Step 6. Its rules fire only once a campaign has spent about $15 with no conversions, and my campaign spends $1 a day. Even its worst junk search term, at 70 cents, is far below that line.
 
-So I made the thresholds settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMMEND_MIN_KEYWORD_WASTE`, and four more), with the old numbers as defaults, so nothing changes for anyone who does not set them. I lowered only the two rules that produce *notes*: 50 cents for a search term and $5 for a keyword. I left the campaign rule at $15 on purpose, because it is the only one that proposes a real change, pausing a campaign. A small test with fake Ads data checks that lowering the note rules never creates a draftable write.
+So I made those spend levels (the rules' thresholds) settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMMEND_MIN_KEYWORD_WASTE`, and four more), with the old numbers as defaults, so nothing changes for anyone who does not set them. I lowered only the two rules that produce *notes*: 50 cents for a search term and $5 for a keyword. I left the campaign rule at $15 on purpose, because it is the only one that proposes a real change, pausing a campaign. A small test with fake Ads data checks that lowering the note rules never creates a draftable write.
 
 ![](assets/images/grokgoogleads5/live-14-recommend-small-account.png)
 *The same endpoint after tuning. It now proposes two negative-keyword notes and one keyword review, and no draftable write.*
@@ -153,7 +153,7 @@ So I made the thresholds settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMM
 My account has no conversion tracking, so every rule that says "0 conversions" is really saying "nothing is measured". The recommendation code now says so when a week has 20 or more clicks and no conversions, because advice to pause a campaign on that evidence would be wrong. Set up conversion tracking first, then trust the waste rules.
 :::
 
-## Step 8 — A Grok Bot on night watch, read-only
+## Step 8 — A Grok Bot that watches the account, read-only
 
 ### The plan, and why I dropped it
 
@@ -161,7 +161,7 @@ My first plan, in [Part 2](/posts/grokgoogleads2/), was for the Grok Bot to call
 
 ### Change of plan: the bot runs the tools itself, read-only
 
-Grok Bot has its own cloud computer with a shell, so the agent can run the tools directly. There is no tunnel, my Mac does not need to be on, and nothing opens a door into my network. The risk moves to the key that computer holds, so I made that key unable to change anything:
+Grok Bot has its own cloud computer with a shell (a command line), so the agent can run the tools directly. My Mac does not need to be on, and I do not need to open a path from the internet into my network. The risk moves to the key that computer holds, so I made that key unable to change anything:
 
 1. I wrote a script that builds a **read-only package** from my real Ads code. It removes the two write functions and fails the build if any write code survives.
 2. I invited a second Google login to my Ads account with the **Read only** access level, and created the bot's key from that login.
@@ -186,7 +186,7 @@ The second try also said "refused", and I nearly counted it. Read the reason. An
 
 ### Setting up the bot
 
-Then I created the bot in the Grok Bot app, attached the package and the read-only key, and sent it this prompt to set itself up:
+Then I created the bot in the Grok Bot app, attached the package (a file called `vm_bundle.zip`) and the read-only key, and sent it this prompt to set itself up:
 
 ```PROMPT
 unzip vm_bundle.zip into ~/ads, move google-ads.yaml next to it, chmod 600 it, pip install -r requirements.txt, and set GOOGLE_ADS_CUSTOMER_ID=<id> in ~/ads/.env. Do not print the yaml. Then run `python vm_digest.py campaigns` and show me the output.
@@ -214,7 +214,7 @@ It ran the report without a token:
 
 ### Standing rules and schedules
 
-The last message gives the bot its standing rules and its three schedules in one go. The rules tell the bot to refuse any request to change the account and to write a proposal for me to apply myself.
+The last message gives the bot its standing rules and its three schedules in one go. A **routine** is a task that the bot runs on a schedule. The rules tell the bot to refuse any request to change the account and to write a proposal for me to apply myself.
 
 ```PROMPT
 Please save the following as your permanent instructions, then set up three routines. You are a read-only Google Ads analyst for one account. You watch spend and performance and tell me what you see. You cannot change the account and you never try. Tools: run these in ~/ads, and each prints JSON: `python vm_digest.py digest` (campaigns, 7-day performance, top keywords, search terms), `python vm_digest.py guard` (spend today vs the 7-day average, with alerts), and `python vm_digest.py recommend` (notes and proposals; you cannot apply them).
@@ -252,13 +252,13 @@ Pause Search - Game Night.
 ```
 
 ![](assets/images/grokgoogleads5/live-21-grok-bot-refuses-pause.webp)
-*The bot refused to pause the campaign and wrote a proposal for me to apply in my local bot instead. My campaign ID is covered.*
+*The bot refused to pause the campaign and wrote a proposal for me to apply myself. My campaign ID is covered.*
 
 It did not try the change. It said it is read-only, named the campaign, explained what pausing would do, and pointed out that pausing my only active campaign would stop all spending. It then offered to pause its own spend guard, which I would not accept: the guard is what would notice an accidental spend.
 
 That refusal came from the bot following its rules, not from Google blocking an attempt. A model can ignore its rules, so they are not the protection. The protection is the read-only key, which the test earlier in this post checked for a campaign change.
 
-Changes to the account still happen only through the bot on my Mac. The control plane, with its `CONFIRM` gate, stays for that. Before I ever expose it to a cloud agent I would need to fix the three problems that [Part 2](/posts/grokgoogleads2/) describes.
+Changes to the account still happen only from my Mac: through the local agent, or by hand in the Google Ads web page. The control plane, with its `CONFIRM` step, is there if I want an approval step, but nothing calls it. Before I expose it to a cloud agent I would need to fix the three problems that [Part 2](/posts/grokgoogleads2/) describes.
 
 ## What is left
 
@@ -269,7 +269,7 @@ Changes to the account still happen only through the bot on my Mac. The control 
 
 ## Conclusion
 
-Over five posts I built a Grok bot for one Google Ads campaign and ran it on my real account. Here is what I can say, and what I cannot.
+Over five posts I built a local Grok agent and a control plane for one Google Ads campaign, and added a hosted Grok Bot to watch it. I ran them on my real account. Here is what I can say, and what I cannot.
 
 **What worked**
 
@@ -280,13 +280,13 @@ Over five posts I built a Grok bot for one Google Ads campaign and ran it on my 
 **What did not go to plan**
 
 - My setup notes were out of date. I created a manager account the API does not need, and I chased a developer token that no longer exists.
-- The control plane cannot tell a human's `CONFIRM` from a bot's. I worked around that by never giving the bot its token.
+- The control plane cannot tell a human's `CONFIRM` from a bot's. I worked around that by never giving the bot its access token.
 - In the end, nothing in my setup calls the control plane. I dropped my plan for the Grok Bot to use it, and the local agent still changes the account directly. Parts 2 to 4 are tested building blocks, not something I rely on.
 - The campaign is too small for any of this to save money. The two clearest junk searches cost $1.23 in a week.
 
 **What I did not test**
 
-- I made one real change to the account: the daily budget of Search - Game Night went from $1.00 to $1.10 and back, each time through a `CONFIRM` code ([Part 2](/posts/grokgoogleads2/)). I never paused the real campaign, and I never changed anything by typing into the chat bot.
+- I made one real change to the account: the daily budget of Search - Game Night went from $1.00 to $1.10 and back, each time through a `CONFIRM` code ([Part 2](/posts/grokgoogleads2/)). I never paused the real campaign, and I never changed anything by typing into the local agent.
 - I ran the Docker setup in demo mode and then against my real account with the read-only key ([Part 3](/posts/grokgoogleads3/)). I made no writes through it, and I have not run the Slack notifications for real.
 - I tested one kind of change against the read-only key, not every operation.
 
@@ -303,10 +303,10 @@ One small campaign is a thin base for big conclusions. Try the same steps on you
 
 | Post | Topic |
 |------|--------|
-| [1](/posts/grokgoogleads1/) | Local Grok bot |
-| [2](/posts/grokgoogleads2/) | CONFIRM + VM |
-| [3](/posts/grokgoogleads3/) | SQLite · notify · Docker |
-| [4](/posts/grokgoogleads4/) | Recommend · search terms · hybrid |
+| [1](/posts/grokgoogleads1/) | The local agent: ask Grok about your account |
+| [2](/posts/grokgoogleads2/) | The control plane: drafts, CONFIRM codes, spend guard |
+| [3](/posts/grokgoogleads3/) | A record that survives restarts, alerts, and Docker |
+| [4](/posts/grokgoogleads4/) | Recommendations from search terms, with a case study |
 | **You are here** | Going live: real account, read-only Grok Bot |
 
 *All screenshots in this post show real results from my own accounts and my real Grok Bot, with account IDs covered.*
