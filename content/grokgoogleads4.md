@@ -97,18 +97,18 @@ Three things stood out:
 |------|-----|-----|--------|
 | Strategy / creative | A | — | R/C |
 | Daily digest / guard | I | R | I |
-| Budget / status | **A via CONFIRM** | R draft/execute | C |
-| Search-term negatives | A | C propose | R bulk |
+| Budget / status | **A/R: I apply it** | C: proposes | C |
+| Search-term negatives | A | C: proposes | R bulk |
 | Monthly experiments | A | I | R |
 
 R = does the work, A = signs off, C = is consulted, I = is kept informed.
 
-> Agency as brain. Bot as hands and night watch. CONFIRM as the handshake.
+> Agency as brain. Bot as night watch. You apply the changes.
 
 ## Series map
 
 ![](assets/images/grokgoogleads4/p4-05-series-map.png)
-*The four build phases end-to-end. Part 5 takes them live.*
+*The five parts at a glance.*
 
 | Part | You can… |
 |------|----------|

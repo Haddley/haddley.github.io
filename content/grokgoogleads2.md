@@ -54,19 +54,21 @@ That is the intent. As Step 8 shows, the server cannot yet tell a human's CONFIR
 ## Architecture
 
 ```text
-Grok Bot VM (schedules + playbook)
-        │  HTTPS + Bearer token
-        ▼
+You (curl)
+   │  HTTP + bearer token
+   ▼
 Control plane (FastAPI on your host)  ← kill-switchable
-        │  same Ads tools as Phase 1
-        ▼
+   │  same Ads tools as Phase 1
+   ▼
 Google Ads API
 ```
 
-![](assets/images/grokgoogleads2/architecture-overview.png)
-*VM is the operator; control plane is the vault. Step 8 lists the limits of this design.*
+Any program that holds the bearer token could call the control plane. In this series that is only me. The picture shows where it sits next to the other two paths:
 
-Why not give the VM the write rights itself? A control plane you host is easier to audit, rate-limit, and shut off. [Part 5](/posts/grokgoogleads5/) shows what I did in the end: the bot gets read rights only.
+![](assets/images/grokgoogleads2/architecture-overview.png)
+*Three separate paths to Google Ads. The control plane (bottom) is not used by the other two. Step 8 lists the limits of this design.*
+
+Why not give the Grok Bot the write rights itself? A control plane you host is easier to audit, rate-limit, and shut off. [Part 5](/posts/grokgoogleads5/) shows what I did in the end: the bot gets read rights only.
 
 ## About the screenshots
 
@@ -220,7 +222,7 @@ These are generalisations from my own use of the bot and from what I have read a
 | Budget / pause | Bot proposes → **you apply it** (in the Google Ads web page, or through the control plane with a `CONFIRM` code) |
 | Monthly experiments | Human |
 
-> **Agency as brain. Bot as hands and night watch.**
+> **Agency as brain. Bot as night watch. You apply the changes.**
 
 ## Security checklist before any real spend
 

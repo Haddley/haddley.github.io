@@ -60,7 +60,7 @@ You (terminal)
 ```
 
 ![](assets/images/grokgoogleads1/architecture-overview.png)
-*Full stack sketch. Phase 1 uses You → Grok → tools → Ads API.*
+*The three paths to Google Ads in this series. Phase 1 is the top one: you, the local agent, Grok, and its tools. The Grok Bot and the control plane come later.*
 
 ## About the screenshots
 
