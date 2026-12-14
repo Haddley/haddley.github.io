@@ -281,6 +281,7 @@ Over five posts I built a Grok bot for one Google Ads campaign and ran it on my 
 
 - My setup notes were out of date. I created a manager account the API does not need, and I chased a developer token that no longer exists.
 - The control plane cannot tell a human's `CONFIRM` from a bot's. I worked around that by never giving the bot its token.
+- In the end, nothing in my setup calls the control plane. I dropped my plan for the Grok Bot to use it, and the local agent still changes the account directly. Parts 2 to 4 are tested building blocks, not something I rely on.
 - The campaign is too small for any of this to save money. The two clearest junk searches cost $1.23 in a week.
 
 **What I did not test**

@@ -20,7 +20,9 @@ The local agent from Part 1 is great while you are at the keyboard. It is a poor
 - “Just auto-optimize” → no seatbelt  
 - No shared audit trail for budget changes  
 
-> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small web server that sits between Grok and your Google Ads account. A change does not happen straight away: the server writes a **draft**, checks it against limits you set, and waits for your one-time `CONFIRM` code. Then it makes the change once and records it. **It has no AI in it.** The AI pieces in this series are the local agent from Part 1 and, in [Part 5](/posts/grokgoogleads5/), xAI's hosted Grok Bot.
+> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small web server meant to sit between an AI agent and your Google Ads account. A change does not happen straight away: the server writes a **draft**, checks it against limits you set, and waits for your one-time `CONFIRM` code. Then it makes the change once and records it. **It has no AI in it.** The AI pieces in this series are the local agent from Part 1 and, in [Part 5](/posts/grokgoogleads5/), xAI's hosted Grok Bot.
+
+The control plane is a separate program on purpose: if the agent held the write rights itself, it could approve its own changes. But I have not wired either AI piece to it. The local agent from Part 1 still changes the account directly, the Grok Bot in Part 5 is read-only, and in these posts I call the control plane myself with `curl`.
 
 Phase 2 adds three things:
 
@@ -215,7 +217,7 @@ These are generalisations from my own use of the bot and from what I have read a
 |-------|--------|
 | Strategy & creative | You or agency/freelancer |
 | Daily digests & guards | Grok Bot (read-only, see [Part 5](/posts/grokgoogleads5/)) |
-| Budget / pause | Bot proposes → **you apply it** (local agent, with CONFIRM) |
+| Budget / pause | Bot proposes → **you apply it** (in the Google Ads web page, or through the control plane with a `CONFIRM` code) |
 | Monthly experiments | Human |
 
 > **Agency as brain. Bot as hands and night watch.**

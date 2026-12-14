@@ -24,7 +24,7 @@ Phase 2 showed the CONFIRM step working on my real account. Phase 3 adds what a 
 |------------|-----|
 | Durable drafts + audit | `DRAFT_STORE=sqlite` |
 | Notifications | `NOTIFY_FILE` and/or Slack webhook URL |
-| Digest/guard paging | `?notify_out=true` |
+| Send the digest and spend-guard alerts to you | add `?notify_out=true` to the request |
 | Confirm events notify | automatic on execute/fail |
 | Container deploy | Dockerfile + docker-compose.yml |
 

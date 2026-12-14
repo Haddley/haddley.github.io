@@ -16,7 +16,7 @@ slug: "grokgoogleads1"
 
 ## Summary
 
-This series puts Grok, xAI's AI model, in front of one Google Ads campaign in two ways, with a safety layer between them and your money:
+This series puts Grok, xAI's AI model, in front of one Google Ads campaign in two ways, plus a separate safety layer for changes:
 
 - **A local agent** runs in your terminal (Part 1). You ask about the account in plain English, and Grok calls tools that read it.
 - **A control plane** (Parts 2 to 4) is an ordinary web server that you run. It has no AI in it. Docker packages it in Part 3.
@@ -32,9 +32,11 @@ A human decides what changes. I ran every step myself against my real account. T
 | [4](/posts/grokgoogleads4/) | Ranked recommendations from search terms, added to the control plane, with a case study on my own campaign |
 | [5](/posts/grokgoogleads5/) | A real Google Ads account, and the hosted Grok Bot that reads it on a schedule with a read-only key |
 
-> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small program that sits between Grok and your Google Ads account. When something should change, it does not change it straight away. It writes a **draft**, checks the draft against limits you set (for example a maximum daily budget), and waits for you to send a one-time `CONFIRM` code. Only then does the change happen, once, and the control plane records it in an audit log. It has no AI in it, so its rules do not depend on what a model says. The local agent in this post can still change things from chat (see Step 7). The control plane is how Parts 2 onward avoid that. Part 2 also lists the control plane's limits.
+> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small program meant to sit between an AI agent and your Google Ads account. When something should change, it does not change it straight away. It writes a **draft**, checks the draft against limits you set (for example a maximum daily budget), and waits for you to send a one-time `CONFIRM` code. Only then does the change happen, once, and the control plane records it in an audit log. It has no AI in it, so its rules do not depend on what a model says. The local agent in this post does not use it: it changes things straight from chat (see Step 7). Part 2 explains why, and lists the control plane's limits.
 
-**What you need:** a Mac or Linux computer with Python 3.10 to 3.13, an xAI API key, a Google Ads account, and a Google Cloud project. The Grok Bot in Part 5 is part of xAI's Premium subscription (see my [Grok Bot posts](/posts/grokbot/)).
+**Where this ended up:** a Grok Bot with a read-only key does the watching (Part 5), and the local agent answers questions. The control plane (Parts 2 to 4) is an optional extra that shows how to add an approval step before changes. I built and tested it, but nothing else in this series depends on it.
+
+**What you need:** a computer with Python 3.10 to 3.14, an xAI API key, a Google Ads account, and a Google Cloud project. I used a Mac, and the commands in these posts are for macOS or Linux (bash or zsh). Windows may work, because Python, Docker Desktop, and the Google Ads library all run there, but I have not tried it. You would need PowerShell versions of a few commands: activating the virtual environment, setting environment variables, `curl`, and `chmod 600`. The Grok Bot in Part 5 is part of xAI's Premium subscription, and I used its macOS app (see my [Grok Bot posts](/posts/grokbot/)).
 
 **What to expect:** my campaign spends $1 a day, so this is about checking that the machinery works, not about saving money. The numbers and screenshots are real, but they come from one small account, so they may not carry over to yours.
 
@@ -70,7 +72,7 @@ Every screenshot in Parts 1 to 4 comes from a real run against my real Google Ad
 - **Grok varies.** Grok words its answers differently each time, so yours will not match mine line for line.
 - **One real change.** I changed the live campaign once, in Part 2: the daily budget went from $1.00 to $1.10 and straight back to $1.00, through the `CONFIRM` step.
 
-My account has a 10-digit customer ID. The number in the web address, called `ocid`, is a different number, which I mistook for the customer ID (see the Watch it box in Step 2). [Part 5](/posts/grokgoogleads5/) tells the full story of connecting the real account.
+My account has a 10-digit customer ID, which I hide in every screenshot. [Part 5](/posts/grokgoogleads5/) tells the full story of connecting the real account.
 
 The companion repo has a `google-ads/` project with `bot/`, `scripts/capture_case_study.py`, and a Phase 2 `control_plane/`.
 
@@ -95,9 +97,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-> **Python tip:** On very new Python (3.14+), `google-ads` may not publish wheels yet. Demo mode still runs. For live Ads API, use Python 3.10–3.13 until Google ships a matching build.
+> **Python versions:** `google-ads` 35.2.0 says it supports Python 3.10 to 3.14. I installed it on 3.12 and on 3.14, and the bot ran against my real account on both. I did not try 3.10, 3.11, or 3.13. Python 3.15 does not work yet: pip refuses to install the package, because it sets an upper limit of below 3.15. Demo mode needs no Google Ads library, so it still runs on 3.15.
 
-My Mac defaults to Python 3.15, so the `.venv` above could not install `google-ads`. I built a second environment on Python 3.12 instead:
+My Mac defaults to Python 3.15, which `google-ads` does not support yet, so the `.venv` above could not install it. (My own `requirements.txt` also skipped `google-ads` on 3.14 and newer. That was a mistake, because 3.14 works, and I have fixed the file.) I built a second environment on Python 3.12 instead:
 
 ```bash
 python3.12 -m venv .venv312
@@ -116,7 +118,7 @@ pip install -r requirements.txt
 ```env
 XAI_API_KEY=xai-...          # from https://console.x.ai
 XAI_MODEL=grok-4
-GOOGLE_ADS_CUSTOMER_ID=1234567890   # the 10-digit ID from the account picker, NOT the ocid in the URL
+GOOGLE_ADS_CUSTOMER_ID=1234567890   # the 10-digit ID from the account picker, without dashes
 GOOGLE_ADS_YAML=./google-ads.yaml
 DEMO_MODE=0                  # 1 for offline testing with made-up data
 FORCE_DEMO_ROUTER=0          # 1 only when you lack an xAI key
@@ -132,10 +134,6 @@ FORCE_DEMO_ROUTER=0          # 1 only when you lack an xAI key
 That writes gitignored `google-ads.yaml` with a refresh token. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
 
 > **Update:** an earlier version of this list had a step "copy a developer token from the Google Ads API Center". Google ended developer tokens on 9 September 2026, so that step no longer exists. [Part 5](/posts/grokgoogleads5/) tells the story.
-
-:::watch-it The number in the URL is not your customer ID
-I first used the number after `ocid=` in the Google Ads web address as my customer ID. That was wrong: `ocid` is an internal number. The real customer ID is the 10-digit number in the account picker and in the browser tab title, and the API wants it without dashes.
-:::
 
 Docs: [Google Ads API](https://developers.google.com/google-ads/api/docs/start) · [xAI function calling](https://docs.x.ai/developers/tools/function-calling)
 
@@ -173,15 +171,19 @@ This is a check people do by hand every week. The bot does it in one prompt. Wit
 
 ## Step 7 — Mutate carefully (Phase 1 style)
 
-Phase 1 lets the bot change things straight from chat, with two tools: `set_campaign_status` (pause or enable) and `update_campaign_budget`. You are at the keyboard, so your typed request counts as the approval. Phase 2 removes that shortcut for anything unattended.
+Phase 1 lets the local agent change the live account straight from chat, with two tools: `set_campaign_status` (pause or enable) and `update_campaign_budget`. There is no second step. When Grok decides to call one of these tools, the change happens in Google Ads at once.
 
 I did not use those two chat tools on my live campaign. I wanted my one real change to go through the safer path, so I made it in [Part 2](/posts/grokgoogleads2/): the daily budget of Search - Game Night went from $1.00 to $1.10 and back, with a `CONFIRM` code for each change.
 
-A budget cap sits in the code too: the bot refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
+A budget cap sits in the code too: the agent refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
 
-:::watch-it In Phase 1 your chat message is the only approval
-If I typed “pause Search - Game Night”, Grok could call the pause tool and nothing in the code would ask a second time. That is fine at a keyboard. It is the reason Phase 2 exists.
+:::watch-it In Phase 1 one chat message can change the live campaign
+If I type “pause Search - Game Night”, Grok can call the pause tool, and the campaign is paused at once. The code does not show me what is about to change, and it does not ask me to confirm. The only safeguards are two instructions to Grok: the system prompt says to confirm the campaign and the exact change first, and the tool's description says “Use only when the user clearly asks.” Grok may well ask first, but nothing in the code makes it. Grok could also pick the wrong campaign, or treat a question I did not mean as a command.
+
+Phase 2 adds a second step. A change is first saved as a **draft**, and it happens only after I send a one-time `CONFIRM` code for that exact draft.
 :::
+
+If you do not want the agent to be able to change anything, set `GOOGLE_ADS_YAML` in `.env` to the read-only login file from [Part 5](/posts/grokgoogleads5/). Google refuses changes from that login, so a pause or budget request would fail. I ran every read in Parts 1 to 4 this way. Part 5 shows how I tested the limit, and that I tested only one kind of change.
 
 ## Step 8 — Going live
 
@@ -189,20 +191,22 @@ Everything above needs a working connection to a real Google Ads account. Gettin
 
 ## What Phase 1 does *not* solve
 
-| Gap | Why |
-|-----|-----|
-| Runs while laptop is closed | No scheduler yet |
-| Safe unattended writes | Chat user = implicit approve |
-| Anomaly paging | No `/v1/guard` yet |
-| Team audit trail | No control-plane log yet |
+The local agent works well while you are at the keyboard. It cannot do these things:
 
-That is [Phase 2](/posts/grokgoogleads2/).
+| Missing | What that means | Where the series deals with it |
+|---------|-----------------|--------------------------------|
+| Nothing runs while your laptop is closed | The agent only works while you have it open in a terminal, so nobody checks the account overnight | The Grok Bot's scheduled reports in [Part 5](/posts/grokgoogleads5/) |
+| No warning when spending jumps | If spend suddenly doubles, nothing tells you | The spend guard in [Part 2](/posts/grokgoogleads2/) and notifications in [Part 3](/posts/grokgoogleads3/) |
+| No second check before a change | Whatever you type in chat changes the live account at once | Drafts and `CONFIRM` codes in [Part 2](/posts/grokgoogleads2/) |
+| No record of changes | The agent does not keep a list of what was changed and when | The audit log in Parts [2](/posts/grokgoogleads2/) and [3](/posts/grokgoogleads3/) |
+
+Parts 2 to 5 address these.
 
 ## Go-live checklist (Phase 1)
 
 How each item went is in [Part 5](/posts/grokgoogleads5/).
 
-- [x] Python 3.10–3.13 venv (for live `google-ads` package) — done, Python 3.12  
+- [x] Python 3.10–3.14 venv (for live `google-ads` package) — done, Python 3.12  
 - [x] `XAI_API_KEY` from console.x.ai — done, verified with a live call  
 - [x] Google Ads API enabled + Desktop OAuth client + Explorer access (no developer token or manager account needed)  
 - [x] Generate `google-ads.yaml` via the OAuth helper script — done, then `chmod 600`  
@@ -212,6 +216,6 @@ How each item went is in [Part 5](/posts/grokgoogleads5/).
 
 ## Next
 
-[Phase 2](/posts/grokgoogleads2/) adds the control plane and the `CONFIRM` step. The summary at the top of this post lists all five parts.
+[Phase 2](/posts/grokgoogleads2/) adds the control plane, a separate program that holds the right to make changes and asks for a `CONFIRM` code first. It is not part of the local agent, and in this series the two are not connected: the agent still changes the account directly, as Step 7 shows. I call the control plane myself with `curl`. The summary at the top of this post lists all five parts.
 
 *Screenshots are captured from real runs of the companion repo against my real Google Ads account, with keys, IDs, and email addresses hidden. Only the Python 3.12 shot is a plain terminal capture from my Mac.*
