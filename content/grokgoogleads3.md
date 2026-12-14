@@ -5,7 +5,7 @@ description: "Production hardening for the Ads control plane — SQLite durable 
 date: "2025-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads3/posts-meta.svg"
-tags: "grok, google-ads, sqlite, docker, slack, fastapi, production"
+tags: "grok, google-ads, sqlite, docker, slack, fastapi"
 hidden: false
 slug: "grokgoogleads3"
 ---

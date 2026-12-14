@@ -5,7 +5,7 @@ description: "Build a local Grok bot that manages Google Ads via tool calling â€
 date: "2025-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads1/posts-meta.svg"
-tags: "grok, xai, google-ads, agents, function-calling, python, automation"
+tags: "grok, xai, google-ads, agents, function-calling"
 hidden: false
 slug: "grokgoogleads1"
 ---

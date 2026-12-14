@@ -5,7 +5,7 @@ description: "Night-watch digests, spend guards, draft→CONFIRM writes, audit l
 date: "2025-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads2/posts-meta.svg"
-tags: "grok, xai, google-ads, agents, control-plane, confirm, automation, fastapi"
+tags: "grok, google-ads, agents, control-plane, confirm, fastapi"
 hidden: false
 slug: "grokgoogleads2"
 ---
