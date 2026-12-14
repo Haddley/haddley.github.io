@@ -132,7 +132,7 @@ GOOGLE_ADS_YAML=./google-ads.yaml
 
 `scripts/generate_google_ads_yaml.py` (in **The code**) writes a `google-ads.yaml` file that holds a refresh token (a long-lived pass that lets the program act for you). Never share or publish this file. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
 
-> **Update:** an earlier version of this list had a step "copy a developer token from the Google Ads API Center". Google ended developer tokens on 9 September 2026, so that step no longer exists. [Part 5](/posts/grokgoogleads5/) tells the story.
+> **No developer token needed:** Google ended developer tokens on 9 September 2026, so there is no step for one. [Part 5](/posts/grokgoogleads5/) walks through the whole connection.
 
 Docs: [Google Ads API](https://developers.google.com/google-ads/api/docs/start) · [xAI function calling](https://docs.x.ai/developers/tools/function-calling)
 
@@ -231,7 +231,7 @@ I tested these tools with offline tests and with the validate-only requests abov
 
 ## Step 10 — Going live
 
-Everything above needs a working connection to a real Google Ads account. Getting that connection was a story of its own, because several of my setup notes were out of date. So it has its own post: [Part 5](/posts/grokgoogleads5/). It covers the manager account I did not need, the developer token that no longer exists, Google Cloud's Explorer access, the refresh token, and the first real call.
+Everything above needs a working connection to a real Google Ads account. [Part 5](/posts/grokgoogleads5/) shows the connection that worked, step by step: Explorer access on your Google Cloud project, the refresh token, and the first real call. It also adds a read-only login for the hosted Grok Bot.
 
 ## What the local agent does *not* solve
 
