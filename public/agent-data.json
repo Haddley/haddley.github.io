@@ -58,7 +58,7 @@
     {
       "slug": "grokgoogleadsprivacy",
       "title": "Grok Google Ads Bot: privacy policy",
-      "description": "How my personal Grok Google Ads bot uses my own Google Ads data, where that data goes, and how to revoke access",
+      "description": "How my personal Grok Google Ads project (a local agent, a control plane, and a hosted Grok Bot) uses my own Google Ads data, where that data goes, and how to revoke access",
       "date": "2026-12-14",
       "categories": [
         "AI"
@@ -3670,5 +3670,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-14T03:41:55.372Z"
+  "generatedAt": "2026-12-14T03:48:13.567Z"
 }
