@@ -79,7 +79,7 @@ The search-term report shows what that broad keyword really matched:
 | What the ad says, which keywords to bid on | Me |
 | Daily digest and spend guard | The Grok Bot |
 | Which search terms are junk | Me |
-| Adding negatives or changing a match type | Me, in the Google Ads web page. My local bot cannot do these yet |
+| Adding negatives or changing a match type | Me, in the Google Ads web page. My local agent cannot do these yet |
 | Conversion tracking | Me, and it comes first |
 
 Three things stood out:

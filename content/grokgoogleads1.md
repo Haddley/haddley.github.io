@@ -1,7 +1,7 @@
 ---
 title: "Grok Google Ads Bot"
 part: 1
-description: "Build a local Grok bot that manages Google Ads via tool calling — list campaigns, performance, keywords, pause and budget — with screenshots from a real run"
+description: "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause and budget — with screenshots from a real run"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads1/posts-meta.svg"
@@ -10,21 +10,29 @@ hidden: false
 slug: "grokgoogleads1"
 ---
 
-# Phase 1: a local Grok bot that talks to Google Ads
+# Phase 1: a local Grok agent that talks to Google Ads
 
 **Part 1 of 5.** Next: [Phase 2](/posts/grokgoogleads2/) · [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
 ## Summary
 
-This series builds a small bot that uses Grok, xAI's AI model, to look after one Google Ads campaign. You ask in plain English, Grok calls tools that read the account, and a human decides what changes. I ran every step myself against my real account. The screenshots hide the keys, IDs, and email addresses.
+This series puts Grok, xAI's AI model, in front of one Google Ads campaign in two ways, with a safety layer between them and your money:
+
+- **A local agent** runs in your terminal (Part 1). You ask about the account in plain English, and Grok calls tools that read it.
+- **A control plane** (Parts 2 to 4) is an ordinary web server that you run. It has no AI in it. Docker packages it in Part 3.
+- **A hosted Grok Bot** (Part 5) is xAI's own cloud agent. It reads the account on a schedule, using a read-only login.
+
+A human decides what changes. I ran every step myself against my real account. The screenshots hide the keys, IDs, and email addresses.
 
 | Post | What it adds |
 |------|--------------|
-| **1** | A command-line bot: ask Grok about your campaigns, performance, and keywords |
-| [2](/posts/grokgoogleads2/) | A "control plane": a small server that holds the write rights, where every change is a draft that needs a `CONFIRM` code |
-| [3](/posts/grokgoogleads3/) | A durable audit log, notifications, and a Docker setup |
-| [4](/posts/grokgoogleads4/) | Ranked recommendations from search terms, with a case study on my own campaign |
-| [5](/posts/grokgoogleads5/) | A real Google Ads account, and a Grok Bot that reads it on a schedule with a read-only key |
+| **1** | The local agent: a command-line program where you ask Grok about your campaigns, performance, and keywords |
+| [2](/posts/grokgoogleads2/) | The control plane: a small web server that holds the right to make changes. Every change is a draft that needs a `CONFIRM` code from you |
+| [3](/posts/grokgoogleads3/) | The control plane gets a durable audit log, notifications, and a Docker setup |
+| [4](/posts/grokgoogleads4/) | Ranked recommendations from search terms, added to the control plane, with a case study on my own campaign |
+| [5](/posts/grokgoogleads5/) | A real Google Ads account, and the hosted Grok Bot that reads it on a schedule with a read-only key |
+
+> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small program that sits between Grok and your Google Ads account. When something should change, it does not change it straight away. It writes a **draft**, checks the draft against limits you set (for example a maximum daily budget), and waits for you to send a one-time `CONFIRM` code. Only then does the change happen, once, and the control plane records it in an audit log. It has no AI in it, so its rules do not depend on what a model says. The local agent in this post can still change things from chat (see Step 7). The control plane is how Parts 2 onward avoid that. Part 2 also lists the control plane's limits.
 
 **What you need:** a Mac or Linux computer with Python 3.10 to 3.13, an xAI API key, a Google Ads account, and a Google Cloud project. The Grok Bot in Part 5 is part of xAI's Premium subscription (see my [Grok Bot posts](/posts/grokbot/)).
 
@@ -32,12 +40,12 @@ This series builds a small bot that uses Grok, xAI's AI model, to look after one
 
 ## This post: Phase 1
 
-A command-line bot that takes plain-English requests. Grok calls structured **tools** (list campaigns, performance, keywords, pause, budget), and the bot returns numbers from your Google Ads account. (The repo also has an offline demo mode with made-up data, for testing without credentials. I did not use it for these screenshots.)
+The local agent: a command-line program that takes plain-English requests. Grok calls structured **tools** (list campaigns, performance, keywords, pause, budget), and the agent returns numbers from your Google Ads account. (The repo also has an offline demo mode with made-up data, for testing without credentials. I did not use it for these screenshots.)
 
 Phase 1 is the foundation. Phase 2 adds always-on digests and a human `CONFIRM` step for money moves.
 
 ![](assets/images/grokgoogleads1/roadmap-phases.png)
-*Roadmap: this post is Phase 1 — the local bot.*
+*Roadmap: this post is Phase 1 — the local agent.*
 
 ## Architecture (Phase 1)
 

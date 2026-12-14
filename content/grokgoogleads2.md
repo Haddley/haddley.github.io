@@ -14,17 +14,19 @@ slug: "grokgoogleads2"
 
 **Part 2 of 5.** Previous: [Phase 1](/posts/grokgoogleads1/) · Next: [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
-A local CLI bot is great while you are at the keyboard. It is a poor night watch:
+The local agent from Part 1 is great while you are at the keyboard. It is a poor night watch:
 
 - Laptop closed → no digests  
 - “Just auto-optimize” → no seatbelt  
 - No shared audit trail for budget changes  
 
+> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small web server that sits between Grok and your Google Ads account. A change does not happen straight away: the server writes a **draft**, checks it against limits you set, and waits for your one-time `CONFIRM` code. Then it makes the change once and records it. **It has no AI in it.** The AI pieces in this series are the local agent from Part 1 and, in [Part 5](/posts/grokgoogleads5/), xAI's hosted Grok Bot.
+
 Phase 2 adds three things:
 
 1. **Control plane** — a small HTTP API you own (the bank vault)  
 2. **CONFIRM protocol** — drafts and one-time tokens for every write  
-3. **Grok Bot (optional)** — runs digests and guards on a schedule. [Part 5](/posts/grokgoogleads5/) shows the read-only version I use.  
+3. **Grok Bot (optional)** — xAI's hosted agent, which can run digests and guards on a schedule. [Part 5](/posts/grokgoogleads5/) shows the read-only version I use.  
 
 ![](assets/images/grokgoogleads2/confirm-flow.png)
 *Money moves stay human.*
@@ -213,7 +215,7 @@ These are generalisations from my own use of the bot and from what I have read a
 |-------|--------|
 | Strategy & creative | You or agency/freelancer |
 | Daily digests & guards | Grok Bot (read-only, see [Part 5](/posts/grokgoogleads5/)) |
-| Budget / pause | Bot proposes → **you apply it** (local bot, with CONFIRM) |
+| Budget / pause | Bot proposes → **you apply it** (local agent, with CONFIRM) |
 | Monthly experiments | Human |
 
 > **Agency as brain. Bot as hands and night watch.**

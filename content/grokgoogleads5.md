@@ -16,7 +16,7 @@ slug: "grokgoogleads5"
 
 I first built [Parts 1 to 4](/posts/grokgoogleads1/) against demo data. Once the real account was connected, I captured their screenshots again on it, so those posts now show real output. This post is the story of connecting the real things. It is mostly a story of setup notes that turned out to be out of date. By the end:
 
-- The local bot from Part 1 reads my real Google Ads account through the API.
+- The local agent from Part 1 reads my real Google Ads account through the API.
 - The control plane from Part 2 runs on that account, with its thresholds tuned for a campaign that spends $1 a day.
 - A Grok Bot on xAI's computer sends me reports, using a key that Google itself limits to read-only. I tested the limit instead of trusting it.
 
@@ -263,7 +263,7 @@ Changes to the account still happen only through the bot on my Mac. The control 
 ## What is left
 
 - **Conversion tracking.** My account has none, so every "zero conversions" figure means "not measured". Until it exists, the bot's advice about wasted spend is a guess, as its own rules say.
-- **Negative keywords.** The bot suggests them, but my local bot can only pause a campaign or change a budget. Adding negatives and changing match types is still a job for the Google Ads web page.
+- **Negative keywords.** The bot suggests them, but my local agent can only pause a campaign or change a budget. Adding negatives and changing match types is still a job for the Google Ads web page.
 - **A low budget cap.** For a $1 a day campaign, `MAX_DAILY_BUDGET` should be a few dollars, not the default 1000.
 - **Proof that the schedules fire.** The bot confirmed that it created the routines. A confirmation is not a delivery, so check that the scheduled messages really arrive.
 
@@ -273,7 +273,7 @@ Over five posts I built a Grok bot for one Google Ads campaign and ran it on my 
 
 **What worked**
 
-- The local bot reads my account, and Grok picks sensible tools. In seconds it found one broad keyword that took all the spend, and the searches that keyword matched.
+- The local agent reads my account, and Grok picks sensible tools. In seconds it found one broad keyword that took all the spend, and the searches that keyword matched.
 - A Grok Bot on xAI's computer reads the account on a schedule with a Read only login. In my two tests it followed its rules, and Google refused a campaign change from its key.
 - The control plane's read-only endpoints work on the real account, including inside a Docker container ([Part 3](/posts/grokgoogleads3/)).
 
