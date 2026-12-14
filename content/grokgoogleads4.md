@@ -19,14 +19,14 @@ Phase 4 is where the night watch starts **suggesting work**—still without spen
 ## Search terms
 
 ![](assets/images/grokgoogleads4/p4-01-search-terms.png)
-*`GET /v1/search_terms` — queries that triggered ads, ranked by cost.*
+*`GET /v1/search_terms?days=7` on my real campaign: the eight queries that cost the most, from the ones that triggered the ad.*
 
 Also exposed as a Grok tool (`search_term_report`). A common place for wasted spend to hide.
 
 ## `/v1/recommend`
 
 ![](assets/images/grokgoogleads4/p4-02-recommend.png)
-*Ranked proposals from performance, keywords, and search terms.*
+*`GET /v1/recommend` on my real campaign, with thresholds lowered for a $1 a day account. Three notes (two negative-keyword ideas and one keyword review), nothing draftable, and a warning that no conversions are recorded.*
 
 - Zero-conversion campaign sinks → draftable **pause**  
 - Elevated CPA → draftable **budget trim**  
@@ -39,7 +39,7 @@ The thresholds behind these rules suit a bigger account. [Part 5](/posts/grokgoo
 ## Materialize drafts
 
 ![](assets/images/grokgoogleads4/p4-03-materialize-drafts.png)
-*`materialize=true` creates real drafts with CONFIRM tokens — still no Ads mutation.*
+*`materialize=true` turns draftable proposals into real drafts with CONFIRM tokens, still with no Ads change. My account had nothing draftable, so no draft was created.*
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
@@ -48,7 +48,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 ## Case study: Search - Game Night
 
-I ran Phase 4 on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had about 710 impressions, 43 clicks, and $7.12 of spend, with no conversions. [Part 5](/posts/grokgoogleads5/) has the screenshots.
+I ran Phase 4 on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had about 710 impressions, 43 clicks, and $7.12 of spend, with no conversions. The screenshots above come from this campaign.
 
 **What the tools found.** One keyword did all the work, and the other four had no impressions:
 

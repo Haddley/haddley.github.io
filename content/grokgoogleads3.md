@@ -14,9 +14,9 @@ slug: "grokgoogleads3"
 
 **Part 3 of 5.** Previous: [Phase 2](/posts/grokgoogleads2/) · Next: [Phase 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
-Phase 2 showed the CONFIRM step working on demo data. Phase 3 adds what a real deployment would need: durable storage, outbound alerts, and a container you can restart without losing audit history.
+Phase 2 showed the CONFIRM step working on my real account. Phase 3 adds what a real deployment would need: durable storage, outbound alerts, and a container you can restart without losing audit history.
 
-> **Note:** the `p3-*` screenshots come from the demo capture script. I later ran the Docker setup for real on my Mac, in demo mode (see "Running the Docker setup for real" below). I have not run the Slack webhook. I also ran the container against my real Google Ads account, read-only (see "Against my real account" below).
+> **Note:** the `p3-01`, `p3-03`, and `p3-04` screenshots come from the same real-account capture as [Part 2](/posts/grokgoogleads2/), with keys and IDs hidden. I also ran the Docker setup for real on my Mac, first in demo mode and then against my real account with the read-only key (see the two sections below). I have not run the Slack webhook.
 
 ## What shipped
 
@@ -31,7 +31,7 @@ Phase 2 showed the CONFIRM step working on demo data. Phase 3 adds what a real d
 ## SQLite health
 
 ![](assets/images/grokgoogleads3/p3-01-sqlite-health.png)
-*`/v1/health` reports version, draft_store=sqlite, and DB stats.*
+*`/v1/health` on my control plane: version, draft_store=sqlite, and DB stats, all zero at the start.*
 
 ```bash
 export DRAFT_STORE=sqlite
@@ -102,12 +102,12 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 ## Notify on digest
 
 ![](assets/images/grokgoogleads3/p3-03-notify-digest.png)
-*`GET /v1/digest?days=7&notify_out=true` appends JSON to NOTIFY_FILE (or posts Slack).*
+*`GET /v1/digest?days=7&notify_out=true` appends JSON to NOTIFY_FILE (or posts to Slack). Here the file holds my real seven-day numbers: $7.12 spent, 0 conversions, 2 campaigns.*
 
 ## Durable audit after CONFIRM
 
 ![](assets/images/grokgoogleads3/p3-04-sqlite-audit.png)
-*Draft → CONFIRM → audit rows on disk.*
+*The two budget changes from Part 2, read back from the SQLite audit table: draft → CONFIRM → executed, twice. The long resource name is masked.*
 
 ## Production checklist
 

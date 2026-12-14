@@ -64,24 +64,30 @@ Google Ads API
 
 Why not give the VM the write rights itself? A control plane you host is easier to audit, rate-limit, and shut off. [Part 5](/posts/grokgoogleads5/) shows what I did in the end: the bot gets read rights only.
 
-## Screenshot honesty
+## About the screenshots
 
-Shots below were **captured while running** a screenshot script against a live local uvicorn process with `DEMO_MODE=1`. The HTTP paths, draft store, reject/accept CONFIRM behavior, and audit log are real. Ads rows are synthetic until you attach live `google-ads.yaml`.
+As in [Part 1](/posts/grokgoogleads1/), these shots come from my real Google Ads account with the keys and IDs hidden. A script starts the control plane on a local port, with the draft store on SQLite and a tight `MAX_DAILY_BUDGET=2` (my campaign spends $1 a day), and then calls it over HTTP.
 
-[Part 5](/posts/grokgoogleads5/) runs all of this on a real account.
+- Steps 1 to 3 and the other reads use the read-only Google login from [Part 5](/posts/grokgoogleads5/).
+- Steps 4 to 7 make **one real, tiny change** with my admin login: the daily budget of Search - Game Night goes from $1.00 to $1.10 through a `CONFIRM` code, and then back to $1.00 the same way.
+- Before the first change the script checks that the budget is exactly $1.00. If anything fails halfway, it sets the budget back to $1.00 directly. Afterwards I read the campaign back with the read-only login: it was ENABLED at $1.00.
 
 ## Step 1 — Boot the control plane
 
 ```bash
-source .venv/bin/activate
-export DEMO_MODE=1
+source .venv312/bin/activate
+export DEMO_MODE=0
 export CONTROL_PLANE_TOKEN='choose-a-long-random-string'
-export GOOGLE_ADS_CUSTOMER_ID=8472933053   # demo value only: any 10 digits work in DEMO_MODE
-uvicorn control_plane.app:app --host 127.0.0.1 --port 8765
+export GOOGLE_ADS_CUSTOMER_ID=1234567890            # your 10-digit customer ID
+export GOOGLE_ADS_YAML=~/google-ads-readonly.yaml   # read-only login while you only read
+export MAX_DAILY_BUDGET=2                           # my campaign spends $1 a day
+uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 ```
 
+For Steps 4 to 6 the changes need an admin login, so point `GOOGLE_ADS_YAML` at your admin `google-ads.yaml` and restart.
+
 ![](assets/images/grokgoogleads2/p2-01-control-plane-boot.png)
-*Uvicorn up; `GET /v1/health` returns customer id.*
+*Uvicorn up. `GET /v1/health` returns the version and the draft store, which is SQLite by default.*
 
 | Method | Path | Purpose |
 |--------|------|---------|
@@ -97,14 +103,14 @@ All routes except health require `Authorization: Bearer $CONTROL_PLANE_TOKEN`.
 ## Step 2 — Daily digest (read-only)
 
 ![](assets/images/grokgoogleads2/p2-02-digest.png)
-*`GET /v1/digest?days=7` — campaigns + 7-day performance bundle.*
+*`GET /v1/digest?days=7` on my real account: two campaigns, and $7.12 of spend in seven days, all from Search - Game Night.*
 
 This is what a morning schedule should call before writing prose.
 
 ## Step 3 — Spend guard
 
 ![](assets/images/grokgoogleads2/p2-03-spend-guard.png)
-*`GET /v1/guard` compares 1-day vs 7-day averages and emits alerts.*
+*`GET /v1/guard` compares 1-day and 7-day averages. On my account: 0.89 spent so far today, a 7-day daily average of about 1.02, and no alerts.*
 
 Default thresholds (tune in code/playbook):
 
@@ -113,42 +119,44 @@ Default thresholds (tune in code/playbook):
 - CPA ≥ 130% of 7-day CPA (with meaningful spend) → warn  
 - Campaign cost ≥ 30 with 0 conversions over 7d → info sink  
 
-Guards **never** pause by themselves. They only recommend drafts.
+Guards **never** pause by themselves. They only recommend drafts. In my screenshot `cpa_7d` is `None` because the account has no recorded conversions.
 
 ## Step 4 — Create a draft (still no mutation)
 
 ![](assets/images/grokgoogleads2/p2-04-create-draft.png)
-*`POST /v1/drafts` returns `confirm_token` like `CONFIRM d_9f37e1-5229`.*
+*`POST /v1/drafts` returns a one-time `confirm_token`, here `CONFIRM d_ef56f8-a1ce`. The draft proposes Search - Game Night daily budget $1.00 → $1.10. I masked the campaign ID, and I show `expires_at` as minutes from now, because the raw value is a Unix timestamp.*
 
-Nothing in Google Ads has changed yet. The draft expires (default 30 minutes) and is single-use.
+Nothing in Google Ads has changed yet. The draft expires (default 30 minutes) and is single-use. A rise from $1.00 to $1.10 is 10 cents, which is why I chose it for the one real change.
 
 ## Step 5 — Wrong token must fail
 
 ![](assets/images/grokgoogleads2/p2-05-confirm-rejected.png)
 *`CONFIRM d_dead-beef` → HTTP 400 Unknown draft_id.*
 
-Also rejected: expired drafts, reused tokens, bad suffixes, non-allow-listed actions, budget jumps over `MAX_BUDGET_JUMP_PCT`.
+The code also rejects expired drafts, reused tokens, bad suffixes, actions that are not on the allow-list, and budget jumps over `MAX_BUDGET_JUMP_PCT`. I only tried the wrong-token case on the live account.
 
 ## Step 6 — Human CONFIRM executes once
 
 ![](assets/images/grokgoogleads2/p2-06-confirm-executed.png)
-*Exact token → budget 120 → 150; `ok: true`.*
+*The exact token → HTTP 200, `ok: true`, daily budget 1.0 → 1.1. I then read the campaign back from Google Ads, and it showed $1.10.*
 
-This is the whole write path in one screenshot.
+This is the whole write path in one screenshot. That code is now used up, so it is safe to show.
+
+Then I put the budget back the same way: a new draft for $1.10 → $1.00, a new `CONFIRM` code, and a read-back that showed $1.00 again. Both changes appear in Step 7.
 
 ## Step 7 — Audit trail
 
 ![](assets/images/grokgoogleads2/p2-07-audit-log.png)
-*`draft_created` → `confirm_accepted` → `draft_executed`.*
+*`draft_created` → `confirm_accepted` → `draft_executed`, twice: once for the rise and once for putting it back.*
 
-In production, swap the in-memory draft store for SQLite/Postgres — the event shapes stay the same.
+The control plane keeps drafts and this trail in SQLite by default, so they survive a restart. [Part 3](/posts/grokgoogleads3/) shows that.
 
 ## Step 8 — Optional Grok Bot as night watch
 
 A [Grok Bot computer](https://docs.grok.com/grok-bot/computers) is useful when you want persistence, schedules, and an optional browser, not because the Ads API needs a desktop. The design: the bot calls the control plane on a schedule. You do not need a Grok Bot for this, because any server could run the same schedule with `curl`.
 
 ![](assets/images/grokgoogleads2/p2-08-vm-schedules.png)
-*Standing orders + cron-style schedules the VM should run.*
+*The standing orders and cron-style schedules from my original design, where the bot calls the control plane. [Part 5](/posts/grokgoogleads5/) shows the read-only version I actually run.*
 
 | When | Call | Output |
 |------|------|--------|
@@ -157,7 +165,7 @@ A [Grok Bot computer](https://docs.grok.com/grok-bot/computers) is useful when y
 | Monday 09:00 | digest 7d+28d | Weekly waste candidates as drafts |
 
 ![](assets/images/grokgoogleads2/p2-09-digest-message.png)
-*Example morning message shape the VM should send you.*
+*The shape of morning message I want. My script fills a template I wrote with my real digest numbers, so the wording is mine, not Grok's. The bot's own scheduled messages are in [Part 5](/posts/grokgoogleads5/).*
 
 ### Known limits of this design
 
@@ -165,9 +173,9 @@ Before I put a cloud agent in front of the control plane, I read what it returns
 
 - **The bot could approve its own change.** The response that creates a draft includes the `CONFIRM` code, and the same token also unlocks the confirm endpoint. Only the bot's instructions said a human must type the code, and nothing on the server enforced it.
 - **The code could be guessed.** It has four hex characters, which is 65,536 possibilities, and the server does not limit wrong guesses.
-- **A limit is missing.** My design notes promised a maximum number of changes per day. It is not implemented, and the default `MAX_DAILY_BUDGET` is 1000, which is far too high for a campaign that spends $1 a day.
+- **A limit is missing.** My design notes promised a maximum number of changes per day. It is not implemented, and the default `MAX_DAILY_BUDGET` is 1000, which is far too high for a campaign that spends $1 a day. The low cap in Step 1 limits the damage from one bad budget, but nothing limits how many changes are made in a day.
 
-I fixed none of these. Until someone does, do not give a cloud agent the control-plane token. In [Part 5](/posts/grokgoogleads5/) I used a different plan: the bot reads the account directly, with a key that Google itself limits to read-only.
+I fixed none of these in the code. Until someone does, do not give a cloud agent the control-plane token. In [Part 5](/posts/grokgoogleads5/) I used a different plan: the bot reads the account directly, with a key that Google itself limits to read-only.
 
 ## Step 9 — Kill switches
 
@@ -186,7 +194,7 @@ The read-only Grok Bot in [Part 5](/posts/grokgoogleads5/) has kill switches of 
 Phase 2 makes the bot feel “more like a team member.” It still is **not** an agency.
 
 ![](assets/images/grokgoogleads2/bot-vs-agency.png)
-*Different products. Don’t buy one expecting the other.*
+*Different products. Do not buy one expecting the other.*
 
 | | **This stack** | **Ad agency** |
 |--|----------------|---------------|
@@ -239,4 +247,4 @@ Phase 2 adds a night watch with a confirmation step, within the limits listed in
 
 Grok reasons. Tools fetch. The control plane records and limits changes. You decide what changes.
 
-*Screenshots captured from a real run of the companion repo’s demo pipeline.*
+*Screenshots are captured from real runs of the companion repo against my real Google Ads account, with keys, IDs, and email addresses hidden.*

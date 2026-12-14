@@ -16,7 +16,7 @@ slug: "grokgoogleads1"
 
 ## Summary
 
-This series builds a small bot that uses Grok, xAI's AI model, to look after one Google Ads campaign. You ask in plain English, Grok calls tools that read the account, and a human decides what changes. I ran every step myself, first on demo data and then on my real account.
+This series builds a small bot that uses Grok, xAI's AI model, to look after one Google Ads campaign. You ask in plain English, Grok calls tools that read the account, and a human decides what changes. I ran every step myself against my real account. The screenshots hide the keys, IDs, and email addresses.
 
 | Post | What it adds |
 |------|--------------|
@@ -32,7 +32,7 @@ This series builds a small bot that uses Grok, xAI's AI model, to look after one
 
 ## This post: Phase 1
 
-A command-line bot that takes plain-English requests. Grok calls structured **tools** (list campaigns, performance, keywords, pause, budget), and the bot returns numbers from Google Ads, or **demo data** while you wire up credentials.
+A command-line bot that takes plain-English requests. Grok calls structured **tools** (list campaigns, performance, keywords, pause, budget), and the bot returns numbers from your Google Ads account. (The repo also has an offline demo mode with made-up data, for testing without credentials. I did not use it for these screenshots.)
 
 Phase 1 is the foundation. Phase 2 adds always-on digests and a human `CONFIRM` step for money moves.
 
@@ -46,26 +46,25 @@ You (terminal)
    → Grok (xAI chat + function calling)
         → tool schemas
              → Google Ads API ops
-                  → live Ads API   OR   demo data if DEMO_MODE=1
+                  → live Ads API   (or made-up demo data if DEMO_MODE=1)
 ```
 
 ![](assets/images/grokgoogleads1/architecture-overview.png)
 *Full stack sketch. Phase 1 uses You → Grok → tools → Ads API.*
 
-## Screenshot honesty
+## About the screenshots
 
-Steps 1 to 7 use **demo data** on purpose. The capture script turns on two switches and blanks the xAI key. That way every picture can be repeated exactly, and no key can end up in one:
+Every screenshot in Parts 1 to 4 comes from a real run against my real Google Ads account and the real Grok API. The account is tiny: one search campaign, **Search - Game Night**, with a daily budget of $1.00. It has an older removed display campaign too, which shows up in some screenshots.
 
-| Switch | Meaning |
-|--------|---------|
-| `DEMO_MODE=1` | Ads tools return synthetic account data |
-| `FORCE_DEMO_ROUTER=1` | An offline router stands in for Grok's function calling |
+- **Hidden values.** A script renders each terminal window from the real output. It masks the customer ID, campaign IDs, API keys, email addresses, and the control-plane token, and it refuses to save an image if anything that looks like one survives. I also read every image with OCR (text recognition) as a second check.
+- **Tidied commands.** The script makes the real calls on local ports of its own, then draws each command the way you would type it (for example port 8080, `$TOKEN`, and the default file paths). The numbers and answers under each command are what came back.
+- **Read-only login.** The reads in Parts 1 to 4 used the read-only Google login from [Part 5](/posts/grokgoogleads5/). Only the two budget changes in [Part 2](/posts/grokgoogleads2/) used my admin login.
+- **Grok varies.** Grok words its answers differently each time, so yours will not match mine line for line.
+- **One real change.** I changed the live campaign once, in Part 2: the daily budget went from $1.00 to $1.10 and straight back to $1.00, through the `CONFIRM` step.
 
-The demo account is called 847-293-3053. It is made up. That number is also the `ocid` in the web address of my real account, which I mistook for a customer ID (see the Watch it box in Step 2).
+My account has a 10-digit customer ID. The number in the web address, called `ocid`, is a different number, which I mistook for the customer ID (see the Watch it box in Step 2). [Part 5](/posts/grokgoogleads5/) tells the full story of connecting the real account.
 
-[Part 5](/posts/grokgoogleads5/) connects the real thing.
-
-Companion repo layout lives under a `google-ads/` project with `bot/`, `scripts/capture_screenshots.py`, and a Phase 2 `control_plane/`.
+The companion repo has a `google-ads/` project with `bot/`, `scripts/capture_case_study.py`, and a Phase 2 `control_plane/`.
 
 ## Step 1 — Scaffold
 
@@ -111,7 +110,7 @@ XAI_API_KEY=xai-...          # from https://console.x.ai
 XAI_MODEL=grok-4
 GOOGLE_ADS_CUSTOMER_ID=1234567890   # the 10-digit ID from the account picker, NOT the ocid in the URL
 GOOGLE_ADS_YAML=./google-ads.yaml
-DEMO_MODE=0                  # 1 for offline screenshots / CI
+DEMO_MODE=0                  # 1 for offline testing with made-up data
 FORCE_DEMO_ROUTER=0          # 1 only when you lack an xAI key
 ```
 
@@ -127,7 +126,7 @@ That writes gitignored `google-ads.yaml` with a refresh token. If you reach the 
 > **Update:** an earlier version of this list had a step "copy a developer token from the Google Ads API Center". Google ended developer tokens on 9 September 2026, so that step no longer exists. [Part 5](/posts/grokgoogleads5/) tells the story.
 
 :::watch-it The number in the URL is not your customer ID
-I first used `ocid=8472933053` from the Google Ads web address as my customer ID. That was wrong: `ocid` is an internal number. The real customer ID is the 10-digit number in the account picker and in the browser tab title, and the API wants it without dashes.
+I first used the number after `ocid=` in the Google Ads web address as my customer ID. That was wrong: `ocid` is an internal number. The real customer ID is the 10-digit number in the account picker and in the browser tab title, and the API wants it without dashes.
 :::
 
 Docs: [Google Ads API](https://developers.google.com/google-ads/api/docs/start) · [xAI function calling](https://docs.x.ai/developers/tools/function-calling)
@@ -137,7 +136,7 @@ Docs: [Google Ads API](https://developers.google.com/google-ads/api/docs/start) 
 ![](assets/images/grokgoogleads1/p1-08-tool-catalog.png)
 *Tool catalog exposed to the model.*
 
-Each tool is a thin wrapper: validate args → call Ads (or demo) → return JSON. The system prompt tells Grok to report only what the tools return. That is an instruction, not a guarantee, so check any number that matters.
+Each tool is a thin wrapper: validate args → call Ads → return JSON. The system prompt tells Grok to report only what the tools return. That is an instruction, not a guarantee, so check any number that matters.
 
 ## Step 4 — List campaigns
 
@@ -146,43 +145,39 @@ python -m bot.main
 ```
 
 ![](assets/images/grokgoogleads1/p1-03-list-campaigns.png)
-*“list my campaigns and status” against the demo account.*
+*“list my campaigns and status” against my real account. The IDs are masked. The REMOVED campaign is an old one that the Google Ads web page hides.*
 
-You should see ids, names, status, channel, and daily budget. In live mode the same tool hits GAQL against your real customer.
+You should see IDs, names, status, channel, and daily budget. Behind the scenes the tool sends a GAQL query (Google Ads Query Language) for your customer.
 
 ## Step 5 — Performance
 
 ![](assets/images/grokgoogleads1/p1-04-performance-7d.png)
-*Seven-day performance table with totals and CPA.*
+*Seven days of real performance: 715 impressions, 43 clicks, $7.12 of spend, and no recorded conversions.*
 
-Try: “How did we perform last 7 days?” or “Performance last 30 days.”
+Try: “How did we perform last 7 days?” or “Performance last 30 days.” I add “Read-only: do not change anything” to my prompts as a habit. The account has no conversion tracking set up, so a count of 0 means none were recorded, not that nothing converted. Part 4 comes back to this.
 
 ## Step 6 — Keyword cost sinks
 
 ![](assets/images/grokgoogleads1/p1-05-keyword-performance.png)
-*Top keywords by cost — notice zero-conversion spend candidates.*
+*Top keywords by cost, last 7 days. One broad-match keyword took all 43 clicks and $7.12. The other four had no impressions.*
 
-This is a check people do by hand every week. The bot does it in one prompt.
+This is a check people do by hand every week. The bot does it in one prompt. With one keyword taking all the spend, the next step would be to look at the search terms behind it, which is what [Part 4](/posts/grokgoogleads4/) does.
 
 ## Step 7 — Mutate carefully (Phase 1 style)
 
-Phase 1 allows direct tool mutations from chat (you are sitting at the keyboard). Phase 2 will **remove** unattended writes.
+Phase 1 lets the bot change things straight from chat, with two tools: `set_campaign_status` (pause or enable) and `update_campaign_budget`. You are at the keyboard, so your typed request counts as the approval. Phase 2 removes that shortcut for anything unattended.
 
-### Pause a campaign
+I did not use those two chat tools on my live campaign. I wanted my one real change to go through the safer path, so I made it in [Part 2](/posts/grokgoogleads2/): the daily budget of Search - Game Night went from $1.00 to $1.10 and back, with a `CONFIRM` code for each change.
 
-![](assets/images/grokgoogleads1/p1-06-pause-campaign.png)
-*Pause Competitor Conquest — ENABLED → PAUSED, then re-list.*
+A budget cap sits in the code too: the bot refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
 
-### Raise a budget
-
-![](assets/images/grokgoogleads1/p1-07-budget-update.png)
-*Daily budget Generic - NonBrand 120 → 150.*
-
-Hard cap in code: refuse single budgets over 10,000 account currency units.
+:::watch-it In Phase 1 your chat message is the only approval
+If I typed “pause Search - Game Night”, Grok could call the pause tool and nothing in the code would ask a second time. That is fine at a keyboard. It is the reason Phase 2 exists.
+:::
 
 ## Step 8 — Going live
 
-Everything above ran on demo data. Connecting a real Google Ads account was a story of its own, because several of my setup notes were out of date. So it has its own post: [Part 5](/posts/grokgoogleads5/). It covers the manager account I did not need, the developer token that no longer exists, Google Cloud's Explorer access, the refresh token, and the first real call.
+Everything above needs a working connection to a real Google Ads account. Getting that connection was a story of its own, because several of my setup notes were out of date. So it has its own post: [Part 5](/posts/grokgoogleads5/). It covers the manager account I did not need, the developer token that no longer exists, Google Cloud's Explorer access, the refresh token, and the first real call.
 
 ## What Phase 1 does *not* solve
 
@@ -193,7 +188,7 @@ Everything above ran on demo data. Connecting a real Google Ads account was a st
 | Anomaly paging | No `/v1/guard` yet |
 | Team audit trail | No control-plane log yet |
 
-That’s [Phase 2](/posts/grokgoogleads2/).
+That is [Phase 2](/posts/grokgoogleads2/).
 
 ## Go-live checklist (Phase 1)
 
@@ -205,10 +200,10 @@ How each item went is in [Part 5](/posts/grokgoogleads5/).
 - [x] Generate `google-ads.yaml` via the OAuth helper script — done, then `chmod 600`  
 - [x] `DEMO_MODE=0` and `FORCE_DEMO_ROUTER=0`  
 - [x] `python -m bot.main` → list campaigns matches Ads UI — done, including a removed campaign the web page hides  
-- [ ] Try one tiny budget edit you can reverse  
+- [x] Try one tiny budget edit you can reverse — done in [Part 2](/posts/grokgoogleads2/), $1.00 → $1.10 → $1.00 through the control plane  
 
 ## Next
 
 [Phase 2](/posts/grokgoogleads2/) adds the control plane and the `CONFIRM` step. The summary at the top of this post lists all five parts.
 
-*Screenshots captured from a real run of the companion repo. The `p1-*` shots use the demo pipeline. The one `live-*` shot (Python 3.12) is from my real Mac. The real-account screenshots are in [Part 5](/posts/grokgoogleads5/).*
+*Screenshots are captured from real runs of the companion repo against my real Google Ads account, with keys, IDs, and email addresses hidden. Only the Python 3.12 shot is a plain terminal capture from my Mac.*

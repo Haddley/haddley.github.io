@@ -14,7 +14,7 @@ slug: "grokgoogleads5"
 
 **Part 5 of 5.** Previous: [Phase 4](/posts/grokgoogleads4/).
 
-[Parts 1 to 4](/posts/grokgoogleads1/) ran on demo data. This post connects the real things. It is mostly a story of setup notes that turned out to be out of date. By the end:
+I first built [Parts 1 to 4](/posts/grokgoogleads1/) against demo data. Once the real account was connected, I captured their screenshots again on it, so those posts now show real output. This post is the story of connecting the real things. It is mostly a story of setup notes that turned out to be out of date. By the end:
 
 - The local bot from Part 1 reads my real Google Ads account through the API.
 - The control plane from Part 2 runs on that account, with its thresholds tuned for a campaign that spends $1 a day.
@@ -285,7 +285,7 @@ Over five posts I built a Grok bot for one Google Ads campaign and ran it on my 
 
 **What I did not test**
 
-- I never made a real change to the account. The write path, with its `CONFIRM` code, has only run on demo data.
+- I made one real change to the account: the daily budget of Search - Game Night went from $1.00 to $1.10 and back, each time through a `CONFIRM` code ([Part 2](/posts/grokgoogleads2/)). I never paused the real campaign, and I never changed anything by typing into the chat bot.
 - I ran the Docker setup in demo mode and then against my real account with the read-only key ([Part 3](/posts/grokgoogleads3/)). I made no writes through it, and I have not run the Slack notifications for real.
 - I tested one kind of change against the read-only key, not every operation.
 
