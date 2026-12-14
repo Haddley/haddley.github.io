@@ -28,7 +28,7 @@ When I sign in with Google, I give the bot one permission: `https://www.googleap
 - search terms that triggered my ads
 - performance numbers: impressions, clicks, cost, and conversions
 
-The Grok Bot agent uses a second key, for a separate Google login that I invited to my Ads account with the **Read only** access level. It has the same Google Ads permission, but Google refuses every change from that login, so the agent can only read.
+The Grok Bot agent uses a second key, for a separate Google login that I invited to my Ads account with the **Read only** access level. It has the same Google Ads permission, but Google's Read only access level blocks changes from that login, so the agent can read my account but not change it.
 
 ## How I use that data
 
@@ -37,8 +37,8 @@ I use it to answer my own questions about how my campaign is doing and to find w
 ## Where the data goes
 
 - **Google.** The bot talks to the Google Ads API, which is where the data comes from.
-- **xAI.** When I ask a question, the bot sends the relevant results from my account, such as campaign names, numbers, and search terms, to the xAI API so that its Grok model can write the answer. xAI is the only third party that receives this data. How xAI handles API requests is described in [xAI's own privacy policy](https://x.ai/legal/privacy-policy).
-- **My computer.** The sign-in credentials, including the refresh token that Google issues, are stored in a file on my computer that only my user account can read. The bot also keeps a local log of the changes I proposed and confirmed, and the unattended version writes short summaries of my campaign numbers to a local file. None of this is uploaded anywhere, except for the read-only key described in the next item.
+- **xAI.** When I ask a question, the bot sends the relevant results from my account to the xAI API, so that its Grok model can write the answer. Those results include campaign names, numbers, and search terms. xAI is the only third party that receives this data. How xAI handles API requests is described in [xAI's own privacy policy](https://x.ai/legal/privacy-policy).
+- **My computer.** The sign-in credentials, including the refresh token that Google issues, are stored in a file on my computer that only my user account can read. The bot also keeps a local log of the changes I proposed and confirmed. The unattended version writes short summaries of my campaign numbers to a local file. None of this is uploaded anywhere, except for the read-only key described in the next item.
 - **xAI's cloud computer (Grok Bot).** The Grok Bot agent runs on a cloud computer at xAI, not on my computer. I have put the second, read-only sign-in key there, together with a small set of tools that only read my account. The agent reads the same data as the bot on my computer, such as campaign names, numbers, and search terms, and sends me short summaries. The agent also has a memory of its own, so it may remember things it read or things I told it, under xAI's terms.
 
 The unattended version can also send those summaries to a notification address, such as a Slack webhook, if I choose to set one up. I have not set one up. If I ever do, it will be my own address, and I will update this page.
@@ -57,7 +57,12 @@ The bot reads my Google Ads data when I ask a question and does not keep a full 
 
 I can remove the bot's access to my Google account at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). Deleting the credentials file, the local log, and the local summaries file from my computer removes everything the bot stored there.
 
-To stop the Grok Bot agent, I can remove its read-only login from my Google Ads account (Access and security, then Users), revoke that login's access at the same permissions page, pause its schedules, and delete its files and memory in the Grok Bot app.
+To stop the Grok Bot agent, I can:
+
+- remove its read-only login from my Google Ads account (Access and security, then Users)
+- revoke that login's access at the same permissions page
+- pause its schedules
+- delete its files and memory in the Grok Bot app
 
 ## Children
 

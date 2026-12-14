@@ -12,11 +12,29 @@ slug: "grokgoogleads1"
 
 # Phase 1: a local Grok bot that talks to Google Ads
 
-**Part 1 of 4.** Next: [Phase 2](/posts/grokgoogleads2/) · [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/).
+**Part 1 of 5.** Next: [Phase 2](/posts/grokgoogleads2/) · [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
-A CLI bot that accepts natural-language requests, calls structured **tools** (list campaigns, performance, keywords, pause, budget), and returns numbers from Google Ads — or **demo data** while you wire credentials.
+## Summary
 
-Phase 1 is the foundation. Phase 2 adds always-on digests and a hard human `CONFIRM` gate for money moves.
+This series builds a small bot that uses Grok, xAI's AI model, to look after one Google Ads campaign. You ask in plain English, Grok calls tools that read the account, and a human decides what changes. I ran every step myself, first on demo data and then on my real account.
+
+| Post | What it adds |
+|------|--------------|
+| **1** | A command-line bot: ask Grok about your campaigns, performance, and keywords |
+| [2](/posts/grokgoogleads2/) | A "control plane": a small server that holds the write rights, where every change is a draft that needs a `CONFIRM` code |
+| [3](/posts/grokgoogleads3/) | A durable audit log, notifications, and a Docker setup |
+| [4](/posts/grokgoogleads4/) | Ranked recommendations from search terms, with a case study on my own campaign |
+| [5](/posts/grokgoogleads5/) | A real Google Ads account, and a Grok Bot that reads it on a schedule with a read-only key |
+
+**What you need:** a Mac or Linux computer with Python 3.10 to 3.13, an xAI API key, a Google Ads account, and a Google Cloud project. The Grok Bot in Part 5 is part of xAI's Premium subscription (see my [Grok Bot posts](/posts/grokbot/)).
+
+**What to expect:** my campaign spends $1 a day, so this is about checking that the machinery works, not about saving money. The numbers and screenshots are real, but they come from one small account, so they may not carry over to yours.
+
+## This post: Phase 1
+
+A command-line bot that takes plain-English requests. Grok calls structured **tools** (list campaigns, performance, keywords, pause, budget), and the bot returns numbers from Google Ads, or **demo data** while you wire up credentials.
+
+Phase 1 is the foundation. Phase 2 adds always-on digests and a human `CONFIRM` step for money moves.
 
 ![](assets/images/grokgoogleads1/roadmap-phases.png)
 *Roadmap: this post is Phase 1 — the local bot.*
@@ -36,18 +54,16 @@ You (terminal)
 
 ## Screenshot honesty
 
-I ran the full setup pipeline and **captured every shot while executing the flows**.
-
-The first screenshots in this post used demo switches, because I had no live xAI or Google Ads OAuth secrets at capture time:
+Steps 1 to 7 use **demo data** on purpose. The capture script turns on two switches and blanks the xAI key. That way every picture can be repeated exactly, and no key can end up in one:
 
 | Switch | Meaning |
 |--------|---------|
-| `DEMO_MODE=1` | Ads tools return deterministic synthetic account data |
-| `FORCE_DEMO_ROUTER=1` | Offline router stands in for Grok function-calling |
+| `DEMO_MODE=1` | Ads tools return synthetic account data |
+| `FORCE_DEMO_ROUTER=1` | An offline router stands in for Grok's function calling |
 
-I have since added my xAI API key, so the **Grok half is now live**: the `live-*` screenshots in Step 2b below come from real calls to the xAI API. The **Google Ads half was demo data** until the last step of my setup. The `p1-*` screenshots from Step 1 to Step 7 still show the synthetic account, labelled `demo=true`. That account is called 847-293-3053 in the screenshots. It is a made-up demo account, and the number is the `ocid` that I later found out is not a customer ID, as the Watch it box in Step 2 explains. The `live-09` to `live-12` screenshots, near the end of Step 2b, show my real Google Ads account, read through the API.
+The demo account is called 847-293-3053. It is made up. That number is also the `ocid` in the web address of my real account, which I mistook for a customer ID (see the Watch it box in Step 2).
 
-The **tool layer and CLI are real**. They ran against demo data first and against my real account at the end.
+[Part 5](/posts/grokgoogleads5/) connects the real thing.
 
 Companion repo layout lives under a `google-ads/` project with `bot/`, `scripts/capture_screenshots.py`, and a Phase 2 `control_plane/`.
 
@@ -108,151 +124,20 @@ FORCE_DEMO_ROUTER=0          # 1 only when you lack an xAI key
 
 That writes gitignored `google-ads.yaml` with a refresh token. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
 
-> **Update, December 2026:** the first version of this list had a step "copy a developer token from Google Ads API Center". Google sunset developer tokens on 9 September 2026, so that step no longer exists. See Step 2b for how I found out.
+> **Update:** an earlier version of this list had a step "copy a developer token from the Google Ads API Center". Google ended developer tokens on 9 September 2026, so that step no longer exists. [Part 5](/posts/grokgoogleads5/) tells the story.
 
 :::watch-it The number in the URL is not your customer ID
-I first treated `ocid=8472933053` in the Google Ads URL as my customer ID. That was wrong. `ocid` is an internal identifier. The real customer ID is the 10-digit number in the account picker and in the browser tab title (`Overview - 123-456-7890 - Google Ads`), and that is the number the API wants, without dashes. I fixed `GOOGLE_ADS_CUSTOMER_ID` in `.env` after I opened the account and compared the two.
+I first used `ocid=8472933053` from the Google Ads web address as my customer ID. That was wrong: `ocid` is an internal number. The real customer ID is the 10-digit number in the account picker and in the browser tab title, and the API wants it without dashes.
 :::
 
 Docs: [Google Ads API](https://developers.google.com/google-ads/api/docs/start) · [xAI function calling](https://docs.x.ai/developers/tools/function-calling)
-
-## Step 2b — Going live: what I have verified so far
-
-I put my xAI API key in `.env`, left `DEMO_MODE=1`, and set `FORCE_DEMO_ROUTER=0`. That makes the bot use the real Grok API as its brain while the Ads tools still return demo data. I asked for the campaign list:
-
-![](assets/images/grokgoogleads1/live-02-grok-live-demo-data.png)
-*Real xAI call with function calling: Grok chose the list-campaigns tool, read the demo account, and answered in 4.5 seconds.*
-
-Then I wrote `scripts/check_setup.py`, which tests every credential and prints a checklist without ever printing a secret:
-
-![](assets/images/grokgoogleads1/live-03-setup-checklist.png)
-*Four of eleven checks pass. xAI works. Everything Google Ads related is still missing.*
-
-### The campaign I am focusing on
-
-I signed in to Google Ads in Chrome and opened my real account, read-only. It holds one campaign, **Search - Game Night** ($1.00 a day), with one ad group, **Free Party Games**, and one responsive search ad that sends people to this site. This is the campaign the bot will manage once the API connection works.
-
-![](assets/images/grokgoogleads1/live-04-focus-campaign-game-night.png)
-*The real account, read from the Google Ads web page (customer ID masked). One broad-match keyword took all 857 impressions, 46 clicks, and $8.23 in seven days, with zero conversions.*
-
-That keyword, "games to play with family over video call", is exactly the zero-conversion cost sink that the keyword report in Step 6 is designed to catch. The account has no conversion tracking yet, so Google cannot tell me whether those 46 clicks were worth anything.
-
-:::watch-it Check how old your instructions are
-I started from setup notes that said the Google Ads API needs a **manager (MCC)** account and a **developer token** from the API Center. That was true when the notes were written. It was no longer true by the time I followed them, and the next few steps show how I found out.
-:::
-
-### Creating the manager account
-
-My Google user had two ordinary accounts and no manager account, so I followed the notes and opened Google's manager sign-up form. The form warns that the settings cannot be changed later, so I matched my campaign account: United States, Central Time, and US dollars.
-
-![](assets/images/grokgoogleads1/live-05-manager-account-form.png)
-*The manager sign-up form, filled in and not yet submitted. Google's reCAPTCHA is the one step I cannot do for myself, so a human has to tick it.*
-
-:::watch-it Dropdowns that move under your cursor
-The time zone and currency dropdowns on this form are unreliable to drive with a mouse. My first clicks landed on Estonia, Denver, Phoenix, and New York before I got Chicago. Open the list, wait for it to settle, take a look, and only then click. Always read the value back before you submit a form that says it is permanent.
-:::
-
-I ticked the reCAPTCHA myself, submitted the form, and Google created the manager account, which it names **Haddley MCC**.
-
-### Linking my campaign account to the manager
-
-In the manager account I opened **Sub-account settings**, chose **Link existing account**, entered my campaign account's customer ID, and sent the request. A toast said it was sending, but the **Sent link requests** tab stayed empty. Nothing had been sent. When I pressed **Preview** instead, Google showed **Confirm it's you**, an identity check that only the account owner can complete.
-
-![](assets/images/grokgoogleads1/live-06-manager-created-link-pending.png)
-*Where the setup stands: the manager exists, and the link is waiting on an identity check.*
-
-:::watch-it A silent failure looks like success
-The "Sending 1 account link request" message was the only sign anything happened, and it was misleading. After any step that changes an account, open the list where the result should appear and check that it is there.
-:::
-
-After I confirmed my identity, I sent the request again. This time it appeared under **Sent link requests**, and on my campaign account's **Access and security** page it appeared as a pending request with **Accept** and **Decline** buttons. Google asked whether to grant Haddley MCC access to manage the entire account. The manager was my own, so I accepted, and the page confirmed **Link request accepted**.
-
-### The developer token no longer exists
-
-Next the notes told me to open the **API Center** on the manager account and copy a developer token. The API Center now says its form is only for the App Conversion Tracking API, and it sends Google Ads API users to Google Cloud Console instead. I did not fill it in. I read Google's developer token page, which explains the change.
-
-![](assets/images/grokgoogleads1/live-07-developer-token-sunset.png)
-*What I found. Google sunset developer tokens on 9 September 2026, and a manager account is no longer required.*
-
-The short version is:
-
-| Before | Now |
-|--------|-----|
-| Create a manager account | Only if you manage several accounts through the API |
-| Apply for a developer token in the API Center | No token needed; it is optional and ignored |
-| Access level belongs to the token | Access level belongs to the Google Cloud project that owns your OAuth client |
-| Apply for Basic access in the API Center | Apply for **Explorer** access on the Google Ads API Overview page in Cloud Console |
-
-I also checked the `google-ads` Python library I installed, version 35.2.0. Its source lists `developer_token` as an optional key, so my `google-ads.yaml` only needs the OAuth client ID, client secret, and refresh token. I changed `generate_google_ads_yaml.py` and `check_setup.py` to match.
-
-:::watch-it My manager account was unnecessary
-I created and linked a manager account that the API does not need. It does no harm, and it would help if I ever manage several accounts, but I would skip it if I started again. Read the current Google docs before following a setup guide, including the one I wrote.
-:::
-
-### Google Cloud: Explorer access
-
-Cloud Console asked me to sign in again with my password, which is a step I leave to myself rather than to Claude. Once I was in, I found the project that already owned my Desktop OAuth client, which I had named **Grok Bot**. The Google Ads API was enabled on it, but its access level was **Test**, which cannot touch a production account.
-
-I opened **Access levels** and pressed **Apply for access** for Explorer. There was no form and no terms page: that single click submitted the application, and the page said it was under review. About a minute later the level read **Explorer**, with 2,880 operations a day on production accounts. That is plenty for reading and managing one campaign that spends $1 a day.
-
-![](assets/images/grokgoogleads1/live-08-cloud-project-explorer-access.png)
-*The project that owns the OAuth client. The Google Ads API is enabled, the level started at Test, and one click on Apply for access produced Explorer.*
-
-:::watch-it One click can be the whole application
-I expected a form and meant to read it before submitting. The button submitted the application straight away. When a console button says "Apply", assume it applies.
-:::
-
-I also checked the project's OAuth consent screen. It is **In production** with user type External, so I do not need to add myself as a test user, and the refresh token will not expire after seven days the way it does for apps left in Testing mode.
-
-### The refresh token
-
-The last piece was the refresh token. `generate_google_ads_yaml.py` asks for the OAuth client ID and secret, opens a Google consent page in my browser, and writes `google-ads.yaml`. I typed the secret into my own terminal rather than pasting it anywhere else, which keeps it out of this post and out of any chat. I left the developer token and `login_customer_id` blank.
-
-Two things surprised me on the way:
-
-- **Google asked me to create a passkey** as part of signing in, before it would show the consent page.
-- **The consent page did not say "Grok Bot".** It showed the Cloud project's *app name*, which was a leftover from an older voice-assistant project. "Grok Bot" is only the label on the OAuth client in Credentials, and Google never shows it. The name was correct for my project, so I clicked Allow.
-
-:::watch-it A tidy app name is not a one-minute fix
-I wanted to rename that leftover app name. The Branding page would not save the change, because it also requires an application home page, a privacy policy link, and a developer contact email. Those are public-facing details, not a rename. So I wrote a [privacy policy page](/posts/grokgoogleadsprivacy/) for the bot, deployed it, and then filled in the form: the new app name, my blog as the home page, the privacy page, my blog's domain as an authorized domain, and my contact email.
-
-The first save failed with a generic error while the privacy page still returned a 404. After the page went live, the same save worked. I cannot prove the 404 was the cause, but I would deploy the page before saving the form.
-:::
-
-The script wrote `google-ads.yaml` with the client ID, client secret, and refresh token. It created the file readable by every user on the machine, so I changed it to owner-only (`chmod 600`).
-
-:::watch-it Check the permissions of files that hold secrets
-`google-ads.yaml` held a client secret and a refresh token and was created with permissions `-rw-r--r--`. I tightened it to `-rw-------` and added the same check to my routine. A `.gitignore` entry keeps a file out of git, but it does nothing about other users of the same computer.
-:::
-
-### The first real Google Ads API call
-
-I switched `DEMO_MODE` to 0 and ran a read-only call with no developer token:
-
-![](assets/images/grokgoogleads1/live-09-first-live-ads-api-call.png)
-*My real account, through the API. The API shows a removed Display campaign that the Ads web page hides, and 7 days ending 13 December rather than the web page's window, so the totals differ slightly from the screenshot earlier in this post.*
-
-The keyword and search-term reports show what that one broad-match keyword actually matched:
-
-![](assets/images/grokgoogleads1/live-10-live-keywords-search-terms.png)
-*Broad match let "games to play with family over video call" trigger searches such as "tech play games", "houma city", and "iphone game". None converted.*
-
-Then I put it all together: real Grok, calling the real Ads tools, with an explicit instruction to change nothing.
-
-![](assets/images/grokgoogleads1/live-11-grok-with-live-ads.png)
-*Grok picked the performance and search-term tools, read my account, and named the wasted terms. It changed nothing.*
-
-That is the whole point of the project in one screenshot. A week of spend on one broad keyword, 43 clicks and no conversions, and the bot found the waste in 12 seconds. The next step in this series is to let it act on that, but only through the `CONFIRM` gate in [Phase 2](/posts/grokgoogleads2/), never directly from chat.
-
-![](assets/images/grokgoogleads1/live-12-setup-checklist-ready.png)
-*Nine of nine checks pass. The developer token and manager account are listed as not needed.*
 
 ## Step 3 — Tools Grok can call
 
 ![](assets/images/grokgoogleads1/p1-08-tool-catalog.png)
 *Tool catalog exposed to the model.*
 
-Each tool is a thin wrapper: validate args → call Ads (or demo) → return JSON. Grok never invents rows when the tool succeeds; the system prompt forbids it.
+Each tool is a thin wrapper: validate args → call Ads (or demo) → return JSON. The system prompt tells Grok to report only what the tools return. That is an instruction, not a guarantee, so check any number that matters.
 
 ## Step 4 — List campaigns
 
@@ -277,7 +162,7 @@ Try: “How did we perform last 7 days?” or “Performance last 30 days.”
 ![](assets/images/grokgoogleads1/p1-05-keyword-performance.png)
 *Top keywords by cost — notice zero-conversion spend candidates.*
 
-This is where a junior buyer spends time every week. The bot surfaces it in one prompt.
+This is a check people do by hand every week. The bot does it in one prompt.
 
 ## Step 7 — Mutate carefully (Phase 1 style)
 
@@ -295,6 +180,10 @@ Phase 1 allows direct tool mutations from chat (you are sitting at the keyboard)
 
 Hard cap in code: refuse single budgets over 10,000 account currency units.
 
+## Step 8 — Going live
+
+Everything above ran on demo data. Connecting a real Google Ads account was a story of its own, because several of my setup notes were out of date. So it has its own post: [Part 5](/posts/grokgoogleads5/). It covers the manager account I did not need, the developer token that no longer exists, Google Cloud's Explorer access, the refresh token, and the first real call.
+
 ## What Phase 1 does *not* solve
 
 | Gap | Why |
@@ -308,6 +197,8 @@ That’s [Phase 2](/posts/grokgoogleads2/).
 
 ## Go-live checklist (Phase 1)
 
+How each item went is in [Part 5](/posts/grokgoogleads5/).
+
 - [x] Python 3.10–3.13 venv (for live `google-ads` package) — done, Python 3.12  
 - [x] `XAI_API_KEY` from console.x.ai — done, verified with a live call  
 - [x] Google Ads API enabled + Desktop OAuth client + Explorer access (no developer token or manager account needed)  
@@ -316,13 +207,8 @@ That’s [Phase 2](/posts/grokgoogleads2/).
 - [x] `python -m bot.main` → list campaigns matches Ads UI — done, including a removed campaign the web page hides  
 - [ ] Try one tiny budget edit you can reverse  
 
-## Series
+## Next
 
-| Post | Topic |
-|------|--------|
-| **You are here** | Phase 1 — local Grok + Ads tools |
-| [2](/posts/grokgoogleads2/) | CONFIRM + VM |
-| [3](/posts/grokgoogleads3/) | SQLite · notify · Docker |
-| [4](/posts/grokgoogleads4/) | Recommend · hybrid |
+[Phase 2](/posts/grokgoogleads2/) adds the control plane and the `CONFIRM` step. The summary at the top of this post lists all five parts.
 
-*Screenshots captured from a real run of the companion repo. The `p1-*` shots use the demo pipeline; the `live-*` shots use the real xAI API with demo Ads data.*
+*Screenshots captured from a real run of the companion repo. The `p1-*` shots use the demo pipeline. The one `live-*` shot (Python 3.12) is from my real Mac. The real-account screenshots are in [Part 5](/posts/grokgoogleads5/).*
