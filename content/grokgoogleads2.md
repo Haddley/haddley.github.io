@@ -82,6 +82,55 @@ I lowered only the two rules that produce *notes*: 50 cents for a search term an
 My account has no conversion tracking, so every rule that says "0 conversions" is really saying "nothing is measured". The recommendation code now says so when a week has 20 or more clicks and no conversions, because advice to pause a campaign on that evidence would be wrong. Set up conversion tracking first, then trust the waste rules.
 :::
 
+### A flaw I found before putting a cloud agent in front of this
+
+The design in this post has the Grok Bot call the control plane over the internet. Before I did that I read what the control plane returns, and I found three problems:
+
+- **The bot could approve its own change.** The response that creates a draft includes the `CONFIRM` code, and the same token also unlocks the confirm endpoint. Only the bot's instructions said a human must type the code, and nothing on the server enforced it.
+- **The code could be guessed.** It has four hex characters, which is 65,536 possibilities, and the server does not limit wrong guesses.
+- **A cap I described does not exist.** The "maximum changes per day" limit in the design above is not implemented.
+
+I fixed none of these. I changed the plan instead.
+
+### Change of plan: the bot runs the tools itself, read-only
+
+Grok Bot has its own cloud computer with a shell, so the agent can run the tools directly. There is no tunnel, my Mac does not need to be on, and nothing opens a door into my network. The risk moves to the key that computer holds, so I made that key unable to change anything:
+
+1. I wrote a script that builds a **read-only package** from my real Ads code. It removes the two write functions and fails the build if any write code survives.
+2. I invited a second Google login to my Ads account with the **Read only** access level, and created the bot's key from that login.
+3. I kept my admin key on my Mac and gave the bot only the read-only one.
+
+The check that mattered was whether Google really refuses a change from that key. I used a validate-only request, which asks Google whether a change would be allowed without making it. It took three tries:
+
+1. **The key passed.** It was allowed to edit campaigns. I most likely authorised it with my admin login, because my browser was already signed in to it. I did not use that key.
+2. **Refused for the wrong reason.** A new key was refused because the login had no 2-Step Verification, which my Ads account requires. That is a sign-in rule, so it proved nothing about permissions.
+3. **Refused for the right reason.** After I turned on 2-Step Verification, Google answered that the user does not have permission to perform the action.
+
+![](assets/images/grokgoogleads2/live-15-read-only-key-proof.png)
+*The same request with two keys. The admin key passes. The bot's key is refused for permission. The campaign was unchanged afterwards.*
+
+:::watch-it A refusal is not a proof
+The second try also said "refused", and I nearly counted it. Read the reason. An error about signing in tells you nothing about what the key is allowed to do. I also ran my admin key as a control, so I knew the test could tell the two apart.
+:::
+
+Then I created the bot in the Grok Bot app, attached the package and the read-only key, and told it to set itself up:
+
+![](assets/images/grokgoogleads2/live-16-grok-bot-setup-chat.webp)
+*The new bot, "Google Ads", with the two files I attached. It unzipped the package on its own cloud computer, locked the key file to owner-only, and installed the requirements in a virtual environment. I covered one line of its greeting and, in the next picture, my IDs.*
+
+It stopped with two questions. The first was fair: my message still contained the placeholder `<id>`, because I pasted my own instructions without filling it in. The second was wrong:
+
+:::watch-it The bot was confidently out of date
+The bot said every Google Ads call is rejected without a developer token and sent me to the API Center. That was true until September 2026. A language model can be sure about something that stopped being true, so I told it the date Google ended developer tokens, gave it my customer ID, and asked it to show me the exact error if the call failed.
+:::
+
+It ran the report without a token:
+
+![](assets/images/grokgoogleads2/live-17-grok-bot-first-run-chat.webp)
+*The Grok Bot reading my real account from xAI's computer, with my customer ID and campaign IDs covered by black bars. It listed the live campaign and the removed one, and agreed that I had been right about the developer token.*
+
+Changes to the account still happen only through the bot on my Mac. The control plane, with its `CONFIRM` gate, stays for that. Before I ever expose it to a cloud agent I would need to fix the three problems above.
+
 ## Step 1 — Boot the control plane
 
 ```bash
