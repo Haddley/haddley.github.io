@@ -2,7 +2,7 @@
 title: "Grok Google Ads Bot"
 part: 4
 description: "Search terms, ranked recommendations that materialize CONFIRM drafts, and a hybrid agency RACI so the bot stays hands-and-night-watch"
-date: "2025-12-14"
+date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads4/posts-meta.svg"
 tags: "grok, google-ads, recommendations, search-terms, agency, automation"

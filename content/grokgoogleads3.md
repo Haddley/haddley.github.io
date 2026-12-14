@@ -2,7 +2,7 @@
 title: "Grok Google Ads Bot"
 part: 3
 description: "Production hardening for the Ads control plane — SQLite durable audit, Slack/file notifications, Docker Compose deploy"
-date: "2025-12-14"
+date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads3/posts-meta.svg"
 tags: "grok, google-ads, sqlite, docker, slack, fastapi"

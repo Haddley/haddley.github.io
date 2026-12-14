@@ -2,7 +2,7 @@
 title: "Grok Google Ads Bot"
 part: 2
 description: "Night-watch digests, spend guards, draft→CONFIRM writes, audit log, optional Grok VM schedules — and how this differs from hiring an ad agency"
-date: "2025-12-14"
+date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads2/posts-meta.svg"
 tags: "grok, google-ads, agents, control-plane, confirm, fastapi"
@@ -14,7 +14,7 @@ slug: "grokgoogleads2"
 
 **Part 2 of 4.** Previous: [Phase 1](/posts/grokgoogleads1/) · Next: [Phase 3](/posts/grokgoogleads3/) · [Phase 4](/posts/grokgoogleads4/).
 
-A local CLI bot is great while you’re at the keyboard. It is a poor night watch:
+A local CLI bot is great while you are at the keyboard. It is a poor night watch:
 
 - Laptop closed → no digests  
 - “Just auto-optimize” → no seatbelt  
@@ -66,13 +66,29 @@ Why not put OAuth mutate rights only inside the VM? You can — but a control pl
 
 Shots below were **captured while running** a screenshot script against a live local uvicorn process with `DEMO_MODE=1`. The HTTP paths, draft store, reject/accept CONFIRM behavior, and audit log are real. Ads rows are synthetic until you attach live `google-ads.yaml`.
 
+**Update, December 2026:** I have since attached my real credentials, as [Part 1](/posts/grokgoogleads1/) describes, and run the control plane against my real account. I used only the read-only endpoints, so nothing in the account could change:
+
+![](assets/images/grokgoogleads2/live-13-control-plane-live.png)
+*The control plane against my real Google Ads account. Without the token the digest returns 401. With it, the digest and the spend guard return real numbers. No drafts, audit events, notifications, or account changes were created.*
+
+The recommendation endpoint proposed nothing, which surprised me, because Grok had already pointed at wasted search terms in Part 1. The reason is that the rules fire only when a campaign has spent about $15 with no conversions. My campaign spends $1 a day, so even its worst junk search term, at 70 cents, is far below the line. The thresholds suit a bigger account, so I made them settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMMEND_MIN_KEYWORD_WASTE`, and four more) with the old numbers as defaults, so nothing changes for anyone who does not set them.
+
+I lowered only the two rules that produce *notes*: 50 cents for a search term and $5 for a keyword. I left the campaign rule at $15 on purpose, because it is the only one that proposes a real change, pausing a campaign. I also wrote a small test with fake Ads data that checks lowering the note rules never creates a draftable write.
+
+![](assets/images/grokgoogleads2/live-14-recommend-small-account.png)
+*The same endpoint after tuning. It now proposes two negative-keyword notes and one keyword review, and no draftable write.*
+
+:::watch-it Zero conversions is not the same as wasted
+My account has no conversion tracking, so every rule that says "0 conversions" is really saying "nothing is measured". The recommendation code now says so when a week has 20 or more clicks and no conversions, because advice to pause a campaign on that evidence would be wrong. Set up conversion tracking first, then trust the waste rules.
+:::
+
 ## Step 1 — Boot the control plane
 
 ```bash
 source .venv/bin/activate
 export DEMO_MODE=1
 export CONTROL_PLANE_TOKEN='choose-a-long-random-string'
-export GOOGLE_ADS_CUSTOMER_ID=8472933053
+export GOOGLE_ADS_CUSTOMER_ID=8472933053   # demo value only: any 10 digits work in DEMO_MODE
 uvicorn control_plane.app:app --host 127.0.0.1 --port 8765
 ```
 

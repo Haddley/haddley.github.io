@@ -2,7 +2,7 @@
 title: "Grok Google Ads Bot"
 part: 1
 description: "Build a local Grok bot that manages Google Ads via tool calling — list campaigns, performance, keywords, pause and budget — with screenshots from a real run"
-date: "2025-12-14"
+date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads1/posts-meta.svg"
 tags: "grok, xai, google-ads, agents, function-calling"
@@ -45,7 +45,7 @@ The first screenshots in this post used demo switches, because I had no live xAI
 | `DEMO_MODE=1` | Ads tools return deterministic synthetic account data |
 | `FORCE_DEMO_ROUTER=1` | Offline router stands in for Grok function-calling |
 
-I have since added my xAI API key, so the **Grok half is now live**: the `live-*` screenshots in Step 2b below come from real calls to the xAI API. The **Google Ads half was demo data** until the last step of my setup. The `p1-*` screenshots from Step 1 to Step 7 still show the synthetic account, labelled `demo=true`. The `live-09` to `live-12` screenshots, near the end of Step 2b, show my real Google Ads account, read through the API.
+I have since added my xAI API key, so the **Grok half is now live**: the `live-*` screenshots in Step 2b below come from real calls to the xAI API. The **Google Ads half was demo data** until the last step of my setup. The `p1-*` screenshots from Step 1 to Step 7 still show the synthetic account, labelled `demo=true`. That account is called 847-293-3053 in the screenshots. It is a made-up demo account, and the number is the `ocid` that I later found out is not a customer ID, as the Watch it box in Step 2 explains. The `live-09` to `live-12` screenshots, near the end of Step 2b, show my real Google Ads account, read through the API.
 
 The **tool layer and CLI are real**. They ran against demo data first and against my real account at the end.
 
@@ -214,7 +214,9 @@ Two things surprised me on the way:
 - **The consent page did not say "Grok Bot".** It showed the Cloud project's *app name*, which was a leftover from an older voice-assistant project. "Grok Bot" is only the label on the OAuth client in Credentials, and Google never shows it. The name was correct for my project, so I clicked Allow.
 
 :::watch-it A tidy app name is not a one-minute fix
-I wanted to rename that leftover app name. The Branding page would not save the change, because it also requires an application home page, a privacy policy link, and a developer contact email. Those are public-facing details, not a rename, so I left the old name in place. Only my own account ever sees it.
+I wanted to rename that leftover app name. The Branding page would not save the change, because it also requires an application home page, a privacy policy link, and a developer contact email. Those are public-facing details, not a rename. So I wrote a [privacy policy page](/posts/grokgoogleadsprivacy/) for the bot, deployed it, and then filled in the form: the new app name, my blog as the home page, the privacy page, my blog's domain as an authorized domain, and my contact email.
+
+The first save failed with a generic error while the privacy page still returned a 404. After the page went live, the same save worked. I cannot prove the 404 was the cause, but I would deploy the page before saving the form.
 :::
 
 The script wrote `google-ads.yaml` with the client ID, client secret, and refresh token. It created the file readable by every user on the machine, so I changed it to owner-only (`chmod 600`).
