@@ -32,7 +32,7 @@ A search term is the exact words someone typed into Google before they saw your 
 
 - A campaign that spent a lot with no conversions → a suggested **pause**  
 - A cost per conversion well above average → a suggested **budget cut**  
-- Expensive keywords or search terms → **notes** suggesting negative keywords (words you tell Google never to show your ad for) for you or an agency to add  
+- Expensive keywords or search terms → **notes** suggesting negative keywords (words you tell Google never to show your ad for) for you, an agency, or the local agent from [Part 1](/posts/grokgoogleads1/) to add  
 
 Nothing is changed. A suggestion is **draftable** when the control plane can turn it into a draft, which is a proposed change that waits for your CONFIRM code. The `draftable` list is the shortlist you could send to `/v1/drafts`.
 
@@ -81,14 +81,15 @@ The search-term report shows what that broad keyword really matched:
 | What the ad says, which keywords to bid on | Me |
 | Daily digest and spend guard | The Grok Bot |
 | Which search terms are junk | Me |
-| Adding negatives or changing a match type | Me, in the Google Ads web page. My local agent cannot do these yet |
+| Adding negatives | Me: I approve the words, and the local agent adds them ([Part 1, Step 8](/posts/grokgoogleads1/)) |
+| Changing a match type | Me. The local agent cannot edit a match type in place, but it can add the new version and pause the old one ([Part 1, Step 9](/posts/grokgoogleads1/)) |
 | Conversion tracking | Me, and it comes first |
 
 Three things stood out:
 
 1. **The tools find the pattern fast.** One loose keyword soaked up all the spend and matched queries it should not have.
 2. **They cannot judge intent.** "houma city" is plainly off-topic. Others, like "truth or dare game online", look like exactly what the ad is for. The tools cannot tell the difference, and neither can a keyword rule. That is why a human approves every change.
-3. **The money is small.** The two terms the tools flagged cost $1.23 in a week, so this case is a rehearsal, not a saving. It shows that the pipeline finds a real problem on a real account and will not act on it without me. When I wrote this, I had not applied any of the suggestions.
+3. **The money is small.** The two terms the tools flagged cost $1.23 in a week, so this case is a rehearsal, not a saving. It shows that the pipeline finds a real problem on a real account and will not act on it without me. When I first wrote this, I had not applied any of the suggestions. Since then I have added the two negatives, "houma city" and "tech play games", as exact-match negative keywords with the local agent ([Part 1, Step 8](/posts/grokgoogleads1/)). I have not touched the broad keyword.
 
 ## Who does what: you, the bot, and an agency (RACI)
 

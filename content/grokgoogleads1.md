@@ -1,7 +1,7 @@
 ---
 title: "Grok Google Ads Bot"
 part: 1
-description: "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause and budget — with screenshots from a real run"
+description: "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause, budget, keyword changes and negative keywords — with screenshots from a real run"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads1/posts-meta.svg"
@@ -28,7 +28,7 @@ A human decides what changes. I ran every step myself against my real account. T
 
 | Post | What it adds |
 |------|--------------|
-| **1** | The local agent: a command-line program where you ask Grok about your campaigns, performance, and keywords |
+| **1** | The local agent: a command-line program where you ask Grok about your campaigns, performance, and keywords, and can add, pause, and remove keywords and negative keywords |
 | [2](/posts/grokgoogleads2/) | The control plane: a small web server that holds the right to make changes. Every change is a draft that needs a `CONFIRM` code from you |
 | [3](/posts/grokgoogleads3/) | The control plane gets a record of changes that survives restarts, alerts, and a Docker setup |
 | [4](/posts/grokgoogleads4/) | Ranked recommendations from search terms, added to the control plane, with a case study on my own campaign |
@@ -44,7 +44,7 @@ A human decides what changes. I ran every step myself against my real account. T
 
 ## This post: the local agent
 
-The local agent is a command-line program that takes plain-English requests. Grok can call **tools**, which are named functions (list campaigns, performance, keywords, pause, budget). The program runs the tool that Grok picks and sends back the numbers from your Google Ads account, and Grok explains them.
+The local agent is a command-line program that takes plain-English requests. Grok can call **tools**, which are named functions (list campaigns, performance, keywords, pause, budget, keyword changes). The program runs the tool that Grok picks and sends back the numbers from your Google Ads account, and Grok explains them.
 
 This is the foundation. Part 2 adds a control plane, which makes changes wait for a human `CONFIRM` code.
 
@@ -170,9 +170,9 @@ This is a check people do by hand every week. The agent does it in one prompt. *
 
 ## Step 7 — Changing the account from chat
 
-Part 1 lets the local agent change the live account straight from chat, with two tools: `set_campaign_status` (pause or enable) and `update_campaign_budget`. There is no second step. When Grok decides to call one of these tools, the change happens in Google Ads at once.
+Part 1 lets the local agent change the live account straight from chat, with seven tools: `set_campaign_status` (pause or enable a campaign), `update_campaign_budget`, `add_negative_keywords` and `remove_negative_keywords` (Step 8), and `add_keywords`, `set_keyword_status`, and `remove_keywords` (Step 9). There is no second step in the code. When Grok decides to call one of these tools, the change happens in Google Ads at once.
 
-I did not use those two chat tools on my live campaign. I wanted my one real change to go through the safer path, so I made it in [Part 2](/posts/grokgoogleads2/): the daily budget of Search - Game Night went from $1.00 to $1.10 and back, with a `CONFIRM` code for each change.
+I did not use the pause or budget tool on my live campaign. I wanted that change to go through the safer path, so I made it in [Part 2](/posts/grokgoogleads2/): the daily budget of Search - Game Night went from $1.00 to $1.10 and back, with a `CONFIRM` code for each change. The control plane does not handle negative keywords, so the negative keyword change in Step 8 did not go through it.
 
 A budget cap sits in the code too: the agent refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
 
@@ -182,9 +182,54 @@ If I type “pause Search - Game Night”, Grok can call the pause tool, and the
 Part 2 adds a second step. A change is first saved as a **draft**, and it happens only after I send a one-time `CONFIRM` code for that exact draft.
 :::
 
-If you do not want the agent to be able to change anything, set `GOOGLE_ADS_YAML` in `.env` to the read-only login file from [Part 5](/posts/grokgoogleads5/). Google refuses changes from that login, so a pause or budget request would fail. I ran every read in Parts 1 to 4 this way. Part 5 shows how I tested the limit, and that I tested only one kind of change.
+If you do not want the agent to be able to change anything, set `GOOGLE_ADS_YAML` in `.env` to the read-only login file from [Part 5](/posts/grokgoogleads5/). Google refuses changes from that login, so a pause, budget, or negative keyword request would fail. I ran every read in Parts 1 to 4 this way. Part 5 shows how I tested the limit, and that I tested only one kind of change.
 
-## Step 8 — Going live
+## Step 8 — Negative keywords
+
+A **negative keyword** tells Google not to show your ad for searches that match it. [Part 4](/posts/grokgoogleads4/) found two clear candidates on my campaign: the search terms "tech play games" ($0.70) and "houma city" ($0.53). Together they cost $1.23 in seven days and recorded no conversions. The account has no conversion tracking, so I cannot prove that the clicks were wasted, but neither term fits a free party-games site.
+
+The local agent has three tools for this. `list_negative_keywords` reads what is set, `add_negative_keywords` adds words, and `remove_negative_keywords` takes them away. They work on a whole campaign, not on one ad group. Grok must choose a **match type** each time:
+
+- **Exact** blocks only that exact search. My system prompt tells Grok to prefer it.
+- **Phrase** blocks any search that contains the words, in that order.
+- **Broad** blocks any search that contains all the words, in any order.
+
+The code makes some checks of its own, not only Grok's instructions. It allows at most 20 words per call, and it adds none of them if any one is invalid (for example a word with quotes, brackets, or other characters that Google rejects). It skips words that are already set. And it refuses any word that would block one of the campaign's own keywords. Google does not apply close variants such as plurals to negative keywords, so the check compares whole words. On my campaign, "game" as a phrase negative would block my keyword "game night", so the tool refuses it. As an exact negative, "game" would be allowed.
+
+![](assets/images/grokgoogleads1/p1-09-negative-keyword-checks.png)
+*Top: the refusal, from a validate-only call (a request that asks Google whether a change would be allowed, without making it). Middle: the output of the real call that added the two words. Bottom: the read-back afterwards. The campaign ID is replaced by a placeholder.*
+
+Before the real change I sent one validate-only request with a made-up word. Google accepted it, and a read-back showed that nothing had been created. Then, after I approved the exact words, I made one call to `add_negative_keywords` with my admin login: "houma city" and "tech play games", both exact match. It reported two created, and the Google Ads web page shows them:
+
+![](assets/images/grokgoogleads1/p1-11-web-negative-keywords.png)
+*The Google Ads web page, cropped to the list of negative keywords. Both are on the campaign (the Level column says Campaign) with exact match, which the page shows as square brackets.*
+
+I made that call from Python, not by typing into the chat. In a chat test with the read-only login, Grok stopped and asked me to confirm the campaign, the two words, and the match type before it called any tool. I did not run the final "yes" through the chat. Reading the list does work through the chat:
+
+![](assets/images/grokgoogleads1/p1-10-grok-lists-negatives.png)
+*Grok reading the negative keywords back, through the `list_negative_keywords` tool.*
+
+Two limits:
+
+- **No CONFIRM code.** The control plane from [Part 2](/posts/grokgoogleads2/) handles only pause, enable, and budget changes, so for negative keywords your protection is the checks above and Grok asking first.
+- **No saving yet.** Two words that cost $1.23 in a week are a tidy-up. I need more weeks of numbers before I can say that they changed anything.
+
+To undo the change, ask the agent to remove the words (the match type must be the one that was used to add them), or remove them in the Google Ads web page. I tested removal with a validate-only request: Google accepted it, and nothing was removed.
+
+## Step 9 — Keywords
+
+The local agent also has three tools for ordinary keywords. They work on one ad group, and Grok gets the ad group ID from `list_keywords`. `add_keywords` adds words, `set_keyword_status` pauses or enables them, and `remove_keywords` takes them out.
+
+- **Adding can raise your spend.** A broad match keyword can cost far more than an exact one: in the case study in [Part 4](/posts/grokgoogleads4/), one broad keyword took all 43 clicks. The system prompt tells Grok to prefer exact match. The tool never sets a bid, so a new keyword uses the ad group's bid.
+- **Pause before you remove.** A paused keyword can be switched back on. A removed keyword cannot: it has to be added again as a new keyword, without its history. The tool description and the system prompt both tell Grok to offer pausing first.
+- **The code checks the same things as for negative keywords.** It allows at most 10 words per call, and it changes nothing if any word is invalid. It skips a word that is already in the ad group, and a word that is not in the ad group (the match type must be the keyword's own). It also refuses to add a keyword that a negative keyword on the campaign would block, so the two sets of tools cannot work against each other.
+
+![](assets/images/grokgoogleads1/p1-12-keyword-checks.png)
+*Real calls to the three tools on my account, made as validate-only requests with my admin login: Google was asked whether each change would be allowed, and nothing was changed. The last call shows a refusal, because "houma city" is already a negative keyword on the campaign.*
+
+I tested these tools with offline tests and with the validate-only requests above, not by changing a real keyword. Like the negative keyword tools, they have no `CONFIRM` code, because the control plane from [Part 2](/posts/grokgoogleads2/) does not handle keywords.
+
+## Step 10 — Going live
 
 Everything above needs a working connection to a real Google Ads account. Getting that connection was a story of its own, because several of my setup notes were out of date. So it has its own post: [Part 5](/posts/grokgoogleads5/). It covers the manager account I did not need, the developer token that no longer exists, Google Cloud's Explorer access, the refresh token, and the first real call.
 
@@ -211,6 +256,7 @@ How each item went is in [Part 5](/posts/grokgoogleads5/).
 - [x] Generate `google-ads.yaml` with the OAuth helper script — done, then `chmod 600` so that only my user can read it  
 - [x] `python -m bot.main` → the campaign list matches the Google Ads web page — done, plus a removed campaign that the web page hides  
 - [x] Try one tiny budget edit you can reverse — done in [Part 2](/posts/grokgoogleads2/), $1.00 → $1.10 → $1.00 through the control plane  
+- [x] Add negative keywords for the two clearest junk search terms — done in Step 8, two exact-match negatives  
 
 ## Next
 
@@ -220,7 +266,7 @@ How each item went is in [Part 5](/posts/grokgoogleads5/).
 
 ## The code
 
-This is all the code for Part 1. It is copied from the files that I ran, with two changes: I left the offline demo mode out of `bot/google_ads_ops.py`, and `bot/main.py` is a short version of mine, without the terminal colours and the demo-mode checks. I ran this exact set on Python 3.14 against my real account with the read-only login. The Google Ads functions returned my campaigns, and the chat loop answered a real request through Grok. Create `bot/__init__.py` as an empty file.
+This is all the code for Part 1. It is copied from the files that I ran, with two changes: I left the offline demo mode out of `bot/google_ads_ops.py`, and `bot/main.py` is a short version of mine, without the terminal colours and the demo-mode checks. I ran this exact set on Python 3.14 against my real account with the read-only login. The Google Ads functions returned my campaigns, and the chat loop answered a real request through Grok. The functions that change the account were checked in this set only up to the point where a change would be sent: they listed the two negative keywords, skipped words that were already set, and refused a word that would block one of my own keywords (or that a negative keyword would block). The real negative keyword add ran from my project folder, which has the same code plus the demo mode. Create `bot/__init__.py` as an empty file.
 
 ### `requirements.txt`
 
@@ -445,6 +491,163 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
     {
         "type": "function",
         "function": {
+            "name": "list_negative_keywords",
+            "description": "List the negative keywords already set on a campaign (or on all campaigns).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "campaign_id": {"type": "string", "description": "Optional. Omit for all campaigns."},
+                },
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "add_negative_keywords",
+            "description": (
+                "Add negative keywords to ONE campaign, so its ads stop showing for searches that "
+                "match them. This changes the live account at once. Use only after the user has "
+                "approved the exact words, the campaign, and the match type. It refuses words that "
+                "would block the campaign's own keywords."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "campaign_id": {"type": "string"},
+                    "keywords": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "maxItems": 20,
+                        "description": "Words or phrases, without quotes or brackets.",
+                    },
+                    "match_type": {
+                        "type": "string",
+                        "enum": ["EXACT", "PHRASE", "BROAD"],
+                        "description": (
+                            "EXACT blocks only that exact search (the safest). PHRASE blocks any "
+                            "search that contains the words in order. BROAD blocks any search that "
+                            "contains all the words, in any order."
+                        ),
+                    },
+                },
+                "required": ["campaign_id", "keywords", "match_type"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "remove_negative_keywords",
+            "description": (
+                "Remove negative keywords from ONE campaign, so its ads can show for those searches "
+                "again. This changes the live account at once. Use only after the user has approved "
+                "the exact words, the campaign, and the match type. The match type must be the one "
+                "the keyword was added with (see list_negative_keywords)."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "campaign_id": {"type": "string"},
+                    "keywords": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "maxItems": 20,
+                        "description": "Words or phrases to remove, without quotes or brackets.",
+                    },
+                    "match_type": {"type": "string", "enum": ["EXACT", "PHRASE", "BROAD"]},
+                },
+                "required": ["campaign_id", "keywords", "match_type"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "add_keywords",
+            "description": (
+                "Add keywords to ONE ad group. This changes the live account at once and can raise spend, "
+                "so a BROAD keyword can cost far more than an EXACT one. Use only after the user has approved "
+                "the exact words, the ad group, and the match type. It never sets a bid, and it refuses words "
+                "that a negative keyword on the campaign would block."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "ad_group_id": {"type": "string", "description": "From list_keywords."},
+                    "keywords": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "maxItems": 10,
+                        "description": "Words or phrases, without quotes or brackets.",
+                    },
+                    "match_type": {"type": "string", "enum": ["EXACT", "PHRASE", "BROAD"]},
+                },
+                "required": ["ad_group_id", "keywords", "match_type"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "set_keyword_status",
+            "description": (
+                "Pause or enable keywords in ONE ad group. This changes the live account at once and can be "
+                "undone. Prefer it to removing. Use only after the user has approved the exact words, the ad "
+                "group, and the match type. The match type must be the one the keyword has (see list_keywords)."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "ad_group_id": {"type": "string", "description": "From list_keywords."},
+                    "keywords": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "maxItems": 10,
+                        "description": "Words or phrases, without quotes or brackets.",
+                    },
+                    "match_type": {"type": "string", "enum": ["EXACT", "PHRASE", "BROAD"]},
+                    "status": {"type": "string", "enum": ["PAUSED", "ENABLED"]},
+                },
+                "required": ["ad_group_id", "keywords", "match_type", "status"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "remove_keywords",
+            "description": (
+                "Remove keywords from ONE ad group. This changes the live account at once and CANNOT be undone: "
+                "a removed keyword has to be added again as a new one, without its history. Prefer "
+                "set_keyword_status with PAUSED. Use only after the user has approved the exact words, the ad "
+                "group, and the match type."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "ad_group_id": {"type": "string", "description": "From list_keywords."},
+                    "keywords": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "maxItems": 10,
+                        "description": "Words or phrases, without quotes or brackets.",
+                    },
+                    "match_type": {"type": "string", "enum": ["EXACT", "PHRASE", "BROAD"]},
+                },
+                "required": ["ad_group_id", "keywords", "match_type"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "list_keywords",
             "description": "List keywords for the account or a specific campaign.",
             "parameters": {
@@ -494,6 +697,12 @@ HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
     "get_campaign_performance": ops.get_campaign_performance,
     "set_campaign_status": ops.set_campaign_status,
     "update_campaign_budget": ops.update_campaign_budget,
+    "add_negative_keywords": ops.add_negative_keywords,
+    "list_negative_keywords": ops.list_negative_keywords,
+    "remove_negative_keywords": ops.remove_negative_keywords,
+    "add_keywords": ops.add_keywords,
+    "set_keyword_status": ops.set_keyword_status,
+    "remove_keywords": ops.remove_keywords,
     "list_keywords": ops.list_keywords,
     "keyword_performance": ops.keyword_performance,
     "search_term_report": ops.search_term_report,
@@ -516,7 +725,7 @@ def run_tool(name: str, arguments: str | dict[str, Any]) -> str:
 
 ### `bot/google_ads_ops.py`
 
-The calls to Google Ads. `set_campaign_status` and `update_campaign_budget` are the two functions that can change the account (Step 7).
+The calls to Google Ads. Seven functions can change the account: `set_campaign_status`, `update_campaign_budget`, `add_negative_keywords`, `remove_negative_keywords`, `add_keywords`, `set_keyword_status`, and `remove_keywords` (Steps 7 to 9).
 
 ```python
 """Google Ads API operations used as Grok tools."""
@@ -524,6 +733,7 @@ The calls to Google Ads. `set_campaign_status` and `update_campaign_budget` are 
 from __future__ import annotations
 
 import os
+import re
 from datetime import date, timedelta
 from typing import Any
 
@@ -728,6 +938,565 @@ def update_campaign_budget(campaign_id: str, daily_budget: float) -> dict[str, A
         return _ga_error(exc)
 
 
+# --- Negative keywords -------------------------------------------------------------------
+# A negative keyword tells Google never to show a campaign's ads for searches that contain
+# those words. These go on the campaign (not an ad group), and they can be removed again in
+# the Google Ads web page, or with remove_negative_keywords.
+
+NEGATIVE_MATCH_TYPES = ("EXACT", "PHRASE", "BROAD")
+MAX_NEGATIVES_PER_CALL = 20
+_BAD_KEYWORD_CHARS = re.compile(r'[!@%^()={};~`<>?\\|,"\[\]]')
+
+
+def _clean_keyword(text: Any) -> tuple[str | None, str | None]:
+    """Return (cleaned text, None), or (None, why it was rejected)."""
+    cleaned = " ".join(str(text).lower().split())
+    if not cleaned:
+        return None, "empty"
+    if len(cleaned) > 80:
+        return None, "longer than 80 characters"
+    if len(cleaned.split()) > 10:
+        return None, "more than 10 words"
+    if _BAD_KEYWORD_CHARS.search(cleaned):
+        return None, (
+            "contains a character Google does not allow; do not add quotes or brackets, "
+            "pass the match type separately"
+        )
+    return cleaned, None
+
+
+def _would_block(negative: str, match_type: str, keyword: str) -> bool:
+    """Would this negative stop ads for this positive keyword?
+
+    Negative keywords do not use close variants (plurals, misspellings), so whole words are compared.
+    """
+    neg, kw = negative.split(), keyword.lower().split()
+    if match_type == "EXACT":
+        return neg == kw
+    if match_type == "BROAD":
+        return set(neg) <= set(kw)
+    n = len(neg)  # PHRASE: the words appear together, in the same order
+    return any(kw[i : i + n] == neg for i in range(len(kw) - n + 1))
+
+
+def list_negative_keywords(campaign_id: str | None = None) -> dict[str, Any]:
+    """List campaign-level negative keywords, for one campaign or all of them."""
+    client = _live_client()
+    ga_service = client.get_service("GoogleAdsService")
+    customer_id = _customer_id()
+    where = f"AND campaign.id = {int(campaign_id)}" if campaign_id else ""
+
+    query = f"""
+        SELECT
+          campaign.id,
+          campaign.name,
+          campaign_criterion.keyword.text,
+          campaign_criterion.keyword.match_type
+        FROM campaign_criterion
+        WHERE campaign_criterion.type = 'KEYWORD'
+          AND campaign_criterion.negative = TRUE
+          AND campaign_criterion.status != 'REMOVED'
+          {where}
+        ORDER BY campaign.name, campaign_criterion.keyword.text
+    """
+    try:
+        from google.ads.googleads.errors import GoogleAdsException
+
+        rows = ga_service.search(customer_id=customer_id, query=query)
+        found = [
+            {
+                "campaign_id": str(row.campaign.id),
+                "campaign": row.campaign.name,
+                "text": row.campaign_criterion.keyword.text.lower(),
+                "match_type": row.campaign_criterion.keyword.match_type.name,
+            }
+            for row in rows
+        ]
+        return {"ok": True, "negative_keywords": found}
+    except GoogleAdsException as exc:
+        return _ga_error(exc)
+
+
+def add_negative_keywords(
+    campaign_id: str,
+    keywords: list[str],
+    match_type: str,
+    validate_only: bool = False,
+) -> dict[str, Any]:
+    """Add negative keywords to one campaign. This changes the live account at once.
+
+    Safety checks, before anything is sent:
+    - at most 20 words or phrases per call, and each one must be valid;
+    - nothing is added if a negative would block one of the campaign's own keywords;
+    - words that are already negatives are skipped.
+    validate_only=True asks Google whether the request would be accepted, without making it.
+    """
+    match_type = str(match_type).upper().strip()
+    if match_type not in NEGATIVE_MATCH_TYPES:
+        return {"ok": False, "error": "match_type must be EXACT, PHRASE or BROAD"}
+    if isinstance(keywords, str):
+        keywords = [keywords]
+    if not keywords:
+        return {"ok": False, "error": "keywords is empty"}
+    if len(keywords) > MAX_NEGATIVES_PER_CALL:
+        return {"ok": False, "error": f"At most {MAX_NEGATIVES_PER_CALL} negative keywords per call"}
+    try:
+        int(campaign_id)
+    except (TypeError, ValueError):
+        return {"ok": False, "error": "campaign_id must be a number"}
+
+    wanted: list[str] = []
+    invalid: list[dict[str, str]] = []
+    for raw in keywords:
+        text, why = _clean_keyword(raw)
+        if text is None:
+            invalid.append({"text": str(raw), "problem": why or "invalid"})
+        elif text not in wanted:
+            wanted.append(text)
+    if invalid:
+        return {"ok": False, "error": "Some keywords are not valid. Nothing was added.", "invalid": invalid}
+
+    existing = list_negative_keywords(campaign_id)
+    if not existing.get("ok"):
+        return existing
+    already = {(k["text"], k["match_type"]) for k in existing["negative_keywords"]}
+
+    own = list_keywords(campaign_id=campaign_id, limit=200)
+    if not own.get("ok"):
+        return own
+    if len(own["keywords"]) >= 200:
+        return {
+            "ok": False,
+            "error": "This campaign has 200 or more keywords, too many to check for conflicts. "
+            "Add these negatives in the Google Ads web page.",
+        }
+
+    conflicts = [
+        {"negative": text, "would_block_your_keyword": kw["text"]}
+        for text in wanted
+        for kw in own["keywords"]
+        if _would_block(text, match_type, kw["text"])
+    ]
+    if conflicts:
+        return {
+            "ok": False,
+            "error": "These negatives would block the campaign's own keywords. Nothing was added.",
+            "conflicts": conflicts,
+        }
+
+    skipped = [
+        {"text": t, "reason": f"already a {match_type} negative keyword"}
+        for t in wanted
+        if (t, match_type) in already
+    ]
+    to_add = [t for t in wanted if (t, match_type) not in already]
+    if not to_add:
+        return {"ok": True, "campaign_id": str(campaign_id), "added": [], "skipped": skipped}
+
+    from google.ads.googleads.errors import GoogleAdsException
+
+    client = _live_client()
+    criterion_service = client.get_service("CampaignCriterionService")
+    campaign_path = client.get_service("CampaignService").campaign_path(
+        _customer_id(), int(campaign_id)
+    )
+    operations = []
+    for text in to_add:
+        op = client.get_type("CampaignCriterionOperation")
+        criterion = op.create
+        criterion.campaign = campaign_path
+        criterion.negative = True
+        criterion.keyword.text = text
+        criterion.keyword.match_type = getattr(client.enums.KeywordMatchTypeEnum, match_type)
+        operations.append(op)
+
+    request = client.get_type("MutateCampaignCriteriaRequest")
+    request.customer_id = _customer_id()
+    request.operations.extend(operations)
+    request.validate_only = validate_only
+    try:
+        response = criterion_service.mutate_campaign_criteria(request=request)
+    except GoogleAdsException as exc:
+        return _ga_error(exc)
+    return {
+        "ok": True,
+        "validate_only": validate_only,
+        "campaign_id": str(campaign_id),
+        "match_type": match_type,
+        "added": [] if validate_only else to_add,
+        "would_add": to_add if validate_only else [],
+        "skipped": skipped,
+        "resources_created": 0 if validate_only else len(response.results),
+    }
+
+
+def _negative_resource_names(campaign_id: str) -> dict[tuple[str, str], str]:
+    """Map (text, match type) to the resource name of each campaign-level negative keyword."""
+    client = _live_client()
+    ga_service = client.get_service("GoogleAdsService")
+    query = f"""
+        SELECT
+          campaign_criterion.resource_name,
+          campaign_criterion.keyword.text,
+          campaign_criterion.keyword.match_type
+        FROM campaign_criterion
+        WHERE campaign.id = {int(campaign_id)}
+          AND campaign_criterion.type = 'KEYWORD'
+          AND campaign_criterion.negative = TRUE
+          AND campaign_criterion.status != 'REMOVED'
+    """
+    rows = ga_service.search(customer_id=_customer_id(), query=query)
+    return {
+        (row.campaign_criterion.keyword.text.lower(), row.campaign_criterion.keyword.match_type.name): row.campaign_criterion.resource_name
+        for row in rows
+    }
+
+
+def remove_negative_keywords(
+    campaign_id: str,
+    keywords: list[str],
+    match_type: str,
+    validate_only: bool = False,
+) -> dict[str, Any]:
+    """Remove negative keywords from one campaign, so its ads can show for those searches again.
+
+    This changes the live account at once. match_type must be the one each keyword was added with
+    (see list_negative_keywords). Words that are not set as negatives are skipped.
+    validate_only=True asks Google whether the request would be accepted, without making it.
+    """
+    match_type = str(match_type).upper().strip()
+    if match_type not in NEGATIVE_MATCH_TYPES:
+        return {"ok": False, "error": "match_type must be EXACT, PHRASE or BROAD"}
+    if isinstance(keywords, str):
+        keywords = [keywords]
+    if not keywords:
+        return {"ok": False, "error": "keywords is empty"}
+    if len(keywords) > MAX_NEGATIVES_PER_CALL:
+        return {"ok": False, "error": f"At most {MAX_NEGATIVES_PER_CALL} negative keywords per call"}
+    try:
+        int(campaign_id)
+    except (TypeError, ValueError):
+        return {"ok": False, "error": "campaign_id must be a number"}
+
+    wanted: list[str] = []
+    for raw in keywords:
+        text, _ = _clean_keyword(raw)
+        if text and text not in wanted:
+            wanted.append(text)
+    if not wanted:
+        return {"ok": False, "error": "No usable keywords were given"}
+
+    existing = list_negative_keywords(campaign_id)
+    if not existing.get("ok"):
+        return existing
+    have = {(k["text"], k["match_type"]) for k in existing["negative_keywords"]}
+    to_remove = [t for t in wanted if (t, match_type) in have]
+    skipped = [
+        {"text": t, "reason": f"not a {match_type} negative keyword on this campaign"}
+        for t in wanted
+        if (t, match_type) not in have
+    ]
+    if not to_remove:
+        return {"ok": True, "campaign_id": str(campaign_id), "removed": [], "skipped": skipped}
+
+    from google.ads.googleads.errors import GoogleAdsException
+
+    client = _live_client()
+    try:
+        resources = _negative_resource_names(campaign_id)
+        operations = []
+        for text in to_remove:
+            op = client.get_type("CampaignCriterionOperation")
+            op.remove = resources[(text, match_type)]
+            operations.append(op)
+        request = client.get_type("MutateCampaignCriteriaRequest")
+        request.customer_id = _customer_id()
+        request.operations.extend(operations)
+        request.validate_only = validate_only
+        response = client.get_service("CampaignCriterionService").mutate_campaign_criteria(request=request)
+    except GoogleAdsException as exc:
+        return _ga_error(exc)
+    return {
+        "ok": True,
+        "validate_only": validate_only,
+        "campaign_id": str(campaign_id),
+        "match_type": match_type,
+        "removed": [] if validate_only else to_remove,
+        "would_remove": to_remove if validate_only else [],
+        "skipped": skipped,
+        "resources_removed": 0 if validate_only else len(response.results),
+    }
+
+
+# --- Ordinary keywords -------------------------------------------------------------------
+# These work on one ad group. Adding a keyword can raise spend, so a broad match keyword can cost
+# far more than an exact one. Pausing a keyword can be undone; removing one cannot (the keyword has
+# to be added again as a new one, without its history).
+
+KEYWORD_STATUSES = ("PAUSED", "ENABLED")
+MAX_KEYWORDS_PER_CALL = 10
+
+
+def _prepare_keywords(
+    ad_group_id: str, keywords: Any, match_type: str, limit: int
+) -> tuple[list[str], str, dict[str, Any] | None]:
+    """Check and tidy a request. Returns (words, match type, an error result or None)."""
+    match_type = str(match_type).upper().strip()
+    if match_type not in NEGATIVE_MATCH_TYPES:
+        return [], match_type, {"ok": False, "error": "match_type must be EXACT, PHRASE or BROAD"}
+    if isinstance(keywords, str):
+        keywords = [keywords]
+    if not keywords:
+        return [], match_type, {"ok": False, "error": "keywords is empty"}
+    if len(keywords) > limit:
+        return [], match_type, {"ok": False, "error": f"At most {limit} keywords per call"}
+    try:
+        int(ad_group_id)
+    except (TypeError, ValueError):
+        return [], match_type, {"ok": False, "error": "ad_group_id must be a number"}
+    wanted: list[str] = []
+    invalid: list[dict[str, str]] = []
+    for raw in keywords:
+        text, why = _clean_keyword(raw)
+        if text is None:
+            invalid.append({"text": str(raw), "problem": why or "invalid"})
+        elif text not in wanted:
+            wanted.append(text)
+    if invalid:
+        return [], match_type, {"ok": False, "error": "Some keywords are not valid. Nothing was changed.", "invalid": invalid}
+    return wanted, match_type, None
+
+
+def _ad_group_campaign(ad_group_id: str) -> dict[str, Any]:
+    """Find which campaign an ad group belongs to."""
+    from google.ads.googleads.errors import GoogleAdsException
+
+    client = _live_client()
+    query = f"""
+        SELECT campaign.id, campaign.name, ad_group.name
+        FROM ad_group
+        WHERE ad_group.id = {int(ad_group_id)}
+        LIMIT 1
+    """
+    try:
+        rows = list(client.get_service("GoogleAdsService").search(customer_id=_customer_id(), query=query))
+    except GoogleAdsException as exc:
+        return _ga_error(exc)
+    if not rows:
+        return {"ok": False, "error": f"Ad group {ad_group_id} not found"}
+    row = rows[0]
+    return {"ok": True, "campaign_id": str(row.campaign.id), "campaign": row.campaign.name, "ad_group": row.ad_group.name}
+
+
+def _keyword_resources(ad_group_id: str) -> dict[tuple[str, str], str]:
+    """Map (text, match type) to the resource name of each keyword in an ad group."""
+    client = _live_client()
+    query = f"""
+        SELECT
+          ad_group_criterion.resource_name,
+          ad_group_criterion.keyword.text,
+          ad_group_criterion.keyword.match_type
+        FROM ad_group_criterion
+        WHERE ad_group.id = {int(ad_group_id)}
+          AND ad_group_criterion.type = 'KEYWORD'
+          AND ad_group_criterion.negative = FALSE
+          AND ad_group_criterion.status != 'REMOVED'
+    """
+    rows = client.get_service("GoogleAdsService").search(customer_id=_customer_id(), query=query)
+    return {
+        (r.ad_group_criterion.keyword.text.lower(), r.ad_group_criterion.keyword.match_type.name): r.ad_group_criterion.resource_name
+        for r in rows
+    }
+
+
+def _keywords_in_ad_group(ad_group_id: str) -> dict[str, Any]:
+    """The campaign of an ad group, and the keywords already in that ad group: {(text, match type): status}."""
+    info = _ad_group_campaign(ad_group_id)
+    if not info.get("ok"):
+        return info
+    found = list_keywords(campaign_id=info["campaign_id"], limit=200)
+    if not found.get("ok"):
+        return found
+    if len(found["keywords"]) >= 200:
+        return {
+            "ok": False,
+            "error": "This campaign has 200 or more keywords, too many to check safely. "
+            "Make this change in the Google Ads web page.",
+        }
+    have = {
+        (k["text"].lower(), k["match_type"]): k["status"]
+        for k in found["keywords"]
+        if k["ad_group_id"] == str(ad_group_id)
+    }
+    return {"ok": True, "campaign_id": info["campaign_id"], "have": have}
+
+
+def _send_keyword_changes(operations: list, validate_only: bool):
+    """Send ad group keyword changes to Google, or only ask whether they would be accepted."""
+    client = _live_client()
+    request = client.get_type("MutateAdGroupCriteriaRequest")
+    request.customer_id = _customer_id()
+    request.operations.extend(operations)
+    request.validate_only = validate_only
+    return client.get_service("AdGroupCriterionService").mutate_ad_group_criteria(request=request)
+
+
+def add_keywords(
+    ad_group_id: str,
+    keywords: list[str],
+    match_type: str,
+    validate_only: bool = False,
+) -> dict[str, Any]:
+    """Add keywords to one ad group. This changes the live account at once.
+
+    Checks before anything is sent: at most 10 per call and all valid; keywords already in the
+    ad group are skipped; and nothing is added if a negative keyword on the campaign would block it.
+    The keyword gets the ad group's bid, so this tool never sets a bid.
+    """
+    wanted, match_type, error = _prepare_keywords(ad_group_id, keywords, match_type, MAX_KEYWORDS_PER_CALL)
+    if error:
+        return error
+    ctx = _keywords_in_ad_group(ad_group_id)
+    if not ctx.get("ok"):
+        return ctx
+    negatives = list_negative_keywords(ctx["campaign_id"])
+    if not negatives.get("ok"):
+        return negatives
+    blocked = [
+        {"keyword": text, "blocked_by_negative": n["text"], "negative_match_type": n["match_type"]}
+        for text in wanted
+        for n in negatives["negative_keywords"]
+        if _would_block(n["text"], n["match_type"], text)
+    ]
+    if blocked:
+        return {
+            "ok": False,
+            "error": "A negative keyword on this campaign would block these keywords. Nothing was added.",
+            "blocked": blocked,
+        }
+    skipped = [{"text": t, "reason": f"already a {match_type} keyword in this ad group"} for t in wanted if (t, match_type) in ctx["have"]]
+    to_add = [t for t in wanted if (t, match_type) not in ctx["have"]]
+    if not to_add:
+        return {"ok": True, "ad_group_id": str(ad_group_id), "added": [], "skipped": skipped}
+
+    from google.ads.googleads.errors import GoogleAdsException
+
+    client = _live_client()
+    ad_group_path = client.get_service("AdGroupService").ad_group_path(_customer_id(), int(ad_group_id))
+    operations = []
+    for text in to_add:
+        op = client.get_type("AdGroupCriterionOperation")
+        criterion = op.create
+        criterion.ad_group = ad_group_path
+        criterion.status = client.enums.AdGroupCriterionStatusEnum.ENABLED
+        criterion.keyword.text = text
+        criterion.keyword.match_type = getattr(client.enums.KeywordMatchTypeEnum, match_type)
+        operations.append(op)
+    try:
+        response = _send_keyword_changes(operations, validate_only)
+    except GoogleAdsException as exc:
+        return _ga_error(exc)
+    return {
+        "ok": True,
+        "validate_only": validate_only,
+        "ad_group_id": str(ad_group_id),
+        "match_type": match_type,
+        "added": [] if validate_only else to_add,
+        "would_add": to_add if validate_only else [],
+        "skipped": skipped,
+        "resources_created": 0 if validate_only else len(response.results),
+    }
+
+
+def _change_existing_keywords(
+    ad_group_id: str,
+    keywords: list[str],
+    match_type: str,
+    action: str,
+    status: str | None,
+    validate_only: bool,
+) -> dict[str, Any]:
+    """Shared by set_keyword_status (action "status") and remove_keywords (action "remove")."""
+    wanted, match_type, error = _prepare_keywords(ad_group_id, keywords, match_type, MAX_KEYWORDS_PER_CALL)
+    if error:
+        return error
+    ctx = _keywords_in_ad_group(ad_group_id)
+    if not ctx.get("ok"):
+        return ctx
+    have = ctx["have"]
+    skipped, to_change = [], []
+    for t in wanted:
+        if (t, match_type) not in have:
+            skipped.append({"text": t, "reason": f"not a {match_type} keyword in this ad group"})
+        elif action == "status" and have[(t, match_type)] == status:
+            skipped.append({"text": t, "reason": f"already {status}"})
+        else:
+            to_change.append(t)
+    key = "removed" if action == "remove" else "changed"
+    if not to_change:
+        return {"ok": True, "ad_group_id": str(ad_group_id), key: [], "skipped": skipped}
+
+    from google.protobuf import field_mask_pb2
+    from google.ads.googleads.errors import GoogleAdsException
+
+    client = _live_client()
+    try:
+        resources = _keyword_resources(ad_group_id)
+        operations = []
+        for text in to_change:
+            op = client.get_type("AdGroupCriterionOperation")
+            if action == "remove":
+                op.remove = resources[(text, match_type)]
+            else:
+                op.update.resource_name = resources[(text, match_type)]
+                op.update.status = getattr(client.enums.AdGroupCriterionStatusEnum, status)
+                op.update_mask.CopyFrom(field_mask_pb2.FieldMask(paths=["status"]))
+            operations.append(op)
+        response = _send_keyword_changes(operations, validate_only)
+    except GoogleAdsException as exc:
+        return _ga_error(exc)
+    result = {
+        "ok": True,
+        "validate_only": validate_only,
+        "ad_group_id": str(ad_group_id),
+        "match_type": match_type,
+        key: [] if validate_only else to_change,
+        "would_" + ("remove" if action == "remove" else "change"): to_change if validate_only else [],
+        "skipped": skipped,
+    }
+    if action == "status":
+        result["status"] = status
+    return result
+
+
+def set_keyword_status(
+    ad_group_id: str,
+    keywords: list[str],
+    match_type: str,
+    status: str,
+    validate_only: bool = False,
+) -> dict[str, Any]:
+    """Pause or enable keywords in one ad group. This changes the live account at once and can be undone."""
+    status = str(status).upper().strip()
+    if status not in KEYWORD_STATUSES:
+        return {"ok": False, "error": "status must be PAUSED or ENABLED"}
+    return _change_existing_keywords(ad_group_id, keywords, match_type, "status", status, validate_only)
+
+
+def remove_keywords(
+    ad_group_id: str,
+    keywords: list[str],
+    match_type: str,
+    validate_only: bool = False,
+) -> dict[str, Any]:
+    """Remove keywords from one ad group. This changes the live account at once and CANNOT be undone.
+
+    A removed keyword cannot be switched back on. It can only be added again as a new keyword,
+    without its history. Pausing (set_keyword_status) is usually the better choice.
+    """
+    return _change_existing_keywords(ad_group_id, keywords, match_type, "remove", None, validate_only)
+
+
 def list_keywords(campaign_id: str | None = None, limit: int = 50) -> dict[str, Any]:
     """List keywords with match type, status, and quality score when available."""
     client = _live_client()
@@ -905,7 +1674,11 @@ You help the user understand and manage their Google Ads account using tools.
 
 Rules:
 - Prefer read-only tools first (list, performance) before any change.
-- For pause/enable or budget changes, confirm the target campaign id/name and the exact change.
+- For pause/enable, budget, keyword or negative keyword changes, confirm the target campaign or ad group (id and name) and the
+  exact change first, and make it only after the user says yes. For keywords that means the exact words and the match type.
+- Prefer EXACT match unless the user asks for PHRASE or BROAD, because a BROAD keyword can spend far more. Never add a keyword
+  or negative keyword the user has not approved.
+- Removing a keyword cannot be undone. Offer to pause it instead.
 - Never invent metrics; only report tool results.
 - Summarize clearly with numbers and short recommendations.
 - If a tool returns ok=false, explain the error and suggest the next fix (credentials, permissions, IDs).

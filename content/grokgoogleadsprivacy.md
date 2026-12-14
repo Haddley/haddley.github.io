@@ -28,7 +28,7 @@ Only I use it. I use it to read and manage my own Google Ads account. It is not 
 When I sign in with Google on my own computer, I give the local agent and the control plane one permission: `https://www.googleapis.com/auth/adwords`, which lets them read and manage Google Ads accounts. I use it for my own account only. The data they read is:
 
 - campaign names, statuses, and budgets
-- ads, ad groups, and keywords
+- ads, ad groups, keywords, and negative keywords
 - search terms that triggered my ads
 - performance numbers: impressions, clicks, cost, and conversions
 
@@ -36,7 +36,7 @@ The Grok Bot uses a second key, for a separate Google login that I invited to my
 
 ## How I use that data
 
-I use it to answer my own questions about how my campaign is doing and to find wasted spend. The local agent changes my account, for example by pausing a campaign or changing a budget, only when I ask it to. The control plane makes a change only after I send a confirmation code that I type myself. The Grok Bot uses the read-only login, so it cannot change my account.
+I use it to answer my own questions about how my campaign is doing and to find wasted spend. The local agent changes my account, for example by pausing a campaign, changing a budget, or adding, pausing, or removing a keyword or a negative keyword, only when I ask it to. The control plane makes a change only after I send a confirmation code that I type myself. The Grok Bot uses the read-only login, so it cannot change my account.
 
 ## Where the data goes
 

@@ -47,7 +47,7 @@
     {
       "slug": "grokgoogleads1",
       "title": "Grok Google Ads Bot (Part 1)",
-      "description": "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause and budget — with screenshots from a real run",
+      "description": "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause, budget, keyword changes and negative keywords — with screenshots from a real run",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -3670,5 +3670,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-14T06:28:19.826Z"
+  "generatedAt": "2026-12-14T06:57:09.163Z"
 }

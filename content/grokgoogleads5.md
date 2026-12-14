@@ -132,7 +132,7 @@ Then I put it together: real Grok, calling the real Ads tools, with an explicit 
 ![](assets/images/grokgoogleads5/live-11-grok-with-live-ads.png)
 *Grok picked the performance and search-term tools, read my account, and named the terms that looked like waste. It changed nothing.*
 
-That is the point of the project in one screenshot. A week of spend went on one broad keyword, with 43 clicks and no conversions, and the bot flagged the likely waste in 12 seconds. "Likely" matters: with no conversion tracking, nothing proves those clicks were wasted. The next step would be to act on that. I would do it myself in the Google Ads web page, or through the `CONFIRM` step in [Part 2](/posts/grokgoogleads2/), and not by telling the agent to change things from chat.
+That is the point of the project in one screenshot. A week of spend went on one broad keyword, with 43 clicks and no conversions, and the bot flagged the likely waste in 12 seconds. "Likely" matters: with no conversion tracking, nothing proves those clicks were wasted. The next step would be to act on that. I would do it myself in the Google Ads web page, or through the `CONFIRM` step in [Part 2](/posts/grokgoogleads2/), and not by telling the agent to change things from chat. Later I added negative keyword tools to the local agent and used them for the two clearest search terms ([Part 1, Step 8](/posts/grokgoogleads1/)).
 
 ![](assets/images/grokgoogleads5/live-12-setup-checklist-ready.png)
 *Nine of nine checks pass. The list is shorter than in the first checklist (eleven checks) because the developer token and manager account are now listed as not needed.*
@@ -165,7 +165,7 @@ My first plan, in [Part 2](/posts/grokgoogleads2/), was for the Grok Bot to call
 
 Grok Bot has its own cloud computer with a shell (a command line), so the agent can run the tools directly. My Mac does not need to be on, and I do not need to open a path from the internet into my network. The risk moves to the key that computer holds, so I made that key unable to change anything:
 
-1. I wrote a script that builds a **read-only package** from my real Ads code. It removes the two write functions and fails the build if any write code survives.
+1. I wrote a script that builds a **read-only package** from my real Ads code. It removes every function that changes the account and fails the build if any write code survives. There were two such functions when I built the package for the Grok Bot. There are seven now, because the local agent can also change keywords and negative keywords.
 2. I invited a second Google login to my Ads account with the **Read only** access level, and created the bot's key from that login.
 3. I kept my admin key on my Mac and gave the bot only the read-only one.
 
@@ -265,7 +265,7 @@ Changes to the account still happen only from my Mac: through the local agent, o
 ## What is left
 
 - **Conversion tracking.** My account has none, so every "zero conversions" figure means "not measured". Until it exists, the bot's advice about wasted spend is a guess, as its own rules say.
-- **Negative keywords.** The bot suggests them, but my local agent can only pause a campaign or change a budget. Adding negatives and changing match types is still a job for the Google Ads web page.
+- **Keywords.** The bot suggests keyword changes, and my local agent can now add and remove negative keywords ([Part 1, Step 8](/posts/grokgoogleads1/)) and add, pause, and remove ordinary keywords ([Part 1, Step 9](/posts/grokgoogleads1/)). The agent cannot edit a match type in place: it would add the new version and pause the old one.
 - **A low budget cap.** For a $1 a day campaign, `MAX_DAILY_BUDGET` should be a few dollars, not the default 1000.
 - **Proof that the schedules fire.** The bot confirmed that it created the routines. A confirmation is not a delivery, so check that the scheduled messages really arrive.
 
@@ -278,6 +278,7 @@ Over five posts I built a local Grok agent and a control plane for one Google Ad
 - The local agent reads my account, and Grok picks sensible tools. In seconds it found one broad keyword that took all the spend, and the searches that keyword matched.
 - A Grok Bot on xAI's computer reads the account on a schedule with a Read only login. In my two tests it followed its rules, and Google refused a campaign change from its key.
 - The control plane's read-only endpoints work on the real account, including inside a Docker container ([Part 3](/posts/grokgoogleads3/)).
+- The local agent's negative keyword tools added the two clearest junk search terms as exact negatives, and the Google Ads web page shows them. The tool also refuses a word that would block my own keywords.
 
 **What did not go to plan**
 
@@ -288,7 +289,7 @@ Over five posts I built a local Grok agent and a control plane for one Google Ad
 
 **What I did not test**
 
-- I made one real change to the account: the daily budget of Search - Game Night went from $1.00 to $1.10 and back, each time through a `CONFIRM` code ([Part 2](/posts/grokgoogleads2/)). I never paused the real campaign, and I never changed anything by typing into the local agent.
+- I made two kinds of real change to the account. The daily budget of Search - Game Night went from $1.00 to $1.10 and back, each time through a `CONFIRM` code ([Part 2](/posts/grokgoogleads2/)). I also added two exact-match negative keywords with the local agent's new function ([Part 1, Step 8](/posts/grokgoogleads1/)), by calling it from Python and not through the chat. I never paused the real campaign, and I never changed anything by typing into the local agent.
 - I ran the Docker setup in demo mode and then against my real account with the read-only key ([Part 3](/posts/grokgoogleads3/)). I made no writes through it, and I have not run the Slack notifications for real.
 - I tested one kind of change against the read-only key, not every operation.
 
@@ -315,7 +316,7 @@ One small campaign is a thin base for big conclusions. Try the same steps on you
 
 ## The code
 
-This is the script from Step 8 that builds the read-only package for the Grok Bot, copied unchanged. It strips the two write functions from `bot/google_ads_ops.py`, fails the build if any write code survives, and writes the package and its zip file. It also contains `vm_digest.py`, the script that the Grok Bot runs, as the `VM_DIGEST` text near the top. I ran it on Python 3.14 against the files from Part 1, and it built the package.
+This is the script from Step 8 that builds the read-only package for the Grok Bot, copied unchanged. It strips the functions that change the account (seven now) from `bot/google_ads_ops.py`, fails the build if any write code survives, and writes the package and its zip file. It also contains `vm_digest.py`, the script that the Grok Bot runs, as the `VM_DIGEST` text near the top. I ran it on Python 3.14 against the files from Part 1, and it built the package.
 
 ### `scripts/build_vm_bundle.py`
 
@@ -344,9 +345,20 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "vm_bundle"
 
-WRITE_FUNCS = {"set_campaign_status", "update_campaign_budget"}
-DROP_FUNCS = WRITE_FUNCS | {"demo_mode"}
-FORBIDDEN_IDENTS = WRITE_FUNCS | {"CampaignOperation", "CampaignBudgetOperation", "demo_data", "demo_mode"}
+WRITE_FUNCS = {
+    "set_campaign_status", "update_campaign_budget", "add_negative_keywords", "remove_negative_keywords",
+    "add_keywords", "set_keyword_status", "remove_keywords",
+}
+# Helpers that only the write functions use are dropped too, so no dead write code is left behind.
+WRITE_HELPERS = {
+    "_clean_keyword", "_would_block", "_negative_resource_names", "_prepare_keywords", "_ad_group_campaign",
+    "_keyword_resources", "_keywords_in_ad_group", "_send_keyword_changes", "_change_existing_keywords",
+}
+DROP_FUNCS = WRITE_FUNCS | WRITE_HELPERS | {"demo_mode"}
+FORBIDDEN_IDENTS = WRITE_FUNCS | WRITE_HELPERS | {
+    "CampaignOperation", "CampaignBudgetOperation", "CampaignCriterionOperation", "AdGroupCriterionOperation",
+    "demo_data", "demo_mode",
+}
 
 
 def _is_demo_if(node: ast.stmt) -> bool:

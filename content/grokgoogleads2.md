@@ -47,7 +47,7 @@ WRITE  → create draft → you send the exact CONFIRM code → change made once
 | Digests / guards / lists | Yes | No |
 | Pause / enable campaign | No | Yes |
 | Change daily budget | No | Yes |
-| Anything else (create campaigns, add keywords, change bids) | Not supported | The control plane only accepts the two actions above |
+| Anything else (create campaigns, add keywords or negative keywords, change bids) | Not supported | The control plane only accepts the two actions above. The local agent from Part 1 can change keywords, but not through this server |
 
 Even after CONFIRM, limits still apply: a maximum daily budget (`MAX_DAILY_BUDGET`), a maximum jump per change (`MAX_BUDGET_JUMP_PCT`), and only the actions on a short approved list (an **allow-list**).
 
