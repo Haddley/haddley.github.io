@@ -14,6 +14,8 @@ slug: "grokgoogleads3"
 
 **Part 3 of 5.** Previous: [Part 2](/posts/grokgoogleads2/) · Next: [Part 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
 
+The code for this post is at the end, in the section called **The code**.
+
 Part 2 showed the CONFIRM step working on my real account. Part 3 adds what a real setup would need: storage that survives a restart (SQLite, a small database kept in one file), alerts sent to a file or to Slack, and Docker, which packages the control plane in a **container** so it runs the same way anywhere and can be restarted without losing its record of changes.
 
 > **Note:** the `p3-01`, `p3-03`, and `p3-04` screenshots come from the same real-account capture as [Part 2](/posts/grokgoogleads2/), with keys and IDs hidden. I also ran the Docker setup for real on my Mac, first in demo mode and then against my real account with the read-only key (see the two sections below). I have not run the Slack webhook.
@@ -55,7 +57,7 @@ The container uses Python 3.12, which the Google Ads library supports (see [Part
 
 ## Running the Docker setup for real
 
-I ran the compose file on my Mac as written above. I used a clean copy of the project, demo mode, and a throwaway token, so none of my real credentials were involved. The first build took 5 minutes 34 seconds, mostly downloading the base image and packages.
+I ran the compose file on my Mac as written above. I used a clean copy of the project, made-up Ads data (an offline mode in my folder that the code in these posts leaves out), and a throwaway access token, so none of my real credentials were involved. The first build took 5 minutes 34 seconds, mostly downloading the base image and packages.
 
 ![](assets/images/grokgoogleads3/live-01-docker-compose-up.png)
 *The final setup. The image holds only the code, with no `.env` and no key file, and the container runs as an unprivileged user.*
@@ -69,7 +71,7 @@ The run found three problems in my own files:
 
 - **The port was open to the whole network.** The compose file published `8080:8080`, which listens on every network interface, with the access token as the only lock. It now publishes `127.0.0.1:8080:8080`, so only my Mac can reach it.
 - **There was no `.dockerignore`.** The Dockerfile copies only the folders it needs, so no secrets reached the image. But Docker still received the whole project folder as its build context: 459 MB, including `.env`, the key file, and two virtual environments. I added a `.dockerignore`. A second build from my real project folder then sent Docker 333 kB instead of about 459 MB, and the image still held only the code.
-- **The container ran as root**, the all-powerful user inside a container. It now runs as an unprivileged user, `app` (uid 10001). My first version of that change crash-looped, because the code files I copied in kept their owner-only permissions (`600`) from my Mac, and the new user could not read them. The fix is one line: `RUN chmod -R a+rX /app`. The strict-permission key file, mounted read-only, was still readable. That was on Docker Desktop for Mac. On a Linux host a bind-mounted file keeps its real owner, so I expect a `600` file owned by someone else to be unreadable. I did not test that.
+- **The container ran as root**, the all-powerful user inside a container. It now runs as an unprivileged user, `app` (uid 10001). My first version of that change crash-looped, because the code files I copied in kept their owner-only permissions (`600`) from my Mac, and the new user could not read them. The fix is one line: `RUN chmod -R a+rX /app`. The strict-permission key file, mounted read-only, was still readable. That was on Docker Desktop for Mac. On a Linux host a bind-mounted file (one shared from your computer into the container) keeps its real owner, so I expect a `600` file owned by someone else to be unreadable. I did not test that.
 
 ### Upgrading from the root version
 
@@ -80,7 +82,7 @@ A named volume created by the old root version stays root-owned, and the new use
 
 ### Against my real account
 
-Then I ran the container in live mode, with `DEMO_MODE=0`, against my real Google Ads account. I used the **read-only** key from [Part 5](/posts/grokgoogleads5/) instead of my admin key, because reading is all I needed to prove, and a read-only key cannot change the account even if something goes wrong. The container got its own throwaway `.env` and token, and it received the key file as a read-only mount.
+Then I ran the container against my real Google Ads account. I used the **read-only** key from [Part 5](/posts/grokgoogleads5/) instead of my admin key, because reading is all I needed to prove, and a read-only key cannot change the account even if something goes wrong. The container got its own throwaway `.env` and access token, and it received the key file as a read-only mount.
 
 ![](assets/images/grokgoogleads3/live-04-docker-real-account.png)
 *The container read my real account. Its numbers matched what I read from my Mac with the same key.*
@@ -113,12 +115,11 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 
 1. Change `CONTROL_PLANE_TOKEN` from any example value to a long random one  
 2. Use HTTPS (TLS) on a private network or tunnel  
-3. Turn off demo mode (`DEMO_MODE=0`) only after the Google sign-in (OAuth) works  
-4. Back up the SQLite file  
-5. Keep budget caps tight. The default `MAX_DAILY_BUDGET` is 1000, which is far too high for a small account  
-6. Do not give a cloud agent the control plane's access token until the CONFIRM code goes to you somewhere the agent cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/))  
-7. Run the container as an unprivileged user, and test that it can still read its code and write to `/data`  
-8. Give the container its own `.env`. `env_file: .env` passes every variable in it, including secrets the container never uses  
+3. Back up the SQLite file  
+4. Keep budget caps tight. The default `MAX_DAILY_BUDGET` is 1000, which is far too high for a small account  
+5. Do not give a cloud agent the control plane's access token until the CONFIRM code goes to you somewhere the agent cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/))  
+6. Run the container as an unprivileged user, and test that it can still read its code and write to `/data`  
+7. Give the container its own `.env`. `env_file: .env` passes every variable in it, including secrets the container never uses  
 
 ## Series
 
@@ -129,3 +130,417 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 | **3** | A record that survives restarts, alerts, and Docker |
 | [4](/posts/grokgoogleads4/) | Recommendations from search terms, with a case study |
 | [5](/posts/grokgoogleads5/) | Going live: real account, read-only Grok Bot |
+
+## The code
+
+These are the files that I built and ran above. `sqlite_store.py` and `notify.py` are copied unchanged. The Dockerfile copies `bot/`, `control_plane/`, and `scripts/` from the earlier parts. Install the packages in Part 1's `requirements.txt` first.
+
+### `control_plane/sqlite_store.py`
+
+The SQLite store for drafts and the audit log. It is used when `DRAFT_STORE=sqlite`.
+
+```python
+"""SQLite-backed draft + audit store (Phase 3 production default)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import secrets
+import sqlite3
+import threading
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from control_plane.drafts import ALLOWED_ACTIONS, Draft
+
+
+def _default_db_path() -> Path:
+    return Path(os.getenv("CONTROL_PLANE_DB", "./data/control_plane.sqlite3"))
+
+
+class SqliteDraftStore:
+    def __init__(self, db_path: Path | None = None, ttl_seconds: int = 30 * 60) -> None:
+        self._ttl = ttl_seconds
+        self._path = db_path or _default_db_path()
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
+        self._init_db()
+
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(str(self._path), check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    def _init_db(self) -> None:
+        with self._lock, self._connect() as conn:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS drafts (
+                  draft_id TEXT PRIMARY KEY,
+                  action TEXT NOT NULL,
+                  args_json TEXT NOT NULL,
+                  preview TEXT NOT NULL,
+                  token_suffix TEXT NOT NULL,
+                  created_at REAL NOT NULL,
+                  expires_at REAL NOT NULL,
+                  status TEXT NOT NULL,
+                  result_json TEXT,
+                  action_hash TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS audit (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  ts REAL NOT NULL,
+                  event TEXT NOT NULL,
+                  draft_id TEXT,
+                  payload_json TEXT
+                );
+                """
+            )
+
+    @staticmethod
+    def _hash_action(action: str, args: dict[str, Any]) -> str:
+        raw = f"{action}:{sorted(args.items())}".encode()
+        return hashlib.sha256(raw).hexdigest()[:16]
+
+    def _row_to_draft(self, row: sqlite3.Row) -> Draft:
+        return Draft(
+            draft_id=row["draft_id"],
+            action=row["action"],
+            args=json.loads(row["args_json"]),
+            preview=row["preview"],
+            token_suffix=row["token_suffix"],
+            created_at=row["created_at"],
+            expires_at=row["expires_at"],
+            status=row["status"],
+            result=json.loads(row["result_json"]) if row["result_json"] else None,
+            action_hash=row["action_hash"],
+        )
+
+    def _audit(self, conn: sqlite3.Connection, event: str, draft_id: str | None, payload: dict[str, Any]) -> None:
+        conn.execute(
+            "INSERT INTO audit (ts, event, draft_id, payload_json) VALUES (?, ?, ?, ?)",
+            (time.time(), event, draft_id, json.dumps(payload, default=str)),
+        )
+
+    def create(self, action: str, args: dict[str, Any], preview: str) -> Draft:
+        if action not in ALLOWED_ACTIONS:
+            raise ValueError(f"Action not allow-listed for drafts: {action}")
+        draft_id = "d_" + secrets.token_hex(3)
+        suffix = secrets.token_hex(2)
+        now = time.time()
+        draft = Draft(
+            draft_id=draft_id,
+            action=action,
+            args=args,
+            preview=preview,
+            token_suffix=suffix,
+            created_at=now,
+            expires_at=now + self._ttl,
+            action_hash=self._hash_action(action, args),
+        )
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO drafts (
+                  draft_id, action, args_json, preview, token_suffix,
+                  created_at, expires_at, status, result_json, action_hash
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    draft.draft_id,
+                    draft.action,
+                    json.dumps(draft.args),
+                    draft.preview,
+                    draft.token_suffix,
+                    draft.created_at,
+                    draft.expires_at,
+                    draft.status,
+                    None,
+                    draft.action_hash,
+                ),
+            )
+            self._audit(
+                conn,
+                "draft_created",
+                draft.draft_id,
+                {"action": action, "preview": preview},
+            )
+        return draft
+
+    def get(self, draft_id: str) -> Draft | None:
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM drafts WHERE draft_id = ?", (draft_id,)
+            ).fetchone()
+            return self._row_to_draft(row) if row else None
+
+    def confirm(self, phrase: str) -> Draft:
+        phrase = phrase.strip()
+        if not phrase.upper().startswith("CONFIRM "):
+            raise ValueError("Phrase must start with CONFIRM ")
+        body = phrase.split(None, 1)[1].strip()
+        if "-" not in body:
+            raise ValueError("Token format must be draftId-suffix")
+        draft_id, suffix = body.rsplit("-", 1)
+
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM drafts WHERE draft_id = ?", (draft_id,)
+            ).fetchone()
+            if not row:
+                raise ValueError("Unknown draft_id")
+            draft = self._row_to_draft(row)
+            now = time.time()
+            if draft.status != "pending":
+                raise ValueError(f"Draft is not pending (status={draft.status})")
+            if now > draft.expires_at:
+                conn.execute(
+                    "UPDATE drafts SET status = ? WHERE draft_id = ?",
+                    ("expired", draft_id),
+                )
+                self._audit(conn, "draft_expired", draft_id, {})
+                raise ValueError("Draft expired")
+            if not secrets.compare_digest(draft.token_suffix, suffix):
+                self._audit(conn, "confirm_rejected", draft_id, {"reason": "bad_token"})
+                raise ValueError("Invalid confirm token")
+            self._audit(conn, "confirm_accepted", draft_id, {"action": draft.action})
+            return draft
+
+    def mark(self, draft_id: str, status: str, result: dict[str, Any] | None) -> None:
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "UPDATE drafts SET status = ?, result_json = ? WHERE draft_id = ?",
+                (status, json.dumps(result, default=str) if result is not None else None, draft_id),
+            )
+            self._audit(conn, f"draft_{status}", draft_id, {"result": result})
+
+    def audit_tail(self, limit: int = 50) -> list[dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT ts, event, draft_id, payload_json FROM audit ORDER BY id DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+        out: list[dict[str, Any]] = []
+        for row in reversed(list(rows)):
+            payload = json.loads(row["payload_json"] or "{}")
+            item = {"ts": row["ts"], "event": row["event"], "draft_id": row["draft_id"]}
+            item.update(payload)
+            out.append(item)
+        return out
+
+    def stats(self) -> dict[str, Any]:
+        with self._lock, self._connect() as conn:
+            drafts = conn.execute("SELECT COUNT(*) AS c FROM drafts").fetchone()["c"]
+            pending = conn.execute(
+                "SELECT COUNT(*) AS c FROM drafts WHERE status = 'pending'"
+            ).fetchone()["c"]
+            executed = conn.execute(
+                "SELECT COUNT(*) AS c FROM drafts WHERE status = 'executed'"
+            ).fetchone()["c"]
+            audit = conn.execute("SELECT COUNT(*) AS c FROM audit").fetchone()["c"]
+        return {
+            "db_path": str(self._path.resolve()),
+            "drafts": drafts,
+            "pending": pending,
+            "executed": executed,
+            "audit_events": audit,
+        }
+```
+
+### `control_plane/notify.py`
+
+The alerts: one line of JSON to a file, and optionally a post to a Slack webhook.
+
+```python
+"""Outbound notifications for digests, guards, and confirm events.
+
+Supports:
+  - Generic webhook JSON POST (Slack-compatible incoming webhook shape optional)
+  - Local file sink for demos/screenshots (NOTIFY_FILE=path)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+def _webhook_url() -> str:
+    return (
+        os.getenv("NOTIFY_WEBHOOK_URL", "").strip()
+        or os.getenv("SLACK_WEBHOOK_URL", "").strip()
+    )
+
+
+def _file_sink() -> Path | None:
+    raw = os.getenv("NOTIFY_FILE", "").strip()
+    return Path(raw) if raw else None
+
+
+def _slack_payload(title: str, body: str, severity: str = "info") -> dict[str, Any]:
+    emoji = {"info": "ℹ️", "warn": "⚠️", "critical": "🚨", "ok": "✅"}.get(severity, "ℹ️")
+    text = f"{emoji} *{title}*\n{body}"
+    return {"text": text}
+
+
+def notify(
+    title: str,
+    body: str,
+    *,
+    severity: str = "info",
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Send a notification. Never raises to callers — returns delivery status."""
+    ts = datetime.now(timezone.utc).isoformat()
+    record = {
+        "ts": ts,
+        "title": title,
+        "body": body,
+        "severity": severity,
+        "extra": extra or {},
+    }
+    deliveries: list[dict[str, Any]] = []
+
+    sink = _file_sink()
+    if sink:
+        try:
+            sink.parent.mkdir(parents=True, exist_ok=True)
+            with sink.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record) + "\n")
+            deliveries.append({"channel": "file", "ok": True, "path": str(sink)})
+        except OSError as exc:
+            deliveries.append({"channel": "file", "ok": False, "error": str(exc)})
+
+    url = _webhook_url()
+    if url:
+        payload = _slack_payload(title, body, severity)
+        if extra:
+            payload["attachments"] = [
+                {
+                    "color": {
+                        "critical": "#e11d48",
+                        "warn": "#f59e0b",
+                        "ok": "#22c55e",
+                        "info": "#38bdf8",
+                    }.get(severity, "#38bdf8"),
+                    "text": json.dumps(extra, default=str)[:1500],
+                }
+            ]
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode(),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                deliveries.append(
+                    {"channel": "webhook", "ok": 200 <= resp.status < 300, "status": resp.status}
+                )
+        except urllib.error.URLError as exc:
+            deliveries.append({"channel": "webhook", "ok": False, "error": str(exc)})
+        except Exception as exc:  # noqa: BLE001
+            deliveries.append({"channel": "webhook", "ok": False, "error": str(exc)})
+
+    if not deliveries:
+        deliveries.append({"channel": "none", "ok": True, "note": "no NOTIFY_FILE or webhook configured"})
+
+    return {"ok": all(d.get("ok") for d in deliveries), "deliveries": deliveries, "record": record}
+```
+
+### `Dockerfile`
+
+The image: Python 3.12, an unprivileged user, and the `/data` folder.
+
+```dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DRAFT_STORE=sqlite \
+    CONTROL_PLANE_DB=/data/control_plane.sqlite3
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY bot ./bot
+COPY control_plane ./control_plane
+COPY scripts ./scripts
+# COPY keeps the host's file modes. Many files here are owner-only (600), which an unprivileged user cannot read.
+RUN chmod -R a+rX /app
+
+# Run as an unprivileged user. /data is owned by that user, so a NEW named volume inherits it.
+# A volume created by an older root image stays root-owned: see the chown note in the blog (Part 3).
+RUN groupadd --system --gid 10001 app \
+ && useradd --system --uid 10001 --gid app --no-create-home app \
+ && mkdir -p /data \
+ && chown app:app /data
+VOLUME ["/data"]
+USER app
+
+EXPOSE 8080
+CMD ["uvicorn", "control_plane.app:app", "--host", "0.0.0.0", "--port", "8080"]
+```
+
+### `docker-compose.yml`
+
+The Compose file from the screenshot above.
+
+```yaml
+services:
+  control-plane:
+    build: .
+    ports:
+      # Localhost only. Never publish this port to the whole network: a bearer token is the only lock.
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    environment:
+      DRAFT_STORE: sqlite
+      CONTROL_PLANE_DB: /data/control_plane.sqlite3
+      # Prefer file notify in compose demos; set SLACK_WEBHOOK_URL in .env for Slack
+      NOTIFY_FILE: /data/notifications.jsonl
+    volumes:
+      - cp-data:/data
+      # Mount live Ads creds when ready (read-only)
+      - ./google-ads.yaml:/app/google-ads.yaml:ro
+    restart: unless-stopped
+
+volumes:
+  cp-data:
+```
+
+### `.dockerignore`
+
+What Docker must not receive as its build context.
+
+```text
+# Keep secrets and bulk out of the Docker build context
+.env
+.env.*
+!.env.example
+google-ads*.yaml
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+data/
+blog/
+docs/
+tests/
+vm_bundle/
+vm_bundle.zip
+NOTES-*.md
+.git
+.DS_Store
+```
