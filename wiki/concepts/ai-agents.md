@@ -3,9 +3,9 @@ type: concept
 slug: ai-agents
 title: "AI agents"
 description: "I explore the practical implementation of AI agents, ranging from multi-agent systems in Copilot Studio and cloud agents such as Grok Bot to hybrid architectures using local and cloud models."
-posts: [grokbot2, grokbot, copilotagentsreality, copilotstudiostl, copilotstudioteam, deepseekharnesshybrid, specdriven3, specdriven4, specdriven1, deepseekharnessollama]
+posts: [grokmath1, grokmath4, grokbot2, grokbot, copilotagentsreality, copilotstudiostl, copilotstudioteam, deepseekharnesshybrid, specdriven3, specdriven4, specdriven1, deepseekharnessollama]
 status: current
-checked: "2026-12-15"
+checked: "2026-12-16"
 manual: true
 ---
 
@@ -18,6 +18,8 @@ manual: true
 - Cloud agents with a computer need skills, schedules, and vault-backed secrets as well as prompts.
 - Real-world agent performance often fails due to poor data preparation and lack of clear constraints.
 - A human must still verify agent output as it does not provide a complete explanation of its logic.
+- The model only suggests a tool call, and the harness runs it. A harness with a model, instructions and tools added is an agent.
+- An agent does not use a tool without an instruction, such as a skill or a request that names the tool.
 
 ## Claims
 - A team of agents makes instructions easier to manage because each agent has a narrow job.
@@ -38,6 +40,12 @@ manual: true
   > "Calling it only a "desktop agent" is misleading — it is a cloud agent with a desktop front end." — grokbot
 - A write-capable grant is not read-only, so instructions are only manners, and the real limit belongs in the credentials.
   > "the instructions I give it are my main brake, and instructions are manners, not locks." — grokbot
+- A tool is something that a harness runs when the model suggests it.
+  > "A tool is something that a harness runs when the model suggests it." — grokmath1
+- An agent is a harness with a model, instructions and tools.
+  > "A harness with a model, instructions and tools added." — grokmath1
+- A new bot needed an instruction to use a tool, in both ways that I tried.
+  > "Both ways need an instruction." — grokmath4
 
 ## Where the posts differ
 - Different tools handle ambiguity differently, with some making silent decisions while others proactively seek clarification.

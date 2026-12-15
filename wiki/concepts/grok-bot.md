@@ -3,7 +3,7 @@ type: concept
 slug: grok-bot
 title: "Grok Bot"
 description: "I set up xAI's always-on cloud agent product, taught it a library hold, scheduled routines, and used a bot as a read-only Google Ads analyst on a cloud computer that all of my bots share."
-posts: [grokgoogleads5, grokbot2, grokbot]
+posts: [grokmath4, grokmath3, grokmath1, grokgoogleads5, grokbot2, grokbot]
 status: current
 checked: "2026-12-16"
 manual: true
@@ -18,6 +18,7 @@ manual: true
 - In my setup the bot ran shell commands that it learned from my instructions and memories. Grok Bot can also add tools through MCP.
 - Instructions are manners, not locks, so the real limit has to sit in the credentials.
 - A scheduled run can find nothing to do, and chat is the override.
+- A bot can be given a tool of its own, as a plain program on the shared computer with a skill, or as an MCP server. A new bot did not use either on its own without being told.
 
 ## Claims
 - Bots do not run their work on the laptop that hosts the chat app.
@@ -40,6 +41,16 @@ manual: true
   > "A model can ignore its rules, so they are not the protection." — grokgoogleads5
 - A routine delivered a digest into the chat.
   > "The digest arrived under "Today 7:56 AM", with no message from me before it." — grokgoogleads5
+- All of my bots share one computer and one skill library.
+  > "All of my bots share one computer and one skill library." — grokmath1
+- A tool that a bot was given still needs an instruction to be used.
+  > "Nothing forces the bot to use the program. The skill and the note only ask." — grokmath1
+- An MCP server that a bot adds by command is kept with the account, not on the computer.
+  > "So the Grok Bot app keeps the entry with the account, and it is not a file on the computer." — grokmath3
+- A new bot did not use the MCP tools on its own.
+  > "So a new bot did not use the MCP tools on its own." — grokmath4
+- Once an MCP server is installed, a way 3 sheet no longer keeps the bot on the shell.
+  > "Once the server is installed, the way 3 wording no longer keeps the bot on the shell, so I named the path on every later sheet." — grokmath4
 
 ## Where the posts differ
 - Part 1 is setup and architecture, Part 2 is live browser work, and Part 5 of the Google Ads series uses a bot as a read-only analyst.

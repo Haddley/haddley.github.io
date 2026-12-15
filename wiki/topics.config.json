@@ -19,5 +19,6 @@
   {"slug": "power-automate-and-integration", "title": "Power Automate and integration", "tags": ["power-automate", "integration"]},
   {"slug": "sharepoint-graph-and-sign-in", "title": "SharePoint, Microsoft Graph and sign-in", "tags": ["sharepoint", "sharepoint-framework", "spfx", "microsoft-graph", "authentication"]},
   {"slug": "terraform", "title": "Terraform", "tags": ["terraform"]},
-  {"slug": "kubernetes", "title": "Kubernetes", "tags": ["kubernetes", "kind"]}
+  {"slug": "kubernetes", "title": "Kubernetes", "tags": ["kubernetes", "kind"]},
+  {"slug": "giving-a-bot-a-tool", "title": "Giving a bot a tool", "tags": ["tool-use", "shell-tools"]}
 ]

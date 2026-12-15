@@ -3,11 +3,12 @@ type: concept
 slug: model-context-protocol
 title: "Model Context Protocol"
 description: "I use the Model Context Protocol (MCP) to connect AI models to external data sources, tools, and documentation."
-posts: [fabriclakehouse5, fabriclakehouse6, fabriclakehouse7, bcmcp1, bcmcp2, bcmcp3, bcmcp6, bcmcp7, azurefoundryagent6, azurefoundryagent4]
+posts: [grokmath3, grokmath4, fabriclakehouse5, fabriclakehouse6, fabriclakehouse7, bcmcp1, bcmcp2, bcmcp3, bcmcp6, bcmcp7, azurefoundryagent6, azurefoundryagent4]
 status: current
-checked: "2026-11-30"
+checked: "2026-12-16"
 source_hash: "c262356234c7"
 generated_by: gemma4:12b
+manual: true
 ---
 
 **Summary.** I use the Model Context Protocol (MCP) to connect AI models to external data sources, tools, and documentation. These implementations allow me to create specialized agents that can perform specific actions, such as managing inventory or processing legal intake, while maintaining strict control over the tools available to the model.
@@ -18,6 +19,7 @@ generated_by: gemma4:12b
 - Integrating multiple MCP servers allows an AI to consult different sources, such as official documentation, before processing data.
 - Custom tools can act as a bridge between AI-generated drafts and final actions by requiring human approval.
 - The Azure Functions MCP extension simplifies the process of turning Python functions into usable tools.
+- A command-type MCP server on Grok Bot runs on the bot's computer and is registered with the account, and the Grok Bot docs do not seem to explain how to write one.
 
 ## Claims
 - The Azure Functions MCP extension simplifies the process of turning a Python function into a tool.
@@ -36,6 +38,18 @@ generated_by: gemma4:12b
   > "The tool's body is one function that does three things in order, and nothing can skip a step, because there is no other way in." — bcmcp6
 - The agent successfully saves data to a blob container when using the MCP tool.
   > "The function wrote a file to the `intakes` container." — azurefoundryagent4
+- In MCP, tools/list is how the harness finds a tool.
+  > "In MCP the second message, tools/list, is how the tool is found." — grokmath3
+- The Grok Bot docs list MCP support but do not seem to explain how to write a server.
+  > "The Grok Bot docs do not seem to explain how to write a server." — grokmath3
+- A server that a bot adds is kept with the account, not as a file on the computer.
+  > "So the Grok Bot app keeps the entry with the account, and it is not a file on the computer." — grokmath3
+- MCP is the better documented way, but the help comes from the specification and not from the Grok Bot docs.
+  > "MCP is better, but not because of the Grok Bot docs." — grokmath4
+- A server that a bot added survived the computer sleeping for two hours.
+  > "The bot's computer had been asleep for over two hours when I woke it." — grokmath3
+- MCP was not slower than the shell path in a like-for-like timing.
+  > "Is MCP slower? Not in my timing." — grokmath4
 
 ## Where the posts differ
 - The Fabric agent and the DeepSeek Harness differ in how they handle instruction constraints and missing data.

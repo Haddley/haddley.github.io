@@ -12,6 +12,10 @@ Pages are checked by `node scripts/wiki-audit.mjs`. See [README.md](README.md) f
 | [grokgoogleads4](posts/grokgoogleads4.md) | Google Ads with Grok, Part 4 | current | Search terms, ranked recommendations, a case study on a $1 a day campaign, and a RACI table |
 | [grokgoogleads5](posts/grokgoogleads5.md) | Google Ads with Grok, Part 5 | current | A read-only bot, a validate-only test of the key, a routine that delivered a digest, and what is left |
 | [grokgoogleadsprivacy](posts/grokgoogleadsprivacy.md) | | current | Privacy policy for the project, under the app name on Google's sign-in screen |
+| [grokmath1](posts/grokmath1.md) | Math with Grok, Part 1 | current | Model, harness, agent and tool defined once; a plain exact-arithmetic program on the bot's computer, checked by SHA-256, with a skill and a memory note |
+| [grokmath2](posts/grokmath2.md) | Math with Grok, Part 2 | current | The same questions three ways, marked against an answer key: declined from its head, exact with its own code or with calc.py |
+| [grokmath3](posts/grokmath3.md) | Math with Grok, Part 3 | current | The calculator as an MCP server: 145 tests, the official SDK, added by the bot, kept with the account, and still working after the computer slept |
+| [grokmath4](posts/grokmath4.md) | Math with Grok, Part 4 | current | MCP or the plain program: equal sums, equal time on a like-for-like test, more work for MCP, and a new bot used neither tool without being told |
 | [attiny1](posts/attiny1.md) | ATtiny85, Part 1 | current | Programming a bare ATtiny85 with Claude Code; the surprises were the toolchain and fuses |
 | [3dprinting3](posts/3dprinting3.md) | 3D Printing, Part 3 | current | Two printed back halves for a rear light, measured from a photo |
 | [localagent](posts/localagent.md) | | partly-outdated | The blog's assistant: agent loop in the browser, WebLLM or hosted Ollama |
