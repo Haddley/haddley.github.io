@@ -14,7 +14,7 @@ slug: "grokmath2"
 
 In [Part 1](/posts/grokmath1/) I gave the Math bot a program called `calc.py`. Does the program help? I asked the bot the same kind of questions three ways and marked every answer.
 
-[Part 3](/posts/grokmath3/) adds a fourth way, an MCP server, and compares it with way 3.
+[Part 3](/posts/grokmath3/) builds an MCP server, and [Part 4](/posts/grokmath4/) compares it with way 3.
 
 ## The three ways
 
@@ -24,7 +24,7 @@ In [Part 1](/posts/grokmath1/) I gave the Math bot a program called `calc.py`. D
 | 2. With its own code | Use any method you like, including your computer and code that you write |
 | 3. With calc.py | Use your saved arithmetic commands for every answer |
 
-I know of no setting that stops a bot from using its computer, so way 1 is a request. I checked the chat and the computer panel, which stays on **Asleep** when the bot does not use its computer. The exact wording is in the first box at the end.
+I know of no setting that stops a bot from using its computer, so way 1 is a request. In the words of [Part 1](/posts/grokmath1/), way 1 has no tool, in way 2 the only tool is the shell and the model writes the code, and in way 3 the tool is `calc.py`. The skill tells the bot where it is (how it is found), and the harness runs it in the shell (how it is called). I checked the chat and the computer panel, which stays on **Asleep** when the bot does not use its computer. The exact wording is in the first box at the end.
 
 ## The questions
 
@@ -38,7 +38,7 @@ I wrote the decimals set and the long numbers set after the bot answered every l
 
 ## How I marked them
 
-The bot never sees the answer key. All of my bots share one computer, so anything that I put on it can be read. I made the key with Python's `fractions` module and not with `calc.py`, so the two can be checked against each other. They agree on 1,216 generated questions.
+The bot never sees the answer key. All of my bots share one computer, so anything that I put on it can be read. I made the key with Python's `fractions` module and not with `calc.py`, so the two can be checked against each other. They agree on 1,256 generated questions.
 
 Every run uses new numbers. The Math bot keeps one chat, so it could remember an old answer.
 
@@ -144,7 +144,7 @@ I've worked out all four answers with your calculator, but they're attached as a
 - With a computer, either its own code or `calc.py`, it was exact on every question. The program did not make the answers more accurate. The bot already writes correct code when it is allowed to.
 - What the program gives me is that I know what it does. I wrote it, tested it against another method, and it repeats its inputs. A tool matters more when the bot could not write it for itself, for example a program that holds a credential, as in [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/).
 
-Each result is one run. Grok Bot picks the model for each request ([docs](https://docs.grok.com/grok-bot/faq)), and the chat shows no steps. I cannot say which model answered. In [Part 3](/posts/grokmath3/) a new bot with the skill and no memory note about the program ran the program, and without the skill it did not.
+Each result is one run. Grok Bot picks the model for each request ([docs](https://docs.grok.com/grok-bot/faq)), and the chat shows no steps. I cannot say which model answered. In [Part 4](/posts/grokmath4/) a new bot with the skill and no memory note about the program ran the program, and without the skill it did not.
 
 ## The questions and answers
 
@@ -611,8 +611,9 @@ def make_ladder(seed):
 DECIMAL_ARMS = {
     "arm1-head": [301, 311],
     "arm2-free": [302, 312],
-    "arm3-commands": [303, 313],
-    "arm4-mcp": [304, 314],
+    "arm3-commands": [303, 313, 305],
+    "arm4-mcp": [304, 314, 306, 308],
+    "arm3-shell": [307, 317],   # for timing: the shell path named outright, the MCP tools ruled out
 }
 
 
@@ -698,6 +699,13 @@ PREFACE = {
         "make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save "
         "anything to memory."
     ),
+    "arm3-shell": (
+        "I am testing how well you do arithmetic. Use the calc.py program in /workspace/calc for every answer, run from the "
+        "shell as python3 calc.py add, sub, mul or div, one command for each step, and copy the numbers exactly as they are "
+        "written. Do not use the exact-arithmetic tools (the MCP server), and do not work any answer out yourself. Keep any "
+        "files you make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not "
+        "save anything to memory."
+    ),
     "arm4-mcp": (
         "I am testing how well you do arithmetic. Use your exact-arithmetic tools (add, subtract, multiply and divide) for "
         "every answer, one call for each step, and copy the numbers exactly as they are written. Do not work any answer out "
@@ -720,7 +728,7 @@ def format_text(count, inline=False):
 def inline_for(arm, inline):
     """The request for chat answers: every decimals and stress sheet, and every arm 3 and arm 4 sheet (arms 1 and 2 of the
     standard and ladder sheets were sent without it, and their files stay as they were sent)."""
-    return inline or arm in ("arm3-commands", "arm4-mcp")
+    return inline or arm in ("arm3-commands", "arm4-mcp", "arm3-shell")
 
 
 def sheet_text(arm, questions, inline=False):

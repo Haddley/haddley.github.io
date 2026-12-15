@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>How the tool is found and called: a plain program with a skill, and an MCP server</title>
+<desc>Two lanes of five steps. In way 3 I write a skill and a memory note that say when to use calc.py. The model then suggests the command python3 calc.py mul 48.75 36.4, the harness runs it as a shell command on the bot's computer, calc.py prints JSON with the operands and the result, and the result goes back to the model, which writes the answer. In way 4 the harness starts the MCP server and sends a tools/list request, the server describes each tool with a name, a description and an input form, the model suggests multiply with the numbers 48.75 and 36.4, the harness sends a tools/call request to the server, and the server returns JSON to the model. In both ways the model only suggests the call and the harness makes it.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:14px;font-weight:700}.s{fill:#9fb3cc;font-size:12px}.lane{fill:#e8f0fb;font-size:15px;font-weight:700}.ln{fill:none;stroke-width:3}.num{fill:#0f1b2d;font-size:12px;font-weight:700}.key{fill:#9fb3cc;font-size:12px}.note{fill:#e8f0fb;font-size:14px;font-weight:700}
+@keyframes b0_0{0.00%{opacity:0.22}1.00%{opacity:0.22}2.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.b0_0{animation:b0_0 26.0s infinite;opacity:0.22}
+@keyframes b0_1{0.00%{opacity:0.22}9.00%{opacity:0.22}10.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.b0_1{animation:b0_1 26.0s infinite;opacity:0.22}
+@keyframes a0_1{0.00%{opacity:0.22}9.00%{opacity:0.22}10.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.a0_1{animation:a0_1 26.0s infinite;opacity:0.22}
+@keyframes b0_2{0.00%{opacity:0.22}17.00%{opacity:0.22}18.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.b0_2{animation:b0_2 26.0s infinite;opacity:0.22}
+@keyframes a0_2{0.00%{opacity:0.22}17.00%{opacity:0.22}18.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.a0_2{animation:a0_2 26.0s infinite;opacity:0.22}
+@keyframes b0_3{0.00%{opacity:0.22}25.00%{opacity:0.22}26.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.b0_3{animation:b0_3 26.0s infinite;opacity:0.22}
+@keyframes a0_3{0.00%{opacity:0.22}25.00%{opacity:0.22}26.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.a0_3{animation:a0_3 26.0s infinite;opacity:0.22}
+@keyframes b0_4{0.00%{opacity:0.22}33.00%{opacity:0.22}34.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.b0_4{animation:b0_4 26.0s infinite;opacity:0.22}
+@keyframes a0_4{0.00%{opacity:0.22}33.00%{opacity:0.22}34.80%{opacity:1}47.00%{opacity:1}100.00%{opacity:0.22}}.a0_4{animation:a0_4 26.0s infinite;opacity:0.22}
+@keyframes b1_0{0.00%{opacity:0.22}51.00%{opacity:0.22}52.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.b1_0{animation:b1_0 26.0s infinite;opacity:0.22}
+@keyframes b1_1{0.00%{opacity:0.22}59.00%{opacity:0.22}60.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.b1_1{animation:b1_1 26.0s infinite;opacity:0.22}
+@keyframes a1_1{0.00%{opacity:0.22}59.00%{opacity:0.22}60.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.a1_1{animation:a1_1 26.0s infinite;opacity:0.22}
+@keyframes b1_2{0.00%{opacity:0.22}67.00%{opacity:0.22}68.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.b1_2{animation:b1_2 26.0s infinite;opacity:0.22}
+@keyframes a1_2{0.00%{opacity:0.22}67.00%{opacity:0.22}68.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.a1_2{animation:a1_2 26.0s infinite;opacity:0.22}
+@keyframes b1_3{0.00%{opacity:0.22}75.00%{opacity:0.22}76.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.b1_3{animation:b1_3 26.0s infinite;opacity:0.22}
+@keyframes a1_3{0.00%{opacity:0.22}75.00%{opacity:0.22}76.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.a1_3{animation:a1_3 26.0s infinite;opacity:0.22}
+@keyframes b1_4{0.00%{opacity:0.22}83.00%{opacity:0.22}84.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.b1_4{animation:b1_4 26.0s infinite;opacity:0.22}
+@keyframes a1_4{0.00%{opacity:0.22}83.00%{opacity:0.22}84.80%{opacity:1}97.00%{opacity:1}100.00%{opacity:0.22}}.a1_4{animation:a1_4 26.0s infinite;opacity:0.22}
+@media (prefers-reduced-motion:reduce){.b0_0{animation:none;opacity:1}.b0_1{animation:none;opacity:1}.b0_2{animation:none;opacity:1}.b0_3{animation:none;opacity:1}.b0_4{animation:none;opacity:1}.b1_0{animation:none;opacity:1}.b1_1{animation:none;opacity:1}.b1_2{animation:none;opacity:1}.b1_3{animation:none;opacity:1}.b1_4{animation:none;opacity:1}.a0_1{animation:none;opacity:1}.a0_2{animation:none;opacity:1}.a0_3{animation:none;opacity:1}.a0_4{animation:none;opacity:1}.a1_1{animation:none;opacity:1}.a1_2{animation:none;opacity:1}.a1_3{animation:none;opacity:1}.a1_4{animation:none;opacity:1}}</style>
+<defs><marker id="m_f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="m_c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker></defs>
+<rect class="bg" width="960" height="450" rx="18"/>
+<text class="t" x="32" y="36" style="font-size:19px">How the tool is found and how it is called</text>
+<circle cx="640" cy="31" r="6" fill="#fbbf24"/><text class="key" x="652" y="35">finding the tool</text>
+<circle cx="772" cy="31" r="6" fill="#5eb4ef"/><text class="key" x="784" y="35">calling the tool</text>
+<text class="lane" x="32" y="74">Way 3: a plain program and a skill</text>
+<g class="b0_0"><rect class="box" x="32" y="86" width="168" height="112" rx="12" stroke="#fbbf24"/>
+<circle cx="50" cy="104" r="11" fill="#fbbf24"/><text class="num" x="50" y="108" text-anchor="middle">1</text>
+<text class="t" x="116.0" y="142" text-anchor="middle">I write it in words</text>
+<text class="s" x="116.0" y="164" text-anchor="middle">a skill and a memory note</text>
+<text class="s" x="116.0" y="180" text-anchor="middle">say when to use calc.py</text>
+</g>
+<g class="a0_1"><path class="ln" d="M201 142 L212 142" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b0_1"><rect class="box" x="214" y="86" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="232" cy="104" r="11" fill="#5eb4ef"/><text class="num" x="232" y="108" text-anchor="middle">2</text>
+<text class="t" x="298.0" y="142" text-anchor="middle">The model suggests</text>
+<text class="s" x="298.0" y="164" text-anchor="middle">python3 calc.py mul</text>
+<text class="s" x="298.0" y="180" text-anchor="middle">48.75 36.4</text>
+</g>
+<g class="a0_2"><path class="ln" d="M383 142 L394 142" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b0_2"><rect class="box" x="396" y="86" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="414" cy="104" r="11" fill="#5eb4ef"/><text class="num" x="414" y="108" text-anchor="middle">3</text>
+<text class="t" x="480.0" y="142" text-anchor="middle">The harness runs it</text>
+<text class="s" x="480.0" y="164" text-anchor="middle">a shell command on the</text>
+<text class="s" x="480.0" y="180" text-anchor="middle">bot's computer</text>
+</g>
+<g class="a0_3"><path class="ln" d="M565 142 L576 142" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b0_3"><rect class="box" x="578" y="86" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="596" cy="104" r="11" fill="#5eb4ef"/><text class="num" x="596" y="108" text-anchor="middle">4</text>
+<text class="t" x="662.0" y="142" text-anchor="middle">calc.py prints JSON</text>
+<text class="s" x="662.0" y="164" text-anchor="middle">the operands and</text>
+<text class="s" x="662.0" y="180" text-anchor="middle">the result</text>
+</g>
+<g class="a0_4"><path class="ln" d="M747 142 L758 142" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b0_4"><rect class="box" x="760" y="86" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="778" cy="104" r="11" fill="#5eb4ef"/><text class="num" x="778" y="108" text-anchor="middle">5</text>
+<text class="t" x="844.0" y="142" text-anchor="middle">The result goes back</text>
+<text class="s" x="844.0" y="164" text-anchor="middle">the model writes</text>
+<text class="s" x="844.0" y="180" text-anchor="middle">the answer</text>
+</g>
+<text class="lane" x="32" y="250">Way 4: an MCP server</text>
+<g class="b1_0"><rect class="box" x="32" y="262" width="168" height="112" rx="12" stroke="#fbbf24"/>
+<circle cx="50" cy="280" r="11" fill="#fbbf24"/><text class="num" x="50" y="284" text-anchor="middle">1</text>
+<text class="t" x="116.0" y="318" text-anchor="middle">The harness asks</text>
+<text class="s" x="116.0" y="340" text-anchor="middle">the server starts and</text>
+<text class="s" x="116.0" y="356" text-anchor="middle">gets a tools/list request</text>
+</g>
+<g class="a1_1"><path class="ln" d="M201 318 L212 318" stroke="#fbbf24" marker-end="url(#m_f)"/></g>
+<g class="b1_1"><rect class="box" x="214" y="262" width="168" height="112" rx="12" stroke="#fbbf24"/>
+<circle cx="232" cy="280" r="11" fill="#fbbf24"/><text class="num" x="232" y="284" text-anchor="middle">2</text>
+<text class="t" x="298.0" y="318" text-anchor="middle">The server describes</text>
+<text class="s" x="298.0" y="340" text-anchor="middle">each tool: name,</text>
+<text class="s" x="298.0" y="356" text-anchor="middle">description, input form</text>
+</g>
+<g class="a1_2"><path class="ln" d="M383 318 L394 318" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b1_2"><rect class="box" x="396" y="262" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="414" cy="280" r="11" fill="#5eb4ef"/><text class="num" x="414" y="284" text-anchor="middle">3</text>
+<text class="t" x="480.0" y="318" text-anchor="middle">The model suggests</text>
+<text class="s" x="480.0" y="340" text-anchor="middle">multiply with the numbers</text>
+<text class="s" x="480.0" y="356" text-anchor="middle">48.75 and 36.4</text>
+</g>
+<g class="a1_3"><path class="ln" d="M565 318 L576 318" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b1_3"><rect class="box" x="578" y="262" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="596" cy="280" r="11" fill="#5eb4ef"/><text class="num" x="596" y="284" text-anchor="middle">4</text>
+<text class="t" x="662.0" y="318" text-anchor="middle">The harness calls it</text>
+<text class="s" x="662.0" y="340" text-anchor="middle">a tools/call request</text>
+<text class="s" x="662.0" y="356" text-anchor="middle">to the server</text>
+</g>
+<g class="a1_4"><path class="ln" d="M747 318 L758 318" stroke="#5eb4ef" marker-end="url(#m_c)"/></g>
+<g class="b1_4"><rect class="box" x="760" y="262" width="168" height="112" rx="12" stroke="#5eb4ef"/>
+<circle cx="778" cy="280" r="11" fill="#5eb4ef"/><text class="num" x="778" y="284" text-anchor="middle">5</text>
+<text class="t" x="844.0" y="318" text-anchor="middle">The server replies</text>
+<text class="s" x="844.0" y="340" text-anchor="middle">the model writes</text>
+<text class="s" x="844.0" y="356" text-anchor="middle">the answer</text>
+</g>
+<text class="note" x="32" y="430">In both ways the model only suggests the call. The harness makes it.</text>
+</svg>
