@@ -27,7 +27,7 @@ MCP does not care how its messages travel. In Part 3 they went through standard 
 
 `function_app.py` is 39 lines. It imports `calc_mcp.py`, the file from Part 3, and hands each POST to its `handle` function. A notification, such as `notifications/initialized`, gets a 202 and no body, and a GET gets a 405. Each `tools/call` adds one line to the function's log, in the same form as the `--log` file in Part 3: the tool and the digits, never the numbers. The function's copy of `calc_mcp.py` has the same SHA-256 as the Part 3 file, starting `aeff6e2f`.
 
-I did not use the Azure Functions MCP extension, because I wanted to run the file that I had already tested.
+I did not use the Azure Functions MCP extension, as I did in [Azure Foundry Agent, Part 4](/posts/azurefoundryagent4/), because I wanted to run the file that I had already tested.
 
 I tested the function before deploying it. The tests call it directly with made-up requests, so nothing is deployed and no key is needed. Its 15 checks pass: the handshake, the four tools, every reply equal to the one from `calc_mcp.py`, the error cases, and two 4,404-digit numbers added.
 
@@ -49,7 +49,7 @@ The function app uses the Flex Consumption plan with Python 3.12. The storage ac
 
 ## 2. The key
 
-The function's authorization level is `function`. Azure then refuses every request that does not carry a key for that function ([docs](https://learn.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger#usage)). The key can go in a `?code=` query string or in an `x-functions-key` header. I use the header, so that the key is not part of the address, where it could end up in logs and history. This is a call, with the key shown as a placeholder:
+The function's authorization level is `function`. Azure then refuses every request that does not carry a function key or a host key ([docs](https://learn.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger#usage)). The key can go in a `?code=` query string or in an `x-functions-key` header. I use the header, so that the key is not part of the address, where it could end up in logs and history. This is a call, with the key shown as a placeholder:
 
 ```text
 POST https://<app>.azurewebsites.net/api/mcp
@@ -59,7 +59,7 @@ x-functions-key: <function key>
 {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"add","arguments":{"numbers":["5","6"]}}}
 ```
 
-The key plays the part of a security token: a secret that the caller sends so that the server lets the request in. It is not quite a token in the OAuth sense. Azure made it once, it carries no expiry that I set, and it does not say who is calling. Anyone who holds it can call the function. It is the function's own key, not the master key, which Azure uses for the runtime's admin endpoints, so it opens this one function and nothing else.
+The key plays the part of a security token: a secret that the caller sends so that the server lets the request in. It is not quite a token in the OAuth sense. Azure made it once, it carries no expiry that I set, and it does not say who is calling. Anyone who holds it can call the function. It is the app's default function key, which I read with `az functionapp keys list`, and not the master key, which Azure uses for the runtime's admin endpoints. It opens the app's HTTP functions, and the app has one.
 
 I checked it with plain requests before telling the bot about the server:
 

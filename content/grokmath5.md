@@ -96,7 +96,7 @@ The first timed run taught me something else. On the way 3 sheet, "use your save
 
 The log was the most useful extra, and it is not part of MCP. It showed how many calls the bot made, in what order and how long they took, and that the tools were not the slow part of the long numbers.
 
-For one small program like this one, I would start with the plain program, because it is less to write. I would use MCP for a tool that I keep or share, or that should work with other clients. The same `calc_mcp.py` worked with an SDK that I did not write.
+For one small program like this one, I would start with the plain program, because it is less to write. I would use MCP for a tool that I keep or share, or that should work with other clients. If a client cannot start a command, a server on the web, as in [Part 4](/posts/grokmath4/), reaches it, with a key to look after and Azure resources to delete. The same `calc_mcp.py` worked with an SDK that I did not write.
 
 I did not test a server with a login, how much usage each way costs, or a second run. I ran only one decimals sheet through the server on the web in [Part 4](/posts/grokmath4/). I also did not ask for the four long answers as a file, because downloading one needs the account owner's permission.
 
