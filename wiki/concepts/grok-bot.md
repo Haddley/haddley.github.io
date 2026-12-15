@@ -19,6 +19,7 @@ manual: true
 - Instructions are manners, not locks, so the real limit has to sit in the credentials.
 - A scheduled run can find nothing to do, and chat is the override.
 - A bot can be given a tool of its own, as a plain program on the shared computer with a skill, or as an MCP server. A new bot did not use either on its own without being told.
+- A connector added with the Add MCP Server form worked with a server that answers as an event stream and uses sessions, and the bot sent back the session ID. It seemed to keep the connector's tool list from the day that I added it.
 
 ## Claims
 - Bots do not run their work on the laptop that hosts the chat app.
@@ -49,6 +50,10 @@ manual: true
   > "So the Grok Bot app keeps the entry with the account, and it is not a file on the computer." — grokmath3
 - A server added with the Add MCP Server form appears under Manage apps, and a server that a bot added by command does not.
   > "The server that the bot added by command in Part 3 never appeared there." — grokmath4
+- Grok Bot sends back the session ID that an MCP server gives it at initialize.
+  > "So Grok sends back the session ID that `initialize` gave it." — grokmath4
+- The bot seems to keep a connector's tool list from the day it was added.
+  > "So the bot seems to keep the tool list from the day that I added the connector." — grokmath4
 - With two servers that have the same tool names, I name the server that I mean.
   > "I did not test which server it picks when I do not name one, so from here every sheet names the server that I mean." — grokmath4
 - A new bot did not use the MCP tools on its own.

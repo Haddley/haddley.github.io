@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "allow": [
+      "ClaudeInChromeDomain(grok.com)",
+      "ClaudeInChromeDomain(docs.grok.com)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {

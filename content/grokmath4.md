@@ -27,7 +27,7 @@ MCP does not care how its messages travel. In Part 3 they went through standard 
 
 `function_app.py` is 39 lines. It imports `calc_mcp.py`, the file from Part 3, and hands each POST to its `handle` function. A notification, such as `notifications/initialized`, gets a 202 and no body, and a GET gets a 405. Each `tools/call` adds one line to the function's log, in the same form as the `--log` file in Part 3: the tool and the digits, never the numbers. The function's copy of `calc_mcp.py` has the same SHA-256 as the Part 3 file, starting `aeff6e2f`.
 
-I did not use the Azure Functions MCP extension, as I did in [Azure Foundry Agent, Part 4](/posts/azurefoundryagent4/), because I wanted to run the file that I had already tested.
+Azure has a second way to host an MCP server, the Azure Functions MCP extension. The function that I deployed does not use it. I also wrote the same four tools for the extension and ran that version on my Mac and on Azure, with Grok Bot connected to it, and I compare the two near the end of this post.
 
 I tested the function before deploying it. The tests call it directly with made-up requests, so nothing is deployed and no key is needed. Its 15 checks pass: the handshake, the four tools, every reply equal to the one from `calc_mcp.py`, the error cases, and two 4,404-digit numbers added.
 
@@ -77,7 +77,7 @@ Without the key, or with a wrong one, the function answers 401 and nothing runs.
 
 The key has to get from Azure into Grok without my seeing it. I read it with the Azure CLI straight onto the clipboard, so it was never on the screen, in a file or in this post. I pasted it into the form myself and cleared the clipboard. From then on, whatever makes the calls must hold the key and send it with every request. I did not look at how Grok stores it. If it leaked, I would make a new key in the Azure portal or with the CLI and update the connector.
 
-The Azure docs describe a stronger choice: built-in authentication (in preview) that follows the OAuth rules of the MCP authorization specification, so that a client signs in with Microsoft Entra ID, and key checking is switched off ([docs](https://learn.microsoft.com/azure/azure-functions/functions-mcp-tutorial#remote-mcp-server-authorization)). The specification's way for a web server is a short-lived access token in an `Authorization: Bearer` header on every request ([specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)). Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves ([Cloudflare](https://blog.cloudflare.com/code-mode-mcp/)). The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send. I did not test OAuth.
+The Azure docs describe a stronger choice: built-in authentication (in preview) that follows the OAuth rules of the MCP authorization specification, so that a client signs in with Microsoft Entra ID, and key checking is switched off ([docs](https://learn.microsoft.com/azure/azure-functions/functions-mcp-tutorial#remote-mcp-server-authorization)). The docs describe it for servers made with the extension or with an SDK, and I did not try it on my plain function. The specification's way for a web server is a short-lived access token in an `Authorization: Bearer` header on every request ([specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)). Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves ([Cloudflare](https://blog.cloudflare.com/code-mode-mcp/)). The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send. I did not test OAuth.
 
 ## 3. Add it to the bot
 
@@ -168,6 +168,133 @@ How long did it take? One run took 24.6 seconds. In [Part 5](/posts/grokmath5/) 
 | Where the log is | A file on the bot's computer (`--log`) | Application Insights, on Azure |
 | Upkeep | None | Azure resources to pay for and to delete |
 
+## Another way: the Azure Functions MCP extension
+
+The function that I deployed is plain. It carries each MCP message to `calc_mcp.py` and sends the reply back, so my own code speaks the protocol. Azure has a way to do that part for me: the Azure Functions MCP extension. It answers `initialize`, `tools/list` and `tools/call` itself, and I write only the tools, one decorated function for each. I used it in [Azure Foundry Agent, Part 4](/posts/azurefoundryagent4/), where I wrote one tool. Azure can also host a server built with the official MCP SDKs (in preview), but `calc_mcp.py` uses no SDK.
+
+Here are the four calculator tools written that way. I ran this version on my Mac first, with the Azure Functions host and the Azurite storage emulator, and then on Azure, in a resource group of its own.
+
+```python
+"""The four calculator tools as an Azure Functions MCP extension server: one decorated function for each tool.
+
+The extension itself answers initialize, tools/list and tools/call, at /runtime/webhooks/mcp, so this file has no
+protocol code. calc.py, the same file as in the other parts, does the arithmetic."""
+
+import json
+
+import azure.functions as func
+
+import calc
+
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+NUMBERS = "Two or more numbers as text, such as 12, -0.5 or 3.14159. No commas, spaces or exponents."
+NUMBER = "A plain decimal number as text, such as 12, -0.5 or 3.14159."
+
+
+def run(op, operands, function, *arguments):
+    """Call a calc.py function and return the same JSON record that calc.py prints."""
+    try:
+        if isinstance(operands, list) and len(operands) < 2:   # the tool list cannot say "at least two", so the code does
+            raise calc.RefusedInput("%s needs a list of at least two numbers." % ("add" if op == "add" else "multiply"))
+        result = function(*arguments)
+    except (calc.RefusedInput, calc.MathError) as problem:
+        return json.dumps({"ok": False, "error": str(problem)})
+    return json.dumps({"ok": True, "op": op, "operands": operands, "result": result})
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="numbers", description=NUMBERS, as_array=True)
+def add(numbers: list[str]) -> str:
+    """Add two or more numbers exactly, with no rounding."""
+    return run("add", numbers, calc.add, numbers)
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="a", description=NUMBER)
+@app.mcp_tool_property(arg_name="b", description=NUMBER)
+def subtract(a: str, b: str) -> str:
+    """Subtract b from a exactly, with no rounding."""
+    return run("sub", [a, b], calc.sub, a, b)
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="numbers", description=NUMBERS, as_array=True)
+def multiply(numbers: list[str]) -> str:
+    """Multiply two or more numbers exactly, with no rounding."""
+    return run("mul", numbers, calc.mul, numbers)
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="a", description=NUMBER)
+@app.mcp_tool_property(arg_name="b", description=NUMBER)
+@app.mcp_tool_property(arg_name="digits", description="Decimal places wanted in the answer. There is no default.")
+@app.mcp_tool_property(arg_name="rounding", description="half-up, half-even, down, up, floor or ceiling.", is_required=False)
+def divide(a: str, b: str, digits: int, rounding: str = "half-up") -> str:
+    """Divide a by b to a stated number of decimal places."""
+    try:
+        result, exact = calc.div(a, b, digits, rounding)
+    except (calc.RefusedInput, calc.MathError) as problem:
+        return json.dumps({"ok": False, "error": str(problem)})
+    return json.dumps({"ok": True, "op": "div", "operands": [a, b], "digits": digits, "rounding": rounding,
+                       "result": result, "exact": exact})
+```
+
+What the decorators do:
+
+- `@app.mcp_tool()` turns a function into a tool. The tool takes its name from the function and its description from the docstring.
+- `@app.mcp_tool_property(...)` describes one argument to the model. The type comes from the Python type hint: `str`, `int`, or `list[str]` with `as_array=True` for a list of text.
+- `run` calls `calc.py`, the same file as in the other parts, and returns the same JSON record that it prints.
+
+I compared it with `calc_mcp.py`. I sent 12 calls to each and compared the JSON record in the two replies. Of those, 8 gave the same record, including two 4,404-digit numbers added. The other 4 were calls that `calc_mcp.py` refuses: one number to add, a number with a comma, a division by zero and a rounding name that does not exist. They gave the same record too, but `calc_mcp.py` marks them as errors with `isError`, and this version does not. A client sees a normal reply that says `"ok": false`. I then sent the same 12 calls to the version on Azure, with its key, and the results were the same.
+
+The two versions side by side:
+
+| | The function that I deployed | The extension version |
+|---|---|---|
+| What I write | `function_app.py` (39 lines) around `calc_mcp.py` (153 lines) | `function_app.py` (63 lines) |
+| Who speaks MCP | My code, in `calc_mcp.py` | The extension |
+| Address | `/api/mcp` | `/runtime/webhooks/mcp` |
+| Key | The app's default function key | The `mcp_extension` system key |
+| Replies | Plain JSON, with no session | An event stream, with a session ID from `initialize` |
+| What the model reads about a tool | A title, a pattern for each number, a minimum of two numbers, the six rounding names, a limit on digits and a read-only note | The name, the description, and the type and description of each argument |
+| A refused call | Marked as an error | A normal reply that says `"ok": false` |
+
+If I had started from nothing, the extension would have been less code, because none of it would be MCP. I did not start from nothing. `calc_mcp.py` already existed from Part 3, with its tests, so the choice was 39 new lines that reuse it or 63 new lines that replace it. The plain function keeps one definition of the tools, and the same file runs as a command in Part 3 and on the web here. The extension version is a second copy of the tools, and the model reads less about each one.
+
+## Does Grok Bot work with the extension version?
+
+Yes. I added the version on Azure to the bot with the same form as in section 3: the name `exact-arithmetic-ext`, the address, and one header, `x-functions-key`, with the `mcp_extension` key as its value. I pasted the key myself and cleared the clipboard.
+
+The extension is stricter than my plain function in three ways. It answers only as an event stream, and it replies 406 to a client that does not accept both JSON and event streams. It gives out a session ID when a client sends `initialize`. A call with no session ID still works, and a call with a made-up one fails with a 500.
+
+Here is what happened.
+
+- **The connector was accepted.** Settings said "1 connected", and the bot listed the four tools, which the server sends as an event stream. It also said that the descriptions were "a bit shorter than the other server's", which is the thinner tool list in the table above.
+- **Six calls arrived, and all six were right.** The server saw six tool calls from an address in the United States, and every one returned 200: `multiply` of 48.75 and 36.4 gave 1774.5, and the adds gave 11, 5, 42, 350 and 0.75.
+- **Grok sends the session ID.** The server's log shows only that a call arrived, so I changed `add` to log whether a call carried a session ID. It never logs the ID.
+
+```python
+ADD_PROPERTIES = json.dumps([{"propertyName": "numbers", "propertyType": "string", "isArray": True, "isRequired": True,
+                              "description": NUMBERS}])
+
+
+@app.mcp_tool_trigger(arg_name="context", tool_name="add", description="Add two or more numbers exactly, with no rounding.",
+                      tool_properties=ADD_PROPERTIES)
+def add(context) -> str:
+    call = json.loads(context)
+    # the one change: say in the log whether this call came with a session ID, never what the ID was
+    logging.info("session_check tool=add has_session_id=%s fields=%s", bool(call.get("sessionid")), ",".join(sorted(call)))
+    numbers = call["arguments"]["numbers"]
+    return run("add", numbers, calc.add, numbers)
+```
+
+My own call with no session header logged `False`, and my own call with one logged `True`. All three of Grok's calls logged `True`. So Grok sends back the session ID that `initialize` gave it. I did not test whether it keeps one session for several calls or starts a new one for each call, as it seemed to with the plain function in section 5.
+
+:::watch-it The bot lost the connector after a redeploy
+I first added a fifth tool, `session_probe`, whose input schema had an empty `required` list. After that redeploy the bot said twice that exact-arithmetic-ext was no longer installed, although Settings still listed it as connected and the server answered my own requests. I then gave the tool one required argument and redeployed. The connector came back, but the bot still saw four tools, and calling the fifth failed with "not found". So the bot seems to keep the tool list from the day that I added the connector. I do not know whether the empty list or the redeploy made the connector vanish, and I did not test it. A tool that I add later may need the connector to be added again.
+:::
+
 ## Clean up
 
 The demo made seven resources, and some of them bill for what they use. I did not check what the demo cost. One command removes the resource group and everything in it, and with the function app goes the key:
@@ -180,7 +307,7 @@ I ran it after taking the screenshots, and the function's address no longer reso
 
 ## What I did not test
 
-I did not test OAuth sign-in or the built-in MCP authentication, a second bot using the Azure connector, which server the bot picks when I do not name one, the ladder or the long numbers through Azure, or another MCP client. I ran one decimals sheet, once.
+I did not test OAuth sign-in or the built-in MCP authentication, a second bot using the Azure connector, which server the bot picks when I do not name one, the ladder or the long numbers through Azure, the extension version on a decimals sheet, whether the bot keeps one session for several calls, what made the connector vanish for the bot, or another MCP client. I ran one decimals sheet, once.
 
 ## The code
 
@@ -225,6 +352,339 @@ def mcp(req: func.HttpRequest) -> func.HttpResponse:
     if message.get("method") == "tools/call":   # one line for each call, without the numbers, in the function's log
         logging.info("mcp %s", calc_mcp.log_line(message, reply).strip())
     return func.HttpResponse(json.dumps(reply), mimetype="application/json")
+```
+:::
+
+:::under-the-hood scripts/check_extension_server.py
+```python
+#!/usr/bin/env python3
+"""Call the extension version of the calculator server (azure-function-extension/) and compare it with calc_mcp.py.
+
+Start the server first (see azure-function-extension/README.md), then run:
+    python3 scripts/check_extension_server.py [url]
+For a deployed server, put the address and the key in the environment, so that neither is in a file or in the output:
+    MCP_URL=... MCP_KEY=... python3 scripts/check_extension_server.py
+
+For each call it sends the same arguments to the server and to calc_mcp.handle, and prints whether the JSON record in the
+reply is the same. It also prints what differs in the tool list and in the error replies. The local server needs no key."""
+
+import json
+import os
+import sys
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "calc"))
+import calc_mcp  # noqa: E402
+
+URL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("MCP_URL", "http://localhost:7072/runtime/webhooks/mcp")
+HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+if os.environ.get("MCP_KEY"):          # a deployed server wants its key in this header. The key is never printed.
+    HEADERS["x-functions-key"] = os.environ["MCP_KEY"]
+session = None
+counter = 0
+
+
+def post(message):
+    """POST one JSON-RPC message. Return (status, reply message or None). The extension answers as a stream of events."""
+    global session
+    headers = dict(HEADERS)
+    if session:
+        headers["Mcp-Session-Id"] = session
+    request = urllib.request.Request(URL, data=json.dumps(message).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            status, body = response.status, response.read().decode()
+            session = response.headers.get("Mcp-Session-Id") or session
+    except urllib.error.HTTPError as problem:
+        return problem.code, problem.read().decode()
+    data = [line[5:].strip() for line in body.splitlines() if line.startswith("data:")]
+    if data:
+        return status, json.loads(data[-1])
+    return status, json.loads(body) if body.strip() else None
+
+
+def call(method, params=None, notification=False):
+    global counter
+    message = {"jsonrpc": "2.0", "method": method}
+    if params is not None:
+        message["params"] = params
+    if not notification:
+        counter += 1
+        message["id"] = counter
+    return post(message)
+
+
+def text_of(reply):
+    """The JSON record inside a tools/call reply, and the isError flag."""
+    result = reply["result"]
+    return json.loads(result["content"][0]["text"]), bool(result.get("isError"))
+
+
+status, reply = call("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                    "clientInfo": {"name": "check", "version": "1"}})
+print("initialize:", status, reply["result"]["serverInfo"], "| session id received:", bool(session))
+print("notifications/initialized:", call("notifications/initialized", notification=True)[0])
+
+status, reply = call("tools/list")
+extension_tools = {tool["name"]: tool for tool in reply["result"]["tools"]}
+print("tools/list:", status, sorted(extension_tools))
+for name, tool in sorted(extension_tools.items()):
+    print("  %-9s properties: %s | required: %s" % (name, {k: (v.get("type"), v.get("items", {}).get("type")) for k, v in tool["inputSchema"]["properties"].items()}, tool["inputSchema"].get("required")))
+for name, tool in sorted(extension_tools.items()):
+    print("  %-9s description: %s" % (name, tool["description"]))
+print("  calc_mcp.py also gives each tool: a title, a pattern for each number, minItems 2, a rounding enum, a maximum for digits,"
+      " read-only annotations")
+print("  the extension's tools carry:", sorted({key for tool in extension_tools.values() for key in tool}))
+
+big = "9" * 4404
+CASES = [
+    ("add", {"numbers": ["0.1", "0.2"]}),
+    ("add", {"numbers": ["123456789.123456789", "987654321.987654321", "-5"]}),
+    ("add", {"numbers": [big, big]}),
+    ("subtract", {"a": "1000", "b": "0.001"}),
+    ("multiply", {"numbers": ["12.5", "8", "0.04"]}),
+    ("divide", {"a": "1", "b": "7", "digits": 30}),
+    ("divide", {"a": "2.5", "b": "1", "digits": 0, "rounding": "half-even"}),
+    ("divide", {"a": "10", "b": "4", "digits": 2}),
+    # calls that calc_mcp.py refuses or cannot do
+    ("add", {"numbers": ["5"]}),
+    ("add", {"numbers": ["1,5", "2"]}),
+    ("divide", {"a": "1", "b": "0", "digits": 2}),
+    ("divide", {"a": "1", "b": "3", "digits": 2, "rounding": "banana"}),
+]
+same = differ = 0
+for name, arguments in CASES:
+    ours = calc_mcp.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": arguments}})
+    expected, expected_error = text_of(ours)
+    status, reply = call("tools/call", {"name": name, "arguments": arguments})
+    label = "%s %s" % (name, json.dumps(arguments)[:60].replace(big, "<4404 nines>"))
+    if not isinstance(reply, dict) or "result" not in reply:
+        differ += 1
+        print("DIFFERENT  %-70s status %s, reply: %s" % (label, status, str(reply)[:120]))
+        continue
+    record, is_error = text_of(reply)
+    if record == expected and is_error == expected_error:
+        same += 1
+        print("same       %s" % label)
+    elif record == expected:
+        differ += 1
+        print("DIFFERENT  %-70s same record, but isError is %s here and %s in calc_mcp.py" % (label, is_error, expected_error))
+    else:
+        differ += 1
+        print("DIFFERENT  %s\n             extension: %s\n             calc_mcp : %s" % (label, json.dumps(record)[:150], json.dumps(expected)[:150]))
+print("same: %d, different: %d" % (same, differ))
+```
+:::
+
+:::under-the-hood the extension version compared with calc_mcp.py
+```text
+initialize: 200 {'name': 'Azure Functions MCP server', 'version': '1.0.0'} | session id received: True
+notifications/initialized: 202
+tools/list: 200 ['add', 'divide', 'multiply', 'subtract']
+  add       properties: {'numbers': ('array', 'string')} | required: ['numbers']
+  divide    properties: {'a': ('string', None), 'b': ('string', None), 'digits': ('integer', None), 'rounding': ('string', None)} | required: ['a', 'b', 'digits']
+  multiply  properties: {'numbers': ('array', 'string')} | required: ['numbers']
+  subtract  properties: {'a': ('string', None), 'b': ('string', None)} | required: ['a', 'b']
+  add       description: Add two or more numbers exactly, with no rounding.
+  divide    description: Divide a by b to a stated number of decimal places.
+  multiply  description: Multiply two or more numbers exactly, with no rounding.
+  subtract  description: Subtract b from a exactly, with no rounding.
+  calc_mcp.py also gives each tool: a title, a pattern for each number, minItems 2, a rounding enum, a maximum for digits, read-only annotations
+  the extension's tools carry: ['description', 'inputSchema', 'name']
+same       add {"numbers": ["0.1", "0.2"]}
+same       add {"numbers": ["123456789.123456789", "987654321.987654321", "
+same       add {"numbers": ["9999999999999999999999999999999999999999999999
+same       subtract {"a": "1000", "b": "0.001"}
+same       multiply {"numbers": ["12.5", "8", "0.04"]}
+same       divide {"a": "1", "b": "7", "digits": 30}
+same       divide {"a": "2.5", "b": "1", "digits": 0, "rounding": "half-even"}
+same       divide {"a": "10", "b": "4", "digits": 2}
+DIFFERENT  add {"numbers": ["5"]}                                                 same record, but isError is False here and True in calc_mcp.py
+DIFFERENT  add {"numbers": ["1,5", "2"]}                                          same record, but isError is False here and True in calc_mcp.py
+DIFFERENT  divide {"a": "1", "b": "0", "digits": 2}                               same record, but isError is False here and True in calc_mcp.py
+DIFFERENT  divide {"a": "1", "b": "3", "digits": 2, "rounding": "banana"}         same record, but isError is False here and True in calc_mcp.py
+same: 8, different: 4
+```
+:::
+
+:::under-the-hood Grok Bot and the extension version: the five messages and the replies
+```text
+Grok Bot, Math bot, five messages about the connector exact-arithmetic-ext (the Azure Functions MCP extension version of the
+four tools). The prompts are mine, the replies are the bot's, copied from the chat. Times are NZDT (UTC+13).
+
+--- 1 (11:44) ---------------------------------------------------------------------------------------------------------------
+First list the exact arithmetic tools you can see and say which connector or server each one comes from. Then use only the tools from the connector named exact-arithmetic-ext: call add with 5 and 6, then call multiply with 48.75 and 36.4. Show each tool name, the arguments you sent and the result. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+I can see 8 arithmetic tools from two connectors. Each connector has the same four tools: add, subtract, multiply and divide.
+
+exact-arithmetic is the server we set up earlier. It shows up on my side as user-exact-arithmetic.
+exact-arithmetic-ext shows up on my side as user-exact-arithmetic-ext-xai. Its tool descriptions are a bit shorter than the other server's, but they take the same inputs.
+
+The exact-arithmetic-azure connector from earlier this morning no longer shows up.
+
+I made both calls through exact-arithmetic-ext only:
+
+Tool add, arguments {"numbers": ["5", "6"]}. It returned {"ok": true, "op": "add", "operands": ["5", "6"], "result": "11"}.
+Tool multiply, arguments {"numbers": ["48.75", "36.4"]}. It returned {"ok": true, "op": "mul", "operands": ["48.75", "36.4"], "result": "1774.5"}.
+
+So 5 + 6 = 11, and 48.75 × 36.4 = 1774.5. I didn't run any shell commands or touch any files.
+
+--- 2 (11:48, after I redeployed the server with a fifth tool, session_probe, whose input schema had an empty "required" list) -
+Use only the tools from the connector named exact-arithmetic-ext. First list the tool names that connector has. Then call session_probe with no arguments, twice, and show each result exactly as it came back. Then call add with 2 and 3. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+I couldn't do this, because the exact-arithmetic-ext connector isn't installed any more. It doesn't show up in my tool list or in the list of installed connectors. It was there at 11:44 AM NZDT, when I used it for the 5 + 6 and 48.75 × 36.4 calls, but it's gone now.
+
+So there's no tool list to show from it, and I couldn't call session_probe or add. I also can't find a session_probe tool on any connector.
+
+The only arithmetic connector I can see is the original exact-arithmetic server. It has add, subtract, multiply and divide, and no session_probe. You asked me to use only exact-arithmetic-ext, so I didn't use the original server in its place. I didn't run any shell commands or touch any files.
+
+If you add exact-arithmetic-ext back, I'll run the steps again.
+
+(Settings > Connect Apps still said "1 connected" and listed exact-arithmetic-ext when I looked after this reply.)
+
+--- 3 (11:50, the same message again, with the server healthy) ----------------------------------------------------------------
+Use only the tools from the connector named exact-arithmetic-ext. First list the tool names that connector has. Then call session_probe with no arguments, twice, and show each result exactly as it came back. Then call add with 2 and 3. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+exact-arithmetic-ext still isn't there. I checked again just now, at 11:50 AM NZDT, and it's missing from both my tool list and the list of installed connectors. That means I can't list its tools, call session_probe, or call add through it.
+
+The only arithmetic connector installed is the original exact-arithmetic server, which has add, subtract, multiply and divide and no session_probe. You said to use only exact-arithmetic-ext, so I didn't use the original server instead. I didn't run any shell commands or touch any files.
+
+Once exact-arithmetic-ext shows up again, I can run these steps.
+
+--- 4 (11:53, after I redeployed again, with session_probe given one required argument, "note") ----------------------------------
+Use only the tools from the connector named exact-arithmetic-ext. First list the tool names that connector has. Then call session_probe twice, once with the note "one" and once with the note "two", and show each result exactly as it came back. Then call add with 2 and 3. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+exact-arithmetic-ext is back, but it has no session_probe tool. Its only tools are add, subtract, multiply and divide.
+
+I tried session_probe once anyway, with the note "one", so you could see what comes back. It returned exactly this:
+
+Error: Tool user-exact-arithmetic-ext-xai-session_probe was not found. Use GetDynamicTools to discover available servers and their tools.
+
+The tool doesn't exist, so I didn't make the second call with the note "two".
+
+Next I called add with {"numbers": ["2", "3"]}, and it returned:
+
+{"ok": true, "op": "add", "operands": ["2", "3"], "result": "5"}
+
+I used only exact-arithmetic-ext, didn't run any shell commands, and didn't touch any files.
+
+--- 5 (11:56, after I redeployed the four tools again, with add logging whether a call carries a session ID) -----------------
+Use only the tools from the connector named exact-arithmetic-ext. First list the tool names that connector has. Then call add three separate times: with 20 and 22, with 100 and 250, and with 0.5 and 0.25. Show each result. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+The exact-arithmetic-ext connector has four tools: add, subtract, multiply and divide.
+
+I made three separate add calls on it:
+
+Arguments {"numbers": ["20", "22"]} returned {"ok": true, "op": "add", "operands": ["20", "22"], "result": "42"}.
+Arguments {"numbers": ["100", "250"]} returned {"ok": true, "op": "add", "operands": ["100", "250"], "result": "350"}.
+Arguments {"numbers": ["0.5", "0.25"]} returned {"ok": true, "op": "add", "operands": ["0.5", "0.25"], "result": "0.75"}.
+
+So the results are 42, 350 and 0.75. I used only exact-arithmetic-ext, ran no shell commands, and didn't touch any files.
+```
+:::
+
+:::under-the-hood the extension server's log of the calls from Grok
+```text
+Application Insights, extension server on Azure (times UTC). Read with az monitor app-insights query; the address and key are not in this file.
+
+1. Tool calls that reached the server from outside New Zealand. All six came from Grok's side. My own checks came from New Zealand.
+   (The failed session_probe call in message 4 never reached the server: the bot said the tool was not found.)
+
+   22:44:48Z multiply 200 United States
+   22:44:51Z add 200 United States
+   22:53:56Z add 200 United States
+   22:56:57Z add 200 United States
+   22:56:57Z add 200 United States
+   22:57:02Z add 200 United States
+
+2. What the server logged about each call to add after the last redeploy. has_session_id says whether the call carried a
+   session ID. The log never holds the ID. The first two lines are my own calls from New Zealand, as a reference:
+   one made with no session header, one made with the session ID from initialize.
+
+   22:56:24 session_check tool=add has_session_id=False fields=arguments,name,transport | add 200 New Zealand
+   22:56:35 session_check tool=add has_session_id=True fields=arguments,name,sessionid,transport | add 200 New Zealand
+   22:56:57 session_check tool=add has_session_id=True fields=arguments,name,sessionid,transport | add 200 United States
+   22:56:58 session_check tool=add has_session_id=True fields=arguments,name,sessionid,transport | add 200 United States
+   22:57:02 session_check tool=add has_session_id=True fields=arguments,name,sessionid,transport | add 200 United States
+```
+:::
+
+:::under-the-hood azure-function-extension-probe/function_app.py
+```python
+"""The extension server, with one change for one test: add reports whether a call carried a session ID, in the log.
+
+The four calculator tools as an Azure Functions MCP extension server: one decorated function for each tool.
+
+The extension itself answers initialize, tools/list and tools/call, at /runtime/webhooks/mcp, so this file has no
+protocol code. calc.py, the same file as in the other parts, does the arithmetic."""
+
+import json
+import logging
+
+import azure.functions as func
+
+import calc
+
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+NUMBERS = "Two or more numbers as text, such as 12, -0.5 or 3.14159. No commas, spaces or exponents."
+NUMBER = "A plain decimal number as text, such as 12, -0.5 or 3.14159."
+
+
+def run(op, operands, function, *arguments):
+    """Call a calc.py function and return the same JSON record that calc.py prints."""
+    try:
+        if isinstance(operands, list) and len(operands) < 2:   # the tool list cannot say "at least two", so the code does
+            raise calc.RefusedInput("%s needs a list of at least two numbers." % ("add" if op == "add" else "multiply"))
+        result = function(*arguments)
+    except (calc.RefusedInput, calc.MathError) as problem:
+        return json.dumps({"ok": False, "error": str(problem)})
+    return json.dumps({"ok": True, "op": op, "operands": operands, "result": result})
+
+
+ADD_PROPERTIES = json.dumps([{"propertyName": "numbers", "propertyType": "string", "isArray": True, "isRequired": True,
+                              "description": NUMBERS}])
+
+
+@app.mcp_tool_trigger(arg_name="context", tool_name="add", description="Add two or more numbers exactly, with no rounding.",
+                      tool_properties=ADD_PROPERTIES)
+def add(context) -> str:
+    call = json.loads(context)
+    # the one change: say in the log whether this call came with a session ID, never what the ID was
+    logging.info("session_check tool=add has_session_id=%s fields=%s", bool(call.get("sessionid")), ",".join(sorted(call)))
+    numbers = call["arguments"]["numbers"]
+    return run("add", numbers, calc.add, numbers)
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="a", description=NUMBER)
+@app.mcp_tool_property(arg_name="b", description=NUMBER)
+def subtract(a: str, b: str) -> str:
+    """Subtract b from a exactly, with no rounding."""
+    return run("sub", [a, b], calc.sub, a, b)
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="numbers", description=NUMBERS, as_array=True)
+def multiply(numbers: list[str]) -> str:
+    """Multiply two or more numbers exactly, with no rounding."""
+    return run("mul", numbers, calc.mul, numbers)
+
+
+@app.mcp_tool()
+@app.mcp_tool_property(arg_name="a", description=NUMBER)
+@app.mcp_tool_property(arg_name="b", description=NUMBER)
+@app.mcp_tool_property(arg_name="digits", description="Decimal places wanted in the answer. There is no default.")
+@app.mcp_tool_property(arg_name="rounding", description="half-up, half-even, down, up, floor or ceiling.", is_required=False)
+def divide(a: str, b: str, digits: int, rounding: str = "half-up") -> str:
+    """Divide a by b to a stated number of decimal places."""
+    try:
+        result, exact = calc.div(a, b, digits, rounding)
+    except (calc.RefusedInput, calc.MathError) as problem:
+        return json.dumps({"ok": False, "error": str(problem)})
+    return json.dumps({"ok": True, "op": "div", "operands": [a, b], "digits": digits, "rounding": rounding,
+                       "result": result, "exact": exact})
 ```
 :::
 
