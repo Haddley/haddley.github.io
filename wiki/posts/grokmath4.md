@@ -10,7 +10,7 @@ topics: [azure-functions, remote-mcp, streamable-http, api-key, connectors]
 tools: [Grok Bot, MCP, Azure Functions, Application Insights, calc_mcp.py]
 status: current
 checked: "2026-12-16"
-source_hash: "8bcd365f69ab"
+source_hash: "a2d7b2b3bb37"
 generated_by: manual
 ---
 
@@ -55,6 +55,8 @@ generated_by: manual
   > "This is one run, so I cannot say that the web is slower."
 - I did not check what the demo cost.
   > "I did not check what the demo cost."
+- I deleted the resource group and disconnected the connector after the screenshots.
+  > "I ran it after taking the screenshots, and the function's address no longer resolves."
 - Deleting the resource group removes everything and the key.
   > "One command removes the resource group and everything in it, and with the function app goes the key:"
 

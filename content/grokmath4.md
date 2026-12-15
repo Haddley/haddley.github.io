@@ -45,7 +45,7 @@ func azure functionapp publish <app> --python
 The function app uses the Flex Consumption plan with Python 3.12. The storage account holds the app's own files. Application Insights holds the function's log, which is how I check later what arrived. The publish takes one or two minutes and prints the address, `https://<app>.azurewebsites.net/api/mcp`.
 
 ![](assets/images/grokmath4/05-the-resource-group-in-the-portal.webp)
-*The resource group in the Azure portal. Two of the seven resources, an action group and an alert rule, were added by Application Insights, not by my commands.*
+*The resource group in the Azure portal. Two of the seven resources, an action group and an alert rule, were added by Application Insights, not by my commands. I deleted the group afterwards.*
 
 ## 2. The key
 
@@ -176,7 +176,7 @@ The demo made seven resources, and some of them bill for what they use. I did no
 az group delete -n <resource-group>
 ```
 
-The connector stays in **Manage apps** until I remove it there.
+I ran it after taking the screenshots, and the function's address no longer resolves. I also disconnected the connector in **Manage apps**, which now says "Nothing installed yet".
 
 ## What I did not test
 
