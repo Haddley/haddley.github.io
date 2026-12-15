@@ -1,7 +1,7 @@
 ---
 title: "Google Ads with Grok"
 part: 4
-description: "Search terms, ranked recommendations that can become CONFIRM drafts, a case study on my own campaign, and who does what when a bot and an agency share an account"
+description: "Read the search terms on a campaign, get ranked recommendations from the control plane, turn them into drafts, and see what they found on my own small campaign"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads4/posts-meta.svg"
@@ -10,56 +10,51 @@ hidden: false
 slug: "grokgoogleads4"
 ---
 
-# Part 4: recommendations, search terms, and working with an agency
+# Part 4: search terms and recommendations
 
-**Part 4 of 5.** Previous: [Part 3](/posts/grokgoogleads3/) · Next: [Going live](/posts/grokgoogleads5/).
+I added two reports to the control plane from [Part 2](/posts/grokgoogleads2/): search terms and ranked recommendations. I ran both on my own small campaign, Search - Game Night. The code is at the end of this post.
 
-The code for this post is at the end, in the section called **The code**.
+## Read the search terms
 
-Part 4 is where the control plane starts **suggesting work**: ranked ideas for what to change. Nothing is changed through the control plane until you send a CONFIRM code. The local agent from [Part 1](/posts/grokgoogleads1/) can change the account without one, as [Part 5](/posts/grokgoogleads5/) explains.
-
-## Search terms
+A search term is the exact words someone typed into Google before they saw my ad. Wasted spend often hides there. The control plane returns the report at `/v1/search_terms`, and Grok can ask for it as the tool `search_term_report`.
 
 ![](assets/images/grokgoogleads4/p4-01-search-terms.png)
-*`GET /v1/search_terms?days=7` on my real campaign: the eight search terms that cost the most.*
+*I called `/v1/search_terms?days=7` and got the eight search terms that cost the most*
 
-A search term is the exact words someone typed into Google before they saw your ad. The report is also available as a Grok tool (`search_term_report`). Search terms are a common place for wasted spend to hide.
+## Ask for recommendations
 
-## Recommendations (`/v1/recommend`)
+`/v1/recommend` ranks suggestions from the campaign reports. It applies three rules:
+
+- A campaign that spent a lot with no conversions gets a suggested pause.
+- With the default limits, a cost per conversion above $40 on at least $100 of spend gets a suggested budget cut of 20%.
+- Expensive keywords or search terms get a note that suggests a negative keyword, which is a word I tell Google never to show my ad for.
+
+Only the pause and the budget cut are draftable, which means the control plane can turn them into a draft. The notes are advice: I add negative keywords with the local agent from [Part 1](/posts/grokgoogleads1/).
+
+The default limits suit a larger account, so I lowered them for a campaign that spends $1 a day ([Part 5](/posts/grokgoogleads5/) shows how).
 
 ![](assets/images/grokgoogleads4/p4-02-recommend.png)
-*`GET /v1/recommend` on my real campaign, with its spending limits lowered for a $1 a day account. Three notes (two negative-keyword ideas and one keyword review), nothing draftable, and a warning that no conversions are recorded.*
-
-- A campaign that spent a lot with no conversions → a suggested **pause**  
-- With the default limits, a cost per conversion above $40 on at least $100 of spend → a suggested **budget cut** of 20%  
-- Expensive keywords or search terms → **notes** suggesting negative keywords (words you tell Google never to show your ad for) for you, an agency, or the local agent from [Part 1](/posts/grokgoogleads1/) to add  
-
-Nothing is changed. A suggestion is **draftable** when the control plane can turn it into a draft, which is a proposed change that waits for your CONFIRM code. The `draftable` list is the shortlist you could send to `/v1/drafts`.
-
-The spending limits behind these rules suit a bigger account. [Part 5](/posts/grokgoogleads5/) shows how I tuned them for a campaign that spends $1 a day. The "zero conversions" rules also only mean something once conversion tracking is on.
+*I called `/v1/recommend` with the lowered limits: three notes, nothing draftable, and a warning that no conversions are recorded*
 
 ## Turn suggestions into drafts
 
-![](assets/images/grokgoogleads4/p4-03-materialize-drafts.png)
-*`materialize=true` turns draftable proposals into real drafts with CONFIRM codes, still with no change to Google Ads. The codes go to the notification channel, not into the response. My account had nothing draftable, so no draft was created.*
+Adding `materialize=true` turns the draftable suggestions into real drafts:
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
   'http://127.0.0.1:8080/v1/recommend?max_drafts=3&materialize=true'
 ```
 
-## Case study: Search - Game Night
+A draft changes nothing in Google Ads. Its CONFIRM code goes to my notification file or webhook, and only the separate approver token can use it ([Part 2](/posts/grokgoogleads2/)). Nothing is changed through the control plane until I send a CONFIRM code. The local agent from Part 1 does not go through the control plane, so it can change the account without one.
 
-I ran the Part 4 reports on my own campaign. It is small, which makes it a fair test. **Search - Game Night** spends $1 a day. It has one ad group, **Free Party Games**, and five keywords, and its ad sends people to my free party-games site. In the seven days to 13 December it had 715 impressions, 43 clicks, and $7.12 of spend, with no conversions. Google reports impressions late, so they differed by a few between my runs (709, 712, and 715), as [Part 3](/posts/grokgoogleads3/) explains. Clicks and cost did not move. The screenshots above come from this campaign.
+![](assets/images/grokgoogleads4/p4-03-materialize-drafts.png)
+*I ran it with `materialize=true` and no draft was created, because no rule proposed a write*
 
-**What the reports found.** One keyword did all the work. The other four had no clicks and no cost, and the bot's digest says that they had no impressions either:
+## Run it on my campaign
 
-| Keyword | Match | Clicks | Cost |
-|---------|-------|--------|------|
-| games to play with family over video call | broad | 43 | $7.12 |
-| the other four keywords | | 0 | $0.00 |
+Search - Game Night spends $1 a day, with one ad group and five keywords. In the seven days to 13 December it had 715 impressions, 43 clicks and $7.12 of spend, with no conversions. Google reports impressions late, so they differed by a few between my runs (709, 712 and 715), as [Part 3](/posts/grokgoogleads3/) explains. Clicks and cost did not move.
 
-The search-term report shows what that broad keyword really matched:
+One keyword did all the work: the broad-match "games to play with family over video call" got all 43 clicks. The other four had none. The search-term report shows what that keyword really matched:
 
 | Search term | Clicks | Cost |
 |-------------|--------|------|
@@ -72,54 +67,36 @@ The search-term report shows what that broad keyword really matched:
 | games to play | 1 | $0.22 |
 | you game | 1 | $0.21 |
 
-These eight terms account for 15 of the 43 clicks and $2.76 of the $7.12. The rest came from smaller terms.
+These eight terms account for 15 of the 43 clicks and $2.76 of the $7.12.
 
-**What the recommend endpoint said**, with its thresholds lowered for a small account: three notes and no draftable pause. Two notes suggested negative keywords for "tech play games" and "houma city", and one suggested reviewing the broad keyword. It also warned that 43 clicks with zero conversions probably means conversion tracking is missing.
+The recommend endpoint returned notes for negative keywords on "tech play games" and "houma city", a note to review the broad keyword, and a warning that 43 clicks with zero conversions probably means conversion tracking is missing. Nothing was draftable: the screenshot says the only rules that propose a write need about $15 of spend, and the campaign had spent $7.12.
 
-**What my bot said** in its daily digest was close to the same, but it did not come from the `recommend` command. The bot does not have my lowered limits, so its own `recommend` report proposed nothing ([Part 5](/posts/grokgoogleads5/)). Its suggestions came from its own reading of the digest: it suggested adding "houma city" and "tech play games" as negatives (together they cost $1.23 that week), moving the broad keyword to phrase match, and setting up conversion tracking. When I asked it to pause the campaign, it refused and wrote a proposal instead.
+My bot said nearly the same in its daily digest. Its own `recommend` report proposed nothing, because it does not have my lowered limits, so it worked from the digest. When I asked it to pause the campaign, it refused and wrote a proposal instead.
 
-**Who decides what**, with no agency in my case: I write the ad, choose the keywords, and decide which search terms are junk. I approve the negative words, and the local agent adds them ([Part 1, Step 8](/posts/grokgoogleads1/)). The local agent cannot edit a match type in place, but it can add the new version and pause the old one ([Part 1, Step 9](/posts/grokgoogleads1/)). The bot handles the daily digest and the spend guard. Conversion tracking comes first, and it is my job too. The table in the next section shows the general case, with an agency.
+The reports cannot judge intent. "houma city" is plainly off-topic, but "games to play" looks like exactly what the ad is for, and a report cannot tell the difference. So I approve every change.
 
-Three things stood out:
+The two flagged terms cost $1.23 in a week, so this case is a rehearsal. As of 15 December 2026, I have added "houma city" and "tech play games" as exact-match negative keywords, by calling the local agent's `add_negative_keywords` function from Python ([Part 1](/posts/grokgoogleads1/)). I have not applied any other suggestion, and I have not touched the broad keyword.
 
-1. **The reports find the pattern fast.** One loose keyword soaked up all the spend and matched queries it should not have.
-2. **They cannot judge intent.** "houma city" is plainly off-topic. Others, like "games to play", look like exactly what the ad is for. The reports cannot tell the difference, and neither can a keyword rule. That is why a human approves every change.
-3. **The money is small.** The two terms the reports flagged cost $1.23 in a week, so this case is a rehearsal, not a saving. It shows that the pipeline finds a real problem on a real account and will not act on it without me. As of 15 December 2026, I have added the two negatives, "houma city" and "tech play games", as exact-match negative keywords with the local agent ([Part 1, Step 8](/posts/grokgoogleads1/)). I have not applied any other suggestion, and I have not touched the broad keyword.
-
-## Who does what: you, the bot, and an agency (RACI)
+## Who does what
 
 ![](assets/images/grokgoogleads4/p4-04-hybrid-raci.png)
-*Who owns what when bot + human/agency share an account. In my case study above, "You" and "Agency" are both me.*
+*Who does what when a bot and an agency share an account. In my case the agency is also me.*
 
-| Work | You | Bot | Agency |
-|------|-----|-----|--------|
-| Strategy / creative | A | — | R/C |
-| Daily digest / guard | I | R | I |
-| Budget / status | **A/R: I apply it** | C: proposes | C |
-| Search-term negatives | A | C: proposes | R bulk |
-| Monthly experiments | A | I | R |
-
-RACI stands for responsible, accountable, consulted, and informed. R = does the work, A = signs off, C = is consulted, I = is kept informed.
-
-> Agency plans. Bot watches. You apply the changes.
+- The agency plans the strategy and creative, runs the monthly experiments and adds negatives in bulk. I sign off on each.
+- The bot watches: it sends the daily digest and runs the spend guard.
+- I apply the changes to budget and status. The bot only proposes them.
 
 ## Series
 
-| Part | You can… |
-|------|----------|
-| [1](/posts/grokgoogleads1/) | Ask Grok about your account in plain English |
-| [2](/posts/grokgoogleads2/) | Make changes wait for a CONFIRM code |
-| [3](/posts/grokgoogleads3/) | Keep a record that survives restarts, send alerts, and run it in Docker |
-| **4** | Get ranked suggestions without anything being changed automatically |
-| [5](/posts/grokgoogleads5/) | Run it on a real account with a read-only bot |
-
-## Closing
-
-Grok reasons. Tools fetch. SQLite remembers. Alerts tell you. Recommendations suggest. Through the control plane, **you decide every dollar that moves**. The local agent from Part 1 can change the account without a CONFIRM code, so there I decide by what I type.
+- [Part 1](/posts/grokgoogleads1/): the local agent that answers questions about my account
+- [Part 2](/posts/grokgoogleads2/): the control plane, with drafts and CONFIRM codes
+- [Part 3](/posts/grokgoogleads3/): a record that survives restarts, alerts and Docker
+- Part 4: recommendations from search terms (this post)
+- [Part 5](/posts/grokgoogleads5/): a real account and a read-only bot
 
 ## The code
 
-`control_plane/recommend.py` is copied unchanged from the file that I ran. It reads the account through `bot/google_ads_ops.py` and takes its spending limits from the `RECOMMEND_*` settings that [Part 5](/posts/grokgoogleads5/) describes. I ran it on Python 3.14 against my real account with the read-only login, through `/v1/recommend`.
+`control_plane/recommend.py` is copied unchanged from the file that I ran. It reads the account through `bot/google_ads_ops.py` and takes its spending limits from the `RECOMMEND_*` settings that [Part 5](/posts/grokgoogleads5/) lowers for a small account. I ran it on Python 3.14 against my real account with the read-only login, through `/v1/recommend`.
 
 ### `control_plane/recommend.py`
 

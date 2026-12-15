@@ -1,7 +1,7 @@
 ---
 title: "Google Ads with Grok"
 part: 2
-description: "A small web server that holds the right to change my Google Ads account: drafts, CONFIRM codes, a spend guard, and an audit log"
+description: "Run a small web server that holds the right to change a Google Ads account, make one budget change with a one-time CONFIRM code, and see how a review and 23 tests fixed my first design"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads2/posts-meta.svg"
@@ -10,321 +10,141 @@ hidden: false
 slug: "grokgoogleads2"
 ---
 
-# Part 2: a control plane with drafts and CONFIRM codes
+# Part 2: making changes wait for approval
 
-**Part 2 of 5.** Previous: [Part 1](/posts/grokgoogleads1/) · Next: [Part 3](/posts/grokgoogleads3/) · [Part 4](/posts/grokgoogleads4/) · [Going live](/posts/grokgoogleads5/).
+I built a small web server that holds the right to change my Google Ads account, so that every change waits for a one-time CONFIRM code from me. On my real account I read the digest and the spend guard, raised one daily budget by 10 cents with a code, and put it back. A review then found problems in my design: 2 of 23 tests passed on the original code, and 23 of 23 pass on the fixed code. The code is at the end of this post.
 
-The code for this post is at the end, in the section called **The code**.
+## What a control plane is
 
-The local agent from Part 1 is great while you are at the keyboard. It cannot watch the account while you are away, and its code has no approval step:
-
-- When the laptop is closed, nothing produces a daily summary (a **digest**) of the account  
-- If an AI is allowed to change things on its own, nothing stops a bad change  
-- There is no record of who changed a budget, or when  
-
-> **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small web server meant to sit between an AI agent and your Google Ads account. A change does not happen straight away: the server writes a **draft**, checks it against limits you set, and waits for your one-time `CONFIRM` code. Then it makes the change once and records it. **It has no AI in it.** The AI pieces in this series are the local agent from Part 1 and, in [Part 5](/posts/grokgoogleads5/), a bot in xAI's Grok Bot app.
-
-The control plane is a separate program on purpose: if the agent held the write rights itself, it could approve its own changes. But I have not wired either AI piece to it. The local agent from Part 1 still changes the account directly, the bot in Part 5 is read-only, and in these posts I call the control plane myself with `curl`.
-
-Part 2 adds two things, and describes a third that I did not use:
-
-1. **The control plane itself**: a small web server that you run, like a vault that holds the right to change the account  
-2. **The CONFIRM step**: every change is first saved as a draft, and it happens only when you send that draft's one-time code  
-3. **A bot in Grok Bot that calls the control plane** (not used): Step 8 describes the design and the problems that I found in it. [Part 5](/posts/grokgoogleads5/) shows the read-only bot that I use instead  
+The local agent from [Part 1](/posts/grokgoogleads1/) changes the account as soon as Grok asks for a change, and nothing records who changed a budget or when. A control plane is a small web server that holds that right instead. A program asks it for a draft, the server checks the draft against limits that I set, and the change happens once, only when I send the draft's CONFIRM code. Every step is recorded.
 
 ![](assets/images/grokgoogleads2/confirm-flow.png)
-*A change is spotted or requested, saved as a draft, approved by you with a code, and then made once.*
+*A change is requested, saved as a draft, approved by me with a code, and then made once*
 
-## Trust model (the intent)
+The server has no AI in it, and I call it myself with `curl`. It accepts two actions only: pause or enable a campaign, and change a daily budget.
 
-```text
-READ   → automatic (digest, spend guard, lists, numbers)
-WRITE  → create draft → you send the exact CONFIRM code → change made once
-```
+## Start the server
 
-| Action | Auto? | Needs CONFIRM? |
-|--------|-------|----------------|
-| Digests / guards / lists | Yes | No |
-| Pause / enable campaign | No | Yes |
-| Change daily budget | No | Yes |
-| Anything else (create campaigns, add keywords or negative keywords, change bids) | Not supported | The control plane only accepts the two actions above. The local agent from Part 1 can change keywords, but not through this server |
-
-Even after CONFIRM, limits still apply: a maximum daily budget (`MAX_DAILY_BUDGET`, which has no default), a maximum jump per change (`MAX_BUDGET_JUMP_PCT`), a limit on changes per day (`MAX_CHANGES_PER_DAY`), and only the actions on a short approved list (an **allow-list**).
-
-That is the intent. The server has two secrets: the proposer's token (`CONTROL_PLANE_TOKEN`), which can read and create drafts, and the approver's token (`CONTROL_PLANE_APPROVER_TOKEN`), which only confirms. Never give an AI agent the approver's token.
-
-## Architecture
-
-```text
-You (curl)
-   │  HTTP + access token
-   ▼
-Control plane (FastAPI on your host)  ← you can shut it off
-   │  same Ads tools as Part 1
-   ▼
-Google Ads API
-```
-
-A program that holds the proposer's token (`CONTROL_PLANE_TOKEN`) can read through the control plane and create drafts. Only a program that holds the approver's token (`CONTROL_PLANE_APPROVER_TOKEN`) can confirm one. In this series both are mine. The picture shows where it sits next to the other two paths:
-
-![](assets/images/grokgoogleads2/architecture-overview.png)
-*Three separate paths to Google Ads. The control plane (bottom) is not used by the other two. Step 8 lists the limits of this design.*
-
-Why not give the bot the write rights itself? A control plane you host is easier to keep a record of, to limit, and to shut off. [Part 5](/posts/grokgoogleads5/) shows what I did in the end: the bot gets read rights only.
-
-## About the screenshots
-
-As in [Part 1](/posts/grokgoogleads1/), these shots come from my real Google Ads account with the keys and IDs hidden. A script starts the control plane on a local port, with the drafts kept in a SQLite database (a small database stored in one file) and a tight `MAX_DAILY_BUDGET=2` (my campaign spends $1 a day), and then calls it over HTTP.
-
-- Steps 1 to 3 and the other reads use the read-only Google login from [Part 5](/posts/grokgoogleads5/).
-- Steps 4 to 7 make **one real, tiny change** with my admin login: the daily budget of Search - Game Night goes from $1.00 to $1.10 through a `CONFIRM` code, and then back to $1.00 the same way.
-- Before the first change the script checks that the budget is exactly $1.00. If anything fails halfway, it sets the budget back to $1.00 directly. Afterwards I read the campaign back with the read-only login: it was ENABLED at $1.00.
-
-## Step 1 — Boot the control plane
+These are the settings that matter:
 
 ```bash
-source .venv312/bin/activate
-export CONTROL_PLANE_TOKEN="$(openssl rand -hex 32)"
-export CONTROL_PLANE_APPROVER_TOKEN="$(openssl rand -hex 32)"   # a different secret, and only you hold it
-export GOOGLE_ADS_CUSTOMER_ID=1234567890            # your 10-digit customer ID
-export GOOGLE_ADS_YAML=~/google-ads-readonly.yaml   # read-only login while you only read
-export MAX_DAILY_BUDGET=2                           # my campaign spends $1 a day
-export RETURN_CONFIRM_CODE=1                        # a demo only: return the CONFIRM code in the create response
+export CONTROL_PLANE_TOKEN="$(openssl rand -hex 32)"            # proposer: reads, creates drafts
+export CONTROL_PLANE_APPROVER_TOKEN="$(openssl rand -hex 32)"   # approver: only confirms
+export GOOGLE_ADS_CUSTOMER_ID=<my customer ID>
+export GOOGLE_ADS_YAML=~/google-ads-readonly.yaml               # read-only while I only read
+export MAX_DAILY_BUDGET=2                                       # my campaign spends $1 a day
+export RETURN_CONFIRM_CODE=1                                    # demo only: return the code in the create response
 uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 ```
 
-For Steps 4 to 6 the changes need an admin login, so point `GOOGLE_ADS_YAML` at your admin `google-ads.yaml` and restart. Without `RETURN_CONFIRM_CODE=1`, the code goes to `NOTIFY_FILE` or a webhook ([Part 3](/posts/grokgoogleads3/)), and the server refuses to create a draft when it has nowhere to send the code.
+`/v1/confirm` needs the approver token, and every other path except `/v1/health` needs the proposer token. I ran the steps from a script. For the one real change I pointed `GOOGLE_ADS_YAML` at my admin login. The screenshots show my real account with the keys and IDs hidden.
 
 ![](assets/images/grokgoogleads2/p2-01-control-plane-boot.png)
-*The server (uvicorn) is running. `GET /v1/health` returns the version and the draft store, which is SQLite by default.*
+*I started the server and called `/v1/health`*
 
-| Method | Path | Purpose |
-|--------|------|---------|
-| GET | `/v1/health` | Is it running? (no login needed; it returns the version and the draft store, and no customer ID) |
-| GET | `/v1/digest?days=7` | Campaigns, performance, and keywords |
-| GET | `/v1/guard` | Spending jumps, cost-per-conversion jumps, and campaigns that spend with no conversions |
-| POST | `/v1/drafts` | Save a proposed change as a draft, and send its CONFIRM code to the notification channel |
-| POST | `/v1/confirm` | Make the change in one draft (needs its CONFIRM code and the approver's token) |
-| GET | `/v1/audit` | The record of drafts and changes |
+## Read the daily digest
 
-Every path except health needs the header `Authorization: Bearer $CONTROL_PLANE_TOKEN`. The one exception is `/v1/confirm`, which needs `Authorization: Bearer $CONTROL_PLANE_APPROVER_TOKEN` instead.
-
-## Step 2 — Daily digest (read-only)
+I called `/v1/digest?days=7` with the read-only login.
 
 ![](assets/images/grokgoogleads2/p2-02-digest.png)
-*`GET /v1/digest?days=7` on my real account: two campaigns, and $7.12 of spend in seven days, all from Search - Game Night.*
+*Search - Game Night spent $7.12 in seven days*
 
-A digest is a short summary of the account. This is the data a morning summary would be built from.
+## Check the spend guard
 
-## Step 3 — Spend guard
+The guard compares today so far with the seven-day daily average. It warns at 120% and marks the result critical at 150%. It only raises alerts and never pauses anything.
 
 ![](assets/images/grokgoogleads2/p2-03-spend-guard.png)
-*`GET /v1/guard` before the fix described in Step 8. Its "today" figure was the full day of 13 December: $0.89, against a 7-day daily average of about $1.02, and no alerts.*
+*I called `/v1/guard`: $0.89 against a seven-day average of about $1.02, and no alerts*
 
-Default limits (you can change them in the code):
+This screenshot is from before the time-zone fix below, so its "today" was really the last full day.
 
-- Spending today so far is 120% or more of the 7-day daily average → warning  
-- Spending is 150% or more → critical  
-- Cost per conversion (CPA) is 130% or more of the 7-day CPA, once spend is meaningful → warning  
-- A campaign spent 30 or more (in your account's currency) over seven days with no conversions → a note  
+## Create a draft
 
-Guards **never** pause by themselves. They only raise alerts. In my screenshot `cpa_7d` is `None` because the account has no recorded conversions.
-
-## Step 4 — Create a draft (nothing changes yet)
+I created a draft that raises the daily budget of Search - Game Night from $1.00 to $1.10. The response had a draft ID, a one-time CONFIRM code and a 30-minute expiry, and nothing changed in Google Ads. This screenshot is from before the two-token fix below, so the response carried the code. It does that now only with `RETURN_CONFIRM_CODE=1`.
 
 ![](assets/images/grokgoogleads2/p2-04-create-draft.png)
-*`POST /v1/drafts` returns a one-time CONFIRM code (the API field is called `confirm_token`), here `CONFIRM d_ef56f8-a1ce`. The draft proposes Search - Game Night daily budget $1.00 → $1.10. I masked the campaign ID, and I show `expires_at` as minutes from now, because the raw value is a Unix timestamp.*
+*The response to my draft says that no change has happened yet*
 
-This screenshot is from before the two-secret fix in Step 8: the response carried the code. It carries the code now only with `RETURN_CONFIRM_CODE=1`. Nothing in Google Ads has changed yet. The code has two parts: the draft ID (`d_ef56f8`) and a four-character ending (`a1ce`), and both must match. The draft expires (default 30 minutes) and is single-use. A rise from $1.00 to $1.10 is 10 cents, which is why I chose it for the one real change.
+## Send a wrong code
 
-## Step 5 — A wrong code must fail
+I sent a code for a draft that does not exist. The server also rejects expired drafts, reused codes and budget jumps over `MAX_BUDGET_JUMP_PCT`, but I tried only the wrong code on the live account.
 
 ![](assets/images/grokgoogleads2/p2-05-confirm-rejected.png)
-*`CONFIRM d_dead-beef` → HTTP 400 Unknown draft_id.*
+*I sent CONFIRM d_dead-beef and got HTTP 400, Unknown draft_id*
 
-The control plane also rejects expired drafts, reused codes, codes with a wrong ending, actions that are not on the allow-list, and budget jumps over `MAX_BUDGET_JUMP_PCT`. I only tried the wrong-code case on the live account.
+## Send the right code
 
-## Step 6 — Your CONFIRM makes the change, once
+I sent the exact code. The server changed the budget once, and I read the campaign back from Google Ads: $1.10. I put it back the same way, with a new draft and a new code, and read back $1.00. My script had checked that the budget was exactly $1.00 first, and it was ready to restore it directly if anything failed halfway.
 
 ![](assets/images/grokgoogleads2/p2-06-confirm-executed.png)
-*The exact code → HTTP 200, `ok: true`, daily budget 1.0 → 1.1. I then read the campaign back from Google Ads, and it showed $1.10.*
+*I sent the right code, and the budget went from 1.0 to 1.1*
 
-This is the whole write path in one screenshot. That code is now used up, so it is safe to show. In this run both calls used one token. After the fix in Step 8, the confirm call needs the approver's token.
+This run used one token for both calls. Now `/v1/confirm` needs the approver token.
 
-Then I put the budget back the same way: a new draft for $1.10 → $1.00, a new `CONFIRM` code, and a read-back that showed $1.00 again. Both changes appear in Step 7.
+## Read the audit trail
 
-## Step 7 — The audit trail (the record of what happened)
+I called `/v1/audit`. Each change appears as `draft_created`, `confirm_accepted` and `draft_executed`. The record survives a restart, as [Part 3](/posts/grokgoogleads3/) shows.
 
 ![](assets/images/grokgoogleads2/p2-07-audit-log.png)
-*`draft_created` → `confirm_accepted` → `draft_executed`, twice: once for the rise and once for putting it back.*
+*The audit trail lists both changes from start to finish*
 
-The control plane keeps drafts and this trail in SQLite by default, so they survive a restart. [Part 3](/posts/grokgoogleads3/) shows that.
+## Optional: a bot that watches the account
 
-## Step 8 — Optional: a bot that watches the account
+[Grok Bot](https://docs.grok.com/grok-bot/overview) is xAI's app for running agents in the cloud. A bot in it runs on a cloud computer that all of my bots share, so it keeps working when my laptop is closed. My first design had a bot call the server on a schedule, and I did not use it. In [Part 5](/posts/grokgoogleads5/) the bot reads the account directly with a login that Google limits to read-only.
 
-[Grok Bot](https://docs.grok.com/grok-bot/computers) is xAI's agent app. A bot in it runs on a cloud computer at xAI that all of my bots share, so it keeps working when your laptop is closed, and it can run tasks on a schedule. My original design had the bot call the control plane on a schedule. You do not need a bot for that, because any server could run the same schedule with `curl`.
+## What a review found in my own design
 
-![](assets/images/grokgoogleads2/p2-08-vm-schedules.png)
-*The standing instructions and routines from my original design, where the bot calls the control plane every day at 08:00, every 4 hours, and every Monday at 09:00. The times use cron notation: `0 8 * * *` means every day at 08:00. [Part 5](/posts/grokgoogleads5/) shows the read-only version I actually run.*
+I had the post and its code reviewed. For each problem I wrote a test, ran it on my code as it stood, and then fixed the code. The tests use fake data, so they cannot touch my account, and they are in the code at the end. On the original code 2 of 23 checks passed. On the fixed code 23 of 23 pass.
 
-### Known limits of this design
+- A bot could approve its own change. One token did everything, and the create-draft response returned the CONFIRM code. I fixed this with two tokens, described below.
+- A code could be guessed. It has four characters (0 to 9 and a to f), which is 65,536 possibilities, and nothing limited wrong guesses. A draft is now locked after five wrong codes.
+- Nothing stopped a large change. The default `MAX_DAILY_BUDGET` was 1000, for a campaign that spends $1 a day, and changes per day were unlimited. Budget drafts are now refused until I set a cap, and `MAX_CHANGES_PER_DAY` (default 3) limits changes in 24 hours.
+- The guard counted the wrong day. Google counts days in the account's time zone (America/Chicago here), and my computer's clock was several hours ahead, so yesterday and today so far came back with identical totals. The guard now reads the account's time zone. At about 4 PM on 14 December it showed $0.60 so far today, against $0.89 for the 13th.
+- Smaller problems: SQLite lost the record of a refused code, `/v1/health` returned my customer ID without a login, and `/v1/confirm_text` confirmed a draft from any text that held a code. I fixed them all, and I deleted `confirm_text`.
 
-Before I put a bot in front of the control plane, I read what it returns, and I found three problems:
+### The two tokens
 
-- **The bot could approve its own change.** The response that creates a draft included the `CONFIRM` code, and the same access token also worked on the confirm path. Only the bot's instructions said a human must type the code, and nothing on the server enforced it. I fixed this one with two secrets: only the approver's token can confirm, and the code goes to the notification channel, not back to the caller.
-- **The code could be guessed.** It has four characters (0 to 9 and a to f), which is 65,536 possibilities, and the server did not limit wrong guesses. That matters only if the code stops coming back in the create response, because the response hands it to the caller. I fixed this one: a draft is now locked after five wrong codes.
-- **A limit is missing.** My design notes promised a maximum number of changes per day. It was not implemented, and the default `MAX_DAILY_BUDGET` was 1000, which is far too high for a campaign that spends $1 a day. I fixed this one too: there is no default cap now, and `MAX_CHANGES_PER_DAY` limits the changes in 24 hours.
+The proposer token (`CONTROL_PLANE_TOKEN`) reads and creates drafts. The approver token (`CONTROL_PLANE_APPROVER_TOKEN`) works only on `/v1/confirm`, and it must differ from the proposer token. The create-draft response no longer contains the CONFIRM code. The code goes to the file named in `NOTIFY_FILE` or to a webhook, described from the draft's own arguments so that a misleading note cannot hide what the draft does. `RETURN_CONFIRM_CODE=1` brings back the old behaviour for demos.
 
-I fixed all three problems after a review, which also found a few more (the next section). A bot may hold the proposer's token. It must never hold the approver's token. All of my bots share one cloud computer, so a token stored there is visible to every bot, not only the one that needs it. A bot with the proposer's token can still read the digest and the audit log, create drafts, and send notifications, so it could flood you with drafts or messages. In [Part 5](/posts/grokgoogleads5/) I used a different plan: the bot reads the account directly, with a key that Google itself limits to read-only.
-
-### What I fixed after a review
-
-I had this post and its code reviewed, and the review found more problems than the three above. I wrote a test for each one, ran the tests against my code as it stood, and then fixed the code. The tests are in `tests/test_control_plane_fixes.py`, in **The code**. They use fake data and a temporary database, so they cannot touch my account.
-
-| Problem | What I changed |
-|---------|----------------|
-| A bot that held the token could approve its own change. One token did everything, and the response that created a draft returned the code. | There are two tokens. Only the approver's token works on `/v1/confirm`, and it must differ from the proposer's. The code goes to `NOTIFY_FILE` or a webhook, not back in the response (`RETURN_CONFIRM_CODE=1` returns it for demos). The notification describes the change from the draft's arguments, not from the proposer's note. A draft is refused when its code has nowhere to go. Both tokens are compared in constant time. |
-| The SQLite store lost its record of a refused code, an unknown draft, and an expired draft. The error that I raised inside the database block rolled the write back. | The store now decides inside the block and raises after the write is saved. |
-| A code could be guessed, because nothing limited wrong guesses. | A draft is locked after five wrong codes (`MAX_WRONG_CODES`), in both stores. |
-| `/v1/health`, which needs no login, returned my customer ID. | It no longer does. |
-| `/v1/confirm_text` confirmed a draft from any text that contained a code. | I deleted it. Nothing used it. |
-| The default `MAX_DAILY_BUDGET` was 1000. | There is no default now. The server refuses budget drafts until I set one. |
-| Nothing limited the number of changes in a day. | `MAX_CHANGES_PER_DAY` (default 3) refuses more executed changes in 24 hours. |
-| The spend guard took its days from my computer's clock. Google counts days in the account's time zone, which is US Central for my account, many hours behind my computer, so for part of every day the two disagree about the date. | The code reads the account's time zone once and counts every day in it. "Today" is today so far (`segments.date DURING TODAY`), and the seven-day window ends on the account's yesterday. The guard screenshot above is from before this change. |
-| `notify()` said that it never raises, but a value that is not JSON made it raise. | It now turns such a value into text. |
-
-The first run is the tests against my code as it was. The second is after the fixes.
+I tried to confirm a draft on the fixed server. I never used the right token, so nothing was attempted against Google:
 
 ```text
-FAIL  sqlite_records_a_wrong_code
-FAIL  sqlite_records_an_expired_draft
-FAIL  sqlite_records_an_unknown_draft
-FAIL  sqlite_locks_a_draft_after_five_wrong_codes
-FAIL  memory_locks_a_draft_after_five_wrong_codes
-PASS  a_correct_code_still_works_after_four_misses
-FAIL  sqlite_counts_executed_changes
-FAIL  health_does_not_return_the_customer_id
-FAIL  there_is_no_confirm_text_endpoint
-FAIL  budget_drafts_need_an_explicit_cap
-FAIL  a_third_change_in_a_day_is_refused
-FAIL  the_guard_asks_for_today_not_yesterday
-FAIL  the_today_query_uses_during_today
-FAIL  a_day_is_counted_in_the_account_time_zone
-FAIL  reports_end_the_day_before_the_accounts_today
-FAIL  the_time_zone_is_read_once_and_a_failure_falls_back_to_the_computer_clock
-FAIL  notify_survives_an_extra_that_is_not_json
-FAIL  only_the_approver_token_can_confirm
-FAIL  the_create_response_does_not_hand_back_the_code
-FAIL  a_misleading_note_cannot_hide_what_the_draft_does
-FAIL  a_draft_is_refused_when_the_code_has_nowhere_to_go
-PASS  the_demo_switch_still_returns_the_code
-FAIL  recommend_does_not_hand_back_the_code_either
-
-2 of 23 checks passed
+confirm with the proposer token              403 Invalid approver token (even with the right code)
+the approver token, with a bogus code        400 Unknown draft_id (it passed authentication)
+the approver token on /v1/audit              403 Invalid token
 ```
 
-```text
-PASS  sqlite_records_a_wrong_code
-PASS  sqlite_records_an_expired_draft
-PASS  sqlite_records_an_unknown_draft
-PASS  sqlite_locks_a_draft_after_five_wrong_codes
-PASS  memory_locks_a_draft_after_five_wrong_codes
-PASS  a_correct_code_still_works_after_four_misses
-PASS  sqlite_counts_executed_changes
-PASS  health_does_not_return_the_customer_id
-PASS  there_is_no_confirm_text_endpoint
-PASS  budget_drafts_need_an_explicit_cap
-PASS  a_third_change_in_a_day_is_refused
-PASS  the_guard_asks_for_today_not_yesterday
-PASS  the_today_query_uses_during_today
-PASS  a_day_is_counted_in_the_account_time_zone
-PASS  reports_end_the_day_before_the_accounts_today
-PASS  the_time_zone_is_read_once_and_a_failure_falls_back_to_the_computer_clock
-PASS  notify_survives_an_extra_that_is_not_json
-PASS  only_the_approver_token_can_confirm
-PASS  the_create_response_does_not_hand_back_the_code
-PASS  a_misleading_note_cannot_hide_what_the_draft_does
-PASS  a_draft_is_refused_when_the_code_has_nowhere_to_go
-PASS  the_demo_switch_still_returns_the_code
-PASS  recommend_does_not_hand_back_the_code_either
+:::watch-it Never give a bot the approver token
+A bot may hold the proposer token, and it must never hold the approver token. All of my bots share one cloud computer, so a token stored there is visible to every bot, and the Grok Bot docs say not to put a credential on it that another bot should not use ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). With the proposer token a bot can still create drafts, so it could flood me with them.
+:::
 
-23 of 23 checks passed
-```
+## Kill switches
 
-The problem in the first row is fixed, and the live check below shows it. What a bot can still do with the proposer's token is create drafts and read. The notification that you receive describes the change from the draft's arguments, so a bot cannot hide what a draft does behind a harmless note, but you still have to read it before you send the code.
+I have four, from the quickest to the last resort:
 
-The tests use fake data. I also ran the fixed code against my real account, read-only, and nothing changed. I found the time-zone problem that way: before the last fix, "yesterday" and "today so far" came back with identical totals, which cannot happen by chance. On 14 December at about 4 PM in the account's time zone, the fixed code returned this:
+- Change `CONTROL_PLANE_TOKEN` and restart the server, and change `CONTROL_PLANE_APPROVER_TOKEN` too if it leaked.
+- Stop the server.
+- Pause the bot's routines.
+- Revoke Google Ads API access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
-```text
-last full day (13 December)  $0.89, 6 clicks
-today so far (14 December)   $0.60, 4 clicks
-seven full days (7 to 13)    $7.12, 43 clicks
-guard: today $0.60, 7-day daily average $1.02, no alerts
-```
+## Before any real spend
 
-The $0.89 in the guard screenshot above is the 13 December figure, so that run's "today" was the last full day. I also started the fixed server on a spare port with the read-only key and a temporary database. `/v1/health` returned no customer ID, a budget draft was refused because `MAX_DAILY_BUDGET` was not set, `/v1/confirm_text` returned 404, and a wrong CONFIRM code appeared in the audit as `confirm_rejected`.
-
-For the two secrets I started the server with both tokens and a temporary notification file, created a draft, and tried to confirm it. I never confirmed it with the right token, so nothing was attempted against Google:
-
-```text
-create a draft with the proposer's token      200, and no code in the response
-the notification to the human              Set campaign 1 to PAUSED, and the CONFIRM code
-confirm with the proposer's token          403 Invalid approver token (even with the right code)
-confirm with a wrong token                 403 Invalid approver token
-the approver's token, with a bogus code    400 Unknown draft_id (it passed authentication)
-the approver's token on /v1/audit          403 Invalid token
-the audit log, read by the proposer        no code in it
-```
-
-## Step 9 — Kill switches
-
-A **kill switch** is a way to shut a system down fast when something goes wrong. Here are four, from the quickest to the last resort.
-
-![](assets/images/grokgoogleads2/p2-10-kill-switches.png)
-*The four kill switches.*
-
-1. Change `CONTROL_PLANE_TOKEN` and restart the server (any program holding the old token stops working), and change `CONTROL_PLANE_APPROVER_TOKEN` if you think that it leaked  
-2. Stop the server (uvicorn)  
-3. Pause the bot's routines  
-4. Revoke Google Ads API access (last resort) at [myaccount.google.com/permissions](https://myaccount.google.com/permissions)  
-
-The read-only bot in [Part 5](/posts/grokgoogleads5/) has its own kill switches: pause its routines, or remove its read-only login from the Google Ads account. My [privacy page](/posts/grokgoogleadsprivacy/) lists the steps.
-
-## Security checklist before any real spend
-
-- [ ] A strong unique `CONTROL_PLANE_TOKEN` and a different `CONTROL_PLANE_APPROVER_TOKEN`  
-- [ ] Use HTTPS (TLS) on a private network or tunnel. Do not expose the port to the internet with only the access token protecting it  
-- [ ] Tight `MAX_DAILY_BUDGET`, `MAX_BUDGET_JUMP_PCT`, and `MAX_CHANGES_PER_DAY`  
-- [ ] Check that the allow-list holds only the actions you want (today: pause or enable, and budget changes)  
-- [ ] Test a wrong CONFIRM code and an expired draft on the setup you will actually use  
-- [ ] A bot gets a **Read only** Google login, never your admin key. [Part 5](/posts/grokgoogleads5/) shows how to prove it  
-- [ ] Never give a bot the approver's token, and check that the CONFIRM code goes to you somewhere the bot cannot see (Step 8)  
-- [ ] Know the four kill switches (Step 9)  
+- The two tokens are strong and different, and `RETURN_CONFIRM_CODE` is not set outside demos.
+- The port sits behind HTTPS on a private network.
+- `MAX_DAILY_BUDGET`, `MAX_BUDGET_JUMP_PCT` and `MAX_CHANGES_PER_DAY` are tight.
+- A bot gets a read-only Google login and never an admin key. [Part 5](/posts/grokgoogleads5/) shows how I proved that.
 
 ## Series
 
-| Post | Topic |
-|------|--------|
-| [1](/posts/grokgoogleads1/) | The local agent: ask Grok about your account |
-| **You are here** | The control plane: drafts, CONFIRM codes, spend guard |
-| [3](/posts/grokgoogleads3/) | A record that survives restarts, alerts, and Docker |
-| [4](/posts/grokgoogleads4/) | Recommendations from search terms, with a case study |
-| [5](/posts/grokgoogleads5/) | Going live: real account, read-only bot |
-
-## Closing
-
-Part 1 gave you a way to ask Grok about the account and, if you choose, change it from chat.  
-Part 2 adds a separate control plane: changes become drafts that need your CONFIRM code, and every change is recorded. It has the limits listed in Step 8, and nothing else in this series calls it. Parts 3 and 4 extend the same program, so read Parts 2 to 4 as one control plane.
-
-Grok reasons. Tools fetch. The control plane records and limits changes. Through the control plane, you decide what changes, and the local agent from Part 1 can still change the account directly.
-
-**Next:** [Part 3](/posts/grokgoogleads3/) makes the drafts survive restarts and runs the server in Docker. Parts 4 and 5 follow.
-
-*Screenshots are captured from real runs of my `google-ads` project folder against my real Google Ads account, with keys, IDs, and email addresses hidden.*
+- [Part 1](/posts/grokgoogleads1/): the local agent that answers questions about my account
+- Part 2: the control plane, with drafts and CONFIRM codes (this post)
+- [Part 3](/posts/grokgoogleads3/): a record that survives restarts, alerts and Docker
+- [Part 4](/posts/grokgoogleads4/): recommendations from search terms
+- [Part 5](/posts/grokgoogleads5/): a real account and a read-only bot
 
 ## The code
 
-The control plane's code is copied from my project folder, after the fixes in Step 8. The listings are collapsed, so click a file name to open one. `app.py` also imports `notify` and `sqlite_store` from [Part 3](/posts/grokgoogleads3/) and `recommend` from [Part 4](/posts/grokgoogleads4/), and it uses `bot/google_ads_ops.py` from [Part 1](/posts/grokgoogleads1/), so add those files before you start it. Create `control_plane/__init__.py` as an empty file. I ran this exact set on Python 3.14 against my real account with the read-only login and called `/v1/health`, `/v1/digest`, `/v1/guard`, and `/v1/recommend`. The digest returned 401 without the token. That run did not exercise the draft and confirm code. The two budget changes shown above ran it before the fixes, and the tests in the last listing run it with fake data after them.
+The control plane's code is copied from my project folder, after the fixes in the section on what a review found. The listings are collapsed, so click a file name to open one. `app.py` also imports `notify` and `sqlite_store` from [Part 3](/posts/grokgoogleads3/) and `recommend` from [Part 4](/posts/grokgoogleads4/), and it uses `bot/google_ads_ops.py` from [Part 1](/posts/grokgoogleads1/), so add those files before you start it. Create `control_plane/__init__.py` as an empty file. I ran this exact set on Python 3.14 against my real account with the read-only login and called `/v1/health`, `/v1/digest`, `/v1/guard`, and `/v1/recommend`. The digest returned 401 without the token. That run did not exercise the draft and confirm code. The two budget changes shown above ran it before the fixes, and the tests in the last listing run it with fake data after them.
 
 ### `control_plane/drafts.py`
 
@@ -510,7 +330,7 @@ class DraftStore:
 
 ### `control_plane/guard_logic.py`
 
-The arithmetic behind the spend guard in Step 3.
+The arithmetic behind the spend guard ("Check the spend guard").
 
 :::under-the-hood control_plane/guard_logic.py
 ```python
@@ -598,7 +418,7 @@ def compute_guard(d1: dict[str, Any], d7: dict[str, Any]) -> dict[str, Any]:
 
 ### `control_plane/app.py`
 
-The web server and its paths (Step 1). Start it with `uvicorn control_plane.app:app --host 127.0.0.1 --port 8080`.
+The web server and its paths ("Start the server"). Start it with `uvicorn control_plane.app:app --host 127.0.0.1 --port 8080`.
 
 :::under-the-hood control_plane/app.py
 ```python
@@ -942,7 +762,7 @@ def audit(limit: int = 50) -> dict[str, Any]:
 
 ### `tests/test_control_plane_fixes.py`
 
-The 23 checks from Step 8. Run them with `python tests/test_control_plane_fixes.py`. They use fake data and a temporary database, and they replace `load_dotenv` so that the app does not read your real `.env`.
+The 23 checks from the section on what a review found. Run them with `python tests/test_control_plane_fixes.py`. They use fake data and a temporary database, and they replace `load_dotenv` so that the app does not read your real `.env`.
 
 :::under-the-hood tests/test_control_plane_fixes.py
 ```python

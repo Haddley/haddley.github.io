@@ -5,7 +5,7 @@ title: "Grok Bot"
 description: "I set up xAI's always-on cloud agent product, taught it a library hold, scheduled routines, and used a bot as a read-only Google Ads analyst on a cloud computer that all of my bots share."
 posts: [grokgoogleads5, grokbot2, grokbot]
 status: current
-checked: "2026-12-15"
+checked: "2026-12-16"
 manual: true
 ---
 
@@ -15,7 +15,7 @@ manual: true
 - The client app is not where the agent runs. Work lands on a cloud computer.
 - All bots on one account share that computer, so a key that one bot holds is within reach of the others.
 - Teach a task turns a demo into a skill, and a routine is a saved instruction plus a schedule.
-- A bot has no tool list. It learns commands from my instructions and memories, and it has a shell.
+- In my setup the bot ran shell commands that it learned from my instructions and memories. Grok Bot can also add tools through MCP.
 - Instructions are manners, not locks, so the real limit has to sit in the credentials.
 - A scheduled run can find nothing to do, and chat is the override.
 
@@ -34,18 +34,18 @@ manual: true
   > "So the routine has not yet placed a hold on its own, and its one-day window cannot catch a late post." — grokbot2
 - The library PIN stays out of the transcript.
   > "The library PIN never appears in the Grok Bot transcript." — grokbot2
-- The bot has my text and a shell, not a tool list.
-  > "The bot has no such list. It has my text and a shell." — grokgoogleads5
+- The bot ran commands in its shell, and learned them from my instructions and memories.
+  > "Here the bot runs commands in its shell, and it learned them from my instructions and memories." — grokgoogleads5
 - Rules are not the protection.
   > "A model can ignore its rules, so they are not the protection." — grokgoogleads5
 - A routine delivered a digest into the chat.
-  > "That is one scheduled run of the daily routine, delivered where the routine said." — grokgoogleads5
+  > "The digest arrived under "Today 7:56 AM", with no message from me before it." — grokgoogleads5
 
 ## Where the posts differ
 - Part 1 is setup and architecture, Part 2 is live browser work, and Part 5 of the Google Ads series uses a bot as a read-only analyst.
   > "Further down is background that a reader can skip" — grokbot
   > "Grok Bot can watch you work on the cloud computer and turn the demo into a skill." — grokbot2
-  > "A bot on xAI's cloud computer sends me reports, using a login with Google's Read only access level." — grokgoogleads5
+  > "I invited a second Google login to my Ads account with the Read only access level" — grokgoogleads5
 - Part 1 treats instructions as the brake, and Part 5 moves the limit into the credentials.
   > "the instructions I give it are my main brake, and instructions are manners, not locks." — grokbot
   > "A model can ignore its rules, so they are not the protection." — grokgoogleads5

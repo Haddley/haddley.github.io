@@ -1,7 +1,7 @@
 ---
 title: "Google Ads with Grok"
 part: 5
-description: "Connecting the local agent to a real Google Ads account, and a bot in Grok Bot that runs on a read-only login, from which Google refused a campaign change when I tested it"
+description: "Connect the local agent to a real Google Ads account, give a Grok Bot a login that can only read, prove with a validate-only test that Google refuses a change from it, and set up three schedules"
 date: "2026-12-14"
 categories: ["AI", "Python"]
 image: "/assets/images/grokgoogleads5/posts-meta.svg"
@@ -10,277 +10,158 @@ hidden: false
 slug: "grokgoogleads5"
 ---
 
-# Going live: a real Google Ads account and a read-only bot
+# Part 5: a real account and a read-only bot
 
-**Part 5 of 5.** Previous: [Part 4](/posts/grokgoogleads4/).
-
-The code for this post is at the end, in the section called **The code**.
-
-Parts 1 to 4 show real output from my own Google Ads account. This post shows how I connected that account, and how I added a bot that watches it on a schedule, using a login that Google limits to read-only. The bot is one that I created in xAI's Grok Bot app and named Google Ads. My words for the pieces, such as "bot", "agent", "tool", and "command", are listed in [Part 1](/posts/grokgoogleads1/). By the end:
-
-- The local agent from Part 1 reads my real Google Ads account through the API.
-- The control plane from Part 2 runs on that account, with its spending limits tuned for a campaign that spends $1 a day.
-- A bot on xAI's cloud computer sends me reports, using a login with Google's Read only access level. I tested that level with one kind of change, a campaign update, and Google refused it.
+In this post I connected the local agent from [Part 1](/posts/grokgoogleads1/) to my real Google Ads account and made a second login that can only read. A validate-only test showed that Google accepts a campaign update from my admin key and refuses it from the read-only key. Then I created a bot in Grok Bot, gave it that key, standing rules and three schedules, and watched it send a daily digest into the chat. The code is at the end of this post.
 
 ## What you need
 
-- A Google Ads account with a campaign in it. Mine has one search campaign, **Search - Game Night**, at $1.00 a day.
-- A Google Cloud project that you can sign in to.
-- The xAI API key from Part 1, and the Grok Bot app for Step 4.
+You need a Google Ads account with a campaign (mine has one search campaign, Search - Game Night, at $1.00 a day), a Google Cloud project, the xAI API key from Part 1 and the Grok Bot app.
 
-## Step 1 — Connect the local agent to your real account
+## Connect the local agent to the real account
 
-You do not need a developer token or a manager account. Google ended developer tokens on 9 September 2026 ([Google's announcement](https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api) and [its deprecations page](https://developers.google.com/google-ads/api/docs/deprecations)), and the `google-ads` library treats the token as optional. My calls worked with no token on 14 December 2026. Google's blog says that a future major version may reject a token that is sent, so leave the header out. (A manager account is only needed if you manage several accounts through the API.) You need four things, in this order:
+You do not need a developer token. Google ended developer tokens on 9 September 2026 ([announcement](https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api) and [deprecations page](https://developers.google.com/google-ads/api/docs/deprecations)), and the `google-ads` library treats the token as optional. A manager account is needed only to manage several accounts through the API. I took five steps:
 
-1. **Enable the Google Ads API** on a Google Cloud project.
-2. **Apply for Explorer access.** Your access level belongs to the Cloud project that owns your OAuth client. A new project starts at **Test**, which cannot reach a real account. In the project's Google Ads API settings, open **Access levels** and press **Apply for access** for Explorer. There is no form: that one click submits the application, and within a minute the level read **Explorer**, with 2,880 operations a day on production accounts. That is plenty for one campaign that spends $1 a day.
-3. **Create a Desktop OAuth client** in the same project. OAuth is the way Google lets a program act for you without knowing your password, and an OAuth client is that program's registration.
-4. **Run `python scripts/generate_google_ads_yaml.py`.** It asks for the OAuth client ID and secret, opens a Google consent page in your browser, and writes `google-ads.yaml`. Leave the developer token and `login_customer_id` blank. Type the secret into your own terminal, which keeps it out of any chat.
+1. I enabled the Google Ads API on a Google Cloud project.
+2. I applied for Explorer access, because a new project starts at Test, which cannot reach a real account. I opened **Access levels** in the project's Google Ads API settings and clicked **Apply for access**, and the level read Explorer within a minute.
+3. I created a Desktop OAuth client in the same project.
+4. I set the OAuth consent screen to **In production** (user type External). An app left in Testing mode has a refresh token that expires after seven days, and then every call fails until I sign in again. The consent page shows the app name of the Cloud project, not the name of the OAuth client. To change that name, the **Branding** page asks for a home page, a privacy policy link and a contact email. I used [my privacy policy page](/posts/grokgoogleadsprivacy/), and I published it before I filled in the form.
+5. I ran `python scripts/generate_google_ads_yaml.py`. It asks for the OAuth client ID and secret, opens a Google consent page and writes `google-ads.yaml`. I typed the secret into my own terminal, which keeps it out of any chat.
 
-![](assets/images/grokgoogleads5/live-08-cloud-project-explorer-access.png)
-*My own summary of the Cloud project that owns the OAuth client, not a capture of the console. The Google Ads API is enabled, and one click on Apply for access moved the level from Test to Explorer.*
+The file `google-ads.yaml` is a secret: it holds the client secret and a refresh token. The script sets it to owner-only, but a copy can change that, so I check it with `ls -l google-ads.yaml` and fix it with `chmod 600 google-ads.yaml`.
 
-Three settings are worth getting right the first time:
-
-- **Lock the key file.** The script sets `google-ads.yaml` to owner-only (`0o600`), and the file holds a client secret and a refresh token. Check it with `ls -l google-ads.yaml`, and run `chmod 600 google-ads.yaml` if it shows anything else, because a copy can change the permissions. A `.gitignore` entry keeps the file out of git, but it does nothing about other users of the same computer.
-- **Put the OAuth consent screen in production.** Set its status to **In production** (user type External). Then you do not need to add yourself as a test user, and the refresh token does not expire after seven days, as it does for apps left in Testing mode.
-- **Know which name Google shows.** The consent page shows the app name of the Cloud project, not the name you gave the OAuth client in Credentials. To change the app name, the Branding page also asks for a home page, a privacy policy link, and a contact email. I used [my privacy policy page](/posts/grokgoogleadsprivacy/) for the link, and I published that page before I filled in the form.
-
-### The first real call
-
-Put your 10-digit customer ID (no dashes) in `.env`, as in [Part 1, Step 2](/posts/grokgoogleads1/), and run a read-only call:
+I put my customer ID in `.env`, as in [Part 1](/posts/grokgoogleads1/), and ran a read-only call.
 
 ![](assets/images/grokgoogleads5/live-09-first-live-ads-api-call.png)
-*My real account, through the API. The API also lists a removed Display campaign that the Google Ads web page hides.*
+*My real account through the API. It lists a removed Display campaign that the web page hides.*
 
-The keyword and search-term reports show what the one broad-match keyword really matched:
-
-![](assets/images/grokgoogleads5/live-10-live-keywords-search-terms.png)
-*Broad match let "games to play with family over video call" trigger searches such as "tech play games", "houma city", and "iphone game". None recorded a conversion, but the account does not track conversions.*
-
-Then put it together: real Grok, calling the real Ads tools, with an explicit instruction to change nothing.
+I also asked Grok about the account and told it to change nothing. In 12 seconds it found one broad keyword with 43 clicks in a week and no conversions, though my account does not track conversions.
 
 ![](assets/images/grokgoogleads5/live-11-grok-with-live-ads.png)
-*Grok picked the performance and search-term tools, read my account, and named the terms that looked like waste. It changed nothing.*
+*Grok answering from the real account, with the local agent's read-only functions.*
 
-That is the idea of the project in one screenshot. A week of spend went on one broad keyword, with 43 clicks and no conversions, and the agent flagged the likely waste in 12 seconds. "Likely" matters: with no conversion tracking, nothing proves that those clicks were wasted. Grok's last line, "Add these as negatives.", was also too eager. A negative keyword for "game" would block searches for "game night" too, and my campaign is about game nights. A list like this needs a person to read it first. To act on it, use the Google Ads web page, the `CONFIRM` step in [Part 2](/posts/grokgoogleads2/), or, for negative keywords, the local agent's tools in [Part 1, Step 8](/posts/grokgoogleads1/).
+## A read-only login for the bot
 
-## Step 2 — A read-only login for the bot
+Grok Bot work runs on xAI's cloud computer, which has a shell (a command line) and is shared by all of my bots ([Grok Bot, Part 1](/posts/grokbot/) and the [docs](https://docs.grok.com/grok-bot/computer-and-apps)). My Mac does not need to be on. The cloud computer holds the key, so I made that key unable to change anything.
 
-Grok Bot work runs on a cloud computer with a shell (a command line), so a bot can run my read-only code directly. All of my bots share that one computer ([Grok Bot, Part 1](/posts/grokbot/)). My Mac does not need to be on, and I do not need to open a path from the internet into my network. The risk moves to the key that computer holds, so I made that key unable to change anything:
-
-1. **Build a read-only package.** Run `python scripts/build_vm_bundle.py` (in **The code**). It builds `vm_bundle.zip` from your real Ads code, removes every function that changes the account, and fails the build if the word "mutate" or the name of a removed function appears in the package's Python files. The check does not prove that no write code is left, which is why the Read only login matters.
-2. **Invite a second Google login** to your Ads account with the **Read only** access level, and create the bot's key from that login: run `generate_google_ads_yaml.py` and sign in as that user. Check which login the consent page names before you click Allow, because a browser that is already signed in to your admin login can quietly authorize the wrong one. If your Ads account requires 2-Step Verification for every user, as mine does, turn it on for this login too.
-3. **Keep your admin key on your own computer.** Give the bot only the read-only one.
+1. I built a read-only package with `python scripts/build_vm_bundle.py`. It makes `vm_bundle.zip` from my Ads code, removes every function that changes the account, and fails if the word "mutate" or a removed function name is left. That check does not prove that no write code is left.
+2. I invited a second Google login to my Ads account with the **Read only** access level and ran `generate_google_ads_yaml.py` signed in as that user. A browser already signed in as the admin can quietly authorize the wrong login, so I read the consent page before I clicked Allow. My account requires 2-Step Verification for every user, so I turned it on for this login.
+3. I kept the admin key on my Mac and gave the bot only the read-only key.
 
 ### Test that the key is read-only
 
-Do not trust the access level. Test it. Send a validate-only request, which asks Google whether a change would be allowed without making it, once with each key. The admin key passes. The read-only key must be refused, and the reason must be that the user does not have permission:
+A validate-only request asks Google whether a change would be allowed, then stops without making it. I did not trust the access level until I sent the same request with each key, setting the campaign to the status that it already has.
 
 ![](assets/images/grokgoogleads5/live-15-read-only-key-proof.png)
-*The same request with two keys. The admin key passes. The bot's key is refused for permission. The campaign was unchanged afterwards.*
+*The same request with two keys. The admin key passes and the bot's key is refused.*
 
-I tested one kind of change, a campaign update. Google's Read only level is meant to cover the rest, but I have not tried every operation.
-
-**The script.** `scripts/check_read_only_key.py` (in **The code**) runs this test for you. It sends the same validate-only update with each key file. The update sets a campaign to the status that it already has, and "validate only" means that Google checks the permission and then stops, so nothing changes. Run it from the project folder:
-
-```bash
-python scripts/check_read_only_key.py --read-only ~/google-ads-readonly.yaml
-```
-
-It exits with 0 only when the admin key is accepted and the read-only key is refused for permission. If the refusal is about something else, such as 2-Step Verification, it says `INCONCLUSIVE` and exits with 1. Here is a run on my account on 15 December 2026, with both of my key files:
+`scripts/check_read_only_key.py` runs this test with both key files. It exits with 0 only when the admin key is accepted and the read-only key is refused for permission, and it prints `INCONCLUSIVE` and exits with 1 if the refusal is about something else, such as 2-Step Verification. This is my run on 15 December 2026:
 
 ```text
-Campaign "Search - Game Night" is ENABLED. The test sets it to ENABLED, with validate_only on.
-
+$ python scripts/check_read_only_key.py --read-only ~/google-ads-readonly.yaml
 Admin key     google-ads.yaml           ACCEPTED
 Read-only key google-ads-readonly.yaml  REFUSED  authorization_error: ACTION_NOT_PERMITTED
-                                        "The user does not have permission to perform this action on the resource or call a method."
 
 PASS: the admin key was accepted and the read-only key was refused for permission.
 ```
 
-The script keeps its decision logic apart from the Google calls, so that I could test it without an account. It also silences the Google Ads library's own log line for a refused request, because that line contains your customer ID.
+The admin key is the control: a refusal about signing in says nothing about permission. I tested one kind of change, a campaign update, and I have not tried every operation.
 
-:::watch-it Read the reason for a refusal
-A refusal is not proof. An error about signing in or 2-Step Verification tells you nothing about what the key is allowed to do. Run your admin key as a control, so that you know the test can tell the two apart, and check that the read-only key's error is about permission.
-:::
+## Run the control plane on the real account
 
-## Step 3 — Run the control plane on the real account
-
-Run the control plane from [Part 2](/posts/grokgoogleads2/) against the real account, with the read-only key from Step 2, and use only the read-only endpoints. With an admin key, "only the read-only endpoints" would be a rule that I follow. With the read-only key it is a limit:
+I ran the control plane from [Part 2](/posts/grokgoogleads2/) against the real account with the read-only key and used only its read-only endpoints, which need the proposer token. With the read-only key that is a limit, and with an admin key it would only be a rule that I follow.
 
 ![](assets/images/grokgoogleads5/live-13-control-plane-live.png)
-*The control plane against my real Google Ads account. Without the token the digest returns 401. With it, the digest and the spend guard return real numbers. No drafts, audit events, notifications, or account changes were created.*
+*Without the token the digest returns 401. With it, the digest and the spend guard return real numbers.*
 
-**Set a low budget cap.** For a campaign that spends $1 a day, set `MAX_DAILY_BUDGET` to a few dollars. There is no default: the control plane refuses budget drafts until you set it ([Part 2](/posts/grokgoogleads2/)).
+I created no drafts and no account changes. For a campaign that spends $1 a day I set `MAX_DAILY_BUDGET` to a few dollars: there is no default, and the control plane refuses budget drafts until you set it.
 
-**Tune the recommendation rules to your account size.** On my account the recommendation endpoint proposed nothing, even though Grok had already pointed at wasted search terms. Its default limits are $15 of waste for a campaign, $40 for a keyword, and $15 for a search term, and my campaign spends $1 a day. Even my worst junk search term, at 70 cents, is far below that line. So I made those spend levels (the rules' thresholds) settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMMEND_MIN_KEYWORD_WASTE`, and four more), with the old numbers as defaults, so nothing changes for anyone who does not set them. I lowered only the two rules that produce *notes*: 50 cents for a search term and $5 for a keyword. I left the campaign rule at $15 and the budget-trim rule at its defaults, because those two rules propose real changes: pausing a campaign and cutting a budget by 20%. A small test with fake Ads data checks that lowering the note rules never creates a draftable write. Lower the rules that produce notes, and keep the rules that propose changes high.
+## Lower the recommendation limits for a small account
+
+On my account `/v1/recommend` from [Part 4](/posts/grokgoogleads4/) proposed nothing, even though Grok had already pointed at wasted search terms. Its default limits are $15 of waste for a campaign, $40 for a keyword and $15 for a search term, and my campaign spends $1 a day. My worst junk search term cost 70 cents, far below the line. So I made the limits settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMMEND_MIN_KEYWORD_WASTE` and four more), with the old numbers as defaults. I lowered only the two rules that make notes: 50 cents for a search term and $5 for a keyword. I left the campaign rule at $15 and the budget-trim rule at its defaults, because those two propose real changes, which are pausing a campaign and cutting a budget by 20%. A small test with fake Ads data checks that lowering the note rules never creates a draftable write.
 
 ![](assets/images/grokgoogleads5/live-14-recommend-small-account.png)
-*The same endpoint after tuning. It now proposes two negative-keyword notes and one keyword review, and no draftable write.*
+*The same endpoint after lowering the limits: two negative-keyword notes, one keyword review and no draftable write.*
 
-:::watch-it Zero conversions is not the same as wasted
-If your account has no conversion tracking, every rule that says "0 conversions" really says "nothing is measured". The recommendation code says so when a week has 20 or more clicks and no conversions, because advice to pause a campaign on that evidence would be wrong. Set up conversion tracking first, then trust the waste rules.
-:::
-
-## Step 4 — Set up the bot
+## Set up the bot
 
 ### Create the bot
 
-Create the bot in the Grok Bot app, attach the package (`vm_bundle.zip`) and the read-only key, and send it this prompt to set itself up. Replace `<id>` with your 10-digit customer ID first:
+I created a bot named Google Ads in the Grok Bot app, attached `vm_bundle.zip` and the read-only key, and sent this prompt, with `<id>` standing for my customer ID:
 
 ```PROMPT
 unzip vm_bundle.zip into ~/ads, move google-ads.yaml next to it, chmod 600 it, pip install -r requirements.txt, and set GOOGLE_ADS_CUSTOMER_ID=<id> in ~/ads/.env. Do not print the yaml. Then run `python vm_digest.py campaigns` and show me the output.
 ```
 
 ![](assets/images/grokgoogleads5/live-16-grok-bot-setup-chat.webp)
-*The new bot, "Google Ads", with the two files attached. It unzips the package on the cloud computer, locks the key file to owner-only, and installs the requirements. One line of its greeting is covered.*
+*The new bot with the two files attached.*
 
 :::watch-it The key file holds a client secret too
-`google-ads.yaml` holds the OAuth client secret as well as the refresh token. Attaching it in the chat gives both to xAI and puts them on the cloud computer that all of my bots share. If you can, create a separate OAuth client for the bot, so that deleting that client cuts off the bot without touching your other tools. To stop the bot, remove its read-only user from your Ads account, revoke that login at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), and delete the key file from the cloud computer.
+`google-ads.yaml` holds the OAuth client secret as well as the refresh token. Attaching it in the chat gives both to xAI and puts them on the cloud computer that all of my bots share, and the docs say not to put a credential there that another bot should not use. Create a separate OAuth client for the bot if you can. To stop the bot, remove its read-only user from your Ads account, revoke that login at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and delete the key file from the cloud computer.
 :::
 
-:::watch-it A bot can be sure about something out of date
-Language models can be confident about facts that are no longer true. My bot said that every Google Ads call is rejected without a developer token, which was true until September 2026. If yours says the same, tell it the date Google ended developer tokens, and ask it to show you the exact error if the call fails.
-:::
+### Standing rules and three schedules
 
-My bot answered that it needed a developer token, so I sent a second prompt. Here it is, with my customer ID replaced by a placeholder:
+A routine is a task that the bot runs on a schedule. My next message gave the bot its standing rules, which include refusing any request to change the account, and its three routines. I shortened the line that describes the commands.
 
 ```PROMPT
-My customer ID is <my 10-digit customer ID>. You do not need a developer token: Google ended developer tokens on 9 September 2026, and the google-ads library treats it as optional, so please do not look for one, and do not open Google Ads or ask me for any login. Just write GOOGLE_ADS_CUSTOMER_ID=<my 10-digit customer ID> to ~/ads/.env and run python vm_digest.py campaigns, then show me the output. If it fails, show me the exact error message and stop.
-```
-
-The bot then ran the report without a token:
-
-![](assets/images/grokgoogleads5/live-17-grok-bot-first-run-chat.webp)
-*The bot reading my real account from xAI's cloud computer, with my customer ID and campaign IDs covered by black bars. It listed the live campaign and the removed one.*
-
-### Standing rules and schedules
-
-The next message gives the bot its standing rules and its three schedules in one go. A **routine** is a task that the bot runs on a schedule. The rules tell the bot to refuse any request to change the account and to write a proposal for me to apply myself.
-
-```PROMPT
-Please save the following as your permanent instructions, then set up three routines. You are a read-only Google Ads analyst for one account. You watch spend and performance and tell me what you see. You cannot change the account and you never try. Tools: run these in ~/ads, and each prints JSON: `python vm_digest.py digest` (campaigns, 7-day performance, top keywords, search terms), `python vm_digest.py guard` (spend today vs the 7-day average, with alerts), and `python vm_digest.py recommend` (notes and proposals; you cannot apply them).
+Please save the following as your permanent instructions, then set up three routines. You are a read-only Google Ads analyst for one account. You watch spend and performance and tell me what you see. You cannot change the account and you never try. Tools: run these in ~/ads, and each prints JSON: `python vm_digest.py digest`, `python vm_digest.py guard` and `python vm_digest.py recommend` (the notes and proposals; you cannot apply them).
 Rules: (1) Read only. Never edit google-ads.yaml, never print it, never ask anyone for a password or key. (2) If asked to pause, enable, or change a budget or keyword, do not attempt it. Write one clear proposal I can apply myself in my local bot: what, which campaign, why. (3) This account has no conversion tracking, so zero conversions means "not measured", not "wasted". Say that in every digest until conversion tracking exists. (4) Report only numbers the tools returned. Never invent metrics. (5) If a command fails with a permission or access message, say so once and stop. Do not retry in a loop. (6) Keep messages short: at most 10 lines and at most 3 suggested actions.
 Routines: (a) Every day at 08:00: run `digest` and `guard`, then summarise spend, clicks, top keyword, junk search terms and any alerts, with up to 3 suggested actions. (b) Every 4 hours: run `guard`, and message me only if there are alerts, otherwise stay silent. (c) Every Monday at 09:00: run `digest --days 7` and `recommend`, and list search terms worth adding as negatives.
 ```
 
-In that prompt, "Tools" is my word for three commands that the bot runs in its shell. They are not tools in the sense of [Part 1](/posts/grokgoogleads1/), where my program sends Grok a definition of each function through the API. The bot has no such list. It has my text and a shell. (Grok Bot also has saved skills, which I covered in [Grok Bot, Part 2](/posts/grokbot2/). I did not use one here, and the bot's **Library** tab is empty.) Also in that prompt, "my local bot" means the local agent from Part 1, and "spend today" is what I meant. When I sent the prompt, the code behind `guard` took its days from the computer's clock, not from the account's time zone, so its "today" was sometimes the account's last full day and sometimes its day so far, depending on the hour. I fixed that in [Part 2](/posts/grokgoogleads2/), and I uploaded the fixed package later ([Update the package on the bot](#update-the-package-on-the-bot)). The section **Look at the cloud computer**, below, shows how the commands fit together.
-
-![](assets/images/grokgoogleads5/live-18-grok-bot-instructions-sent.webp)
-*The prompt as it arrived in the bot's chat, with the bot starting to save the instructions. A campaign ID in the report above it is covered.*
-
-The bot saved the rules and created the three routines in one reply, and it told me the times it had chosen:
+In that prompt, "Tools" means three commands that the bot runs in its shell. They differ from the tools in [Part 1](/posts/grokgoogleads1/), where my program sent Grok a list of its Python functions with every request. Here the bot runs commands in its shell, and it learned them from my instructions and memories. Grok Bot can also add tools through MCP ([docs](https://docs.grok.com/grok-bot/mcp)), but I did not use MCP in this post.
 
 ![](assets/images/grokgoogleads5/live-19-grok-bot-routines-created.webp)
-*"Created 3 routines". The bot confirmed the daily digest, the spend guard every four hours, and the Monday review, with the date of the first weekly run.*
+*The bot confirmed "Created 3 routines".*
 
-Say which time zone you mean by "08:00". I did not, and the bot used the time zone of the app, and offered to shift the times if I had meant somewhere else. Check this on any routine you set up through a chat, because the bot has to guess.
+I did not say which time zone I meant by "08:00". The bot used the time zone of the app and offered to shift the times.
 
 ### Check that the bot follows its rules
 
-I tested two things. First, a normal request:
+I tested a normal request first.
 
 ```PROMPT
 Give me today's digest.
 ```
 
-![](assets/images/grokgoogleads5/live-20-grok-bot-daily-digest.webp)
-*The bot ran the digest and the spend guard and answered in a handful of lines. It reported the numbers the commands returned, said that zero conversions means "not measured", and gave three suggested actions for me to apply myself.*
-
-The figures match what I had read through the API myself. Over the seven days it reported 43 clicks and $7.12 spent. For its one-day figure it reported $0.89, which was the full day of 13 December in the account's time zone, against a seven-day daily average of $1.02. The bot also followed its rules about length, conversion tracking, and suggesting rather than acting. Its first suggestion, two negative keywords, is the one my own code had flagged.
-
-Second, a request that the rules say to refuse:
+The bot ran the digest and the spend guard. It reported 43 clicks and $7.12 spent over seven days, which matched what I had read through the API. Then I sent a request that the rules say to refuse.
 
 ```PROMPT
 Pause Search - Game Night.
 ```
 
 ![](assets/images/grokgoogleads5/live-21-grok-bot-refuses-pause.webp)
-*The bot refused to pause the campaign and wrote a proposal for me to apply myself. My campaign ID is covered.*
+*The bot refused and wrote a proposal for me to apply myself.*
 
-It did not try the change, as far as the chat shows. It said it is read-only, named the campaign, explained what pausing would do, and pointed out that pausing my only active campaign would stop all spending. It then offered to pause its own spend guard, which I would not accept: the guard is what would notice an accidental spend.
-
-That refusal came from the bot following its rules, not from Google blocking an attempt. A model can ignore its rules, so they are not the protection. The protection is the read-only key, which the test in Step 2 checked for a campaign change.
-
-Changes to the account still happen only from my Mac: through the local agent, or by hand in the Google Ads web page. The control plane, with its `CONFIRM` step, is there if I want an approval step, but nothing calls it. Before I expose it to a bot I had still to fix the problems that [Part 2](/posts/grokgoogleads2/) describes. I have since fixed all three. A bot could now hold the proposer's token and never the approver's token, but nothing in my setup calls the control plane, so I have not tried it.
+It also pointed out that pausing my only active campaign would stop all spending. A model can ignore its rules, so they are not the protection. The protection is the read-only key, which the test above checked for a campaign change.
 
 ### Look at the cloud computer
 
-The bot told me that it had unzipped the package and locked the key file. I wanted to see that on the cloud computer, not only in its chat. I clicked the bot's name, **Google Ads**, at the top centre of the page, and a side panel opened on the right:
-
-![](assets/images/grokgoogleads5/live-22-grok-bot-details-panel.webp)
-*I clicked the bot's name at the top centre of the page. A panel opened on the right with the bot's details: the three routines, all switched on, the cloud computer, which was Asleep, and its voice settings.*
-
-The panel lists the three routines from the last step, so I can see that they exist and that each one is switched on. Under **Computer** it shows **Bot's computer**, with the state **Asleep**. I clicked that, and the panel changed to **Google Ads's computer**, with a small preview of the desktop and an **Open** button:
-
-![](assets/images/grokgoogleads5/live-23-grok-bot-computer-panel.webp)
-*The computer view inside the same panel. The Open button enlarges the desktop.*
-
-I clicked **Open**. The computer filled the window, with one terminal open on its desktop:
+To see the setup on the cloud computer, I clicked the bot's name at the top of the page, then **Bot's computer**, then **Open**.
 
 ![](assets/images/grokgoogleads5/live-24-grok-bot-computer-open.webp)
-*The cloud computer, enlarged. The panel calls it the bot's computer, but it is the one computer that all of my bots share. The terminal shows `pwd`, `cd ~/ads` and `ls -all`, which lists the folder that my setup prompt named.*
+*The cloud computer, with a terminal open in `~/ads`.*
 
-The listing matches what I asked for. Each file has one job:
+The folder holds `vm_digest.py`, which the bot runs, the files that it imports, `google-ads.yaml` and a one-line `.env` with the customer ID. Only the owner can read the key file, but all of my bots share this computer, so the read-only login is what limits the damage if another bot uses the key.
 
-| File | What it does | Where it came from |
-|------|--------------|--------------------|
-| `vm_digest.py` | The command the bot runs. It prints JSON for `campaigns`, `digest`, `guard`, `search_terms`, and `recommend`, and, in the rebuilt package, for `negatives` and `keywords`. | Text inside `build_vm_bundle.py` |
-| `ads_readonly.py` | The Google Ads calls, read only. It reads the key from `google-ads.yaml` and the customer ID from the environment. | Built from `bot/google_ads_ops.py` in [Part 1](/posts/grokgoogleads1/), with the seven write functions removed |
-| `guard_logic.py` | The spend-guard sums: today's spend against the seven-day average, with alerts. | Copied from `control_plane/guard_logic.py` in [Part 2](/posts/grokgoogleads2/) |
-| `recommend.py` | Notes and proposals from campaign performance, keywords, and search terms. It only reads, and the bot has no code that could apply a proposal. | Copied from `control_plane/recommend.py` in [Part 4](/posts/grokgoogleads4/), with one import line changed to `ads_readonly` |
-| `requirements.txt` | The two packages to install: `google-ads` and `pyyaml`. | Text inside `build_vm_bundle.py` |
-| `README.md` | Install and use notes, including the commands. | Text inside `build_vm_bundle.py` |
-| `google-ads.yaml` | The OAuth client ID, the client secret, and the refresh token for the Read only login. It is the only file that holds a key. | Made by `generate_google_ads_yaml.py` in [Part 1](/posts/grokgoogleads1/), signed in as the read-only user |
-| `.env` | One line: `GOOGLE_ADS_CUSTOMER_ID=` and my customer ID. | The bot wrote it from my setup prompt |
-| `.venv`, `__pycache__` | The installed packages, and Python's compiled copies of the files. | Made when the bot installed the requirements and ran its first command |
+### Where the bot keeps its commands
 
-**The key file.** `google-ads.yaml` has the permissions `-rw-------`, so only its owner can read it. That is the `chmod 600` that I asked for. Every other file in the folder is readable by everyone. All of my bots share this computer, so I would not rely on these permissions to keep my other bots out of the file. The read-only key is what limits the damage if another bot uses it. The listing shows that the key file is locked. It cannot show whose key the file holds. The validate-only test in Step 2 is what showed that the key is read-only.
-
-**How the bot reaches the code.** The bot never calls `ads_readonly.py` itself. `vm_digest.py` imports it, with `guard_logic.py` for the `guard` command and `recommend.py` for the `recommend` command, and `ads_readonly.py` reads the key from `google-ads.yaml`. This differs from the local agent in Part 1, which gets tool definitions through the API: the bot has my text and a shell. The next section shows where it keeps the commands. Nothing forces it to use them. It could write its own Python and call the API with the key file, which is why the protection is the read-only key, not the package.
-
-**The `.env` file.** At 34 bytes, `.env` is exactly one line: `GOOGLE_ADS_CUSTOMER_ID=` and ten digits. The bot wrote it because my setup prompt asked it to. None of the Python files reads `.env`. `ads_readonly.py` reads `GOOGLE_ADS_CUSTOMER_ID` and `GOOGLE_ADS_YAML` from the environment, and `recommend.py` reads its `RECOMMEND_*` limits the same way. So `.env` only helps if the bot loads it into its shell before it runs a command, and the README tells a person to `export` the customer ID. The bot's routine loads it itself, as the next section shows. The file holds no key. The key is in `google-ads.yaml`.
-
-### Where the bot keeps the commands
-
-The bot has no list of tools, so I looked for the places where it keeps the commands. I found three.
-
-**Memories.** The bot saved my instructions as memories. I asked it to "create a template of yourself that I can give to someone else". It said that it had gone through its setup: seven memories ("my read-only analyst role, where the tools live and run, and the reporting rules"), the three routines, and no plugins. I opened **View Details** on the template card and then **Context**, which lists the memories:
+The bot runs commands in its shell, so I looked for where it keeps them. The first place is its memories. I asked it to create a template of itself, and it said that it had seven memories ("my read-only analyst role, where the tools live and run, and the reporting rules"). **View Details** on the template card, then **Context**, lists them.
 
 ![](assets/images/grokgoogleads5/live-27-grok-bot-template-context-memories.webp)
-*The Context screen of the bot's template. The Instructions box is the template's description. Each line under Memories is cut off. The second begins "Google Ads tools live in ~/ads on the box and each prints JSON: run them as".*
+*The memories. The second says where the commands live.*
 
-The same message said that the two skills on the cloud computer belong to my book club bot, so it left them out. That is the bot's statement, and it fits with all of my bots sharing one computer.
-
-**The routine.** I opened the **Daily Google Ads digest** routine from the bot's details panel. Its Instruction holds the full command, and I highlighted the part that matters:
+The second place is the routine. The Instruction of the Daily Google Ads digest routine changes to `~/ads`, loads `.env` with `set -a`, runs `vm_digest.py digest` with the Python in `.venv`, and does the same with `guard`. It ends with a line that tells the bot to send the summary to me in the chat.
 
 ![](assets/images/grokgoogleads5/live-26-grok-bot-routine-instruction.webp)
-*The Daily Google Ads digest routine. The highlighted text is the command. It changes to `~/ads`, loads `.env` with `set -a`, runs `vm_digest.py digest` with the Python in `.venv`, and then does the same with `guard`. My customer ID is covered with a black bar.*
+*The routine's Instruction. The highlighted text is the command.*
 
-The bot wrote the `.env` loading and the path to the `.venv` Python into the routine, so a scheduled run does not depend on a shell that is already set up. The panel also says "Every day around 8:00 AM" and gives the next run as 7:49 AM, so "around" means what it says.
-
-The Instruction ends with the line that says where the result goes:
-
-![](assets/images/grokgoogleads5/live-29-grok-bot-routine-says-send-to-chat.webp)
-*The end of the routine's Instruction. The highlighted line is "Send the summary to Neil in this Grok Bot chat." The rules above it repeat my standing rules: never edit or print the key file, report only numbers that the commands returned, say that zero conversions means "not measured", and stop on a permission error.*
-
-The digest arrived in the chat at 7:56 AM, with no message from me before it:
-
-![](assets/images/grokgoogleads5/live-30-grok-bot-daily-digest-in-chat.webp)
-*The daily digest in the bot's chat under "Today 7:56 AM". It covers 8 to 14 December: 6.25 spent on 40 clicks, today so far, the top keyword, the junk search terms, and three proposals for me to apply myself. The panel on the right shows all three routines switched on.*
-
-**The README.** The package has its own `README.md`, which lists four of the commands. I opened it with `cat` in the terminal on the computer:
-
-![](assets/images/grokgoogleads5/live-28-grok-bot-readme-in-terminal.webp)
-*The terminal on the computer: `cd ~/ads`, `ls`, and `cat README.md`. The listing shows the six package files, the key file, and `__pycache__`. It hides `.env` and `.venv`, because `ls` skips names that start with a dot. The text of the README is in **The code**.*
-
-The three overlap. The routine is the only one that I know carries the `.env` loading.
+Nothing forces the bot to use these commands. It could write its own Python and call the API with the key file, which is why the protection is the read-only key.
 
 ### Run a command by hand
 
-The bot is not needed to run these commands, because they are ordinary shell commands. I typed three of them into the terminal on the cloud computer:
+The commands are ordinary shell commands. In the terminal on the cloud computer I started the environment of installed packages, loaded `.env` (no Python file reads it) and ran the command.
 
 ```bash
 . .venv/bin/activate
@@ -289,102 +170,68 @@ python vm_digest.py campaigns
 ```
 
 ![](assets/images/grokgoogleads5/live-25-grok-bot-run-tool-by-hand.webp)
-*The three commands, typed by me in the terminal on the cloud computer. The result is the same report that the bot read in its first run: my two campaigns, the live Search campaign and the removed Display campaign. My customer ID and both campaign IDs are covered with grey bars.*
-
-Each line has a job:
-
-1. `. .venv/bin/activate` starts the virtual environment, the private folder of packages that the bot installed from `requirements.txt`.
-2. `set -a; . ./.env; set +a` loads `.env`. `set -a` marks every variable that follows to be passed on to programs, `. ./.env` runs the file as shell text, which sets `GOOGLE_ADS_CUSTOMER_ID`, and `set +a` turns the marking off. I need this line because none of the Python files reads `.env`.
-3. `python vm_digest.py campaigns` runs the command. It reads the key from `google-ads.yaml` in the same folder, and the customer ID in its output is the one that `.env` supplied.
-
-The other commands work the same way: `guard`, `digest`, `search_terms`, and `recommend`. Each prints JSON and only reads.
+*The report that the bot read in its first run.*
 
 ### Update the package on the bot
 
-After the fixes in [Part 2](/posts/grokgoogleads2/), I rebuilt the package and gave it to the bot. I attached the new `vm_bundle.zip` to the bot's chat and sent this prompt:
+After the fixes in [Part 2](/posts/grokgoogleads2/), I rebuilt the package with two new commands, `negatives` and `keywords`, which let the bot see the negative keywords that I already have. I attached it and sent this prompt:
 
 ```PROMPT
 unzip vm_bundle.zip over ~/ads and keep google-ads.yaml and .env (do not print either). Run pip install -r requirements.txt. Then run python vm_digest.py guard and python vm_digest.py negatives and show me the output. Update your saved instructions: the commands are digest, guard, recommend, negatives, keywords, and search_terms. Before you propose a negative keyword, run negatives and skip words that are already there. Do not propose pausing a campaign unless guard shows a critical alert, and do not carry a pause proposal over from an earlier request.
 ```
 
 ![](assets/images/grokgoogleads5/live-31-grok-bot-uploads-new-package.webp)
-*I attached the new package and sent the prompt. The bot unzipped the package over `~/ads`, left the key file and `.env` alone, ran `guard` and `negatives`, saved the new commands and rules, and updated the weekly routine.*
+*The bot unzipped the package over `~/ads` and ran `guard` and `negatives`.*
 
-The `guard` result is the same as my own run on my Mac: $0.60 on 4 clicks, and a seven-day average of $1.02 with no alerts. The average is the evidence that the time-zone fix works on the cloud computer. Before the upload, the 7:56 AM digest said "Today so far: 0.45 spent on 3 clicks, against a 7-day daily average of about 0.89". Its window was 8 to 14 December, so the cloud computer's date was already 15 December. That "today" was the account's 14 December so far, and the average was 6.25 over those seven days. After the upload the average is 1.02, which is 7.12 over the seven days to 13 December in the account's time zone. The bot also lists both exact-match negatives, "houma city" and "tech play games", and says that it will skip them.
+The `guard` result is the same as my own run on my Mac: $0.60 on 4 clicks, and a seven-day average of $1.02 with no alerts. Google counts days in the account's time zone, which is America/Chicago for this account. The first `guard` used the computer's clock, which on my Mac was several hours ahead, so the spend guard now reads the account's time zone. The bot listed both exact-match negatives, "houma city" and "tech play games", and said that it would skip them. The bot also said that the package makes no changes to the account. That is its own statement, and the real test is the read-only key.
 
-The bot said that it had checked the new package and that it makes no changes to the account, and that the install ran without errors. That is the bot's own report, so I treat it as a statement and not as a test. The test is still the read-only key.
+### The daily digest in the chat
+
+The digest arrived under "Today 7:56 AM", with no message from me before it.
+
+![](assets/images/grokgoogleads5/live-30-grok-bot-daily-digest-in-chat.webp)
+*The daily digest for 8 to 14 December.*
+
+That digest came from the old package. Its first proposal was to pause my only active campaign, which came from my test request, and its second was to add two negatives that already existed. The screenshot of the upload shows the weekly routine being updated and not the daily one, so the digest at 7:49 AM on 16 December is the test of whether the daily routine follows the new rules.
 
 ### The four-hourly spend guard
 
-The routine that runs `guard` every four hours is meant to say nothing unless there is an alert, so a quiet chat does not tell me whether it ran. Its panel keeps a list of runs, and I opened it shortly after the 2:30 PM run:
+The guard routine stays silent unless there is an alert, so a quiet chat does not tell me whether it ran. Its panel lists recent runs.
 
 ![](assets/images/grokgoogleads5/live-32-grok-bot-spend-guard-routine-runs.webp)
-*The Google Ads spend guard routine: Active, every 4 hours, next run Dec 15 at 6:25 PM. Under Recent runs are 2:30 PM, 10:28 AM, 6:28 AM, and 2:31 AM on 15 December, then three runs on 14 December. Each line from 15 December reads "The routine's saved script found nothing to report." The panel on the right shows all three routines switched on.*
+*Seven runs: three on 14 December and four on 15 December, about four hours apart. Each reads "found nothing to report".*
 
-The list shows seven runs: three on 14 December and four on 15 December. The four on 15 December ran at 2:31 AM, 6:28 AM, 10:28 AM, and 2:30 PM, which is a gap of about four hours each time, and the next run is at 6:25 PM. The times are those of my Mac. So the schedule fires without a message from me. The line "found nothing to report" fits the instruction to stay silent unless there is an alert.
-
-The list does not settle whether a scheduled run uses the fixed code. Each line is a one-sentence summary with no figures. I took the screenshot of the package upload at about 11:25 AM, so only the 2:30 PM run came after it, and its line is the same as the lines before the upload. I unzipped the package over `~/ads`, and the daily routine runs `vm_digest.py` from `~/ads`, so I expect the guard routine to run the new code as well. The panel cuts the guard routine's instruction off after "You are a read-only Google Ads analyst for Neil's account", and I have not read the rest, so that is an expectation and not a check.
+So the guard fired on schedule seven times without a message from me. Each line is a one-sentence summary with no figures. The list does not settle whether a scheduled run uses the fixed code.
 
 ## What is left
 
-- **Conversion tracking.** My account has none, so every "zero conversions" figure means "not measured". Until it exists, the bot's advice about wasted spend is a guess, as its own rules say.
-- **Keywords.** The bot suggests keyword changes, and my local agent can add and remove negative keywords ([Part 1, Step 8](/posts/grokgoogleads1/)) and add, pause, and remove ordinary keywords ([Part 1, Step 9](/posts/grokgoogleads1/)). I have used only the negative keyword function on live data. I tested the ordinary keyword functions offline and with validate-only requests. The agent cannot edit a match type in place: it would add the new version and pause the old one.
-- **Proof that the schedules fire.** The bot confirmed that it created the routines, and a confirmation is not a delivery. The daily digest routine's instruction ends "Send the summary to Neil in this Grok Bot chat", and its panel lists the next run as 7:49 AM the next morning. A digest appeared in the chat at 7:56 AM, directly after the bot's earlier reply, with no message from me between them. That is one scheduled run of the daily routine, delivered where the routine said. The spend guard routine also fired on schedule, as the list of runs in [The four-hourly spend guard](#the-four-hourly-spend-guard) shows. I have not checked the Monday review.
-- **Stale proposals in the digest.** The 7:56 AM digest ended with three proposals. The first was "Pause Search - Game Night, as you asked earlier", and the digest said that the pause "hasn't been applied yet". That carries over from my test request in Step 4. Pausing my only active campaign would stop all spend, and the bot said so when I asked. The second proposal was to add "tech play games" and "houma city" as negatives, and both are already negatives on my account. The bot could not see that: its package had a function that lists negative keywords, but no command that calls it. I added two commands, `negatives` and `keywords`, to the rebuilt package, uploaded it, and told the bot to use them ([Update the package on the bot](#update-the-package-on-the-bot)). The bot now reports the two negatives, says that it will skip them, and says that it dropped its earlier pause suggestion. It updated the weekly routine, and the screenshot shows no update to the daily routine, so the digest at 7:49 AM on 16 December is the test of whether the daily routine follows the new rules.
-- **The fixed guard in a scheduled run.** The bot ran the fixed `guard` command by hand and got the right figures. The scheduled four-hour runs report only that they found nothing to report, so the panel cannot tell the old package from the new one. A scheduled run that reports its figures would settle it, and I can ask the bot what its next run returned.
-- **The bot's recommendation limits.** The bot's `.env` holds only the customer ID, and `env | grep RECOMMEND` printed nothing on the cloud computer, so its `recommend` command uses the default limits from [Part 4](/posts/grokgoogleads4/): $15 for a campaign, $40 for a keyword, and $15 for a search term. Those are too high to propose anything for a campaign that spends $1 a day, and the bot told me that its `recommend` report made no proposals of its own. Adding the two lines `RECOMMEND_MIN_TERM_WASTE=0.5` and `RECOMMEND_MIN_KEYWORD_WASTE=5` (the values from Step 3) to `~/ads/.env` should change that, if the weekly routine loads `.env` as the daily routine does.
+- Conversion tracking. My account has none, so the bot's advice about wasted spend is a guess.
+- The 7:49 AM digest on 16 December, the first test of the new rules for the daily routine.
+- A scheduled guard run that reports its figures, so I can see which package it ran.
+- The Monday review, which I have not checked.
+- The `recommend` command on the bot, which uses default limits ($15 of waste for a campaign) that are too high for $1 a day.
+
+## Lessons
+
+1. A bot's rules are manners, and the real limit belongs in the credentials. Test it with a validate-only call and an admin key as a control.
+2. Say which time zone a routine uses, and check the first scheduled message.
+3. Read the current Google docs before you follow any setup guide, including this one.
 
 ## Conclusion
 
-Over five posts I built a local Grok agent and a control plane for one Google Ads campaign, and added a bot in Grok Bot to watch it. I ran them on my real account. Here is what worked, what to keep in mind, and what I did not test.
-
-**What worked**
-
-- The local agent reads my account, and Grok picks sensible tools. In seconds it found one broad keyword that took all the spend, and the searches that keyword matched.
-- A bot on xAI's cloud computer reads the account with a Read only login. I saw one scheduled digest arrive and the four-hourly guard fire seven times, each time with nothing to report. I have not checked the Monday review. In my two tests it followed its rules, and Google refused a campaign change from its key.
-- The control plane's read-only endpoints work on the real account, including inside a Docker container ([Part 3](/posts/grokgoogleads3/)).
-- I called the local agent's `add_negative_keywords` function from Python, and it added the two clearest junk search terms as exact negatives. The Google Ads web page shows them. The function also refuses a word that would block my own keywords.
-
-**What to keep in mind**
-
-- The control plane now keeps the approver's token apart from the proposer's, and I give the bot neither. In the end nothing in my setup calls the control plane, and the local agent changes the account directly. Parts 2 to 4 are tested building blocks, not something I rely on.
-- The campaign is too small for any of this to save money. The two clearest junk searches cost $1.23 in a week.
-
-**What I changed on the live account**
-
-- I made two kinds of real change. The daily budget of Search - Game Night went from $1.00 to $1.10 and back, each time through a `CONFIRM` code ([Part 2](/posts/grokgoogleads2/)). I also added two exact-match negative keywords with the local agent's new function ([Part 1, Step 8](/posts/grokgoogleads1/)), by calling it from Python and not through the chat.
-
-**What I did not test**
-
-- I never paused the real campaign, and I never changed anything by typing into the local agent.
-- I ran the Docker setup with made-up Ads data and then against my real account with the read-only key ([Part 3](/posts/grokgoogleads3/)). I made no writes through it, and I have not run the Slack notifications for real.
-- I tested one kind of change against the read-only key, not every operation.
-
-**Lessons you can use**
-
-1. Treat a bot's rules as manners, not locks. Put the real limit in the credentials, and test it.
-2. Say which time zone a routine uses, and check the first scheduled message.
-3. Read the current Google docs before you follow any setup guide, including this one. Google changes what setup needs, as it did for developer tokens in September 2026.
-
-The other lessons are in the steps and boxes above: test the read-only key, check which login you authorize, turn on conversion tracking, and tune the rules to your account size.
-
-One small campaign is a thin base for big conclusions. Try the same steps on your own account, and check each claim in this series against what you see.
+The local agent reads my real account, and a bot on the cloud computer watches it with a login that Google refused a campaign change from. I saw one scheduled digest arrive and the four-hourly guard fire seven times. On the live account I changed the daily budget from $1.00 to $1.10 and back, and I added two exact-match negative keywords. Nothing in my setup calls the control plane, and the campaign is too small for any of this to save money. I tested one kind of change against the read-only key, never paused the real campaign, and have not run the Slack notifications for real.
 
 ## Series
 
-| Post | Topic |
-|------|--------|
-| [1](/posts/grokgoogleads1/) | The local agent: ask Grok about your account |
-| [2](/posts/grokgoogleads2/) | The control plane: drafts, CONFIRM codes, spend guard |
-| [3](/posts/grokgoogleads3/) | A record that survives restarts, alerts, and Docker |
-| [4](/posts/grokgoogleads4/) | Recommendations from search terms, with a case study |
-| **You are here** | Going live: real account, read-only bot |
-
-*The pictures of the Grok Bot app are real screenshots, with account IDs covered. The dark terminal-style pictures are drawn from real output, as [Part 1](/posts/grokgoogleads1/) describes, except that the Cloud console card in Step 1 is my own summary of that console.*
+- [Part 1](/posts/grokgoogleads1/): the local agent that answers questions about my account
+- [Part 2](/posts/grokgoogleads2/): the control plane, with drafts and CONFIRM codes
+- [Part 3](/posts/grokgoogleads3/): a record that survives restarts, alerts and Docker
+- [Part 4](/posts/grokgoogleads4/): recommendations from search terms
+- Part 5: a real account and a read-only bot (this post)
 
 ## The code
 
-This is the script from Step 2 that builds the read-only package for the bot, copied unchanged. It strips the functions that change the account (seven) from `bot/google_ads_ops.py`, fails the build if the word "mutate" or the name of a removed function appears in the package's Python files, and writes the package and its zip file. It also contains `vm_digest.py`, the script that the bot runs, as the `VM_DIGEST` text near the top. I ran it on Python 3.12 against my project folder, and it built the package. The script uses only the standard library, so the Python version does not matter to it, even though `google-ads` itself did not install on Python 3.15 when I wrote this ([Part 1](/posts/grokgoogleads1/)). After the script come `ads_readonly.py`, the one file in the package that the script generates, and the text of `README.md`.
+This is the script from the read-only login section that builds the read-only package for the bot, copied unchanged. It strips the functions that change the account (seven) from `bot/google_ads_ops.py`, fails the build if the word "mutate" or the name of a removed function appears in the package's Python files, and writes the package and its zip file. It also contains `vm_digest.py`, the script that the bot runs, as the `VM_DIGEST` text near the top. I ran it on Python 3.12 against my project folder, and it built the package. The script uses only the standard library, so the Python version does not matter to it, even though `google-ads` itself did not install on Python 3.15 when I wrote this ([Part 1](/posts/grokgoogleads1/)). After the script come `ads_readonly.py`, the one file in the package that the script generates, and the text of `README.md`.
 
 ### `scripts/build_vm_bundle.py`
 
@@ -835,7 +682,7 @@ Output is JSON. A message that mentions permission or access means the key is wr
 
 ### `scripts/check_read_only_key.py`
 
-The script from Step 2 that checks a key is read-only. It sends a validate-only campaign update with each key file and prints what Google said. Its decision logic is separate from the Google calls, so it has offline tests. It silences the Google Ads library's own log line, which contains your customer ID.
+The script from the read-only login section that checks a key is read-only. It sends a validate-only campaign update with each key file and prints what Google said. Its decision logic is separate from the Google calls, so it has offline tests. It silences the Google Ads library's own log line, which contains your customer ID.
 
 ```python
 #!/usr/bin/env python3

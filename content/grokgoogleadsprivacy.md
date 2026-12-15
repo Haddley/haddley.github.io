@@ -17,7 +17,7 @@ This page explains how the **Grok Google Ads Bot** handles data. That is the nam
 
 - **A local agent.** A program that I run in my own terminal. I ask it about my Google Ads account in plain English, and it uses xAI's Grok model to answer.
 - **A control plane.** A small web server that I run on my Mac. It has no AI in it. A change that goes through it is a draft that needs a confirmation code from me. The local agent does not have to use it, because the local agent can also change my account directly when I ask.
-- **A bot in Grok Bot.** An AI agent from xAI (the company has changed its name during 2026, as [Grok Bot, Part 1](/posts/grokbot/) explains) that runs on xAI's cloud computer, which all of my bots share. It reads my account on a schedule and sends me short summaries.
+- **A bot in Grok Bot.** An AI agent that I run in xAI's Grok Bot app (the company has changed its name during 2026, as [Grok Bot, Part 1](/posts/grokbot/) explains). It runs on xAI's cloud computer, which all of my bots share. It reads my account on a schedule and sends me short summaries.
 
 ## Who uses it
 

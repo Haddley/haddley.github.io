@@ -5,7 +5,7 @@ title: "Google Ads with Grok"
 description: "I built a local Grok agent, a confirm-before-change control plane, and a read-only bot in Grok Bot for one small Google Ads campaign, and tested each limit instead of trusting it."
 posts: [grokgoogleads5, grokgoogleads4, grokgoogleads3, grokgoogleads2, grokgoogleads1, grokgoogleadsprivacy]
 status: current
-checked: "2026-12-15"
+checked: "2026-12-16"
 manual: true
 ---
 
@@ -20,19 +20,19 @@ manual: true
 
 ## Claims
 - The local agent changes the account directly.
-  > "A human decides what changes, with one exception: the local agent changes the account directly when I ask it to, with no CONFIRM code." — grokgoogleads1
+  > "When Grok asks for one of them, my program runs it and the change happens in Google Ads at once, with no CONFIRM code." — grokgoogleads1
 - The control plane is separate on purpose, and nothing calls it.
-  > "I have not wired either AI piece to it." — grokgoogleads2
+  > "Nothing in my setup calls the control plane" — grokgoogleads5
 - I tested each fix against the original code.
-  > "I wrote a test for each one, ran the tests against my code as it stood, and then fixed the code." — grokgoogleads2
+  > "For each problem I wrote a test, ran it on my code as it stood, and then fixed the code." — grokgoogleads2
 - A refused code was not recorded in the SQLite store until a review found it.
-  > "The SQLite store that I first built in this post lost the audit row for a refused code and for an expired draft, because an error that I raised inside the database block rolled the write back." — grokgoogleads3
+  > "I raised the error inside the database transaction, so the transaction rolled back and the audit row for the refusal was lost." — grokgoogleads3
 - The recommendation case is a rehearsal.
-  > "The two terms the reports flagged cost $1.23 in a week, so this case is a rehearsal, not a saving." — grokgoogleads4
+  > "The two flagged terms cost $1.23 in a week, so this case is a rehearsal." — grokgoogleads4
 - Google refused one kind of change from the read-only key.
-  > "I tested that level with one kind of change, a campaign update, and Google refused it." — grokgoogleads5
+  > "I tested one kind of change, a campaign update, and I have not tried every operation." — grokgoogleads5
 - A script checks any read-only key.
-  > "It exits with 0 only when the admin key is accepted and the read-only key is refused for permission." — grokgoogleads5
+  > "It exits with 0 only when the admin key is accepted and the read-only key is refused for permission" — grokgoogleads5
 - The bot cannot rely on its own rules.
   > "A model can ignore its rules, so they are not the protection." — grokgoogleads5
 - There is no read-only Google Ads scope.
@@ -40,11 +40,11 @@ manual: true
 
 ## Where the posts differ
 - Parts 2 to 4 rely on a confirmation step, and Part 5 relies on a limit that Google enforces.
-  > "A bot may hold the proposer's token. It must never hold the approver's token." — grokgoogleads2
+  > "A bot may hold the proposer token, and it must never hold the approver token." — grokgoogleads2
   > "A model can ignore its rules, so they are not the protection." — grokgoogleads5
 - Part 1's local agent writes at once, and Part 4 only suggests.
-  > "There is no second step in the code. When Grok decides to call one of these tools, the change happens in Google Ads at once." — grokgoogleads1
-  > "Nothing is changed through the control plane until you send a CONFIRM code." — grokgoogleads4
+  > "There is no second step in the code." — grokgoogleads1
+  > "Nothing is changed through the control plane until I send a CONFIRM code." — grokgoogleads4
 
 ## What I concluded
 Give a bot only what a credential allows, and test that limit with a request that cannot change anything. Keep the confirmation step as a building block, keep the approver's token away from every bot, and keep checking the code against the real account, because it found a time-zone bug that the tests had not.

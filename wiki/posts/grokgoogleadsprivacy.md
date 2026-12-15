@@ -8,7 +8,7 @@ topics: [privacy-policy, oauth-scopes, data-retention]
 tools: [Google Ads API, Grok Bot, xAI API]
 status: current
 checked: "2026-12-15"
-source_hash: "c6cf0cef0111"
+source_hash: "fd04f0e72fb9"
 generated_by: manual
 ---
 
