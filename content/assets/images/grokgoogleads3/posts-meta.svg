@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
-  <title>Phase 3 production</title>
+  <title>Google Ads with Grok, part 3: production</title>
   <rect width="120" height="120" rx="22" fill="#0b1220"/>
   <rect x="18" y="28" width="50" height="64" rx="6" fill="#121a2b" stroke="#34d399" stroke-width="1.5"/>
   <path d="M28 44 H58 M28 56 H50 M28 68 H54 M28 80 H46" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>

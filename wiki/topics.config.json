@@ -6,6 +6,7 @@
   {"slug": "copilot-studio", "title": "Copilot Studio", "tags": ["copilot-studio"]},
   {"slug": "ai-agents", "title": "AI agents", "tags": ["ai-agent", "agentic-coding", "grok-bot"]},
   {"slug": "grok-bot", "title": "Grok Bot", "tags": ["grok-bot", "teach-a-task"]},
+  {"slug": "google-ads", "title": "Google Ads with Grok", "tags": ["google-ads"]},
   {"slug": "azure-ai-foundry", "title": "Azure AI Foundry", "tags": ["azure-ai-foundry"]},
   {"slug": "raspberry-pi", "title": "Raspberry Pi", "tags": ["raspberry-pi"]},
   {"slug": "running-models-locally", "title": "Running models locally with Ollama", "tags": ["ollama"]},

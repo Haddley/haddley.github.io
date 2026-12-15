@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Grok Google Ads Bot: privacy policy, motion</title>
+  <rect width="120" height="120" rx="22" fill="#0b1220"/>
+  <path d="M36 12 L60 20 V40 C60 54 50 63 36 68 C22 63 12 54 12 40 V20 Z" fill="#121a2b" stroke="#86efac" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M25 39 L33 47 L48 30" fill="none" stroke="#86efac" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="36 36" stroke-dashoffset="36">
+    <animate attributeName="stroke-dashoffset" values="36;36;0;0" keyTimes="0;0.12;0.3;1" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <rect x="68" y="16" width="0" height="10" rx="3" fill="#1a2744" stroke="#7dd3fc" stroke-width="1.5">
+    <animate attributeName="width" values="0;40;40" keyTimes="0;0.22;1" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="74" cy="21" r="0" fill="#7dd3fc">
+    <animate attributeName="r" values="0;0;2;2" keyTimes="0;0.08;0.16;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="68" y="32" width="0" height="10" rx="3" fill="#1a2744" stroke="#c7d2fe" stroke-width="1.5">
+    <animate attributeName="width" values="0;40;40" keyTimes="0;0.22;1" dur="4s" begin="0.1s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="74" cy="37" r="0" fill="#c7d2fe">
+    <animate attributeName="r" values="0;0;2;2" keyTimes="0;0.08;0.16;1" dur="4s" begin="0.1s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="68" y="48" width="0" height="10" rx="3" fill="#1a2744" stroke="#fcd34d" stroke-width="1.5">
+    <animate attributeName="width" values="0;40;40" keyTimes="0;0.22;1" dur="4s" begin="0.2s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="74" cy="53" r="0" fill="#fcd34d">
+    <animate attributeName="r" values="0;0;2;2" keyTimes="0;0.08;0.16;1" dur="4s" begin="0.2s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="20" y="82" width="80" height="24" rx="12" fill="#14301f" stroke="#86efac" stroke-width="2">
+    <animate attributeName="stroke" values="#86efac;#86efac;#64748b;#64748b" keyTimes="0;0.5;0.7;1" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#14301f;#14301f;#1a2744;#1a2744" keyTimes="0;0.5;0.7;1" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="88" cy="94" r="8" fill="#fcd34d">
+    <animate attributeName="cx" values="88;88;29;32;32" keyTimes="0;0.5;0.66;0.72;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+</svg>

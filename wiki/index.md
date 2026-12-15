@@ -4,8 +4,14 @@ Pages are checked by `node scripts/wiki-audit.mjs`. See [README.md](README.md) f
 
 | Page | Series | Status | One line |
 |---|---|---|---|
-| [grokbot](posts/grokbot.md) | Grok Bot, Part 1 | current | X Premium, macOS client, cloud microVM architecture, Gmail and Calendar OAuth |
-| [grokbot2](posts/grokbot2.md) | Grok Bot, Part 2 | current | Teach a task on the cloud computer, Tough Guy book-club bot, monthly routine, vault login, December hold |
+| [grokbot](posts/grokbot.md) | Grok Bot, Part 1 | current | Premium, macOS client, the shared cloud computer, then skippable background: names, reviews, SWOT, comparisons |
+| [grokbot2](posts/grokbot2.md) | Grok Bot, Part 2 | current | Teach a task, Tough Guy book-club bot, monthly routine, vault login; the December routine placed nothing and a manual check placed the hold |
+| [grokgoogleads1](posts/grokgoogleads1.md) | Google Ads with Grok, Part 1 | current | The local agent: Grok tools over the Google Ads API, with write tools that have no second check |
+| [grokgoogleads2](posts/grokgoogleads2.md) | Google Ads with Grok, Part 2 | current | The control plane: drafts, CONFIRM codes, spend guard; 17 tests, 1 passed before the fixes; one flaw open |
+| [grokgoogleads3](posts/grokgoogleads3.md) | Google Ads with Grok, Part 3 | current | A record that survives restarts, alerts, Docker; a review found an audit bug in the SQLite store |
+| [grokgoogleads4](posts/grokgoogleads4.md) | Google Ads with Grok, Part 4 | current | Search terms, ranked recommendations, a case study on a $1 a day campaign, and a RACI table |
+| [grokgoogleads5](posts/grokgoogleads5.md) | Google Ads with Grok, Part 5 | current | A read-only bot, a validate-only test of the key, a routine that delivered a digest, and what is left |
+| [grokgoogleadsprivacy](posts/grokgoogleadsprivacy.md) | | current | Privacy policy for the project, under the app name on Google's sign-in screen |
 | [attiny1](posts/attiny1.md) | ATtiny85, Part 1 | current | Programming a bare ATtiny85 with Claude Code; the surprises were the toolchain and fuses |
 | [3dprinting3](posts/3dprinting3.md) | 3D Printing, Part 3 | current | Two printed back halves for a rear light, measured from a photo |
 | [localagent](posts/localagent.md) | | partly-outdated | The blog's assistant: agent loop in the browser, WebLLM or hosted Ollama |

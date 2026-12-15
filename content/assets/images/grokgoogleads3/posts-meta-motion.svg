@@ -1,9 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
-  <title>Phase 3 production</title>
+  <title>Google Ads with Grok, part 3: production, motion</title>
   <rect width="120" height="120" rx="22" fill="#0b1220"/>
   <rect x="18" y="28" width="50" height="64" rx="6" fill="#121a2b" stroke="#34d399" stroke-width="1.5"/>
-  <path d="M28 44 H58 M28 56 H50 M28 68 H54 M28 80 H46" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
-  <rect x="78" y="40" width="28" height="40" rx="6" fill="#1a2744" stroke="#7dd3fc" stroke-width="1.5"/>
-  <circle cx="92" cy="60" r="6" fill="none" stroke="#7dd3fc" stroke-width="2"/>
-  <path d="M92 54 V48" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+  <path d="M28 44 H28" stroke="#86efac" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M28 44 H28;M28 44 H58;M28 44 H58" keyTimes="0;0.15;1" dur="3.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M28 56 H28" stroke="#86efac" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M28 56 H28;M28 56 H50;M28 56 H50" keyTimes="0;0.15;1" dur="3.2s" begin="0.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M28 68 H28" stroke="#86efac" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M28 68 H28;M28 68 H54;M28 68 H54" keyTimes="0;0.15;1" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M28 80 H28" stroke="#86efac" stroke-width="2" stroke-linecap="round">
+    <animate attributeName="d" values="M28 80 H28;M28 80 H46;M28 80 H46" keyTimes="0;0.15;1" dur="3.2s" begin="0.6s" repeatCount="indefinite"/>
+  </path>
+  <g>
+    <animate attributeName="opacity" values="1;1;0.2;1;1" keyTimes="0;0.5;0.6;0.72;1" dur="3.2s" repeatCount="indefinite"/>
+    <rect x="78" y="40" width="28" height="40" rx="6" fill="#1a2744" stroke="#7dd3fc" stroke-width="1.5"/>
+    <circle cx="92" cy="60" r="6" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+    <path d="M92 54 V48" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+  </g>
 </svg>

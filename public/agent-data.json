@@ -2,8 +2,8 @@
   "posts": [
     {
       "slug": "grokgoogleads5",
-      "title": "Grok Google Ads Bot (Part 5)",
-      "description": "Connecting the local agent to a real Google Ads account, and a hosted Grok Bot whose read-only login Google itself stops from changing anything",
+      "title": "Google Ads with Grok (Part 5)",
+      "description": "Connecting the local agent to a real Google Ads account, and a bot in Grok Bot that runs on a read-only login, from which Google refused a campaign change when I tested it",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -13,7 +13,7 @@
     },
     {
       "slug": "grokgoogleads4",
-      "title": "Grok Google Ads Bot (Part 4)",
+      "title": "Google Ads with Grok (Part 4)",
       "description": "Search terms, ranked recommendations that can become CONFIRM drafts, a case study on my own campaign, and who does what when a bot and an agency share an account",
       "date": "2026-12-14",
       "categories": [
@@ -24,7 +24,7 @@
     },
     {
       "slug": "grokgoogleads3",
-      "title": "Grok Google Ads Bot (Part 3)",
+      "title": "Google Ads with Grok (Part 3)",
       "description": "Making the control plane easier to run: a record of drafts and changes that survives restarts (SQLite), alerts to a file or Slack, and a Docker setup",
       "date": "2026-12-14",
       "categories": [
@@ -34,9 +34,20 @@
       "tags": "grok, google-ads, sqlite, docker, slack, fastapi"
     },
     {
+      "slug": "grokbot2",
+      "title": "Grok Bot (Part 2)",
+      "description": "Teaching Grok Bot a Hennepin County Library hold from a screen recording, creating Tough Guy for the Tough Guy Book Club, scheduling a monthly hold routine, packaging a template, and placing The City & The City after a vault sign-in on the December run",
+      "date": "2026-12-14",
+      "categories": [
+        "AI",
+        "macOS"
+      ],
+      "tags": "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
+    },
+    {
       "slug": "grokgoogleads2",
-      "title": "Grok Google Ads Bot (Part 2)",
-      "description": "A small web server that holds the right to change my Google Ads account: drafts, CONFIRM codes, a spend guard, and an audit log. Also how this differs from hiring an ad agency",
+      "title": "Google Ads with Grok (Part 2)",
+      "description": "A small web server that holds the right to change my Google Ads account: drafts, CONFIRM codes, a spend guard, and an audit log",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -46,7 +57,7 @@
     },
     {
       "slug": "grokgoogleads1",
-      "title": "Grok Google Ads Bot (Part 1)",
+      "title": "Google Ads with Grok (Part 1)",
       "description": "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause, budget, keyword changes and negative keywords — with screenshots from a real run",
       "date": "2026-12-14",
       "categories": [
@@ -58,7 +69,7 @@
     {
       "slug": "grokgoogleadsprivacy",
       "title": "Grok Google Ads Bot: privacy policy",
-      "description": "How my personal Grok Google Ads project (a local agent, a control plane, and a hosted Grok Bot) uses my own Google Ads data, where that data goes, and how to revoke access",
+      "description": "How my personal Grok Google Ads Bot project (a local agent, a control plane, and a bot in xAI's Grok Bot app) uses my own Google Ads data, where that data goes, and how to revoke access",
       "date": "2026-12-14",
       "categories": [
         "AI"
@@ -66,20 +77,9 @@
       "tags": "grok, google-ads, privacy-policy, oauth"
     },
     {
-      "slug": "grokbot2",
-      "title": "Grok Bot (Part 2)",
-      "description": "Teaching Grok Bot a Hennepin County Library hold from a screen recording, creating Tough Guy for the Tough Guy Book Club, scheduling a monthly hold routine, packaging a template, and placing The City & The City after a vault sign-in on the December run",
-      "date": "2026-12-13",
-      "categories": [
-        "AI",
-        "macOS"
-      ],
-      "tags": "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
-    },
-    {
       "slug": "grokbot",
       "title": "Grok Bot (Part 1)",
-      "description": "Subscribing to X Premium, installing the Grok Bot client on macOS, connecting Gmail and Google Calendar, and clarifying that bot work runs on a hosted cloud computer rather than on my Mac",
+      "description": "Subscribing to Premium on x.ai, installing the Grok Bot client on macOS, connecting Gmail and Google Calendar, and clarifying that bot work runs on a hosted cloud computer rather than on my Mac, then a short history of the company's names, what independent reviews say, a SWOT, and comparisons with DeepSeek Harness and with skills",
       "date": "2026-12-12",
       "categories": [
         "AI",
@@ -3670,5 +3670,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-14T09:01:17.635Z"
+  "generatedAt": "2026-12-15T01:43:45.849Z"
 }

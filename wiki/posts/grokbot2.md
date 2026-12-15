@@ -2,51 +2,46 @@
 type: post
 slug: grokbot2
 title: "Grok Bot (Part 2)"
-date: "2026-12-13"
+date: "2026-12-14"
 part: 2
 builds_on: [grokbot]
-topics: [cloud-agents, teach-a-task, agent-routines, credential-vaults, microvm]
-tools: [Grok Bot, BiblioCommons, Libby, Hennepin County Library]
+topics: [teach-a-task, library-holds, routines, vault-sign-in, templates]
+tools: [Grok Bot, Hennepin County Library, Libby, BiblioCommons, Teach a task]
 status: current
-checked: "2026-12-13"
-source_hash: "8a7dea6fa4c1"
+checked: "2026-12-15"
+source_hash: "22b4911c6446"
 generated_by: manual
 ---
 
-**Summary.** I taught Grok Bot a Hennepin County Library hold from a screen recording on the shared cloud computer, created a Tough Guy bot for the Tough Guy Book Club, scheduled a monthly hold routine, packaged a shareable template, and completed the December run with vault sign-in and a Libby confirmation for The City and The City.
+**Summary.** I taught a bot a library hold from a screen recording, created a bot named Tough Guy for my book club, and scheduled a monthly routine. The routine ran on 3 December and placed nothing, because the club page was late. A manual check on 14 December placed the hold after a vault sign-in.
 
 ## What I did
-- I used Teach a task on the library site inside the bot's cloud desktop and saved a Library hold skill.
-- I tested the skill on Reaper Man and on a title with no audiobook.
+- I used Teach a task on the cloud computer to turn a library demo into the Library hold skill.
+- I asked for two audiobooks to see the skill refuse to invent a format.
 - I created Tough Guy, pointed it at the book club page, and set a monthly routine.
-- I tightened the schedule to the Thursday after the first Wednesday and added eBook fallback.
-- I packaged the setup as an unpublished template with getting-started and Library hold skills.
-- I watched the December automatic check stay quiet, then used check now, vault sign-in, and Libby to confirm the hold.
+- I packaged the setup as a template and left it unpublished.
+- I ran the December check by hand and fixed a wrong vault login.
 
 ## Claims
-- The computer panels in the UI are the shared cloud microVM, not windows on my Mac.
-  > "The screens labelled "Chief of Staff's computer" and "Tough Guy's computer" are views into the shared cloud computer for my account — a hosted Debian microVM — not windows on my Mac."
-- Teach a task turns a browser demo on that cloud computer into a reusable skill.
-  > "Grok Bot can watch you work on its cloud computer and turn the demo into a skill."
-- A skill is not locked to one bot name.
-  > "A separate library bot only pays off if you want a dedicated chat and its own schedule, not because the skill is locked to one name."
-- Teach a task and a routine are different things.
-  > "Teach a task records a browser workflow and saves it as a skill you can invoke in chat."
-- A routine is the schedule that runs the work on its own.
-  > "A routine is the schedule that decides when the bot runs that kind of work on its own — here, the Thursday after each first Wednesday."
-- The bot must not invent a format the catalog does not have.
-  > "The bot refused to invent a format."
-- The library PIN stays out of chat and goes through a vault form.
-  > "The bot opened a Vault secure form for the library card number and PIN — filled only when needed, never shown in chat."
-- A bad vault entry must be fixed or deleted or the bot will keep using it.
-  > "When the first entry is wrong, fix it or delete the stale one — the bot will keep offering the bad credentials if both share a name."
-- The automatic December check correctly stayed quiet when the club page was stale.
-  > "The 3 December automatic run was correct to stay quiet: the club page had not updated."
-- Named bots still share one microVM.
-  > "A dedicated bot still helped once the job had a standing schedule and its own name, even though both bots share the same microVM."
+- Teach a task turns a demo on the cloud computer into a skill.
+  > "Grok Bot can watch you work on the cloud computer and turn the demo into a skill."
+- That a skill works from any bot is Chief of Staff's statement, which I did not test.
+  > "I did not call it by name from a second bot to check, so I treat that as Chief of Staff's statement."
+- A routine is a saved instruction plus a schedule.
+  > "A routine is a saved instruction plus a schedule."
+- The monthly window holds one Thursday, so the routine gets no second try.
+  > "The 2nd to the 8th holds exactly one Thursday, so the routine runs once a month and gets no second try."
+- The routine has not placed a hold on its own.
+  > "So the routine has not yet placed a hold on its own, and its one-day window cannot catch a late post."
+- The bot's queue position was the number waiting, not my place in line.
+  > "The bot's 39 is the number of people waiting. Libby puts me 26th in that line, so I trust Libby for my place."
+- The library PIN never appears in the chat transcript.
+  > "The library PIN never appears in the Grok Bot transcript."
+- The template was never published, so installing it is untested.
+  > "I did not publish it, so I have not tested the step where someone else installs the template."
 
 ## Outcome
-The loop works end to end on the hosted computer: teach a skill, name a bot, schedule a monthly check, sign in through the vault when needed, place a hold in the cloud browser, and confirm it in Libby.
+Teach a task made a reusable library skill, and a vault kept the PIN out of the chat. The scheduled run did not place a hold. My manual check did.
 
 ## Caveats
-The template was left unpublished in the post. Queue positions in Libby and on the catalog can differ slightly from the bot's report. Separate bots are not a security boundary because they share one computer.
+The monthly window cannot catch a late post. A routine that retried each day from the 2nd to the 8th would, and I did not make that change. The manual check was on 14 December. Skill portability across bots and template installation are untested.

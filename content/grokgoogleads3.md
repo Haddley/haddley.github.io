@@ -1,5 +1,5 @@
 ---
-title: "Grok Google Ads Bot"
+title: "Google Ads with Grok"
 part: 3
 description: "Making the control plane easier to run: a record of drafts and changes that survives restarts (SQLite), alerts to a file or Slack, and a Docker setup"
 date: "2026-12-14"
@@ -24,10 +24,11 @@ Part 2 showed the CONFIRM step working on my real account. Part 3 adds what a re
 
 | What it does | How |
 |--------------|-----|
-| Drafts and the record of changes survive restarts | set `DRAFT_STORE=sqlite` |
+| Drafts and the record of changes survive restarts | SQLite is the default (`DRAFT_STORE=sqlite`), and `DRAFT_STORE=memory` turns it off |
 | Alerts | write to a file (`NOTIFY_FILE`), and/or post to a Slack webhook (a web address that Slack gives you, which accepts messages) |
 | Send the digest and spend-guard alerts to you | add `?notify_out=true` to the request |
 | An alert whenever a CONFIRM runs | automatic, whether it succeeds or fails |
+| The CONFIRM code for a new draft | sent to the same file or webhook, because the create response no longer carries it (`RETURN_CONFIRM_CODE=1` returns it, for demos). Send it only to a channel that a bot cannot read |
 | Run it in Docker | a `Dockerfile` and a `docker-compose.yml` |
 
 ## Check that SQLite is in use
@@ -39,7 +40,7 @@ Part 2 showed the CONFIRM step working on my real account. Part 3 adds what a re
 export DRAFT_STORE=sqlite
 export CONTROL_PLANE_DB=./data/control_plane.sqlite3
 export NOTIFY_FILE=./data/notifications.jsonl
-export CONTROL_PLANE_TOKEN='long-random-token'
+export CONTROL_PLANE_TOKEN="$(openssl rand -hex 32)"
 uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 ```
 
@@ -82,7 +83,7 @@ A named volume created by the old root version stays root-owned, and the new use
 
 ### Against my real account
 
-Then I ran the container against my real Google Ads account. I used the **read-only** key from [Part 5](/posts/grokgoogleads5/) instead of my admin key, because reading is all I needed to prove, and a read-only key cannot change the account even if something goes wrong. The container got its own throwaway `.env` and access token, and it received the key file as a read-only mount.
+Then I ran the container against my real Google Ads account. I used the **read-only** key from [Part 5](/posts/grokgoogleads5/) (you make it in Step 2 of that post) instead of my admin key, because reading is all I needed to prove, and a read-only key cannot change the account even if something goes wrong. The container got its own throwaway `.env` and access token, and it received the key file as a read-only mount.
 
 ![](assets/images/grokgoogleads3/live-04-docker-real-account.png)
 *The container read my real account. Its numbers matched what I read from my Mac with the same key.*
@@ -111,13 +112,17 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 ![](assets/images/grokgoogleads3/p3-04-sqlite-audit.png)
 *The two budget changes from Part 2, read back from the SQLite audit table: draft → CONFIRM → executed, twice. The long resource name is masked.*
 
+:::watch-it The audit table missed refused codes
+The SQLite store that I first built in this post lost the audit row for a refused code and for an expired draft, because an error that I raised inside the database block rolled the write back. A review found it, and I fixed it ([Part 2](/posts/grokgoogleads2/) shows the tests). The listing below is the fixed store.
+:::
+
 ## Production checklist
 
 1. Change `CONTROL_PLANE_TOKEN` from any example value to a long random one  
 2. Use HTTPS (TLS) on a private network or tunnel  
 3. Back up the SQLite file  
-4. Keep budget caps tight. The default `MAX_DAILY_BUDGET` is 1000, which is far too high for a small account  
-5. Do not give a cloud agent the control plane's access token until the CONFIRM code goes to you somewhere the agent cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/))  
+4. Keep budget caps tight. `MAX_DAILY_BUDGET` has no default, so set it to a small multiple of your real daily budget, and keep `MAX_CHANGES_PER_DAY` low  
+5. Do not give a bot the approver's token, and check that the CONFIRM code goes to you somewhere the bot cannot see (see [Part 2, Step 8](/posts/grokgoogleads2/)). All of my bots share one cloud computer, so a token stored there is visible to every bot  
 6. Run the container as an unprivileged user, and test that it can still read its code and write to `/data`  
 7. Give the container its own `.env`. `env_file: .env` passes every variable in it, including secrets the container never uses  
 
@@ -129,11 +134,11 @@ After Docker Desktop's engine crashed and restarted, a test volume I had removed
 | [2](/posts/grokgoogleads2/) | The control plane: drafts, CONFIRM codes, spend guard |
 | **3** | A record that survives restarts, alerts, and Docker |
 | [4](/posts/grokgoogleads4/) | Recommendations from search terms, with a case study |
-| [5](/posts/grokgoogleads5/) | Going live: real account, read-only Grok Bot |
+| [5](/posts/grokgoogleads5/) | Going live: real account, read-only bot |
 
 ## The code
 
-These are the files that I built and ran above. `sqlite_store.py` and `notify.py` are copied unchanged. The Dockerfile copies `bot/`, `control_plane/`, and `scripts/` from the earlier parts. Install the packages in Part 1's `requirements.txt` first.
+These are the files that I built and ran above. `sqlite_store.py` and `notify.py` are copied from my project folder after the fixes that [Part 2](/posts/grokgoogleads2/) describes. The Dockerfile copies `bot/`, `control_plane/`, and `scripts/` from the earlier parts. Install the packages in Part 1's `requirements.txt` first.
 
 ### `control_plane/sqlite_store.py`
 
@@ -155,7 +160,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from control_plane.drafts import ALLOWED_ACTIONS, Draft
+from control_plane.drafts import ALLOWED_ACTIONS, MAX_WRONG_CODES, Draft
 
 
 def _default_db_path() -> Path:
@@ -287,28 +292,49 @@ class SqliteDraftStore:
             raise ValueError("Token format must be draftId-suffix")
         draft_id, suffix = body.rsplit("-", 1)
 
+        # An exception raised inside "with conn" rolls the write back, so the audit rows for a
+        # refused code would be lost. Decide inside the block, and raise after it has committed.
+        error: str | None = None
+        draft: Draft | None = None
         with self._lock, self._connect() as conn:
             row = conn.execute(
                 "SELECT * FROM drafts WHERE draft_id = ?", (draft_id,)
             ).fetchone()
-            if not row:
-                raise ValueError("Unknown draft_id")
-            draft = self._row_to_draft(row)
             now = time.time()
-            if draft.status != "pending":
-                raise ValueError(f"Draft is not pending (status={draft.status})")
-            if now > draft.expires_at:
-                conn.execute(
-                    "UPDATE drafts SET status = ? WHERE draft_id = ?",
-                    ("expired", draft_id),
-                )
-                self._audit(conn, "draft_expired", draft_id, {})
-                raise ValueError("Draft expired")
-            if not secrets.compare_digest(draft.token_suffix, suffix):
-                self._audit(conn, "confirm_rejected", draft_id, {"reason": "bad_token"})
-                raise ValueError("Invalid confirm token")
-            self._audit(conn, "confirm_accepted", draft_id, {"action": draft.action})
-            return draft
+            if not row:
+                self._audit(conn, "confirm_rejected", draft_id, {"reason": "unknown_draft"})
+                error = "Unknown draft_id"
+            else:
+                draft = self._row_to_draft(row)
+                if draft.status != "pending":
+                    error = f"Draft is not pending (status={draft.status})"
+                elif now > draft.expires_at:
+                    conn.execute(
+                        "UPDATE drafts SET status = ? WHERE draft_id = ?",
+                        ("expired", draft_id),
+                    )
+                    self._audit(conn, "draft_expired", draft_id, {})
+                    error = "Draft expired"
+                elif not secrets.compare_digest(draft.token_suffix, suffix):
+                    self._audit(conn, "confirm_rejected", draft_id, {"reason": "bad_token"})
+                    misses = conn.execute(
+                        "SELECT COUNT(*) AS c FROM audit WHERE draft_id = ? AND event = 'confirm_rejected'",
+                        (draft_id,),
+                    ).fetchone()["c"]
+                    if misses >= MAX_WRONG_CODES:
+                        conn.execute(
+                            "UPDATE drafts SET status = ? WHERE draft_id = ?",
+                            ("locked", draft_id),
+                        )
+                        self._audit(conn, "draft_locked", draft_id, {})
+                        error = "Too many wrong codes: draft locked"
+                    else:
+                        error = "Invalid confirm token"
+                else:
+                    self._audit(conn, "confirm_accepted", draft_id, {"action": draft.action})
+        if error or draft is None:
+            raise ValueError(error or "Unknown draft_id")
+        return draft
 
     def mark(self, draft_id: str, status: str, result: dict[str, Any] | None) -> None:
         with self._lock, self._connect() as conn:
@@ -317,6 +343,14 @@ class SqliteDraftStore:
                 (status, json.dumps(result, default=str) if result is not None else None, draft_id),
             )
             self._audit(conn, f"draft_{status}", draft_id, {"result": result})
+
+    def count_executed_since(self, since: float) -> int:
+        """How many drafts were executed at or after this time (seconds since 1970)."""
+        with self._lock, self._connect() as conn:
+            return conn.execute(
+                "SELECT COUNT(*) AS c FROM audit WHERE event = 'draft_executed' AND ts >= ?",
+                (since,),
+            ).fetchone()["c"]
 
     def audit_tail(self, limit: int = 50) -> list[dict[str, Any]]:
         with self._lock, self._connect() as conn:
@@ -386,6 +420,11 @@ def _file_sink() -> Path | None:
     return Path(raw) if raw else None
 
 
+def has_channel() -> bool:
+    """True if a notification would reach a file or a webhook, so that a human can be told something."""
+    return bool(_file_sink() or _webhook_url())
+
+
 def _slack_payload(title: str, body: str, severity: str = "info") -> dict[str, Any]:
     emoji = {"info": "ℹ️", "warn": "⚠️", "critical": "🚨", "ok": "✅"}.get(severity, "ℹ️")
     text = f"{emoji} *{title}*\n{body}"
@@ -415,9 +454,9 @@ def notify(
         try:
             sink.parent.mkdir(parents=True, exist_ok=True)
             with sink.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(record) + "\n")
+                fh.write(json.dumps(record, default=str) + "\n")
             deliveries.append({"channel": "file", "ok": True, "path": str(sink)})
-        except OSError as exc:
+        except (OSError, TypeError, ValueError) as exc:
             deliveries.append({"channel": "file", "ok": False, "error": str(exc)})
 
     url = _webhook_url()
@@ -544,3 +583,5 @@ NOTES-*.md
 .git
 .DS_Store
 ```
+
+**Next:** [Part 4](/posts/grokgoogleads4/) adds search terms and ranked recommendations, with a case study on my own campaign.

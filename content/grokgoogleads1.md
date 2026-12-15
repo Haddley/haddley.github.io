@@ -1,5 +1,5 @@
 ---
-title: "Grok Google Ads Bot"
+title: "Google Ads with Grok"
 part: 1
 description: "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause, budget, keyword changes and negative keywords — with screenshots from a real run"
 date: "2026-12-14"
@@ -18,29 +18,57 @@ The code for this post is at the end, in the section called **The code**.
 
 ## Summary
 
-This series puts Grok, xAI's AI model, in front of one Google Ads campaign in two ways (a local agent and a hosted Grok Bot), plus a separate control plane that makes changes wait for your approval:
+This series puts Grok, xAI's AI model, in front of one Google Ads campaign in two ways (a local agent and a bot in xAI's Grok Bot app), plus a separate control plane that makes changes wait for your approval:
 
 - **A local agent** runs in your terminal (Part 1). You ask about the account in plain English, and Grok calls tools that read it.
 - **A control plane** (Parts 2 to 4) is an ordinary web server that you run. It has no AI in it. Docker packages it in Part 3.
-- **A hosted Grok Bot** (Part 5) is xAI's own cloud agent. It reads the account on a schedule, using a read-only login.
+- **A bot in Grok Bot** (Part 5). Grok Bot is xAI's own cloud agent app. The bot reads the account on a schedule, using a read-only login.
 
-A human decides what changes. I ran every step myself against my real account. The screenshots hide the keys, IDs, and email addresses.
+A human decides what changes, with one exception: the local agent changes the account directly when I ask it to, with no `CONFIRM` code. I ran every step myself against my real account. The screenshots hide the keys, IDs, and email addresses.
 
 | Post | What it adds |
 |------|--------------|
-| **1** | The local agent: a command-line program where you ask Grok about your campaigns, performance, and keywords, and can add, pause, and remove keywords and negative keywords |
+| **1** | The local agent: a command-line program where you ask Grok about your campaigns, performance, and keywords, and can add, pause, and remove keywords and negative keywords (tested offline and with validate-only calls, and the one live change was made from Python) |
 | [2](/posts/grokgoogleads2/) | The control plane: a small web server that holds the right to make changes. Every change is a draft that needs a `CONFIRM` code from you |
 | [3](/posts/grokgoogleads3/) | The control plane gets a record of changes that survives restarts, alerts, and a Docker setup |
 | [4](/posts/grokgoogleads4/) | Ranked recommendations from search terms, added to the control plane, with a case study on my own campaign |
-| [5](/posts/grokgoogleads5/) | A real Google Ads account, and the hosted Grok Bot that reads it on a schedule with a read-only key |
+| [5](/posts/grokgoogleads5/) | A real Google Ads account, and a bot in Grok Bot that reads it on a schedule with a read-only key |
 
 > **What is a control plane?** It is the part of a system that decides what is allowed to change, as opposed to the part that does the work. Here it is a small program meant to sit between an AI agent and your Google Ads account. When something should change, it does not change it straight away. It writes a **draft**, checks the draft against limits you set (for example a maximum daily budget), and waits for you to send a one-time `CONFIRM` code. Only then does the change happen, once, and the control plane records it in an audit log (a list of what changed, and when). It has no AI in it, so its rules do not depend on what a model says. The local agent in this post does not use it: it changes things straight from chat (see Step 7). Part 2 explains why, and lists the control plane's limits.
 
-**Where this ended up:** a Grok Bot with a read-only key does the watching (Part 5), and the local agent answers questions. The control plane (Parts 2 to 4) is an optional extra that shows how to add an approval step before changes. I built and tested it, but nothing else in this series depends on it.
+**Where this ended up:** a bot in Grok Bot with a read-only key does the watching (Part 5), and the local agent answers questions. The control plane (Parts 2 to 4) is an optional extra that shows how to add an approval step before changes. I built and tested it. Part 5 does not depend on it, but Parts 3 and 4 extend it, and the code in Part 2 imports files from both, so read Parts 2 to 4 as one program.
 
-**What you need:** a computer with Python 3.10 to 3.14, an xAI API key, a Google Ads account, and a Google Cloud project. I used a Mac, and the commands in these posts are for macOS or Linux (bash or zsh). Windows may work, because Python, Docker Desktop, and the Google Ads library all run there, but I have not tried it. You would need PowerShell versions of a few commands: activating the virtual environment, setting environment variables, `curl`, and `chmod 600`. The Grok Bot in Part 5 is part of xAI's Premium subscription, and I used its macOS app (see my [Grok Bot posts](/posts/grokbot/)).
+**What you need:** a computer with Python 3.10 to 3.14, an xAI API key, a Google Ads account, and a Google Cloud project. I used a Mac, and the commands in these posts are for macOS or Linux (bash or zsh). Windows may work, because Python, Docker Desktop, and the Google Ads library all run there, but I have not tried it. You would need PowerShell versions of a few commands: activating the virtual environment, setting environment variables, `curl`, and `chmod 600`. Grok Bot, the app that Part 5 uses, is part of xAI's Premium subscription, and I used its macOS app (see my [Grok Bot posts](/posts/grokbot/)).
 
 **What to expect:** my campaign spends $1 a day, so this is about checking that the machinery works, not about saving money. The numbers and screenshots are real, but they come from one small account, so they may not carry over to yours.
+
+## Words I use
+
+The same word can mean different things in different places, so these are the meanings that I keep to in all five posts, on the privacy page, and in my [Grok Bot posts](/posts/grokbot/):
+
+| Word | What it means here |
+|------|--------------------|
+| **Grok** | xAI's AI model. |
+| **xAI** | The company that makes Grok. It became SpaceXAI in July 2026, and as of 15 December 2026 its Grok Bot page says SpaceXSI. I keep the name xAI because my API calls still go to `api.x.ai`. See [Grok Bot, Part 1](/posts/grokbot/). |
+| **Grok Bot** | xAI's always-on agent product, which I use from its macOS app. It is the product, not one bot. |
+| **bot** | One named bot inside Grok Bot, such as Chief of Staff or Tough Guy. In Parts 2 to 5, "the bot" is my bot named Google Ads. |
+| **local agent** | The Part 1 program that I run in my terminal. Its code is in the `bot/` folder, but in the text I always call it the local agent. |
+| **agent** | An AI program that takes actions, when I mean the general idea. |
+| **control plane** | The web server from Part 2 that holds the right to make changes. It has no AI in it. |
+| **Google Ads with Grok** | The name of this series of five posts. |
+| **Grok Google Ads Bot** | The earlier name of this project. My privacy page still uses it, because it is the app name on Google's sign-in screen. |
+| **admin login** | My own Google login, which can change my Ads account. Only the local agent and the control plane use it. |
+| **read-only login** | A second Google login that I invited to my Ads account with the Read only access level. Its key file, `google-ads.yaml`, is the key that the bot holds (Part 5). |
+| **tool** | A function that Grok can call through the API, such as `list_campaigns` (Part 1). |
+| **command** | Something that the bot runs in its shell, such as `python vm_digest.py digest` (Part 5). |
+| **cloud computer** | The computer at xAI where bot work runs. All of my bots share it. The app labels it "Bot's computer". |
+| **my Mac** | My laptop. |
+| **memories** | What a bot keeps between chats. My standing instructions became seven of them. |
+| **routine** | A saved instruction plus a schedule, which the bot runs on its own. |
+| **skill** | A saved playbook that a bot can follow, such as Library hold. |
+| **template** | A shareable copy of a bot's setup. |
+
+Two prompts that I quote in Part 5 keep my original words: in them, "Tools" means commands, and "my local bot" means the local agent.
 
 ## This post: the local agent
 
@@ -63,7 +91,7 @@ You (terminal)
 **Function calling** means that Grok can ask the program to run a named tool, such as `list_campaigns`, and the program sends the result back for Grok to explain.
 
 ![](assets/images/grokgoogleads1/architecture-overview.png)
-*The three paths to Google Ads in this series. Part 1 is the top one: you, the local agent, Grok, and its tools. The Grok Bot and the control plane come later.*
+*The three paths to Google Ads in this series. Part 1 is the top one: you, the local agent, Grok, and its tools. The bot in Grok Bot and the control plane come later.*
 
 ## About the screenshots
 
@@ -71,9 +99,9 @@ Every screenshot in Parts 1 to 4 comes from a real run against my real Google Ad
 
 - **Hidden values.** A script renders each terminal window from the real output. It masks the customer ID, campaign IDs, API keys, email addresses, and the control-plane token, and it refuses to save an image if anything that looks like one survives. I also read every image with OCR (text recognition) as a second check.
 - **Tidied commands.** The script makes the real calls on local ports of its own, then draws each command the way you would type it (for example port 8080, `$TOKEN`, and the default file paths). The numbers and answers under each command are what came back.
-- **Read-only login.** The reads in Parts 1 to 4 used the read-only Google login from [Part 5](/posts/grokgoogleads5/). Only the two budget changes in [Part 2](/posts/grokgoogleads2/) used my admin login.
+- **Read-only login.** The reads in Parts 1 to 4 used the read-only Google login from [Part 5](/posts/grokgoogleads5/). Only the two budget changes in [Part 2](/posts/grokgoogleads2/) and the two negative keywords in Step 8 used my admin login.
 - **Grok varies.** Grok words its answers differently each time, so yours will not match mine line for line.
-- **One real change.** I changed the live campaign once, in Part 2: the daily budget went from $1.00 to $1.10 and straight back to $1.00, through the `CONFIRM` step.
+- **Two real changes.** I changed the live campaign twice. In Part 2 the daily budget went from $1.00 to $1.10 and straight back to $1.00, through the `CONFIRM` step. In Step 8 I added two exact-match negative keywords with the local agent, with no `CONFIRM` code.
 
 My account has a 10-digit customer ID, which I hide in every screenshot. [Part 5](/posts/grokgoogleads5/) tells the full story of connecting the real account.
 
@@ -91,22 +119,18 @@ The code lives in a folder called `google-ads/` on my Mac. It holds `bot/` (the 
 | `bot/tools.py` | The descriptions of the tools Grok can call |
 | `bot/google_ads_ops.py` | The calls to Google Ads |
 
+Create the `google-ads/` folder and each file from **The code** at the end of this post before you run `pip install`. Make `bot/__init__.py` an empty file.
+
 ```bash
 cd google-ads
-python3 -m venv .venv
-source .venv/bin/activate
+python3.12 -m venv .venv312        # any Python from 3.10 to 3.14 works
+source .venv312/bin/activate
 pip install -r requirements.txt
 ```
 
 > **Python versions:** `google-ads` 35.2.0 says it supports Python 3.10 to 3.14. I installed it on 3.12 and on 3.14, and the local agent ran against my real account on both. I did not try 3.10, 3.11, or 3.13. Python 3.15 does not work yet: pip refuses to install the package, because it sets an upper limit of below 3.15.
 
-My Mac defaults to Python 3.15, which `google-ads` does not support yet, so the `.venv` above could not install it. I built a second environment on Python 3.12 instead:
-
-```bash
-python3.12 -m venv .venv312
-source .venv312/bin/activate
-pip install -r requirements.txt
-```
+My Mac defaults to Python 3.15, which `google-ads` 35.2.0 did not support when I wrote this on 14 December 2026, so I used Python 3.12 and named the environment `.venv312`. The later posts use that name.
 
 ![](assets/images/grokgoogleads1/live-01-python312-venv.png)
 *Python 3.12 venv: `google-ads` 35.2.0 installs and `GoogleAdsClient` imports.*
@@ -125,12 +149,14 @@ GOOGLE_ADS_YAML=./google-ads.yaml
 
 ### Live Google Ads credentials
 
+Read [Part 5, Step 1](/posts/grokgoogleads5/) before you start. It adds settings that these four steps leave out, such as setting the consent screen to **In production**, so that the refresh token does not expire after seven days.
+
 1. Enable **Google Ads API** on a Google Cloud project  
-2. Create an OAuth client of type **Desktop** in that same project (OAuth is how Google lets a program act for you without your password)  
-3. Apply for **Explorer** access on the project's Google Ads API Overview page. It is Google's entry level for the API, and the default Test level cannot reach a real account  
+2. Apply for **Explorer** access on the project's Google Ads API Overview page. It is Google's entry level for the API, and the default Test level cannot reach a real account  
+3. Create an OAuth client of type **Desktop** in that same project (OAuth is how Google lets a program act for you without your password)  
 4. Run `python scripts/generate_google_ads_yaml.py`  
 
-`scripts/generate_google_ads_yaml.py` (in **The code**) writes a `google-ads.yaml` file that holds a refresh token (a long-lived pass that lets the program act for you). Never share or publish this file. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
+`scripts/generate_google_ads_yaml.py` (in **The code**) writes a `google-ads.yaml` file that holds a refresh token (a pass that lets the program act for you until I revoke it, or for seven days if the consent screen is still in Testing mode). Anyone who has this file can read my ad account, and with an admin login can change it and spend my money, until I revoke the access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). Never share or publish this file, and keep it out of git: put `.env`, `google-ads.yaml`, `data/`, `*.sqlite3`, and `.venv/` in a `.gitignore` file before your first commit. The `.env.example` that the scripts mention is the `.env` above with the values removed: copy it to `.env` and fill it in. If you reach the account only through a manager account, set `login_customer_id`; otherwise leave it blank.
 
 > **No developer token needed:** Google ended developer tokens on 9 September 2026, so there is no step for one. [Part 5](/posts/grokgoogleads5/) walks through the whole connection.
 
@@ -159,14 +185,14 @@ You should see IDs, names, status, channel, and daily budget. Behind the scenes 
 ![](assets/images/grokgoogleads1/p1-04-performance-7d.png)
 *Seven days of real performance: 715 impressions, 43 clicks, $7.12 of spend, and no recorded conversions.*
 
-Try: “How did we perform last 7 days?” or “Performance last 30 days.” I add “Read-only: do not change anything” to my prompts as a habit. The account has no conversion tracking set up, so a count of 0 means none were recorded, not that nothing converted. Part 4 comes back to this.
+Try: “How did we perform last 7 days?” or “Performance last 30 days.” I add “Read-only: do not change anything” to my prompts as a habit. That is a request to Grok, not a lock. The account has no conversion tracking set up, so a count of 0 means none were recorded, not that nothing converted. Part 4 comes back to this.
 
 ## Step 6 — Which keywords cost the most
 
 ![](assets/images/grokgoogleads1/p1-05-keyword-performance.png)
 *Top keywords by cost, last 7 days. One broad-match keyword took all 43 clicks and $7.12. The other four had no impressions.*
 
-This is a check people do by hand every week. The agent does it in one prompt. **Broad match** means that Google may show your ad for searches that are only loosely related to the keyword. With one keyword taking all the spend, the next step would be to look at the search terms behind it, which is what [Part 4](/posts/grokgoogleads4/) does.
+This is a check people do by hand every week. The local agent does it in one prompt. **Broad match** means that Google may show your ad for searches that are only loosely related to the keyword. With one keyword taking all the spend, the next step would be to look at the search terms behind it, which is what [Part 4](/posts/grokgoogleads4/) does.
 
 ## Step 7 — Changing the account from chat
 
@@ -174,15 +200,15 @@ Part 1 lets the local agent change the live account straight from chat, with sev
 
 I did not use the pause or budget tool on my live campaign. I wanted that change to go through the safer path, so I made it in [Part 2](/posts/grokgoogleads2/): the daily budget of Search - Game Night went from $1.00 to $1.10 and back, with a `CONFIRM` code for each change. The control plane does not handle negative keywords, so the negative keyword change in Step 8 did not go through it.
 
-A budget cap sits in the code too: the agent refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
+A budget cap sits in the code too: the local agent refuses any single budget over 10,000 account currency units. That cap is far too high for a $1 a day campaign, so Part 2 sets a much lower one.
 
 :::watch-it In Part 1 one chat message can change the live campaign
-If I type “pause Search - Game Night”, Grok can call the pause tool, and the campaign is paused at once. The code does not show me what is about to change, and it does not ask me to confirm. The only safeguards are two instructions to Grok: the system prompt says to confirm the campaign and the exact change first, and the tool's description says “Use only when the user clearly asks.” Grok may well ask first, but nothing in the code makes it. Grok could also pick the wrong campaign, or treat a question I did not mean as a command.
+If I type “pause Search - Game Night”, Grok can call the pause tool, and the campaign is paused at once. The code does not show me what is about to change, and it does not ask me to confirm. The only safeguards are two instructions to Grok: the system prompt says to confirm the campaign and the exact change first, and the tool's description says “Use only when the user clearly asks.” Grok may well ask first, but nothing in the code makes it. Grok could also pick the wrong campaign, or treat a question I did not mean as a command. Search terms and keyword text also come from outside, and Grok reads them while it holds write tools, so a hostile search term could try to steer it. Use a test or low-budget campaign while you learn.
 
 Part 2 adds a second step. A change is first saved as a **draft**, and it happens only after I send a one-time `CONFIRM` code for that exact draft.
 :::
 
-If you do not want the agent to be able to change anything, set `GOOGLE_ADS_YAML` in `.env` to the read-only login file from [Part 5](/posts/grokgoogleads5/). Google refuses changes from that login, so a pause, budget, or negative keyword request would fail. I ran every read in Parts 1 to 4 this way. Part 5 shows how I tested the limit, and that I tested only one kind of change.
+If you do not want the local agent to be able to change anything, set `GOOGLE_ADS_YAML` in `.env` to the read-only login file from [Part 5](/posts/grokgoogleads5/). Google refuses changes from that login, so a pause, budget, or negative keyword request should fail. I ran every read in Parts 1 to 4 this way. Part 5 shows how I tested the limit, and that I tested only one kind of change.
 
 ## Step 8 — Negative keywords
 
@@ -214,7 +240,7 @@ Two limits:
 - **No CONFIRM code.** The control plane from [Part 2](/posts/grokgoogleads2/) handles only pause, enable, and budget changes, so for negative keywords your protection is the checks above and Grok asking first.
 - **No saving yet.** Two words that cost $1.23 in a week are a tidy-up. I need more weeks of numbers before I can say that they changed anything.
 
-To undo the change, ask the agent to remove the words (the match type must be the one that was used to add them), or remove them in the Google Ads web page. I tested removal with a validate-only request: Google accepted it, and nothing was removed.
+To undo the change, ask the local agent to remove the words (the match type must be the one that was used to add them), or remove them in the Google Ads web page. I tested removal with a validate-only request: Google accepted it, and nothing was removed.
 
 ## Step 9 — Keywords
 
@@ -231,7 +257,7 @@ I tested these tools with offline tests and with the validate-only requests abov
 
 ## Step 10 — Going live
 
-Everything above needs a working connection to a real Google Ads account. [Part 5](/posts/grokgoogleads5/) shows the connection that worked, step by step: Explorer access on your Google Cloud project, the refresh token, and the first real call. It also adds a read-only login for the hosted Grok Bot.
+Everything above needs a working connection to a real Google Ads account. [Part 5](/posts/grokgoogleads5/) shows the connection that worked, step by step: Explorer access on your Google Cloud project, the refresh token, and the first real call. It also adds a read-only login for the bot in Grok Bot.
 
 ## What the local agent does *not* solve
 
@@ -239,12 +265,12 @@ The local agent works well while you are at the keyboard. It cannot do these thi
 
 | Missing | What that means | Where the series deals with it |
 |---------|-----------------|--------------------------------|
-| Nothing runs while your laptop is closed | The agent only works while you have it open in a terminal, so nobody checks the account overnight | The Grok Bot's scheduled reports in [Part 5](/posts/grokgoogleads5/) |
+| Nothing runs while your laptop is closed | The local agent only works while you have it open in a terminal, so nobody checks the account overnight | The bot's scheduled reports in [Part 5](/posts/grokgoogleads5/) |
 | No warning when spending jumps | If spend suddenly doubles, nothing tells you | The spend guard in [Part 2](/posts/grokgoogleads2/) and notifications in [Part 3](/posts/grokgoogleads3/) |
-| No second check before a change | Whatever you type in chat changes the live account at once | Drafts and `CONFIRM` codes in [Part 2](/posts/grokgoogleads2/) |
-| No record of changes | The agent does not keep a list of what was changed and when | The audit log in Parts [2](/posts/grokgoogleads2/) and [3](/posts/grokgoogleads3/) |
+| No second check before a change | Whatever you type in chat changes the live account at once | Drafts and `CONFIRM` codes in [Part 2](/posts/grokgoogleads2/), but only if I call the control plane myself: the local agent still has no second check |
+| No record of changes | The local agent does not keep a list of what was changed and when | The audit log in Parts [2](/posts/grokgoogleads2/) and [3](/posts/grokgoogleads3/), for changes that go through the control plane |
 
-Parts 2 to 5 address these.
+Parts 2 to 5 address these only in part. The control plane gives a second check and a record for the changes that go through it, and the local agent does not use it.
 
 ## Go-live checklist (Part 1)
 
@@ -260,13 +286,13 @@ How each item went is in [Part 5](/posts/grokgoogleads5/).
 
 ## Next
 
-[Part 2](/posts/grokgoogleads2/) adds the control plane, a separate program that holds the right to make changes and asks for a `CONFIRM` code first. It is not part of the local agent, and in this series the two are not connected: the agent still changes the account directly, as Step 7 shows. I call the control plane myself with `curl`. The summary at the top of this post lists all five parts.
+[Part 2](/posts/grokgoogleads2/) adds the control plane, a separate program that holds the right to make changes and asks for a `CONFIRM` code first. It is not part of the local agent, and in this series the two are not connected: the local agent still changes the account directly, as Step 7 shows. I call the control plane myself with `curl`. The summary at the top of this post lists all five parts.
 
 *Screenshots are captured from real runs of my `google-ads` project folder against my real Google Ads account, with keys, IDs, and email addresses hidden. Only the Python 3.12 shot is a plain terminal capture from my Mac.*
 
 ## The code
 
-This is all the code for Part 1. It is copied from the files that I ran, with two changes: I left the offline demo mode out of `bot/google_ads_ops.py`, and `bot/main.py` is a short version of mine, without the terminal colours and the demo-mode checks. I ran this exact set on Python 3.14 against my real account with the read-only login. The Google Ads functions returned my campaigns, and the chat loop answered a real request through Grok. The functions that change the account were checked in this set only up to the point where a change would be sent: they listed the two negative keywords, skipped words that were already set, and refused a word that would block one of my own keywords (or that a negative keyword would block). The real negative keyword add ran from my project folder, which has the same code plus the demo mode. Create `bot/__init__.py` as an empty file.
+This is all the code for Part 1. The three longest listings are collapsed, so click a file name to open one. It is copied from the files that I ran, with two changes: I left the offline demo mode out of `bot/google_ads_ops.py`, and `bot/main.py` is a short version of mine, without the terminal colours and the demo-mode checks. I ran this exact set on Python 3.14 against my real account with the read-only login. The Google Ads functions returned my campaigns, and the chat loop answered a real request through Grok. The functions that change the account were checked in this set only up to the point where a change would be sent: they listed the two negative keywords, skipped words that were already set, and refused a word that would block one of my own keywords (or that a negative keyword would block). The real negative keyword add ran from my project folder, which has the same code plus the demo mode. Create `bot/__init__.py` as an empty file.
 
 ### `requirements.txt`
 
@@ -283,12 +309,15 @@ pyyaml>=6.0.0
 fastapi>=0.115.0
 uvicorn>=0.30.0
 pydantic>=2.0.0
+# Time-zone database for Python's zoneinfo (Windows and some slim images have none).
+tzdata>=2024.1
 ```
 
 ### `scripts/generate_google_ads_yaml.py`
 
 The one-time script from Step 2. It opens a Google sign-in in your browser and writes `google-ads.yaml`. It is the script I ran in [Part 5](/posts/grokgoogleads5/).
 
+:::under-the-hood scripts/generate_google_ads_yaml.py
 ```python
 #!/usr/bin/env python3
 """One-time helper: build google-ads.yaml and obtain an OAuth refresh token.
@@ -395,6 +424,7 @@ def main() -> int:
 if __name__ == "__main__":
     sys.exit(main())
 ```
+:::
 
 ### `bot/tools.py`
 
@@ -727,6 +757,7 @@ def run_tool(name: str, arguments: str | dict[str, Any]) -> str:
 
 The calls to Google Ads. Seven functions can change the account: `set_campaign_status`, `update_campaign_budget`, `add_negative_keywords`, `remove_negative_keywords`, `add_keywords`, `set_keyword_status`, and `remove_keywords` (Steps 7 to 9).
 
+:::under-the-hood bot/google_ads_ops.py
 ```python
 """Google Ads API operations used as Grok tools."""
 
@@ -734,8 +765,9 @@ from __future__ import annotations
 
 import os
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 
 def _live_client():
@@ -750,6 +782,34 @@ def _customer_id() -> str:
     if not cid:
         raise ValueError("GOOGLE_ADS_CUSTOMER_ID is not set")
     return cid
+
+
+_TZ_CACHE: dict[str, str] = {}
+
+
+def _today_in(time_zone: str, now: datetime | None = None) -> date:
+    """The calendar date right now in the given time zone."""
+    return (now or datetime.now(timezone.utc)).astimezone(ZoneInfo(time_zone)).date()
+
+
+def _account_today() -> date:
+    """Today's date in the account's own time zone.
+
+    Google reports every day in the account's time zone, whatever this computer's clock says.
+    If the time zone cannot be read, this falls back to the computer's date.
+    """
+    try:
+        customer_id = _customer_id()
+        if customer_id not in _TZ_CACHE:
+            rows = _live_client().get_service("GoogleAdsService").search(
+                customer_id=customer_id, query="SELECT customer.time_zone FROM customer"
+            )
+            for row in rows:
+                _TZ_CACHE[customer_id] = row.customer.time_zone
+                break
+        return _today_in(_TZ_CACHE[customer_id])
+    except Exception:  # noqa: BLE001
+        return date.today()
 
 
 def _ga_error(exc: Exception) -> dict[str, Any]:
@@ -803,14 +863,24 @@ def list_campaigns(status_filter: str | None = None) -> dict[str, Any]:
 def get_campaign_performance(
     campaign_id: str | None = None,
     days: int = 7,
+    include_today: bool = False,
 ) -> dict[str, Any]:
-    """Performance metrics for one campaign or all campaigns."""
+    """Performance metrics for one campaign or all campaigns.
+
+    By default the window is the last `days` full days, ending yesterday. With
+    include_today=True it is today so far (`days` is ignored). Both use the account's time zone.
+    """
     client = _live_client()
     ga_service = client.get_service("GoogleAdsService")
     customer_id = _customer_id()
     days = max(1, min(int(days), 90))
-    end = date.today() - timedelta(days=1)
-    start = end - timedelta(days=days - 1)
+    if include_today:
+        start = end = _account_today()
+        date_filter = "segments.date DURING TODAY"
+    else:
+        end = _account_today() - timedelta(days=1)
+        start = end - timedelta(days=days - 1)
+        date_filter = f"segments.date BETWEEN '{start.isoformat()}' AND '{end.isoformat()}'"
 
     where = f"AND campaign.id = {int(campaign_id)} " if campaign_id else ""
     query = f"""
@@ -824,7 +894,7 @@ def get_campaign_performance(
           metrics.ctr,
           metrics.average_cpc
         FROM campaign
-        WHERE segments.date BETWEEN '{start.isoformat()}' AND '{end.isoformat()}'
+        WHERE {date_filter}
           {where}
         ORDER BY metrics.cost_micros DESC
     """
@@ -1552,7 +1622,7 @@ def keyword_performance(days: int = 7, limit: int = 25) -> dict[str, Any]:
     customer_id = _customer_id()
     days = max(1, min(int(days), 90))
     limit = max(1, min(int(limit), 100))
-    end = date.today() - timedelta(days=1)
+    end = _account_today() - timedelta(days=1)
     start = end - timedelta(days=days - 1)
 
     query = f"""
@@ -1607,7 +1677,7 @@ def search_term_report(days: int = 7, limit: int = 25) -> dict[str, Any]:
     customer_id = _customer_id()
     days = max(1, min(int(days), 90))
     limit = max(1, min(int(limit), 100))
-    end = date.today() - timedelta(days=1)
+    end = _account_today() - timedelta(days=1)
     start = end - timedelta(days=days - 1)
 
     query = f"""
@@ -1652,6 +1722,7 @@ def search_term_report(days: int = 7, limit: int = 25) -> dict[str, Any]:
     except GoogleAdsException as exc:
         return _ga_error(exc)
 ```
+:::
 
 ### `bot/grok_client.py`
 
@@ -1763,6 +1834,7 @@ def build_system_messages() -> list[dict[str, Any]]:
 
 The terminal chat loop. Run it with `python -m bot.main` (Step 4).
 
+:::under-the-hood bot/main.py
 ```python
 """Minimal terminal chat loop for the local agent."""
 
@@ -1794,3 +1866,4 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 ```
+:::

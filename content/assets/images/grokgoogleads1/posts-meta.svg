@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
-  <title>Grok Google Ads bot phase 1</title>
+  <title>Google Ads with Grok, part 1: the local agent</title>
   <rect width="120" height="120" rx="22" fill="#0b1220"/>
   <rect x="12" y="18" width="96" height="58" rx="8" fill="#121a2b" stroke="#3d5a80" stroke-width="1.5"/>
   <circle cx="22" cy="28" r="3" fill="#f87171"/>
