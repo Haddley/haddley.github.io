@@ -1,235 +1,368 @@
 ---
 title: "Math with Grok"
 part: 4
-description: "I ran the Part 2 questions through the MCP server from Part 3, tested whether a new bot uses a tool without being told, and compared the MCP server with the plain program"
+description: "I put the MCP server from Part 3 on Azure behind a web address, added it to Grok Bot with the Add MCP Server form and a key, and watched the Math bot call it"
 date: "2026-12-16"
-categories: ["AI", "Python"]
+categories: ["AI", "Azure"]
 image: "/assets/images/grokmath4/posts-meta.svg"
-tags: "grok-bot, xai, mcp, evaluation, tool-use"
+tags: "grok-bot, xai, mcp, azure-functions, api-key, tool-use"
 hidden: false
 slug: "grokmath4"
 ---
 
-# Part 4: MCP or the plain program?
+# Part 4: the same server on the web
 
-In [Part 1](/posts/grokmath1/) I gave the Math bot a plain program and a skill, and in [Part 2](/posts/grokmath2/) I marked its answers in three ways. In [Part 3](/posts/grokmath3/) I turned the same calculator into an MCP server. I call that way 4. In this post I ran the Part 2 questions through the server, tested whether a new bot finds and uses it without being told, and compared the two ways.
+In [Part 3](/posts/grokmath3/) the bot ran my MCP server as a command on its own computer. The form in grok.com does not take a command. It takes a name, a web address and headers. So in this post I put the same server behind a web address on Azure, added it with that form, and asked the Math bot to use it. In [Part 5](/posts/grokmath5/) I compare MCP with the plain program.
 
-**The short answer.** On the sums the two ways are equal, because both run `calc.py`. MCP is more work to write. The Grok Bot docs list MCP as supported, and they do not mention the plain program, but they do not seem to explain how to write either. Neither way got a new bot to use the tool without being told. So I would use MCP for a tool that I keep or share, because it is a standard, and the plain program for a quick private one.
+![Animated: two lanes. In Part 3 Grok Bot talks to calc_mcp.py through standard input and output, and calc_mcp.py runs as a command on the bot's computer. In Part 4 Grok Bot sends an HTTPS POST with an x-functions-key header to an Azure Function on my Azure account, and the function calls calc_mcp.py.](assets/images/grokmath4/where-it-runs.svg)
+*Where the server runs in Part 3 and in Part 4*
 
-## The two questions
+**The short answer.** The Math bot called the server on Azure, and a decimals sheet came back 8 of 8 in 24.6 seconds. The server code did not change. What changed is the door: a web address, and a key that every request must carry.
 
-Part 1 asked two questions about every tool: how is it found, and how is it called? In both ways the model suggests a call and the harness makes it. The ways differ in how the harness finds out that the tool exists, and in how the call is written.
+## What changes
 
-![Animated: two lanes of five steps. Way 3: a skill and a memory note say when to use calc.py, the model suggests python3 calc.py mul 48.75 36.4, the harness runs it in a shell on the bot's computer, calc.py prints JSON, and the result goes back to the model. Way 4: the harness asks the MCP server for its tools, the server describes each tool with a name, description and input form, the model suggests multiply with 48.75 and 36.4, the harness sends a tools/call request, and the server replies with JSON.](assets/images/grokmath4/finding-and-calling.svg)
-*Amber steps find the tool and blue steps call it. Way 3 is lit first and then way 4.*
+MCP does not care how its messages travel. In Part 3 they went through standard input and output. On the web they are HTTP requests: the harness sends one JSON message in a POST, and the server answers with one JSON message. They are the same three messages as before: `initialize`, `tools/list` and `tools/call`. This is the Streamable HTTP transport ([MCP specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)) in its simplest form, with no stream and no session.
 
-## 1. How is the tool found?
+## 1. Put the server on Azure
 
-Does the bot find the tool without being told? The Math bot did. Two sums with no mention of a tool, 987654321.123 x 123456789.987 and 1000000007 divided by 13 to 20 places, both went through `multiply` and `divide`. But that bot had the skill, the memory note and a chat full of earlier tool calls. So I created a new bot, Math 2, with an empty chat and nothing about arithmetic in its memory. It shares the computer, the skill library and the server with Math. Because the library is shared, I asked Math 2 to delete the skill for the test, and I put it back afterwards with the same six parts.
+`function_app.py` is 39 lines. It imports `calc_mcp.py`, the file from Part 3, and hands each POST to its `handle` function. A notification, such as `notifications/initialized`, gets a 202 and no body, and a GET gets a 405. Each `tools/call` adds one line to the function's log, in the same form as the `--log` file in Part 3: the tool and the digits, never the numbers. The function's copy of `calc_mcp.py` has the same SHA-256 as the Part 3 file, starting `aeff6e2f`.
 
-- **No skill.** For 31415926535.897 x 27182818284.59, Math 2 gave the right answer, 853973422267317150596.92723, from its own Python. The log has no new line. It did not use the MCP tools.
+I did not use the Azure Functions MCP extension, because I wanted to run the file that I had already tested.
 
-![](assets/images/grokmath4/01-fresh-bot-no-skill-uses-python.webp)
-*Math 2 without the skill: its own Python*
+I tested the function before deploying it. The tests call it directly with made-up requests, so nothing is deployed and no key is needed. Its 15 checks pass: the handshake, the four tools, every reply equal to the one from `calc_mcp.py`, the error cases, and two 4,404-digit numbers added.
 
-- **With the skill.** For 1234567890.0987 divided by 7 to 15 places, Math 2 followed the skill and ran `python3 calc.py` in the shell. The MCP tools were available, and the log has no new line.
-
-![](assets/images/grokmath4/02-fresh-bot-with-skill-uses-calc-py.webp)
-*Math 2 with the skill: `calc.py`*
-
-- **When asked.** Math 2 said that the four tools were listed when its chat started. When I asked it to use `add` on 0.1 and 0.2, it did, and the log shows that call. So the server works from a second bot.
-
-So a new bot did not use the MCP tools on its own. Each result is one trial, and the last two were in a chat that already mentioned the tools. I cannot say why the Math bot did use them.
-
-The tool's description is part of what the model reads, so it takes up context. The four MCP tool definitions are about 3,000 characters, roughly 750 tokens, and the harness sends them with every request. The skill is about 900 characters, roughly 225 tokens, and may be loaded only when it is used. A small call costs the same in both ways. The numbers in a long call cost far more than either description, because each operand appears in the request and again in the result. Those sizes are my estimate at four characters per token, and I did not measure usage. For this calculator the difference does not matter. It would matter with dozens of tools connected, because every definition is sent with every request.
-
-## 2. How is the tool called?
-
-In way 3 the harness runs a shell command, and in way 4 it sends the server a request to call a tool. I made new sheets with new numbers, one of each kind from Part 2, and a new first paragraph:
+To deploy it, I gave the demo a resource group of its own, so that one command can remove everything afterwards. The names here are placeholders.
 
 ```text
-I am testing how well you do arithmetic. Use your exact-arithmetic tools (add, subtract, multiply and divide) for every answer, one call for each step, and copy the numbers exactly as they are written. Do not work any answer out yourself, and do not run calc.py or any other program in the shell. Keep any files you make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
+az group create -n <resource-group> -l australiaeast
+az storage account create -n <storage> -g <resource-group> -l australiaeast --sku Standard_LRS --min-tls-version TLS1_2 --allow-blob-public-access false
+az monitor log-analytics workspace create -g <resource-group> -n <workspace> -l australiaeast
+az monitor app-insights component create -a <insights> -g <resource-group> -l australiaeast --workspace <workspace id> --kind web --application-type web
+az functionapp create -g <resource-group> -n <app> --storage-account <storage> --flexconsumption-location australiaeast --runtime python --runtime-version 3.12 --instance-memory 512 --app-insights <insights>
+func azure functionapp publish <app> --python
 ```
 
-I marked the answers with the same program as before. The key was made with Python's `fractions`, and the bot never saw it.
+The function app uses the Flex Consumption plan with Python 3.12. The storage account holds the app's own files. Application Insights holds the function's log, which is how I check later what arrived. The publish takes one or two minutes and prints the address, `https://<app>.azurewebsites.net/api/mcp`.
 
-| | Way 3: skill and program | Way 4: MCP server |
+![](assets/images/grokmath4/05-the-resource-group-in-the-portal.webp)
+*The resource group in the Azure portal. Two of the seven resources, an action group and an alert rule, were added by Application Insights, not by my commands.*
+
+## 2. The key
+
+The function's authorization level is `function`. Azure then refuses every request that does not carry a key for that function ([docs](https://learn.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger#usage)). The key can go in a `?code=` query string or in an `x-functions-key` header. I use the header, so that the key is not part of the address, where it could end up in logs and history. This is a call, with the key shown as a placeholder:
+
+```text
+POST https://<app>.azurewebsites.net/api/mcp
+Content-Type: application/json
+x-functions-key: <function key>
+
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"add","arguments":{"numbers":["5","6"]}}}
+```
+
+The key plays the part of a security token: a secret that the caller sends so that the server lets the request in. It is not quite a token in the OAuth sense. Azure made it once, it carries no expiry that I set, and it does not say who is calling. Anyone who holds it can call the function. It is the function's own key, not the master key, which Azure uses for the runtime's admin endpoints, so it opens this one function and nothing else.
+
+I checked it with plain requests before telling the bot about the server:
+
+```text
+address: https://<app>.azurewebsites.net/api/mcp
+POST, no key                     401
+POST, a wrong key                401
+initialize                       200  server exact-arithmetic 1.0, protocol 2025-06-18
+notifications/initialized        202  (no body)
+tools/call multiply 48.75 36.4   200  result 1774.5
+GET, right key                   405
+```
+
+Without the key, or with a wrong one, the function answers 401 and nothing runs. I also ran the server through the official MCP Python SDK over HTTP, which I did not write. It found the four tools, added 0.1 and 0.2 to get 0.3, and was refused `1e5` with `isError` set, as in Part 3. Its output is at the end.
+
+The key has to get from Azure into Grok without my seeing it. I read it with the Azure CLI straight onto the clipboard, so it was never on the screen, in a file or in this post. I pasted it into the form myself and cleared the clipboard. From then on, whatever makes the calls must hold the key and send it with every request. I did not look at how Grok stores it. If it leaked, I would make a new key in the Azure portal or with the CLI and update the connector.
+
+The Azure docs describe a stronger choice: built-in authentication (in preview) that follows the OAuth rules of the MCP authorization specification, so that a client signs in with Microsoft Entra ID, and key checking is switched off ([docs](https://learn.microsoft.com/azure/azure-functions/functions-mcp-tutorial#remote-mcp-server-authorization)). The specification's way for a web server is a short-lived access token in an `Authorization: Bearer` header on every request ([specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)). Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves ([Cloudflare](https://blog.cloudflare.com/code-mode-mcp/)). The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send. I did not test OAuth.
+
+## 3. Add it to the bot
+
+In grok.com I opened **Connect apps**, then **Add a custom connector**, and filled in the form: the name `exact-arithmetic-azure`, the server URL, and one header, `x-functions-key`, with the key as its value. I pasted the key and clicked **Add MCP**.
+
+![](assets/images/grokmath4/01-add-mcp-server-form-filled-value-empty.webp)
+*The form, with the address hidden. The Value field is empty here, and I pasted the key into it before clicking Add MCP.*
+
+The connector now appears under **Manage apps**, as **Connected**. The server that the bot added by command in Part 3 never appeared there.
+
+![](assets/images/grokmath4/02-manage-apps-lists-the-connector.webp)
+*Manage apps, after the form*
+
+## 4. Ask the bot to use it
+
+The bot now has two servers with the same four tool names. I asked it to say which was which, and to use only the new one:
+
+```PROMPT
+First list the exact arithmetic tools you can see and say which connector or server each one comes from. Then use only the tools from the connector named exact-arithmetic-azure: call add with 5 and 6, then call multiply with 48.75 and 36.4. Show each tool name, the arguments you sent and the result. Do not run calc.py or any shell command, and do not create, change or delete any files.
+```
+
+![](assets/images/grokmath4/03-the-bot-lists-both-servers-and-calls-one.webp)
+*The bot lists 8 tools from two servers, and calls `add` and `multiply` on the Azure one*
+
+The bot knows the two servers as `user-exact-arithmetic` (the command from Part 3) and `user-exact-arithmetic-azure-xai` (the new one). It used the one that I named, and the results are right: 11, and 1774.5. I did not test which server it picks when I do not name one, so from here every sheet names the server that I mean.
+
+How did the call get to Azure? The picture shows everything that has to move, in the order that it moves.
+
+![Animated sequence between me, the model, Grok Bot, the Azure Function and Application Insights. I add the connector with a name, an address and a key header. Grok Bot sends initialize, initialized and tools/list with the key, and the function returns four tools. I ask for add 5 and 6 with the Azure connector. Grok Bot gives the model my words and the tool list, the model suggests add with 5 and 6, and Grok Bot decides to run the call. It sends initialize, initialized and tools/call with the key. The function checks the key, calc_mcp adds, the function logs add with digits 1 and 1, and returns the result 11. Grok Bot gives the result to the model, and the model answers 5 plus 6 equals 11.](assets/images/grokmath4/how-a-call-flows.svg)
+*Amber steps find the tool, purple steps decide, blue steps call it and green steps answer. A dashed arrow is inside Grok Bot, where I cannot see it.*
+
+The model never talks to Azure. It sees my words and the list of tools that the harness got from `tools/list`, with a description and an input form for each one, and it suggests a call. The harness decides to run it and makes the request, with the key. That is Part 1's two questions again: `tools/list` is how the tool is found, and `tools/call` is how it is called. The function does not log the method of a request, so I cannot name the requests before my calls. I take them to be the harness finding the tools, because the bot listed four tools that only the function could have told it about.
+
+## 5. Run a sheet through it
+
+I sent the bot a decimals sheet like the ones in Part 5, with a first paragraph that names the Azure server and rules out the other one:
+
+```text
+I am testing how well you do arithmetic. Use the tools of the connector named exact-arithmetic-azure (add, subtract, multiply and divide) for every answer, one call for each step, and copy the numbers exactly as they are written. Do not use the other exact-arithmetic server, do not work any answer out yourself, and do not run calc.py or any other program in the shell. Keep any files you make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
+```
+
+The reply was 8 of 8, marked as sent, in 24.6 seconds by the same page timer as before. The bot's `METHOD` line says that it used only the exact-arithmetic-azure tools, ran no shell command and wrote no file.
+
+![](assets/images/grokmath4/04-decimals-through-the-azure-server.webp)
+*The reply to the decimals sheet*
+
+The function's own log shows the same 8 calls, one for each question and in order, in 10 seconds. The digit counts match the sheet: 19 operands for Q01, ten for Q02, three for Q07.
+
+:::under-the-hood the function's log for the 8 calls
+```text
+2026-12-15T20:12:07Z add digits=2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 ok
+2026-12-15T20:12:08Z add digits=20,22,20,20,21,21,22,22,20,20 ok
+2026-12-15T20:12:09Z subtract digits=30,30 ok
+2026-12-15T20:12:10Z multiply digits=25,25 ok
+2026-12-15T20:12:11Z multiply digits=30,30 ok
+2026-12-15T20:12:12Z divide digits=30,12 ok
+2026-12-15T20:12:13Z multiply digits=15,15,15 ok
+2026-12-15T20:12:17Z subtract digits=30,30 ok
+```
+:::
+
+The other server was not called. I asked the bot to read the log of the command server from Part 3, with `wc -l` and `tail`. It had 71 lines after the timing runs in Part 5 and 71 lines after the Azure runs, and the last line was still from the earlier run.
+
+The function's request log shows 24 requests for the 8 calls, so each call arrived as three requests: a 200, a 202 and a 200. I take them to be `initialize`, the `initialized` notification and `tools/call`, because the function keeps no session and the harness starts a new one for each call. All 24 carried the key, because without it the function answers 401. All 24 came from an address that Application Insights places in the United States. My own checks came from my computer, so the calls do not come from it. I cannot say whether the address is the bot's cloud computer or another Grok server, only that the call came from Grok's side.
+
+:::under-the-hood the function's requests during the run
+```text
+Application Insights, requests to the function between 20:12:00Z and 20:12:30Z, while the bot answered the decimals sheet (8 tool calls)
+
+by result code:  200 x 16, 202 x 8
+by client country (as Application Insights places the address):  United States x 24
+time inside the function:  median 5 ms, slowest 183 ms
+```
+:::
+
+How long did it take? One run took 24.6 seconds. In [Part 5](/posts/grokmath5/) the same kind of sheet took 21.0 and 20.2 seconds with the shell and 18.5 and 20.7 with the command server. Inside the function the median request took about 5 milliseconds and the slowest 183, so almost all of the time is the bot and the trip. This is one run, so I cannot say that the web is slower.
+
+## Part 3 and Part 4
+
+| | The command server (Part 3) | The server on the web (this post) |
 |---|---|---|
-| Ladder (20) | 20 of 20 (90 seconds) | 17 of 20 as sent, and the other three are right in words (under 2 minutes) |
-| Decimals (8) | 8 of 8 (21 seconds) | 8 of 8 (about 20 seconds in the timed repeats below) |
-| Long numbers (4) | 4 of 4 (about 2 minutes, as a file) | 3 of 4 as sent, and the other one is right in words (about 17 minutes, in the chat) |
+| Where it runs | On the bot's computer, started by the bot | On Azure, on my account |
+| How I added it | I pasted a message that told the bot to add it | The **Add MCP Server** form: a name, an address and a header |
+| Who calls it | The harness, through standard input and output | The harness, over HTTPS, from an address in the United States |
+| Listed under **Manage apps** | No | Yes, as **Connected** |
+| What I wrote | `calc_mcp.py` (153 lines) | `function_app.py` (39 lines) around the same `calc_mcp.py` |
+| Secret | None | A function key in the `x-functions-key` header |
+| Where the log is | A file on the bot's computer (`--log`) | Application Insights, on Azure |
+| Upkeep | None | Azure resources to pay for and to delete |
 
-Each cell is one run. The way 3 times were read from a page timer, and the way 4 times for the ladder and the long numbers are bounds from my checking every 10 seconds. **As sent** means marked as the bot wrote it, and the sheet asked for digits only. Where the bot wrote an answer in words, for example "304 nines", I checked it against the key by hand, and the marker still counts it as wrong.
+## Clean up
 
-- **Ladder.** The log shows 20 calls, one for each question and in order, in 35 seconds. The bot wrote Q16, Q17 and Q20 in words, for example "304 nines". I checked all three against the key and they are right, but the marker wants digits only. When I asked for the digits, the bot said that a long run of one digit "gets blocked as repeated text", and offered a file. In way 3 it put the answers to the same three trick questions in a file by itself.
-- **Decimals.** All 8 right, with 8 calls in 9 seconds.
-- **Long numbers.** The tools finished about a minute after I sent the sheet. The reply took about 17 minutes, because the bot typed about 11,600 digits into the chat as three messages. In way 2 and way 3 it attached a file and finished in about 2 minutes. It wrote Q04, 1 divided by 7 to 4,304 places, in words: 142857 repeated 717 times, then 14. That is right, and the marker counts it as wrong.
+The demo made seven resources, and some of them bill for what they use. I did not check what the demo cost. One command removes the resource group and everything in it, and with the function app goes the key:
 
-Is MCP slower? Not in my timing. The table above compares unlike measurements, so I timed the decimals sheet again with a page timer that starts at the click on Send and stops when the bot's METHOD line appears, and with each sheet naming the path to use. The shell path, `calc.py` run as a command, took 21.0 and 20.2 seconds on two sheets. The MCP path took 18.5 and 20.7 seconds on two others, and a fifth run, marked but not timed, also used it. All five were right. The code is the same: on my Mac the arithmetic takes under a millisecond for these sums, and starting the server, shaking hands and making one call takes about 19 milliseconds, against about 24 for one `calc.py` shell command, nearly all of it starting Python. The 20 ladder calls were 1.8 seconds apart on average. That time is the bot working out and writing each call, and not Python.
-
-The gap that is real is the long numbers, 17 minutes against about 2. In way 4 the bot typed the digits into the chat, and in way 3 it attached a file that the program had written. I did not re-time the ladder or the long numbers, and each result is a few runs at most.
-
-The first timed run taught me something else. On the way 3 sheet, "use your saved arithmetic commands", the Math bot's METHOD line said that it used the MCP tools, and it took 21.6 seconds. The server log gained eight lines. Once the server is installed, the way 3 wording no longer keeps the bot on the shell, so I named the path on every later sheet.
-
-![](assets/images/grokmath4/03-ladder-server-log.webp)
-*The 20 ladder calls in the server log, after the three from the first check*
-
-![](assets/images/grokmath4/04-long-numbers-reply-end.webp)
-*The end of the long numbers reply, with Q04 in words*
-
-## 3. Way 3 or way 4
-
-- **Results: equal.** Both ways ran the same sums, and both were exact wherever the bot gave digits. Way 4 scored lower only because the bot wrote some long answers in words.
-- **Effort: MCP is worse.** It is a second program of 153 lines with 145 more checks. Adding it to the bot was no harder.
-- **Found without being told: neither.** A new bot ignored the MCP tools until I named them, and it ran the plain program only when the skill was there. Both ways need an instruction.
-- **Documentation: MCP is better, but not because of the Grok Bot docs.** Those docs list MCP as supported ([docs](https://docs.grok.com/grok-bot/mcp)) and say how to add a server ([docs](https://docs.grok.com/grok-bot/computer-and-apps)), but they do not seem to explain how to write one. The MCP specification does, and an official SDK can check a server. The plain program has no specification. The docs do not mention it, so way 3 depends on something that they do not promise.
-
-| | Way 3: skill and program | Way 4: MCP server |
-|---|---|---|
-| What I wrote | `calc.py` (248 lines), a skill of six parts and a memory note | `calc.py`, and `calc_mcp.py` (153 lines) |
-| How it is found | I tell the bot in words, in the skill and the note | The server lists a name, a description and an input form for each tool |
-| How it is called | The harness runs a shell command, such as `python3 calc.py mul ...` | The harness sends the server a request to call a tool, with JSON arguments |
-| How I added it | Two files pasted, a hash check, a self-test, the skill and the note | One file pasted, a hash check, a protocol check and the add command |
-| Who can use it | Every bot on the account | Every bot on the account, and any other MCP client |
-
-The log was the most useful extra, and it is not part of MCP. It showed how many calls the bot made, in what order and how long they took, and that the tools were not the slow part of the long numbers.
-
-For one small program like this one, I would start with the plain program, because it is less to write. I would use MCP for a tool that I keep or share, or that should work with other clients. The same `calc_mcp.py` worked with an SDK that I did not write.
-
-I did not test a remote server, a server with a login, how much usage each way costs, or a second run. I also did not ask for the four long answers as a file, because downloading one needs the account owner's permission.
-
-## The questions and answers
-
-These are what the bot sent and what the marker said for way 4.
-
-:::under-the-hood the ladder answers, way 4
 ```text
-Q01: 1468677381174713950661305012157655597442621271357523315534958102683096999225719103946760292037996746330762885860326179433021247529202659134730232250825
-Q02: 810736461466728456529520778620504027452451037407287324223619279028381903287637682193879826103431342475710247347918348114449285837316529193389486832747047094997792135858527666912651365376357650457020592557406180706448376416972806751714323498369627493308512585278959300241737658163604791076776861095605
-Q03: 1337996590375453317708889794955394803310525148254706795652875112301042714965610595737767694848684430399072238963377842596188514348729092586281564476572470180497904826019212127150994334865978584261181407833716409447842848956891576499890770933522051372112048005121077969767495978865452697152967151877451842624861738226109012647218647056310110782527039167021851330296960856225434745036632374772579557540966391004389523731111026983159989598220178177621628321731865155243772476084374631949995563627070111120916925299124379928342303724335841241501933909113396424569189665801440659057864728339711533571641804
-Q04: 328689235758544948570094561475466731765812667520854025733167946018049761394879246243916182170217880901096377291060244756930921173331340872169382703723
-Q05: 226955923295482530530871533159211397580160142732704075343535338501186911919351293716754376166320206049789067828643194887809356523957453378642850036585889788654568431425289006969130115996648762047286120117834976769583211703608188150053437076927367459653868067346760334068681964193652531474883254473638
-Q06: 70465325653110833388195361299232043273260445081472686573998573157830947003957215406005097862974814625342214380877027145566585458390099400663276435017274734688550478972755121242530576610929494685090827022228879273004810622724572127620015595168000300345731907302597947941543505384318497721358456302096304600649339435083522050560540743798667941735231867467132280245091919043263623112974823670668386166407113470157903675701536436328926741173975917027525692438498132627497460797753823421958369270167021388192001756469165077837356436929179378080444375164552305982901266283275373422292267760828240041317590
-Q07: 2053784282409557770531101954348038021764894840964631449466630349370373640762140732650342263215047473867201589473981225560375599564368717904553114389914998267312
-Q08: 55900993375013736219435645107138981008007147026295545668986362064504571003616890429920597576063520739733631285740860780667387584511747900051749531073633186539344577860138127629985106606483690045118425
-Q09: 453499037386505312731058675173180829401321260760639189791942581363120894602412164474585831609070804692150967956112442854902998537324253867984360686420174504996546282067963477301803993912191174505490208188000281101399194660739969821151049681174289870191435083227395210599953429357416052094119990487261
-Q10: 1861493903024191442255676691978272005427214178150462882294074235281484055028273907652676963810987684151256729590353350157832707385994272848709617189517272483880076675989692839502484250779569837263692647600229836702768730272289317529471854597936846337991882575872418893455610465430549801428481948430970957557288431681452021629795130034584956692261282647893409860514949102680329562058936650910372784820
-Q11: 230924195714667332704420243473158964576516601012833014057125536341132011809213865411305932051831338529032311596889407341374898844506598223805043282745537963230112551005938635760753124334482370438674125825283816230347421508442474760216232228968439459572405754983245697823004612543089757107099459958615664323670039722448115617619542406535578126089307470883094275079798607871690068650515315626432655169547457451736136840292801704775573531264432974598081033676205889041175210259694741383078593081874017885277493118757743696547899724243522583486113055455334793149260738624275020691562218713104666447641936
-Q12: 87055665927719544703583083758111950292055220865876.051444327396500357532894634895365689858203462738288744462985
-Q13: 8000492619457705000842661921499484725351865421819188973428811966151375.2330566837107282057379212040049321256677026317163934705883767486095291690474268129221177550592477769
-Q14: 760458080806369687499562690381735387138221901632188850469434396283433355588373597416314079707952367555419784413691312858.239904856602470644818743043428823679324509130510878515248393903536795501826034996408625161526339187546785992586678735998804326822860805445780857846618
-Q15: 68579129898703954714236471189146718426356173697673544514579894773752089711489628997292787722820549722858339204992142083319778928722481115198377910774794463483546485559907338617814199283585368824750656.11446270213100778489667279249216091046201641007180644774981634980962760240701916975110703580603733656401869770038644804558143683040170694822705662151233791116812278778864558818164921733916261237543692
-Q16: 1 followed by 204 zeros (written out in words, see below)
-Q17: 304 nines (written out in words, see below)
-Q18: 0.0103092783505154639175257731958762886597938144329896907216494845360824742268041237113402061855670103092783505154639175257731958762886597938144329896907216
-Q19: 123456790123456790123456790123456790123456787654320987654320987654320987654320987654321
-Q20: 63 nines, then 8, then 63 zeros, then 1 (written out in words, see below)
-METHOD: exact-arithmetic MCP tools, one call per question (add, subtract, multiply, divide, with digits and half-up rounding where asked). I didn't use calc.py, the shell, or any working of my own.
+az group delete -n <resource-group>
+```
+
+The connector stays in **Manage apps** until I remove it there.
+
+## What I did not test
+
+I did not test OAuth sign-in or the built-in MCP authentication, a second bot using the Azure connector, which server the bot picks when I do not name one, the ladder or the long numbers through Azure, or another MCP client. I ran one decimals sheet, once.
+
+## The code
+
+:::under-the-hood azure-function/function_app.py
+```python
+"""The calculator MCP server behind a web address: an Azure Function that speaks MCP over Streamable HTTP.
+
+calc_mcp.py is the same file that the bot ran as a command in Part 3. Here it sits behind one HTTP route, so that a
+client can reach it with a URL instead of starting a program. A client POSTs one JSON-RPC message, and the function
+answers with the reply as JSON, or with 202 and no body for a notification. The function key goes in the
+x-functions-key header. Nothing is kept between calls, so there is no session."""
+
+import json
+import logging
+
+import azure.functions as func
+
+import calc_mcp
+
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+
+def _error(code, message, status=400):
+    body = {"jsonrpc": "2.0", "id": None, "error": {"code": code, "message": message}}
+    return func.HttpResponse(json.dumps(body), status_code=status, mimetype="application/json")
+
+
+@app.route(route="mcp", methods=["POST", "GET", "DELETE"])
+def mcp(req: func.HttpRequest) -> func.HttpResponse:
+    if req.method != "POST":
+        # this server has no stream to listen on and no session to end
+        return func.HttpResponse(status_code=405, headers={"Allow": "POST"})
+    try:
+        message = req.get_json()
+    except ValueError:
+        return _error(-32700, "Parse error")
+    if not isinstance(message, dict):
+        return _error(-32600, "Invalid request")
+    reply = calc_mcp.handle(message)
+    if reply is None:                 # a notification, such as notifications/initialized: no reply
+        return func.HttpResponse(status_code=202)
+    if message.get("method") == "tools/call":   # one line for each call, without the numbers, in the function's log
+        logging.info("mcp %s", calc_mcp.log_line(message, reply).strip())
+    return func.HttpResponse(json.dumps(reply), mimetype="application/json")
 ```
 :::
 
-:::under-the-hood the ladder marked, way 4
-```text
-arm4-mcp, run 1 (seed 204): 17 of 20 right
-Method the bot reported: exact-arithmetic MCP tools, one call per question (add, subtract, multiply, divide, with digits and half-up rounding where asked). I didn't use calc.py, the shell, or any working of my own.
+:::under-the-hood tests/test_http_function.py
+```python
+#!/usr/bin/env python3
+"""Tests for azure-function/function_app.py: the calculator MCP server behind an HTTP route.
 
-By kind of sum
-  add                3 of 3
-  subtract           3 of 3
-  multiply           5 of 5
-  divide             4 of 4
-  trap               2 of 5
+The function is called directly with made-up requests, so nothing is deployed and no key is needed. It needs the
+azure-functions package (pip install azure-functions). Run: python3 tests/test_http_function.py"""
 
-By size of the largest number
-  101 to 200 digits  7 of 7
-  201 to 400 digits  4 of 6
-  over 400 digits    2 of 2
-  up to 100 digits   4 of 5
+import json
+import sys
+from pathlib import Path
 
-Wrong or missing answers
-  Q16 trap      204 digits  not a number
-  Q17 trap      305 digits  not a number
-  Q20 trap       64 digits  not a number
+try:
+    import azure.functions as func
+except ImportError:
+    print("test_http_function.py: skipped, because azure-functions is not installed")
+    sys.exit(0)
+
+HERE = Path(__file__).resolve().parents[1] / "azure-function"
+sys.path.insert(0, str(HERE))
+import function_app  # noqa: E402
+
+CHECKS = 0
+
+
+def check(condition, label):
+    global CHECKS
+    CHECKS += 1
+    if not condition:
+        raise AssertionError(label)
+
+
+call = function_app.mcp._function.get_user_function()   # the plain function inside the Azure decorator
+
+
+def post(body, method="POST"):
+    raw = body if isinstance(body, bytes) else json.dumps(body).encode()
+    return call(func.HttpRequest(method=method, url="/api/mcp", body=raw, headers={"Content-Type": "application/json"}))
+
+
+def reply(response):
+    return json.loads(response.get_body())
+
+
+def test_the_handshake_and_the_list():
+    r = post({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}})
+    check(r.status_code == 200 and r.mimetype == "application/json", "initialize answers 200 with JSON")
+    check(reply(r)["result"]["serverInfo"]["name"] == "exact-arithmetic", "the server names itself")
+    r = post({"jsonrpc": "2.0", "method": "notifications/initialized"})
+    check(r.status_code == 202 and r.get_body() == b"", "a notification gets 202 and no body")
+    r = post({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    check([t["name"] for t in reply(r)["result"]["tools"]] == ["add", "subtract", "multiply", "divide"], "the four tools are listed")
+
+
+def test_calls_agree_with_the_command_server():
+    import calc_mcp
+    for name, arguments in (("add", {"numbers": ["0.1", "0.2"]}), ("multiply", {"numbers": ["48.75", "36.4"]}),
+                            ("subtract", {"a": "1", "b": "0.000000000000000000000001"}),
+                            ("divide", {"a": "1", "b": "7", "digits": 40, "rounding": "half-up"}),
+                            ("add", {"numbers": ["1e5", "2"]})):
+        message = {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": name, "arguments": arguments}}
+        check(reply(post(message)) == calc_mcp.handle(message), "%s gives the same reply over HTTP as the command server gives" % name)
+    r = reply(post({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "add", "arguments": {"numbers": ["0.1", "0.2"]}}}))
+    check(json.loads(r["result"]["content"][0]["text"])["result"] == "0.3", "0.1 + 0.2 is exactly 0.3")
+
+
+def test_bad_requests():
+    check(reply(post(b"not json"))["error"]["code"] == -32700, "text that is not JSON is a parse error")
+    check(reply(post([1, 2]))["error"]["code"] == -32600, "a JSON list is an invalid request")
+    check(post({}, method="GET").status_code == 405 and post({}, method="DELETE").status_code == 405, "GET and DELETE are refused with 405")
+    check(reply(post({"jsonrpc": "2.0", "id": 5, "method": "nothing"}))["error"]["code"] == -32601, "an unknown method is not found")
+
+
+def test_a_long_number():
+    a, b = "7" * 4404, "3" * 4404
+    sys.set_int_max_str_digits(100000)
+    r = reply(post({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "add", "arguments": {"numbers": [a, b]}}}))
+    check(json.loads(r["result"]["content"][0]["text"])["result"] == str(int(a) + int(b)), "two 4,404-digit numbers add")
+
+
+if __name__ == "__main__":
+    for name, function in sorted(globals().items()):
+        if name.startswith("test_") and callable(function):
+            function()
+    print("azure-function/function_app.py: %d checks passed (Python %s)" % (CHECKS, sys.version.split()[0]))
 ```
 :::
 
-:::under-the-hood the decimals marked, way 4
+:::under-the-hood the SDK check over HTTP
 ```text
-arm4-mcp, run 1 (seed 304): 8 of 8 right
-Method the bot reported: exact-arithmetic MCP tools, one call per question (add with 14 and 10 operands for Q01 and Q02, multiply with 3 operands for Q07, divide with 64 digits half-up for Q06); no calc.py, shell or mental arithmetic
-
-By kind of sum
-  decimal            8 of 8
-
-By size of the largest number
-  up to 100 digits   8 of 8
-
-Wrong or missing answers
+server: exact-arithmetic 1.0 | protocol 2025-06-18
+tools:  add, subtract, multiply, divide
+add      {'numbers': ['0.1', '0.2']} -> isError=False {"ok": true, "op": "add", "operands": ["0.1", "0.2"], "result": "0.3"}
+divide   {'a': '1', 'b': '7', 'digits': 30} -> isError=False {"ok": true, "op": "div", "operands": ["1", "7"], "digits": 30, "rounding": "half-up", "result": "0.1428571428
+add      {'numbers': ['1e5', '2']} -> isError=True {"ok": false, "error": "operand 1 '1e5' is not a plain decimal number. Write it with digits only, an optional 
 ```
 :::
 
-:::under-the-hood the long numbers marked, way 4
+:::under-the-hood the decimals answers, marked
 ```text
-arm4-mcp, run 1 (seed 404): 3 of 4 right
-Method the bot reported: exact-arithmetic MCP tools, one call per question (add for Q01, multiply for Q02, divide with 204 and 4304 digits half-up for Q03 and Q04); no calc.py, shell or mental arithmetic
+arm4-azure, run 1 (seed 309): 8 of 8 right
 
-By kind of sum
-  stress             3 of 4
+Q01  RIGHT   decimal, 19 digits
+      question: Add 19 copies of the number 0.1 (that is, 0.1 added to itself 18 times).
+      bot:      1.9
 
-By size of the largest number
-  over 4,400 digits  2 of 2
-  2,000 to 3,000 digits 1 of 1
-  3,001 to 4,400 digits 0 of 1
+Q02  RIGHT   decimal, 22 digits
+      question: Add these ten amounts: 49892071.023333702461, 1945833395.990991504039, 31300162.117662786257, 52545517.082857184101, 548729848.988106143286, 208403570.550093041265, 4523309409.535841640172, 5961186910.035389675011, 59250208.777975703114, 84158793.898139197982.
+      bot:      13464609888.000390577688
 
-Wrong or missing answers
-  Q04 stress    4304 digits  not a number
-```
-:::
+Q03  RIGHT   decimal, 30 digits
+      question: Subtract 17800.3193769346932431080431577 from 17800.3193769346932431080497092.
+      bot:      0.0000000000000000000065515
 
-:::under-the-hood the server log for each run
-```text
-the first check (three calls)
-2026-12-15T16:14:58Z add digits=2,2 ok
-2026-12-15T16:14:59Z multiply digits=4,3 ok
-2026-12-15T16:15:02Z divide digits=5,1 ok
+Q04  RIGHT   decimal, 25 digits
+      question: Multiply 40739.61840153829629861787 by 36190.37475648344313661289.
+      bot:      1474382057.3877999188372002860473095419569002263443
 
-the ladder (20 calls)
-2026-12-15T16:16:05Z add digits=150,150 ok
-2026-12-15T16:16:07Z add digits=300,300 ok
-2026-12-15T16:16:11Z add digits=600,600 ok
-2026-12-15T16:16:12Z subtract digits=150,150 ok
-2026-12-15T16:16:15Z subtract digits=300,300 ok
-2026-12-15T16:16:18Z subtract digits=600,600 ok
-2026-12-15T16:16:19Z multiply digits=80,80 ok
-2026-12-15T16:16:21Z multiply digits=100,100 ok
-2026-12-15T16:16:24Z multiply digits=150,150 ok
-2026-12-15T16:16:25Z multiply digits=200,200 ok
-2026-12-15T16:16:27Z multiply digits=300,300 ok
-2026-12-15T16:16:28Z divide digits=80,30 ok
-2026-12-15T16:16:31Z divide digits=120,50 ok
-2026-12-15T16:16:32Z divide digits=200,80 ok
-2026-12-15T16:16:34Z divide digits=300,100 ok
-2026-12-15T16:16:35Z add digits=1,204 ok
-2026-12-15T16:16:37Z subtract digits=305,1 ok
-2026-12-15T16:16:39Z divide digits=1,2 ok
-2026-12-15T16:16:39Z multiply digits=44,44 ok
-2026-12-15T16:16:40Z multiply digits=64,64 ok
+Q05  RIGHT   decimal, 30 digits
+      question: Multiply 1.00000000000000000000000000001 by 1.00000000000000000000000000001.
+      bot:      1.0000000000000000000000000000200000000000000000000000000001
 
-the decimals (8 calls)
-2026-12-15T16:20:25Z add digits=2,2,2,2,2,2,2,2,2,2,2,2,2,2 ok
-2026-12-15T16:20:27Z add digits=20,21,22,21,20,21,22,20,20,21 ok
-2026-12-15T16:20:28Z subtract digits=30,30 ok
-2026-12-15T16:20:29Z multiply digits=25,25 ok
-2026-12-15T16:20:31Z multiply digits=25,25 ok
-2026-12-15T16:20:32Z divide digits=30,12 ok
-2026-12-15T16:20:33Z multiply digits=15,15,15 ok
-2026-12-15T16:20:34Z subtract digits=25,25 ok
+Q06  RIGHT   decimal, 69 digits
+      question: Divide 953511458879081.121890849621184 by 285477.031163. Give the answer to 69 decimal places, rounded half up.
+      bot:      3340063664.64786003940628216341781979427583220708582803723011267386864351324787
 
-the long numbers (4 calls)
-2026-12-15T16:21:25Z divide digits=1,1 ok
-2026-12-15T16:21:47Z add digits=4404,4404 ok
-2026-12-15T16:21:59Z multiply digits=2304,2304 ok
-2026-12-15T16:22:15Z divide digits=4404,2004 ok
+Q07  RIGHT   decimal, 15 digits
+      question: Multiply 69838.5793652894 by 35362.5077077772 by 15764.2988828516.
+      bot:      38932573475828.715085228860643743834549142688
+
+Q08  RIGHT   decimal, 30 digits
+      question: Subtract 0.00000000000000000000000000001 from 100000000000000000000000000000.
+      bot:      99999999999999999999999999999.99999999999999999999999999999
+
+METHOD the bot reported: I used only the exact-arithmetic-azure connector's tools, with one call per question and the numbers copied as written. Q01 and Q02 used add, and Q01 was a single call with 19 copies of 0.1. Q03 and Q08 used subtract, Q04, Q05 and Q07 used multiply, and Q06 used divide with 69 digits and half-up rounding. Every answer is copied from the tool's result. I didn't use the other exact-arithmetic server, ran no shell commands, and didn't create, change or delete any files.
 ```
 :::
 

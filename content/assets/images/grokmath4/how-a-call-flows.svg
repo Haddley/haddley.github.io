@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 858" width="960" height="858" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>How Grok Bot finds, decides on and calls the Azure Function</title>
+<desc>A sequence of messages between me, the model, Grok Bot, the Azure Function and Application Insights. I add the connector with a name, a web address and a key header. The harness sends initialize, initialized and tools/list with the key and gets four tools back. I ask for add 5 and 6 with the Azure connector. The harness gives the model my words and the tool list, the model suggests add with 5 and 6, and the harness runs it: it sends initialize, initialized and tools/call with the key. The function checks the key, calc_mcp adds, the function writes a log line without the numbers, and returns the result 11. The harness gives the result to the model, and the model answers 5 plus 6 equals 11. Dashed arrows are inside Grok Bot, where I cannot see them.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:15px;font-weight:700}.s{fill:#9fb3cc;font-size:12px}.l{font-size:13px;fill:#e8f0fb}.ph{font-size:13px;font-weight:700}.ln{fill:none;stroke-width:2.5}.life{stroke:#2a3e5c;stroke-width:1.5;stroke-dasharray:4 5}.nb{fill:#162740;stroke-width:1.5}
+@keyframes s0{0.00%{opacity:0}1.34%{opacity:0}2.41%{opacity:1}8.31%{opacity:1}9.92%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s0{animation:s0 37.3s infinite;opacity:0}
+@keyframes s1{0.00%{opacity:0}5.90%{opacity:0}6.97%{opacity:1}12.87%{opacity:1}14.48%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s1{animation:s1 37.3s infinite;opacity:0}
+@keyframes s2{0.00%{opacity:0}10.46%{opacity:0}11.53%{opacity:1}17.43%{opacity:1}19.03%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s2{animation:s2 37.3s infinite;opacity:0}
+@keyframes s3{0.00%{opacity:0}15.01%{opacity:0}16.09%{opacity:1}21.98%{opacity:1}23.59%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s3{animation:s3 37.3s infinite;opacity:0}
+@keyframes s4{0.00%{opacity:0}19.57%{opacity:0}20.64%{opacity:1}26.54%{opacity:1}28.15%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s4{animation:s4 37.3s infinite;opacity:0}
+@keyframes s5{0.00%{opacity:0}24.13%{opacity:0}25.20%{opacity:1}31.10%{opacity:1}32.71%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s5{animation:s5 37.3s infinite;opacity:0}
+@keyframes s6{0.00%{opacity:0}28.69%{opacity:0}29.76%{opacity:1}35.66%{opacity:1}37.27%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s6{animation:s6 37.3s infinite;opacity:0}
+@keyframes s7{0.00%{opacity:0}33.24%{opacity:0}34.32%{opacity:1}40.21%{opacity:1}41.82%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s7{animation:s7 37.3s infinite;opacity:0}
+@keyframes s8{0.00%{opacity:0}37.80%{opacity:0}38.87%{opacity:1}44.77%{opacity:1}46.38%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s8{animation:s8 37.3s infinite;opacity:0}
+@keyframes s9{0.00%{opacity:0}42.36%{opacity:0}43.43%{opacity:1}49.33%{opacity:1}50.94%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s9{animation:s9 37.3s infinite;opacity:0}
+@keyframes s10{0.00%{opacity:0}46.92%{opacity:0}47.99%{opacity:1}53.89%{opacity:1}55.50%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s10{animation:s10 37.3s infinite;opacity:0}
+@keyframes s11{0.00%{opacity:0}51.47%{opacity:0}52.55%{opacity:1}58.45%{opacity:1}60.05%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s11{animation:s11 37.3s infinite;opacity:0}
+@keyframes s12{0.00%{opacity:0}56.03%{opacity:0}57.10%{opacity:1}63.00%{opacity:1}64.61%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s12{animation:s12 37.3s infinite;opacity:0}
+@keyframes s13{0.00%{opacity:0}60.59%{opacity:0}61.66%{opacity:1}67.56%{opacity:1}69.17%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s13{animation:s13 37.3s infinite;opacity:0}
+@keyframes s14{0.00%{opacity:0}65.15%{opacity:0}66.22%{opacity:1}72.12%{opacity:1}73.73%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s14{animation:s14 37.3s infinite;opacity:0}
+@keyframes s15{0.00%{opacity:0}69.71%{opacity:0}70.78%{opacity:1}76.68%{opacity:1}78.28%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s15{animation:s15 37.3s infinite;opacity:0}
+@keyframes s16{0.00%{opacity:0}74.26%{opacity:0}75.34%{opacity:1}81.23%{opacity:1}82.84%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s16{animation:s16 37.3s infinite;opacity:0}
+@keyframes s17{0.00%{opacity:0}78.82%{opacity:0}79.89%{opacity:1}85.79%{opacity:1}87.40%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s17{animation:s17 37.3s infinite;opacity:0}
+@keyframes s18{0.00%{opacity:0}83.38%{opacity:0}84.45%{opacity:1}90.35%{opacity:1}91.96%{opacity:0.5}96.78%{opacity:0.5}98.93%{opacity:0}100.00%{opacity:0}}.s18{animation:s18 37.3s infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){.s0{animation:none;opacity:1}.s1{animation:none;opacity:1}.s2{animation:none;opacity:1}.s3{animation:none;opacity:1}.s4{animation:none;opacity:1}.s5{animation:none;opacity:1}.s6{animation:none;opacity:1}.s7{animation:none;opacity:1}.s8{animation:none;opacity:1}.s9{animation:none;opacity:1}.s10{animation:none;opacity:1}.s11{animation:none;opacity:1}.s12{animation:none;opacity:1}.s13{animation:none;opacity:1}.s14{animation:none;opacity:1}.s15{animation:none;opacity:1}.s16{animation:none;opacity:1}.s17{animation:none;opacity:1}.s18{animation:none;opacity:1}}</style>
+<defs><marker id="mfbbf24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="mc084fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c084fc"/></marker><marker id="m5eb4ef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker><marker id="m4ade80" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker><marker id="m9fb3cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fb3cc"/></marker></defs>
+<rect class="bg" width="960" height="858" rx="18"/>
+<text class="t" x="24" y="32" style="font-size:19px">How a call flows</text>
+<line class="life" x1="70" y1="96" x2="70" y2="774"/>
+<rect class="box" x="15" y="50" width="110" height="46" rx="10" stroke="#9fb3cc"/>
+<text class="t" x="70" y="70" text-anchor="middle">Me</text><text class="s" x="70" y="88" text-anchor="middle">the chat</text>
+<line class="life" x1="235" y1="96" x2="235" y2="774"/>
+<rect class="box" x="170" y="50" width="130" height="46" rx="10" stroke="#c084fc"/>
+<text class="t" x="235" y="70" text-anchor="middle">The model</text><text class="s" x="235" y="88" text-anchor="middle">suggests a call</text>
+<line class="life" x1="450" y1="96" x2="450" y2="774"/>
+<rect class="box" x="375" y="50" width="150" height="46" rx="10" stroke="#5eb4ef"/>
+<text class="t" x="450" y="70" text-anchor="middle">Grok Bot</text><text class="s" x="450" y="88" text-anchor="middle">the harness</text>
+<line class="life" x1="670" y1="96" x2="670" y2="774"/>
+<rect class="box" x="575" y="50" width="190" height="46" rx="10" stroke="#fbbf24"/>
+<text class="t" x="670" y="70" text-anchor="middle">Azure Function</text><text class="s" x="670" y="88" text-anchor="middle">function_app.py, calc_mcp.py</text>
+<line class="life" x1="870" y1="96" x2="870" y2="774"/>
+<rect class="box" x="795" y="50" width="150" height="46" rx="10" stroke="#9fb3cc"/>
+<text class="t" x="870" y="70" text-anchor="middle">Application Insights</text><text class="s" x="870" y="88" text-anchor="middle">the function's log</text>
+<g class="s0">
+<text class="ph" x="24" y="138" fill="#9fb3cc">Once: I add the connector</text>
+<line x1="24" y1="144" x2="936" y2="144" stroke="#9fb3cc" stroke-width="1" opacity="0.35"/>
+</g>
+<g class="s1">
+<path class="ln" d="M78 172 L442 172" stroke="#9fb3cc" marker-end="url(#m9fb3cc)"/>
+<text class="l" x="260" y="165" text-anchor="middle">name, URL and key header, in the form</text>
+</g>
+<g class="s2">
+<text class="ph" x="24" y="202" fill="#fbbf24">How the tool is found</text>
+<line x1="24" y1="208" x2="936" y2="208" stroke="#fbbf24" stroke-width="1" opacity="0.35"/>
+</g>
+<g class="s3">
+<path class="ln" d="M458 236 L662 236" stroke="#fbbf24" marker-end="url(#mfbbf24)"/>
+<text class="l" x="560" y="229" text-anchor="middle">initialize, initialized  + key</text>
+</g>
+<g class="s4">
+<path class="ln" d="M458 270 L662 270" stroke="#fbbf24" marker-end="url(#mfbbf24)"/>
+<text class="l" x="560" y="263" text-anchor="middle">tools/list  + key</text>
+</g>
+<g class="s5">
+<path class="ln" d="M662 304 L458 304" stroke="#fbbf24" marker-end="url(#mfbbf24)"/>
+<text class="l" x="560" y="297" text-anchor="middle">four tools, each with a description</text>
+</g>
+<g class="s6">
+<text class="ph" x="24" y="334" fill="#c084fc">How the model decides</text>
+<line x1="24" y1="340" x2="936" y2="340" stroke="#c084fc" stroke-width="1" opacity="0.35"/>
+</g>
+<g class="s7">
+<path class="ln" d="M78 368 L442 368" stroke="#c084fc" marker-end="url(#mc084fc)"/>
+<text class="l" x="260" y="361" text-anchor="middle">Use exact-arithmetic-azure: add 5 and 6</text>
+</g>
+<g class="s8">
+<path class="ln" d="M442 402 L243 402" stroke="#c084fc" stroke-dasharray="7 5" marker-end="url(#mc084fc)"/>
+<text class="l" x="342" y="395" text-anchor="middle">my words and the tool list</text>
+</g>
+<g class="s9">
+<path class="ln" d="M243 436 L442 436" stroke="#c084fc" stroke-dasharray="7 5" marker-end="url(#mc084fc)"/>
+<text class="l" x="342" y="429" text-anchor="middle">suggests add 5, 6</text>
+</g>
+<g class="s10">
+<rect class="nb" x="343" y="450" width="214" height="38" rx="8" stroke="#c084fc" stroke-dasharray="6 4"/>
+<text class="l" x="450" y="466" text-anchor="middle">the harness decides</text>
+<text class="l" x="450" y="481" text-anchor="middle">to run the call</text>
+</g>
+<g class="s11">
+<text class="ph" x="24" y="512" fill="#5eb4ef">How the tool is called</text>
+<line x1="24" y1="518" x2="936" y2="518" stroke="#5eb4ef" stroke-width="1" opacity="0.35"/>
+</g>
+<g class="s12">
+<path class="ln" d="M458 546 L662 546" stroke="#5eb4ef" marker-end="url(#m5eb4ef)"/>
+<text class="l" x="560" y="539" text-anchor="middle">initialize, initialized, tools/call  + key</text>
+</g>
+<g class="s13">
+<rect class="nb" x="563" y="560" width="214" height="38" rx="8" stroke="#5eb4ef"/>
+<text class="l" x="670" y="576" text-anchor="middle">checks the key (wrong key: 401),</text>
+<text class="l" x="670" y="591" text-anchor="middle">then calc_mcp adds</text>
+</g>
+<g class="s14">
+<path class="ln" d="M678 626 L862 626" stroke="#5eb4ef" marker-end="url(#m5eb4ef)"/>
+<text class="l" x="770" y="619" text-anchor="middle">add digits=1,1 ok</text>
+</g>
+<g class="s15">
+<path class="ln" d="M662 660 L458 660" stroke="#5eb4ef" marker-end="url(#m5eb4ef)"/>
+<text class="l" x="560" y="653" text-anchor="middle">result 11</text>
+</g>
+<g class="s16">
+<text class="ph" x="24" y="690" fill="#4ade80">The answer</text>
+<line x1="24" y1="696" x2="936" y2="696" stroke="#4ade80" stroke-width="1" opacity="0.35"/>
+</g>
+<g class="s17">
+<path class="ln" d="M442 724 L243 724" stroke="#4ade80" stroke-dasharray="7 5" marker-end="url(#m4ade80)"/>
+<text class="l" x="342" y="717" text-anchor="middle">the result</text>
+</g>
+<g class="s18">
+<path class="ln" d="M227 758 L78 758" stroke="#4ade80" marker-end="url(#m4ade80)"/>
+<text class="l" x="152" y="751" text-anchor="middle">5 + 6 = 11</text>
+</g>
+<g class="legend">
+<rect x="24" y="793" width="14" height="14" rx="3" fill="#fbbf24"/><text class="s" x="44" y="805">found</text>
+<rect x="134" y="793" width="14" height="14" rx="3" fill="#c084fc"/><text class="s" x="154" y="805">decided</text>
+<rect x="244" y="793" width="14" height="14" rx="3" fill="#5eb4ef"/><text class="s" x="264" y="805">called</text>
+<rect x="354" y="793" width="14" height="14" rx="3" fill="#4ade80"/><text class="s" x="374" y="805">answered</text>
+<path d="M500 800 H530" stroke="#9fb3cc" stroke-width="2.5"/><text class="s" x="538" y="804">solid: I saw it, in the chat or in the function's log</text>
+<path d="M500 822 H530" stroke="#9fb3cc" stroke-width="2.5" stroke-dasharray="7 5"/><text class="s" x="538" y="826">dashed: inside Grok Bot, where I cannot see it</text>
+</g>
+</svg>

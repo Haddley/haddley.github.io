@@ -12,7 +12,7 @@ slug: "grokmath3"
 
 # Part 3: the same tool as an MCP server
 
-In [Part 1](/posts/grokmath1/) I put a plain program on the Math bot's computer and told the bot about it in words. The Grok Bot docs list a different way to add a tool, which is MCP. In this post I turned the same calculator into an MCP server, tested it, added it to the bot and asked the bot to use it. In [Part 4](/posts/grokmath4/) I compare the two ways.
+In [Part 1](/posts/grokmath1/) I put a plain program on the Math bot's computer and told the bot about it in words. The Grok Bot docs list a different way to add a tool, which is MCP. In this post I turned the same calculator into an MCP server, tested it, added it to the bot and asked the bot to use it. In [Part 4](/posts/grokmath4/) I put the same server on the web, and in [Part 5](/posts/grokmath5/) I compare the two ways.
 
 ## What MCP is
 
@@ -48,7 +48,12 @@ The SDK found the four tools and got the same results as `calc.py`. The refusals
 
 ## 3. Add it to the bot (how it is found)
 
-The docs give two ways: the **Connect apps** page, then **Add a custom connector** with the type **Command**, or asking a bot to add a server by a command ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). In grok.com, Connect apps is an icon at the bottom of the sidebar. I asked the bot, and I did not try the form. The command runs a file on the bot's computer, so the file had to be written there first, and the bot does that in the same message. The message has the same shape as in Part 1. This is the message with the file shortened:
+The docs give two ways: the **Connect apps** page, then **Add a custom connector** with the type **Command**, or asking a bot to add a server by a command ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). In grok.com, Connect apps is an icon at the bottom of the sidebar, and I opened its form. It is titled "Add MCP Server" and takes a name, a server URL and headers, so it adds only a remote server. The **Command** type that the docs describe is not in the browser form, and I did not test the desktop app. That leaves asking the bot, which is what I did. The command runs a file on the bot's computer, so the file had to be written there first, and the bot does that in the same message.
+
+![](assets/images/grokmath3/01-add-mcp-server-form.webp)
+*The Add a custom connector form in the browser. I cancelled it without adding anything. In [Part 4](/posts/grokmath4/) I fill it in.*
+
+The message has the same shape as in Part 1. This is the message with the file shortened:
 
 ```PROMPT
 Please add an MCP server for yourself.
@@ -69,39 +74,39 @@ Then tell me the names of the tools that it gives you.
 Do not use the tools for anything else yet.
 ```
 
-![](assets/images/grokmath3/01-install-hash-matches.webp)
+![](assets/images/grokmath3/02-install-hash-matches.webp)
 *The hash matched on the first try, and the bot ran the protocol check on the server.*
 
-![](assets/images/grokmath3/02-server-added-four-tools.webp)
+![](assets/images/grokmath3/03-server-added-four-tools.webp)
 *The bot said that the server was added and connected, and listed four tools.*
 
 The hash matched on the first try, and no approval card came up. The server does not appear under **Connect apps**, then **Manage**, which says "Nothing installed yet", so I cannot see or remove it from there. The bot said that my other bots can use it, and the docs say the same.
 
-![](assets/images/grokmath3/03-connect-apps-nothing-installed.webp)
+![](assets/images/grokmath3/04-connect-apps-nothing-installed.webp)
 *The Manage apps page, after the bot added the server*
 
 Where is it stored? I asked Math 2 to search its computer for the server's configuration and to list file paths only. It found none. Its status check lists the server as `user-exact-arithmetic`, connected, over stdio, with four tools, under the account "default". So the Grok Bot app keeps the entry with the account, and it is not a file on the computer. A computer update should not remove it, and the docs say that the program's folder, `/workspace/calc`, is kept. The bot's computer had been asleep for over two hours when I woke it. I then asked the bot to use `add`, and the call worked and the log shows it, so the server survives the computer sleeping. I could not force an update or a restart, and I could not see where the app keeps the entry, so I cannot promise more. The bot's status check lists the server, and the Manage apps page does not.
 
-![](assets/images/grokmath3/04-where-the-server-is-stored.webp)
+![](assets/images/grokmath3/05-where-the-server-is-stored.webp)
 *The bot's status check for the server*
 
 ## 4. Ask the bot to use it (how it is called)
 
 I asked the same two questions as in Part 1, and I asked the bot to show each tool call.
 
-![](assets/images/grokmath3/05-the-bot-calls-the-tools.webp)
+![](assets/images/grokmath3/06-the-bot-calls-the-tools.webp)
 *The bot called `add`, `multiply` and `divide` and showed the arguments that it sent*
 
 The chat shows no tool calls unless I ask, so I also asked the bot to read back the log file. It showed one line for each of the three calls. I also read the file myself in the bot's terminal (**Bot's computer**, then **Open**, then the terminal icon), and it matched what the bot had shown. Only the MCP server writes this log, so the three lines show that the calls went through it and not through a shell command.
 
-![](assets/images/grokmath3/06-the-server-log.webp)
+![](assets/images/grokmath3/07-the-server-log.webp)
 *The log has one line for each of the three calls*
 
 ## What is next
 
-The server works, and the bot used the tools when I asked it to. [Part 4](/posts/grokmath4/) runs the [Part 2](/posts/grokmath2/) questions through the server, tests whether a new bot uses it without being told, and compares it with the plain program.
+The server works, and the bot used the tools when I asked it to. [Part 4](/posts/grokmath4/) puts the same server on the web. [Part 5](/posts/grokmath5/) runs the [Part 2](/posts/grokmath2/) questions through this server, tests whether a new bot uses it without being told, and compares it with the plain program.
 
-I did not test adding the server through the **Connect apps** form, or forcing an update or a restart of the bot's computer.
+I did not test the **Command** type in the desktop app, or forcing an update or a restart of the bot's computer.
 
 ## The code
 

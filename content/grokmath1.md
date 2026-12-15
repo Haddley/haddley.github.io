@@ -26,7 +26,7 @@ Three words first. The rest of the series uses them in this way.
 
 A tool is something that a harness runs when the model suggests it. The model sees a list of tools, and when it needs one it replies with a request to call it, with the arguments. The harness makes the call and sends the result back to the model. Exact arithmetic is a good tool to give a bot, because a model is not reliable at it alone.
 
-Every tool raises two questions. **How is it found?** That is how the harness and the model learn that the tool exists and when to use it. **How is it called?** That is how the harness makes the call and gets the result back. This is the answer for four ways that I have given a model a tool:
+Every tool raises two questions. **How is it found?** That is how the harness and the model learn that the tool exists and when to use it. **How is it called?** That is how the harness makes the call and gets the result back. This is the answer for four setups in which I gave a model a tool:
 
 | | How it is found | How it is called |
 |---|---|---|
@@ -35,9 +35,20 @@ Every tool raises two questions. **How is it found?** That is how the harness an
 | A plain program and a skill (this post and [Part 2](/posts/grokmath2/)) | I tell the bot in words, in a skill and a memory note | The harness runs a shell command |
 | An MCP server ([Part 3](/posts/grokmath3/)) | The server lists its tools, each with a description and an input form | The harness sends the server a request to call one |
 
-What does Grok Bot documentation say? Grok Bot supports custom tooling and can use any MCP or API ([docs](https://docs.grok.com/grok-bot/overview)). MCP is a standard way for a program to offer tools to an AI ([specification](https://modelcontextprotocol.io/specification/2025-06-18)). You add one under **Connect apps**, then **Add a custom connector**, with either a web address or a command that runs on the bot's cloud computer ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). The docs list what Grok Bot supports ([MCP support](https://docs.grok.com/grok-bot/mcp)), but they do not seem to explain how to write a server. They also say that a bot has a terminal and runs shell commands, and that Auto Review checks each command before it runs ([docs](https://docs.grok.com/grok-bot/how-grok-bot-works)). They do not say that you can put your own program on the computer and have the bot use it, and they do not say that a skill can run a program.
+What does Grok Bot documentation say?
 
-In this post I use the plain program. It needs only a file and a few sentences: no server to write, and nothing to add under **Connect apps**. [Part 3](/posts/grokmath3/) does the same thing with MCP, and [Part 4](/posts/grokmath4/) compares the two.
+- Grok Bot supports custom tooling and can use any MCP or API ([docs](https://docs.grok.com/grok-bot/overview)).
+- MCP is a standard way for a program to offer tools to an AI ([specification](https://modelcontextprotocol.io/specification/2025-06-18)). You add one under **Connect apps**, then **Add a custom connector**, with either a web address or a command that runs on the bot's cloud computer ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). The form in the browser takes only a web address, as [Part 3](/posts/grokmath3/) and [Part 4](/posts/grokmath4/) show.
+- The docs list what Grok Bot supports ([MCP support](https://docs.grok.com/grok-bot/mcp)), but they do not seem to explain how to write a server.
+- They also say that a bot has a terminal and runs shell commands, and that Auto Review checks each command before it runs ([docs](https://docs.grok.com/grok-bot/how-grok-bot-works)). They do not say that you can put your own program on the computer and have the bot use it, and they do not say that a skill can run a program.
+
+In this post I use the plain program. It needs only a file and a few sentences: no server to write, and nothing to add under **Connect apps**. The series has five posts:
+
+- **Part 1 (this post):** a plain program and a skill.
+- **[Part 2](/posts/grokmath2/):** the bot with and without the program, marked against an answer key.
+- **[Part 3](/posts/grokmath3/):** the same calculator as an MCP server that the bot runs as a command.
+- **[Part 4](/posts/grokmath4/):** the same server on Azure, added with the **Add MCP Server** form.
+- **[Part 5](/posts/grokmath5/):** MCP or the plain program?
 
 These are the steps:
 
@@ -150,7 +161,7 @@ The hashes are the ones from my computer, so the copy is exact. The docs do not 
 
 ## 5. Tell the bot about the program (how it is found)
 
-Steps 3 and 4 of my message told the bot about the program in two ways. Step 3 saved a skill named **Exact arithmetic**. The docs say that a useful skill states when to use it, the inputs, the steps, how to check the result, what to return, and what needs approval ([docs](https://docs.grok.com/grok-bot/skills-routines-and-automations)). Step 4 saved a one-line note in the bot's memory that says where the program lives. The docs that I read do not say how a bot chooses one of its own skills, and they do not say that a skill can run a program. My skill only describes the program, and the bot runs it from its shell. I did both the skill and the note. In [Part 4](/posts/grokmath4/) I test a new bot with and without the skill.
+Steps 3 and 4 of my message told the bot about the program in two ways. Step 3 saved a skill named **Exact arithmetic**. The docs say that a useful skill states when to use it, the inputs, the steps, how to check the result, what to return, and what needs approval ([docs](https://docs.grok.com/grok-bot/skills-routines-and-automations)). Step 4 saved a one-line note in the bot's memory that says where the program lives. The docs that I read do not say how a bot chooses one of its own skills, and they do not say that a skill can run a program. My skill only describes the program, and the bot runs it from its shell. I did both the skill and the note. In [Part 5](/posts/grokmath5/) I test a new bot with and without the skill.
 
 I wrote the six parts in my message. The bot saved them as a markdown file, and it added the name and a description line at the top, which repeats my "when to use it" text. It also reworded the sequence a little. This is what it saved:
 

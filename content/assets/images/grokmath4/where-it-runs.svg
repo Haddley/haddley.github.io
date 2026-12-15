@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Where the MCP server runs, and how the call reaches it</title>
+<desc>Two lanes. In Part 3, Grok Bot starts calc_mcp.py as a command on the bot's computer and talks to it through standard input and output. In Part 4, Grok Bot sends an HTTPS POST with a function key in the x-functions-key header to an Azure Function on my Azure account, which calls the same calc_mcp.py.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:16px;font-weight:700}.s{fill:#9fb3cc;font-size:13px}.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#e8f0fb}.ln{fill:none;stroke-width:3}.h{font-size:14px;font-weight:700}
+@keyframes l0{0.00%{opacity:0}3.57%{opacity:0}9.29%{opacity:1}92.86%{opacity:1}97.86%{opacity:0}100.00%{opacity:0}}.l0{animation:l0 14.0s infinite;opacity:0}
+@keyframes l1{0.00%{opacity:0}46.43%{opacity:0}52.14%{opacity:1}92.86%{opacity:1}97.86%{opacity:0}100.00%{opacity:0}}.l1{animation:l1 14.0s infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){.l0{animation:none;opacity:1}.l1{animation:none;opacity:1}}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker></defs>
+<rect class="bg" width="960" height="372" rx="18"/>
+<text class="t" x="24" y="34" style="font-size:19px">Where the server runs</text>
+<g class="l0">
+<text class="h" x="24" y="68" fill="#2dd4bf">Part 3: a command</text>
+<rect class="box" x="24" y="82" width="210" height="84" rx="12" stroke="#c084fc"/>
+<text class="t" x="129" y="116" text-anchor="middle">Grok Bot</text><text class="s" x="129" y="138" text-anchor="middle">the harness</text>
+<rect class="box" x="676" y="82" width="260" height="84" rx="12" stroke="#2dd4bf"/>
+<text class="t" x="806" y="116" text-anchor="middle">calc_mcp.py</text><text class="s" x="806" y="138" text-anchor="middle">a command that the bot starts, on its computer</text>
+<path class="ln" d="M244 124 L666 124" stroke="#5eb4ef" marker-end="url(#arr)"/>
+<text class="m" x="455" y="112" text-anchor="middle">standard input and output</text>
+</g>
+<g class="l1">
+<text class="h" x="24" y="218" fill="#fbbf24">Part 4: a web address</text>
+<rect class="box" x="24" y="232" width="210" height="84" rx="12" stroke="#c084fc"/>
+<text class="t" x="129" y="266" text-anchor="middle">Grok Bot</text><text class="s" x="129" y="288" text-anchor="middle">the harness</text>
+<rect class="box" x="676" y="232" width="260" height="84" rx="12" stroke="#fbbf24"/>
+<text class="t" x="806" y="266" text-anchor="middle">Azure Function</text><text class="s" x="806" y="288" text-anchor="middle">on my Azure account, calls calc_mcp.py</text>
+<path class="ln" d="M244 274 L666 274" stroke="#5eb4ef" marker-end="url(#arr)"/>
+<text class="m" x="455" y="262" text-anchor="middle">HTTPS POST with x-functions-key</text>
+</g>
+</svg>

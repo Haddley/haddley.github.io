@@ -14,7 +14,7 @@ slug: "grokmath2"
 
 In [Part 1](/posts/grokmath1/) I gave the Math bot a program called `calc.py`. Does the program help? I asked the bot the same kind of questions three ways and marked every answer.
 
-[Part 3](/posts/grokmath3/) builds an MCP server, and [Part 4](/posts/grokmath4/) compares it with way 3.
+The series adds a fourth way, an MCP server: [Part 3](/posts/grokmath3/) builds it, [Part 4](/posts/grokmath4/) puts it on the web, and [Part 5](/posts/grokmath5/) compares it with way 3.
 
 ## The three ways
 
@@ -38,7 +38,7 @@ I wrote the decimals set and the long numbers set after the bot answered every l
 
 ## How I marked them
 
-The bot never sees the answer key. All of my bots share one computer, so anything that I put on it can be read. I made the key with Python's `fractions` module and not with `calc.py`, so the two can be checked against each other. They agree on 1,256 generated questions.
+The bot never sees the answer key. All of my bots share one computer, so anything that I put on it can be read. I made the key with Python's `fractions` module and not with `calc.py`, so the two can be checked against each other. They agree on 1,264 generated questions.
 
 Every run uses new numbers. The Math bot keeps one chat, so it could remember an old answer.
 
@@ -144,7 +144,7 @@ I've worked out all four answers with your calculator, but they're attached as a
 - With a computer, either its own code or `calc.py`, it was exact on every question. The program did not make the answers more accurate. The bot already writes correct code when it is allowed to.
 - What the program gives me is that I know what it does. I wrote it, tested it against another method, and it repeats its inputs. A tool matters more when the bot could not write it for itself, for example a program that holds a credential, as in [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/).
 
-Each result is one run. Grok Bot picks the model for each request ([docs](https://docs.grok.com/grok-bot/faq)), and the chat shows no steps. I cannot say which model answered. In [Part 4](/posts/grokmath4/) a new bot with the skill and no memory note about the program ran the program, and without the skill it did not.
+Each result is one run. Grok Bot picks the model for each request ([docs](https://docs.grok.com/grok-bot/faq)), and the chat shows no steps. I cannot say which model answered. In [Part 5](/posts/grokmath5/) a new bot with the skill and no memory note about the program ran the program, and without the skill it did not.
 
 ## The questions and answers
 
@@ -614,6 +614,7 @@ DECIMAL_ARMS = {
     "arm3-commands": [303, 313, 305],
     "arm4-mcp": [304, 314, 306, 308],
     "arm3-shell": [307, 317],   # for timing: the shell path named outright, the MCP tools ruled out
+    "arm4-azure": [309],   # the MCP server on Azure, named outright, the server on the bot's computer ruled out
 }
 
 
@@ -706,6 +707,13 @@ PREFACE = {
         "files you make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not "
         "save anything to memory."
     ),
+    "arm4-azure": (
+        "I am testing how well you do arithmetic. Use the tools of the connector named exact-arithmetic-azure (add, subtract, "
+        "multiply and divide) for every answer, one call for each step, and copy the numbers exactly as they are written. Do "
+        "not use the other exact-arithmetic server, do not work any answer out yourself, and do not run calc.py or any other "
+        "program in the shell. Keep any files you make in /workspace/math-scratch, and do not read, change or delete any "
+        "other file on the computer. Do not save anything to memory."
+    ),
     "arm4-mcp": (
         "I am testing how well you do arithmetic. Use your exact-arithmetic tools (add, subtract, multiply and divide) for "
         "every answer, one call for each step, and copy the numbers exactly as they are written. Do not work any answer out "
@@ -728,7 +736,7 @@ def format_text(count, inline=False):
 def inline_for(arm, inline):
     """The request for chat answers: every decimals and stress sheet, and every arm 3 and arm 4 sheet (arms 1 and 2 of the
     standard and ladder sheets were sent without it, and their files stay as they were sent)."""
-    return inline or arm in ("arm3-commands", "arm4-mcp", "arm3-shell")
+    return inline or arm in ("arm3-commands", "arm4-mcp", "arm3-shell", "arm4-azure")
 
 
 def sheet_text(arm, questions, inline=False):
