@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The pattern for a Grok Bot with a tool</title>
+<desc>Six steps in four places. On your own computer: build the tool, then test it. On the bot's cloud computer: install it, then prove the copy is exact with a SHA-256 check and the tool's selftest. In the bot's skills and memory: teach the bot when and how to use it. In the chat: ask the bot to show the commands it ran, then check them.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:16px;font-weight:700}.s{fill:#9fb3cc;font-size:13px}.cap{font-size:15px;font-weight:700}.ln{fill:none;stroke-width:3}.zone{fill:#9fb3cc;font-size:12px}.zl{stroke:#2c4363;stroke-width:2;fill:none}.num{fill:#0f1b2d;font-size:12px;font-weight:700}
+@keyframes a_n0{0.00%{opacity:0.3}2.50%{opacity:1}15.67%{opacity:1}16.57%{opacity:0.3}100.00%{opacity:0.3}}.a_n0{animation:a_n0 24.0s infinite;opacity:0.3}
+@keyframes c0{0.00%{opacity:0}2.50%{opacity:1}15.67%{opacity:1}16.57%{opacity:0}100.00%{opacity:0}}.c0{animation:c0 24.0s infinite;opacity:0}
+@keyframes a_n1{0.00%{opacity:0.3}17.07%{opacity:0.3}19.17%{opacity:1}32.33%{opacity:1}33.23%{opacity:0.3}100.00%{opacity:0.3}}.a_n1{animation:a_n1 24.0s infinite;opacity:0.3}
+@keyframes a_e1{0.00%{opacity:0.3}17.07%{opacity:0.3}19.17%{opacity:1}32.33%{opacity:1}33.23%{opacity:0.3}100.00%{opacity:0.3}}.a_e1{animation:a_e1 24.0s infinite;opacity:0.3}
+@keyframes c1{0.00%{opacity:0}17.07%{opacity:0}19.17%{opacity:1}32.33%{opacity:1}33.23%{opacity:0}100.00%{opacity:0}}.c1{animation:c1 24.0s infinite;opacity:0}
+@keyframes a_n2{0.00%{opacity:0.3}33.73%{opacity:0.3}35.83%{opacity:1}49.00%{opacity:1}49.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n2{animation:a_n2 24.0s infinite;opacity:0.3}
+@keyframes a_e2{0.00%{opacity:0.3}33.73%{opacity:0.3}35.83%{opacity:1}49.00%{opacity:1}49.90%{opacity:0.3}100.00%{opacity:0.3}}.a_e2{animation:a_e2 24.0s infinite;opacity:0.3}
+@keyframes c2{0.00%{opacity:0}33.73%{opacity:0}35.83%{opacity:1}49.00%{opacity:1}49.90%{opacity:0}100.00%{opacity:0}}.c2{animation:c2 24.0s infinite;opacity:0}
+@keyframes a_n3{0.00%{opacity:0.3}50.40%{opacity:0.3}52.50%{opacity:1}65.67%{opacity:1}66.57%{opacity:0.3}100.00%{opacity:0.3}}.a_n3{animation:a_n3 24.0s infinite;opacity:0.3}
+@keyframes a_e3{0.00%{opacity:0.3}50.40%{opacity:0.3}52.50%{opacity:1}65.67%{opacity:1}66.57%{opacity:0.3}100.00%{opacity:0.3}}.a_e3{animation:a_e3 24.0s infinite;opacity:0.3}
+@keyframes c3{0.00%{opacity:0}50.40%{opacity:0}52.50%{opacity:1}65.67%{opacity:1}66.57%{opacity:0}100.00%{opacity:0}}.c3{animation:c3 24.0s infinite;opacity:0}
+@keyframes a_n4{0.00%{opacity:0.3}67.07%{opacity:0.3}69.17%{opacity:1}82.33%{opacity:1}83.23%{opacity:0.3}100.00%{opacity:0.3}}.a_n4{animation:a_n4 24.0s infinite;opacity:0.3}
+@keyframes a_e4{0.00%{opacity:0.3}67.07%{opacity:0.3}69.17%{opacity:1}82.33%{opacity:1}83.23%{opacity:0.3}100.00%{opacity:0.3}}.a_e4{animation:a_e4 24.0s infinite;opacity:0.3}
+@keyframes c4{0.00%{opacity:0}67.07%{opacity:0}69.17%{opacity:1}82.33%{opacity:1}83.23%{opacity:0}100.00%{opacity:0}}.c4{animation:c4 24.0s infinite;opacity:0}
+@keyframes a_n5{0.00%{opacity:0.3}83.73%{opacity:0.3}85.83%{opacity:1}99.00%{opacity:1}99.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n5{animation:a_n5 24.0s infinite;opacity:0.3}
+@keyframes a_e5{0.00%{opacity:0.3}83.73%{opacity:0.3}85.83%{opacity:1}99.00%{opacity:1}99.90%{opacity:0.3}100.00%{opacity:0.3}}.a_e5{animation:a_e5 24.0s infinite;opacity:0.3}
+@keyframes c5{0.00%{opacity:0}83.73%{opacity:0}85.83%{opacity:1}99.00%{opacity:1}99.90%{opacity:0}100.00%{opacity:0}}.c5{animation:c5 24.0s infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){.a_n0{animation:none;opacity:1}.a_n1{animation:none;opacity:1}.a_n2{animation:none;opacity:1}.a_n3{animation:none;opacity:1}.a_n4{animation:none;opacity:1}.a_n5{animation:none;opacity:1}.a_e1{animation:none;opacity:1}.a_e2{animation:none;opacity:1}.a_e3{animation:none;opacity:1}.a_e4{animation:none;opacity:1}.a_e5{animation:none;opacity:1}.cp{display:none}.still{display:block}}.still{display:none}</style>
+<defs><marker id="m_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker></defs>
+<rect class="bg" width="960" height="340" rx="18"/>
+<text class="t" x="24" y="34" style="font-size:19px">The pattern: six steps, four places</text>
+<text class="zone" x="12" y="68">On your Mac</text><path class="zl" d="M12 76 L308 76"/>
+<text class="zone" x="332" y="68">On the bot's cloud computer</text><path class="zl" d="M332 76 L628 76"/>
+<text class="zone" x="652" y="68">The bot's skill</text><path class="zl" d="M652 76 L788 76"/>
+<text class="zone" x="812" y="68">In the chat</text><path class="zl" d="M812 76 L948 76"/>
+<g class="a_e1"><path class="ln" d="M150 152 L169 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e2"><path class="ln" d="M310 152 L329 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e3"><path class="ln" d="M470 152 L489 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e4"><path class="ln" d="M630 152 L649 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e5"><path class="ln" d="M790 152 L809 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_n0"><rect class="box" x="12" y="100" width="136" height="104" rx="12" stroke="#4ade80"/>
+<circle cx="30" cy="118" r="11" fill="#4ade80"/><text class="num" x="30" y="122" text-anchor="middle">1</text>
+<text class="t" x="80.0" y="152" text-anchor="middle">Build the tool</text>
+<text class="s" x="80.0" y="174" text-anchor="middle">calc.py, a small</text>
+<text class="s" x="80.0" y="191" text-anchor="middle">plain Python file</text>
+</g>
+<g class="a_n1"><rect class="box" x="172" y="100" width="136" height="104" rx="12" stroke="#5eb4ef"/>
+<circle cx="190" cy="118" r="11" fill="#5eb4ef"/><text class="num" x="190" y="122" text-anchor="middle">2</text>
+<text class="t" x="240.0" y="152" text-anchor="middle">Test it here</text>
+<text class="s" x="240.0" y="174" text-anchor="middle">checks, then break</text>
+<text class="s" x="240.0" y="191" text-anchor="middle">it on purpose</text>
+</g>
+<g class="a_n2"><rect class="box" x="332" y="100" width="136" height="104" rx="12" stroke="#fbbf24"/>
+<circle cx="350" cy="118" r="11" fill="#fbbf24"/><text class="num" x="350" y="122" text-anchor="middle">3</text>
+<text class="t" x="400.0" y="152" text-anchor="middle">Install it</text>
+<text class="s" x="400.0" y="174" text-anchor="middle">paste or upload to</text>
+<text class="s" x="400.0" y="191" text-anchor="middle">/workspace/calc</text>
+</g>
+<g class="a_n3"><rect class="box" x="492" y="100" width="136" height="104" rx="12" stroke="#c084fc"/>
+<circle cx="510" cy="118" r="11" fill="#c084fc"/><text class="num" x="510" y="122" text-anchor="middle">4</text>
+<text class="t" x="560.0" y="152" text-anchor="middle">Prove the copy</text>
+<text class="s" x="560.0" y="174" text-anchor="middle">sha256sum matches,</text>
+<text class="s" x="560.0" y="191" text-anchor="middle">selftest passes</text>
+</g>
+<g class="a_n4"><rect class="box" x="652" y="100" width="136" height="104" rx="12" stroke="#f87171"/>
+<circle cx="670" cy="118" r="11" fill="#f87171"/><text class="num" x="670" y="122" text-anchor="middle">5</text>
+<text class="t" x="720.0" y="152" text-anchor="middle">Teach the bot</text>
+<text class="s" x="720.0" y="174" text-anchor="middle">a skill and a</text>
+<text class="s" x="720.0" y="191" text-anchor="middle">memory note</text>
+</g>
+<g class="a_n5"><rect class="box" x="812" y="100" width="136" height="104" rx="12" stroke="#2dd4bf"/>
+<circle cx="830" cy="118" r="11" fill="#2dd4bf"/><text class="num" x="830" y="122" text-anchor="middle">6</text>
+<text class="t" x="880.0" y="152" text-anchor="middle">Ask, then check</text>
+<text class="s" x="880.0" y="174" text-anchor="middle">show me the</text>
+<text class="s" x="880.0" y="191" text-anchor="middle">commands you ran</text>
+</g>
+<g class="cp c0"><circle cx="40" cy="268" r="13" fill="#4ade80"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">1</text><text class="cap" x="64" y="268" fill="#4ade80">Keep the tool small.</text><text class="s" x="64" y="292" >Text in, JSON out, nothing secret, standard library only.</text></g>
+<g class="cp c1"><circle cx="40" cy="268" r="13" fill="#5eb4ef"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">2</text><text class="cap" x="64" y="268" fill="#5eb4ef">Test it on your own computer first.</text><text class="s" x="64" y="292" >A bot cannot tell you that the tool is wrong, so find out before it runs.</text></g>
+<g class="cp c2"><circle cx="40" cy="268" r="13" fill="#fbbf24"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">3</text><text class="cap" x="64" y="268" fill="#fbbf24">Put it where files survive.</text><text class="s" x="64" y="292" >The workspace folder, not a virtual environment: installed packages are removed.</text></g>
+<g class="cp c3"><circle cx="40" cy="268" r="13" fill="#c084fc"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">4</text><text class="cap" x="64" y="268" fill="#c084fc">Prove the copy is exact.</text><text class="s" x="64" y="292" >Compare the SHA-256 of each file with yours, then run the tool's own selftest.</text></g>
+<g class="cp c4"><circle cx="40" cy="268" r="13" fill="#f87171"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">5</text><text class="cap" x="64" y="268" fill="#f87171">Teach the bot when and how.</text><text class="s" x="64" y="292" >A skill with six parts, and a one-line memory note saying where the tool lives.</text></g>
+<g class="cp c5"><circle cx="40" cy="268" r="13" fill="#2dd4bf"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">6</text><text class="cap" x="64" y="268" fill="#2dd4bf">Ask, then check.</text><text class="s" x="64" y="292" >Have the bot show the commands it ran. The echoed numbers let you check them.</text></g>
+<text class="s still" x="24" y="272">Animation paused. The six steps are listed in the text below.</text>
+</svg>
