@@ -1,8 +1,8 @@
 {
   "posts": [
     {
-      "slug": "grokmath4",
-      "title": "Math with Grok (Part 4)",
+      "slug": "grokmath5",
+      "title": "Math with Grok (Part 5)",
       "description": "I ran the Part 2 questions through the MCP server from Part 3, tested whether a new bot uses a tool without being told, and compared the MCP server with the plain program",
       "date": "2026-12-16",
       "categories": [
@@ -10,6 +10,17 @@
         "Python"
       ],
       "tags": "grok-bot, xai, mcp, evaluation, tool-use"
+    },
+    {
+      "slug": "grokmath4",
+      "title": "Math with Grok (Part 4)",
+      "description": "I put the MCP server from Part 3 on Azure behind a web address, added it to Grok Bot with the Add MCP Server form and a key, and watched the Math bot call it",
+      "date": "2026-12-16",
+      "categories": [
+        "AI",
+        "Azure"
+      ],
+      "tags": "grok-bot, xai, mcp, azure-functions, api-key, tool-use"
     },
     {
       "slug": "grokmath3",
@@ -3714,5 +3725,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-15T19:42:01.363Z"
+  "generatedAt": "2026-12-15T20:37:38.483Z"
 }
