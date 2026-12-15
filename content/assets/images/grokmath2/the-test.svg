@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A fair test for a bot with a tool</title>
+<desc>Five steps in four places. On my own computer I make a sheet of questions and an answer key. I paste the sheet into the bot's chat. The bot answers from its head, with its own code, or with the tool. Back on my own computer I mark the reply digit by digit against the key. Then I keep the time, the method line and the screenshots.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:16px;font-weight:700}.s{fill:#9fb3cc;font-size:13px}.cap{font-size:15px;font-weight:700}.ln{fill:none;stroke-width:3}.zone{fill:#9fb3cc;font-size:12px}.zl{stroke:#2c4363;stroke-width:2;fill:none}.num{fill:#0f1b2d;font-size:12px;font-weight:700}
+@keyframes a_n0{0.00%{opacity:0.3}2.50%{opacity:1}19.00%{opacity:1}19.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n0{animation:a_n0 20.0s infinite;opacity:0.3}
+@keyframes c0{0.00%{opacity:0}2.50%{opacity:1}19.00%{opacity:1}19.90%{opacity:0}100.00%{opacity:0}}.c0{animation:c0 20.0s infinite;opacity:0}
+@keyframes a_n1{0.00%{opacity:0.3}20.40%{opacity:0.3}22.50%{opacity:1}39.00%{opacity:1}39.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n1{animation:a_n1 20.0s infinite;opacity:0.3}
+@keyframes a_e1{0.00%{opacity:0.3}20.40%{opacity:0.3}22.50%{opacity:1}39.00%{opacity:1}39.90%{opacity:0.3}100.00%{opacity:0.3}}.a_e1{animation:a_e1 20.0s infinite;opacity:0.3}
+@keyframes c1{0.00%{opacity:0}20.40%{opacity:0}22.50%{opacity:1}39.00%{opacity:1}39.90%{opacity:0}100.00%{opacity:0}}.c1{animation:c1 20.0s infinite;opacity:0}
+@keyframes a_n2{0.00%{opacity:0.3}40.40%{opacity:0.3}42.50%{opacity:1}59.00%{opacity:1}59.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n2{animation:a_n2 20.0s infinite;opacity:0.3}
+@keyframes a_e2{0.00%{opacity:0.3}40.40%{opacity:0.3}42.50%{opacity:1}59.00%{opacity:1}59.90%{opacity:0.3}100.00%{opacity:0.3}}.a_e2{animation:a_e2 20.0s infinite;opacity:0.3}
+@keyframes c2{0.00%{opacity:0}40.40%{opacity:0}42.50%{opacity:1}59.00%{opacity:1}59.90%{opacity:0}100.00%{opacity:0}}.c2{animation:c2 20.0s infinite;opacity:0}
+@keyframes a_n3{0.00%{opacity:0.3}60.40%{opacity:0.3}62.50%{opacity:1}79.00%{opacity:1}79.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n3{animation:a_n3 20.0s infinite;opacity:0.3}
+@keyframes a_e3{0.00%{opacity:0.3}60.40%{opacity:0.3}62.50%{opacity:1}79.00%{opacity:1}79.90%{opacity:0.3}100.00%{opacity:0.3}}.a_e3{animation:a_e3 20.0s infinite;opacity:0.3}
+@keyframes c3{0.00%{opacity:0}60.40%{opacity:0}62.50%{opacity:1}79.00%{opacity:1}79.90%{opacity:0}100.00%{opacity:0}}.c3{animation:c3 20.0s infinite;opacity:0}
+@keyframes a_n4{0.00%{opacity:0.3}80.40%{opacity:0.3}82.50%{opacity:1}99.00%{opacity:1}99.90%{opacity:0.3}100.00%{opacity:0.3}}.a_n4{animation:a_n4 20.0s infinite;opacity:0.3}
+@keyframes a_e4{0.00%{opacity:0.3}80.40%{opacity:0.3}82.50%{opacity:1}99.00%{opacity:1}99.90%{opacity:0.3}100.00%{opacity:0.3}}.a_e4{animation:a_e4 20.0s infinite;opacity:0.3}
+@keyframes c4{0.00%{opacity:0}80.40%{opacity:0}82.50%{opacity:1}99.00%{opacity:1}99.90%{opacity:0}100.00%{opacity:0}}.c4{animation:c4 20.0s infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){.a_n0{animation:none;opacity:1}.a_n1{animation:none;opacity:1}.a_n2{animation:none;opacity:1}.a_n3{animation:none;opacity:1}.a_n4{animation:none;opacity:1}.a_e1{animation:none;opacity:1}.a_e2{animation:none;opacity:1}.a_e3{animation:none;opacity:1}.a_e4{animation:none;opacity:1}.cp{display:none}.still{display:block}}.still{display:none}</style>
+<defs><marker id="m_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker></defs>
+<rect class="bg" width="960" height="340" rx="18"/>
+<text class="t" x="24" y="34" style="font-size:19px">A fair test: five steps, four places</text>
+<text class="zone" x="12" y="68">On my Mac</text><path class="zl" d="M12 76 L180 76"/>
+<text class="zone" x="204" y="68">In the chat</text><path class="zl" d="M204 76 L372 76"/>
+<text class="zone" x="396" y="68">The bot</text><path class="zl" d="M396 76 L564 76"/>
+<text class="zone" x="588" y="68">On my Mac</text><path class="zl" d="M588 76 L948 76"/>
+<g class="a_e1"><path class="ln" d="M182 152 L201 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e2"><path class="ln" d="M374 152 L393 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e3"><path class="ln" d="M566 152 L585 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_e4"><path class="ln" d="M758 152 L777 152" stroke="#5eb4ef" marker-end="url(#m_blue)"/></g>
+<g class="a_n0"><rect class="box" x="12" y="100" width="168" height="104" rx="12" stroke="#4ade80"/>
+<circle cx="30" cy="118" r="11" fill="#4ade80"/><text class="num" x="30" y="122" text-anchor="middle">1</text>
+<text class="t" x="96.0" y="152" text-anchor="middle">Make a sheet</text>
+<text class="s" x="96.0" y="174" text-anchor="middle">questions and an</text>
+<text class="s" x="96.0" y="191" text-anchor="middle">answer key</text>
+</g>
+<g class="a_n1"><rect class="box" x="204" y="100" width="168" height="104" rx="12" stroke="#5eb4ef"/>
+<circle cx="222" cy="118" r="11" fill="#5eb4ef"/><text class="num" x="222" y="122" text-anchor="middle">2</text>
+<text class="t" x="288.0" y="152" text-anchor="middle">Send the sheet</text>
+<text class="s" x="288.0" y="174" text-anchor="middle">paste it into</text>
+<text class="s" x="288.0" y="191" text-anchor="middle">the bot's chat</text>
+</g>
+<g class="a_n2"><rect class="box" x="396" y="100" width="168" height="104" rx="12" stroke="#fbbf24"/>
+<circle cx="414" cy="118" r="11" fill="#fbbf24"/><text class="num" x="414" y="122" text-anchor="middle">3</text>
+<text class="t" x="480.0" y="152" text-anchor="middle">The bot answers</text>
+<text class="s" x="480.0" y="174" text-anchor="middle">head, own code,</text>
+<text class="s" x="480.0" y="191" text-anchor="middle">or the tool</text>
+</g>
+<g class="a_n3"><rect class="box" x="588" y="100" width="168" height="104" rx="12" stroke="#c084fc"/>
+<circle cx="606" cy="118" r="11" fill="#c084fc"/><text class="num" x="606" y="122" text-anchor="middle">4</text>
+<text class="t" x="672.0" y="152" text-anchor="middle">Mark the reply</text>
+<text class="s" x="672.0" y="174" text-anchor="middle">grade.py compares</text>
+<text class="s" x="672.0" y="191" text-anchor="middle">every digit</text>
+</g>
+<g class="a_n4"><rect class="box" x="780" y="100" width="168" height="104" rx="12" stroke="#f87171"/>
+<circle cx="798" cy="118" r="11" fill="#f87171"/><text class="num" x="798" y="122" text-anchor="middle">5</text>
+<text class="t" x="864.0" y="152" text-anchor="middle">Read the method</text>
+<text class="s" x="864.0" y="174" text-anchor="middle">time, method line,</text>
+<text class="s" x="864.0" y="191" text-anchor="middle">screenshots</text>
+</g>
+<g class="cp c0"><circle cx="40" cy="268" r="13" fill="#4ade80"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">1</text><text class="cap" x="64" y="268" fill="#4ade80">Make the questions, and keep the key.</text><text class="s" x="64" y="292" >The key comes from Python's fractions module, not from the tool, and it never leaves my computer.</text></g>
+<g class="cp c1"><circle cx="40" cy="268" r="13" fill="#5eb4ef"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">2</text><text class="cap" x="64" y="268" fill="#5eb4ef">Send the same kind of questions three ways.</text><text class="s" x="64" y="292" >Every run gets new numbers: the bot keeps a chat history and could remember an old answer.</text></g>
+<g class="cp c2"><circle cx="40" cy="268" r="13" fill="#fbbf24"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">3</text><text class="cap" x="64" y="268" fill="#fbbf24">The bot answers one of three ways.</text><text class="s" x="64" y="292" >It replies in the chat, or attaches a file when the answers are very long.</text></g>
+<g class="cp c3"><circle cx="40" cy="268" r="13" fill="#c084fc"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">4</text><text class="cap" x="64" y="268" fill="#c084fc">Mark every digit against the key.</text><text class="s" x="64" y="292" >Formatting is forgiven. A wrong digit is not, and the report says which digit went wrong first.</text></g>
+<g class="cp c4"><circle cx="40" cy="268" r="13" fill="#f87171"/><text class="num" x="40" y="272" text-anchor="middle" style="font-size:13px">5</text><text class="cap" x="64" y="268" fill="#f87171">Keep the time, the method line, and the screenshots.</text><text class="s" x="64" y="292" >The bot says how it worked each answer out. I read that, and I check it against what the chat shows.</text></g>
+<text class="s still" x="24" y="272">Animation paused. The five steps are listed in the text below.</text>
+</svg>
