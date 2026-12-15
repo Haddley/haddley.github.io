@@ -1,9 +1,20 @@
 {
   "posts": [
     {
+      "slug": "grokmath4",
+      "title": "Math with Grok (Part 4)",
+      "description": "I ran the Part 2 questions through the MCP server from Part 3, tested whether a new bot uses a tool without being told, and compared the MCP server with the plain program",
+      "date": "2026-12-16",
+      "categories": [
+        "AI",
+        "Python"
+      ],
+      "tags": "grok-bot, xai, mcp, evaluation, tool-use"
+    },
+    {
       "slug": "grokmath3",
       "title": "Math with Grok (Part 3)",
-      "description": "I turned the calculator from Part 1 into an MCP server, added it to a Grok Bot, ran the Part 2 questions again, and compared the two ways of giving a bot a tool",
+      "description": "I turned the calculator from Part 1 into an MCP server, tested it, added it to a Grok Bot, and asked the bot to use it",
       "date": "2026-12-16",
       "categories": [
         "AI",
@@ -3703,5 +3714,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-15T17:40:35.953Z"
+  "generatedAt": "2026-12-15T19:42:01.363Z"
 }
