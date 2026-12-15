@@ -1,9 +1,42 @@
 {
   "posts": [
     {
+      "slug": "grokmath3",
+      "title": "Math with Grok (Part 3)",
+      "description": "I turned the calculator from Part 1 into an MCP server, added it to a Grok Bot, ran the Part 2 questions again, and compared the two ways of giving a bot a tool",
+      "date": "2026-12-16",
+      "categories": [
+        "AI",
+        "Python"
+      ],
+      "tags": "grok-bot, xai, mcp, ai-agent, tool-use"
+    },
+    {
+      "slug": "grokmath2",
+      "title": "Math with Grok (Part 2)",
+      "description": "I asked a Grok Bot named Math the same questions from its head, with its own code and with a program of mine, and marked every digit against an answer key that the bot never saw",
+      "date": "2026-12-16",
+      "categories": [
+        "AI",
+        "Python"
+      ],
+      "tags": "grok-bot, xai, ai-agent, evaluation, test-design"
+    },
+    {
+      "slug": "grokmath1",
+      "title": "Math with Grok (Part 1)",
+      "description": "Create a Grok Bot named Math, write a small Python program, put it on the bot's cloud computer, and tell the bot to use it",
+      "date": "2026-12-16",
+      "categories": [
+        "AI",
+        "Python"
+      ],
+      "tags": "grok-bot, xai, ai-agent, skills, shell-tools"
+    },
+    {
       "slug": "grokgoogleads5",
       "title": "Google Ads with Grok (Part 5)",
-      "description": "Connecting the local agent to a real Google Ads account, and a bot in Grok Bot that runs on a read-only login, from which Google refused a campaign change when I tested it",
+      "description": "Connect the local agent to a real Google Ads account, give a Grok Bot a login that can only read, prove with a validate-only test that Google refuses a change from it, and set up three schedules",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -14,7 +47,7 @@
     {
       "slug": "grokgoogleads4",
       "title": "Google Ads with Grok (Part 4)",
-      "description": "Search terms, ranked recommendations that can become CONFIRM drafts, a case study on my own campaign, and who does what when a bot and an agency share an account",
+      "description": "Read the search terms on a campaign, get ranked recommendations from the control plane, turn them into drafts, and see what they found on my own small campaign",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -25,7 +58,7 @@
     {
       "slug": "grokgoogleads3",
       "title": "Google Ads with Grok (Part 3)",
-      "description": "Making the control plane easier to run: a record of drafts and changes that survives restarts (SQLite), alerts to a file or Slack, and a Docker setup",
+      "description": "Keep the control plane's drafts and audit record in SQLite, send alerts to a file or webhook, and run it in Docker, including a real run against my account with a read-only key",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -36,7 +69,7 @@
     {
       "slug": "grokgoogleads2",
       "title": "Google Ads with Grok (Part 2)",
-      "description": "A small web server that holds the right to change my Google Ads account: drafts, CONFIRM codes, a spend guard, and an audit log",
+      "description": "Run a small web server that holds the right to change a Google Ads account, make one budget change with a one-time CONFIRM code, and see how a review and 23 tests fixed my first design",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -47,7 +80,7 @@
     {
       "slug": "grokgoogleads1",
       "title": "Google Ads with Grok (Part 1)",
-      "description": "Build a local Grok agent that talks to Google Ads via tool calling — list campaigns, performance, keywords, pause, budget, keyword changes and negative keywords — with screenshots from a real run",
+      "description": "Build a terminal program that lets Grok ask for Python tools to read and change a real Google Ads account",
       "date": "2026-12-14",
       "categories": [
         "AI",
@@ -3670,5 +3703,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-15T02:10:18.315Z"
+  "generatedAt": "2026-12-15T17:40:35.953Z"
 }
