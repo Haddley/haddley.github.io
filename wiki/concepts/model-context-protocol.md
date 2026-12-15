@@ -54,6 +54,8 @@ manual: true
   > "Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves" — grokmath4
 - Cloudflare reports that one tool per endpoint would take about 1.17 million tokens, against roughly 1,000 for two tools.
   > "Its API has over 2,500 endpoints, and it reports that describing each one as a tool would take about 1.17 million tokens, against roughly 1,000 for two tools, search and execute, with which the model writes code that a sandbox runs" — grokmath5
+- A server on the web reaches clients that cannot start a command, at the price of a key and Azure resources.
+  > "If a client cannot start a command, a server on the web, as in Part 4, reaches it, with a key to look after and Azure resources to delete." — grokmath5
 - A remote MCP server on Azure Functions can require a function key in a header.
   > "Without the key, or with a wrong one, the function answers 401 and nothing runs." — grokmath4
 - The Add MCP Server form sends only a fixed header, so OAuth sign-in was not tested.

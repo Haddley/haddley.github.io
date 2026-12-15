@@ -10,7 +10,7 @@ topics: [tool-discovery, tool-calling, context-cost, comparison, mcp]
 tools: [Grok Bot, MCP, calc.py, calc_mcp.py]
 status: current
 checked: "2026-12-16"
-source_hash: "ef3fa4edfdd5"
+source_hash: "9ea266e58964"
 generated_by: manual
 ---
 
@@ -40,6 +40,8 @@ generated_by: manual
   > "Those sizes are my estimate at four characters per token, and I did not measure usage."
 - Cloudflare reports that describing its 2,500 endpoints as tools would take about 1.17 million tokens, against roughly 1,000 for two tools.
   > "Its API has over 2,500 endpoints, and it reports that describing each one as a tool would take about 1.17 million tokens, against roughly 1,000 for two tools, search and execute, with which the model writes code that a sandbox runs"
+- A server on the web reaches clients that cannot start a command, at the price of a key and Azure resources.
+  > "If a client cannot start a command, a server on the web, as in Part 4, reaches it, with a key to look after and Azure resources to delete."
 - MCP is more work to write.
   > "It is a second program of 153 lines with 145 more checks."
 - MCP is better documented, but not by the Grok Bot docs.

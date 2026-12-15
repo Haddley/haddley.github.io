@@ -48,6 +48,8 @@ manual: true
   > "Those sizes are my estimate at four characters per token, and I did not measure usage." — grokmath5
 - With thousands of endpoints, tool definitions alone would take about a million tokens, so Cloudflare lets the model write code instead.
   > "Its API has over 2,500 endpoints, and it reports that describing each one as a tool would take about 1.17 million tokens, against roughly 1,000 for two tools, search and execute, with which the model writes code that a sandbox runs" — grokmath5
+- A server on the web reaches clients that cannot start a command, at the price of a key and Azure resources.
+  > "If a client cannot start a command, a server on the web, as in Part 4, reaches it, with a key to look after and Azure resources to delete." — grokmath5
 - The shell path and the MCP path took the same time on the decimals sheet.
   > "Is MCP slower? Not in my timing." — grokmath5
 - Once the server is installed, the older wording no longer keeps the bot on the shell.

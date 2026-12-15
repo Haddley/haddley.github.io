@@ -10,7 +10,7 @@ topics: [azure-functions, remote-mcp, streamable-http, api-key, connectors]
 tools: [Grok Bot, MCP, Azure Functions, Application Insights, calc_mcp.py]
 status: current
 checked: "2026-12-16"
-source_hash: "a2d7b2b3bb37"
+source_hash: "7f1a39888773"
 generated_by: manual
 ---
 
@@ -31,6 +31,8 @@ generated_by: manual
   > "I use the header, so that the key is not part of the address, where it could end up in logs and history."
 - The function key is a shared secret that does not say who is calling.
   > "Anyone who holds it can call the function."
+- The key is the app's default function key, not the master key.
+  > "It opens the app's HTTP functions, and the app has one."
 - The function refuses a request with no key or a wrong key.
   > "Without the key, or with a wrong one, the function answers 401 and nothing runs."
 - Cloudflare's MCP server for its own API is an example of OAuth, which I did not test.
