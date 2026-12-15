@@ -2,14 +2,14 @@
 type: post
 slug: grokbot2
 title: "Grok Bot (Part 2)"
-date: "2026-12-14"
+date: "2026-12-13"
 part: 2
 builds_on: [grokbot]
 topics: [teach-a-task, library-holds, routines, vault-sign-in, templates]
 tools: [Grok Bot, Hennepin County Library, Libby, BiblioCommons, Teach a task]
 status: current
 checked: "2026-12-15"
-source_hash: "22b4911c6446"
+source_hash: "cb04d7d64d92"
 generated_by: manual
 ---
 

@@ -34,17 +34,6 @@
       "tags": "grok, google-ads, sqlite, docker, slack, fastapi"
     },
     {
-      "slug": "grokbot2",
-      "title": "Grok Bot (Part 2)",
-      "description": "Teaching Grok Bot a Hennepin County Library hold from a screen recording, creating Tough Guy for the Tough Guy Book Club, scheduling a monthly hold routine, packaging a template, and placing The City & The City after a vault sign-in on the December run",
-      "date": "2026-12-14",
-      "categories": [
-        "AI",
-        "macOS"
-      ],
-      "tags": "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
-    },
-    {
       "slug": "grokgoogleads2",
       "title": "Google Ads with Grok (Part 2)",
       "description": "A small web server that holds the right to change my Google Ads account: drafts, CONFIRM codes, a spend guard, and an audit log",
@@ -75,6 +64,17 @@
         "AI"
       ],
       "tags": "grok, google-ads, privacy-policy, oauth"
+    },
+    {
+      "slug": "grokbot2",
+      "title": "Grok Bot (Part 2)",
+      "description": "Teaching Grok Bot a Hennepin County Library hold from a screen recording, creating Tough Guy for the Tough Guy Book Club, scheduling a monthly hold routine, packaging a template, and placing The City & The City after a vault sign-in on the December run",
+      "date": "2026-12-13",
+      "categories": [
+        "AI",
+        "macOS"
+      ],
+      "tags": "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
     },
     {
       "slug": "grokbot",
@@ -3670,5 +3670,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-15T01:43:45.849Z"
+  "generatedAt": "2026-12-15T02:10:18.315Z"
 }

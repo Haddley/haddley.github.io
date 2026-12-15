@@ -2,7 +2,7 @@
 title: "Grok Bot"
 part: 2
 description: "Teaching Grok Bot a Hennepin County Library hold from a screen recording, creating Tough Guy for the Tough Guy Book Club, scheduling a monthly hold routine, packaging a template, and placing The City & The City after a vault sign-in on the December run"
-date: "2026-12-14"
+date: "2026-12-13"
 categories: ["AI", "macOS"]
 image: "/assets/images/grokbot2/posts-meta.svg"
 tags: "grok-bot, xai, ai-agent, teach-a-task, bibliocommons, book-club"
