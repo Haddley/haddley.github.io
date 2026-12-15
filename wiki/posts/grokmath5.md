@@ -1,16 +1,16 @@
 ---
 type: post
-slug: grokmath4
-title: "Math with Grok (Part 4)"
+slug: grokmath5
+title: "Math with Grok (Part 5)"
 date: "2026-12-16"
 series: Math with Grok
-part: 4
-builds_on: [grokmath2, grokmath3]
+part: 5
+builds_on: [grokmath2, grokmath3, grokmath4]
 topics: [tool-discovery, tool-calling, context-cost, comparison, mcp]
 tools: [Grok Bot, MCP, calc.py, calc_mcp.py]
 status: current
 checked: "2026-12-16"
-source_hash: "93f647f1b67d"
+source_hash: "ef3fa4edfdd5"
 generated_by: manual
 ---
 
@@ -38,6 +38,8 @@ generated_by: manual
   > "17 of 20 as sent, and the other three are right in words"
 - The context sizes are an estimate.
   > "Those sizes are my estimate at four characters per token, and I did not measure usage."
+- Cloudflare reports that describing its 2,500 endpoints as tools would take about 1.17 million tokens, against roughly 1,000 for two tools.
+  > "Its API has over 2,500 endpoints, and it reports that describing each one as a tool would take about 1.17 million tokens, against roughly 1,000 for two tools, search and execute, with which the model writes code that a sandbox runs"
 - MCP is more work to write.
   > "It is a second program of 153 lines with 145 more checks."
 - MCP is better documented, but not by the Grok Bot docs.
@@ -63,4 +65,4 @@ generated_by: manual
 Equal results, more work for MCP, and an instruction needed either way. I would use MCP for a tool that I keep or share, and the plain program for a quick private one.
 
 ## Caveats
-Every result is one run or a few, and the last two new-bot trials were in a chat that already mentioned the tools. I did not re-time the ladder or the long numbers. I did not measure usage, test a remote server or a login, or download the file that the bot offered for the long answers.
+Every result is one run or a few, and the last two new-bot trials were in a chat that already mentioned the tools. I did not re-time the ladder or the long numbers. I did not measure usage, test a login, or download the file that the bot offered for the long answers. I ran one decimals sheet through the server on the web in Part 4.

@@ -10,7 +10,7 @@ topics: [evaluation, answer-key, marking, exact-arithmetic]
 tools: [Grok Bot, Python, calc.py]
 status: current
 checked: "2026-12-16"
-source_hash: "782bb5ab1fc6"
+source_hash: "4befc09ce8ae"
 generated_by: manual
 ---
 

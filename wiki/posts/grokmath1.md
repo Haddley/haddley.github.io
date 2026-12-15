@@ -10,14 +10,14 @@ topics: [tools, harness, agent, skills, found-and-called, shell-tools]
 tools: [Grok Bot, Python, calc.py]
 status: current
 checked: "2026-12-16"
-source_hash: "df211d7b7954"
+source_hash: "1a9c647315bf"
 generated_by: manual
 ---
 
 **Summary.** I defined a model, a harness, an agent and a tool once, and asked two questions of every tool: how is it found, and how is it called. Then I wrote a small exact-arithmetic program, calc.py, tested it, copied it to a Grok Bot's cloud computer, checked the copy with SHA-256, told the bot about it with a skill and a memory note, and asked the bot to show the commands that it ran.
 
 ## What I did
-- I defined the model, the harness, the agent and the tool, and listed how four ways of giving a model a tool answer found and called.
+- I defined the model, the harness, the agent and the tool, and listed how four setups in which I gave a model a tool answer found and called.
 - I created a bot named Math and wrote calc.py, which uses only the standard library and refuses what it does not understand.
 - I tested calc.py against Python's fractions module and broke it on purpose 11 ways to see whether the tests noticed.
 - I pasted the program into a message with its SHA-256, and the bot wrote it to /workspace/calc and ran the self-test.
@@ -49,4 +49,4 @@ generated_by: manual
 A plain program on the bot's computer, checked byte for byte, with a skill and a memory note that tell the bot where it is, and a request that shows the commands that the bot ran.
 
 ## Caveats
-Part 4 tests the bot with and without the skill. The post does not show whether the program is used without the skill, and the docs do not say how a bot chooses one of its own skills.
+Part 5 tests the bot with and without the skill. The post does not show whether the program is used without the skill, and the docs do not say how a bot chooses one of its own skills.

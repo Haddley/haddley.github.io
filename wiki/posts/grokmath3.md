@@ -10,7 +10,7 @@ topics: [mcp, mcp-server, stdio, json-rpc, connectors]
 tools: [Grok Bot, Python, MCP, calc_mcp.py]
 status: current
 checked: "2026-12-16"
-source_hash: "a8333e63d3ef"
+source_hash: "c3cdde6d8eba"
 generated_by: manual
 ---
 
@@ -19,7 +19,7 @@ generated_by: manual
 ## What I did
 - I wrote calc_mcp.py, which calls the same functions as calc.py, takes and returns numbers as text and writes a log line for each call.
 - I tested it as a bot would, and with the official SDK, which I did not write.
-- I asked the bot to write the file, check its hash, send the server three messages by hand and add the server by its command.
+- I opened the browser's Add a custom connector form, which takes only a remote server, and cancelled it. I asked the bot to write the file, check its hash, send the server three messages by hand and add the server by its command.
 - I asked the bot to use the tools and to read back the log.
 - I asked a second bot where the server is stored.
 - I read the log myself in the bot's terminal, and I woke the computer and called the tool again to see whether the server survived.
@@ -35,8 +35,8 @@ generated_by: manual
   > "Its 145 checks pass on Python 3.12 and 3.15."
 - A log is not part of MCP.
   > "A log is not part of MCP, and I could add the same one to calc.py."
-- I asked the bot to add the server and did not try the form.
-  > "I asked the bot, and I did not try the form."
+- The Add a custom connector form in the browser adds only a remote server, so the bot had to add my command server.
+  > "It is titled "Add MCP Server" and takes a name, a server URL and headers, so it adds only a remote server."
 - The hash matched and no approval card came up.
   > "The hash matched on the first try, and no approval card came up."
 - The Grok Bot app keeps the entry with the account, not as a file on the computer.
@@ -54,4 +54,4 @@ generated_by: manual
 A tested MCP server, added to the bot in one message, that the bot called when asked and that a log can account for call by call.
 
 ## Caveats
-The server does not appear on the Manage apps page, and I did not try adding it through the Add a custom connector form. Part 4 runs the questions through it and compares it with the plain program.
+The server does not appear on the Manage apps page, and I did not test the Command type in the desktop app. Part 4 puts the same server on the web, and Part 5 runs the questions through this server and compares it with the plain program.

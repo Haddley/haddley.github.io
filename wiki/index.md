@@ -15,7 +15,8 @@ Pages are checked by `node scripts/wiki-audit.mjs`. See [README.md](README.md) f
 | [grokmath1](posts/grokmath1.md) | Math with Grok, Part 1 | current | Model, harness, agent and tool defined once; a plain exact-arithmetic program on the bot's computer, checked by SHA-256, with a skill and a memory note |
 | [grokmath2](posts/grokmath2.md) | Math with Grok, Part 2 | current | The same questions three ways, marked against an answer key: declined from its head, exact with its own code or with calc.py |
 | [grokmath3](posts/grokmath3.md) | Math with Grok, Part 3 | current | The calculator as an MCP server: 145 tests, the official SDK, added by the bot, kept with the account, and still working after the computer slept |
-| [grokmath4](posts/grokmath4.md) | Math with Grok, Part 4 | current | MCP or the plain program: equal sums, equal time on a like-for-like test, more work for MCP, and a new bot used neither tool without being told |
+| [grokmath4](posts/grokmath4.md) | Math with Grok, Part 4 | current | The same MCP server on Azure behind a web address and a function key, added with the Add MCP Server form: the bot called it, a decimals sheet was 8 of 8, and the function's log showed the calls |
+| [grokmath5](posts/grokmath5.md) | Math with Grok, Part 5 | current | MCP or the plain program: equal sums, equal time on a like-for-like test, more work for MCP, and a new bot used neither tool without being told |
 | [attiny1](posts/attiny1.md) | ATtiny85, Part 1 | current | Programming a bare ATtiny85 with Claude Code; the surprises were the toolchain and fuses |
 | [3dprinting3](posts/3dprinting3.md) | 3D Printing, Part 3 | current | Two printed back halves for a rear light, measured from a photo |
 | [localagent](posts/localagent.md) | | partly-outdated | The blog's assistant: agent loop in the browser, WebLLM or hosted Ollama |

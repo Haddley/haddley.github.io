@@ -3,7 +3,7 @@ type: concept
 slug: model-context-protocol
 title: "Model Context Protocol"
 description: "I use the Model Context Protocol (MCP) to connect AI models to external data sources, tools, and documentation."
-posts: [grokmath3, grokmath4, fabriclakehouse5, fabriclakehouse6, fabriclakehouse7, bcmcp1, bcmcp2, bcmcp3, bcmcp6, bcmcp7, azurefoundryagent6, azurefoundryagent4]
+posts: [grokmath3, grokmath4, grokmath5, fabriclakehouse5, fabriclakehouse6, fabriclakehouse7, bcmcp1, bcmcp2, bcmcp3, bcmcp6, bcmcp7, azurefoundryagent6, azurefoundryagent4]
 status: current
 checked: "2026-12-16"
 source_hash: "c262356234c7"
@@ -45,11 +45,23 @@ manual: true
 - A server that a bot adds is kept with the account, not as a file on the computer.
   > "So the Grok Bot app keeps the entry with the account, and it is not a file on the computer." — grokmath3
 - MCP is the better documented way, but the help comes from the specification and not from the Grok Bot docs.
-  > "MCP is better, but not because of the Grok Bot docs." — grokmath4
+  > "MCP is better, but not because of the Grok Bot docs." — grokmath5
+- The browser's Add a custom connector form adds only a remote MCP server, so a command server has to be added by asking the bot.
+  > "It is titled "Add MCP Server" and takes a name, a server URL and headers, so it adds only a remote server." — grokmath3
+- The same MCP server ran as a command in Part 3 and behind a web address in Part 4.
+  > "The server code did not change." — grokmath4
+- Cloudflare's MCP server for its own API follows OAuth 2.1 and gives the agent only the permissions that the user approves.
+  > "Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves" — grokmath4
+- Cloudflare reports that one tool per endpoint would take about 1.17 million tokens, against roughly 1,000 for two tools.
+  > "Its API has over 2,500 endpoints, and it reports that describing each one as a tool would take about 1.17 million tokens, against roughly 1,000 for two tools, search and execute, with which the model writes code that a sandbox runs" — grokmath5
+- A remote MCP server on Azure Functions can require a function key in a header.
+  > "Without the key, or with a wrong one, the function answers 401 and nothing runs." — grokmath4
+- The Add MCP Server form sends only a fixed header, so OAuth sign-in was not tested.
+  > "The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send." — grokmath4
 - A server that a bot added survived the computer sleeping for two hours.
   > "The bot's computer had been asleep for over two hours when I woke it." — grokmath3
 - MCP was not slower than the shell path in a like-for-like timing.
-  > "Is MCP slower? Not in my timing." — grokmath4
+  > "Is MCP slower? Not in my timing." — grokmath5
 
 ## Where the posts differ
 - The Fabric agent and the DeepSeek Harness differ in how they handle instruction constraints and missing data.
@@ -57,4 +69,4 @@ manual: true
   > "Question 3, California in 2023, found that the sales tables end in January 2014 and reported no sales, without inventing a figure." — fabriclakehouse6
 
 ## What I concluded
-The Model Context Protocol provides a robust framework for building reliable AI agents by defining clear boundaries and specific tool sets. By combining MCP with careful configuration, I can ensure that AI models remain within their intended capabilities while interacting with complex systems.
+The Model Context Protocol provides a robust framework for building reliable AI agents by defining clear boundaries and specific tool sets. By combining MCP with careful configuration, I can ensure that AI models remain within their intended capabilities while interacting with complex systems. In Math with Grok I ran the same MCP server as a command on a bot's computer and behind an Azure Function, where it needs a key or a sign-in.

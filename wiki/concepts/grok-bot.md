@@ -3,13 +3,13 @@ type: concept
 slug: grok-bot
 title: "Grok Bot"
 description: "I set up xAI's always-on cloud agent product, taught it a library hold, scheduled routines, and used a bot as a read-only Google Ads analyst on a cloud computer that all of my bots share."
-posts: [grokmath4, grokmath3, grokmath1, grokgoogleads5, grokbot2, grokbot]
+posts: [grokmath5, grokmath4, grokmath3, grokmath1, grokgoogleads5, grokbot2, grokbot]
 status: current
 checked: "2026-12-16"
 manual: true
 ---
 
-**Summary.** Grok Bot is a cloud agent with desktop and mobile clients. Bot work runs on a cloud computer that all bots on an account share. I installed the macOS client, taught a browser skill, scheduled a book-club routine, and then used a bot as a read-only analyst for Google Ads. The shared computer means that bots are roles, not security boundaries.
+**Summary.** Grok Bot is a cloud agent with desktop and mobile clients. Bot work runs on a cloud computer that all bots on an account share. I installed the macOS client, taught a browser skill, scheduled a book-club routine, and then used a bot as a read-only analyst for Google Ads. The shared computer means that bots are roles, not security boundaries. In Math with Grok I gave a bot a calculator as a plain program, as an MCP server it runs as a command, and as an MCP server on Azure that I added with a form.
 
 ## The idea
 - The client app is not where the agent runs. Work lands on a cloud computer.
@@ -47,10 +47,14 @@ manual: true
   > "Nothing forces the bot to use the program. The skill and the note only ask." — grokmath1
 - An MCP server that a bot adds by command is kept with the account, not on the computer.
   > "So the Grok Bot app keeps the entry with the account, and it is not a file on the computer." — grokmath3
+- A server added with the Add MCP Server form appears under Manage apps, and a server that a bot added by command does not.
+  > "The server that the bot added by command in Part 3 never appeared there." — grokmath4
+- With two servers that have the same tool names, I name the server that I mean.
+  > "I did not test which server it picks when I do not name one, so from here every sheet names the server that I mean." — grokmath4
 - A new bot did not use the MCP tools on its own.
-  > "So a new bot did not use the MCP tools on its own." — grokmath4
+  > "So a new bot did not use the MCP tools on its own." — grokmath5
 - Once an MCP server is installed, a way 3 sheet no longer keeps the bot on the shell.
-  > "Once the server is installed, the way 3 wording no longer keeps the bot on the shell, so I named the path on every later sheet." — grokmath4
+  > "Once the server is installed, the way 3 wording no longer keeps the bot on the shell, so I named the path on every later sheet." — grokmath5
 
 ## Where the posts differ
 - Part 1 is setup and architecture, Part 2 is live browser work, and Part 5 of the Google Ads series uses a bot as a read-only analyst.

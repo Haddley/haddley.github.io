@@ -3,7 +3,7 @@ type: concept
 slug: ai-agents
 title: "AI agents"
 description: "I explore the practical implementation of AI agents, ranging from multi-agent systems in Copilot Studio and cloud agents such as Grok Bot to hybrid architectures using local and cloud models."
-posts: [grokmath1, grokmath4, grokbot2, grokbot, copilotagentsreality, copilotstudiostl, copilotstudioteam, deepseekharnesshybrid, specdriven3, specdriven4, specdriven1, deepseekharnessollama]
+posts: [grokmath1, grokmath5, grokbot2, grokbot, copilotagentsreality, copilotstudiostl, copilotstudioteam, deepseekharnesshybrid, specdriven3, specdriven4, specdriven1, deepseekharnessollama]
 status: current
 checked: "2026-12-16"
 manual: true
@@ -45,7 +45,7 @@ manual: true
 - An agent is a harness with a model, instructions and tools.
   > "A harness with a model, instructions and tools added." — grokmath1
 - A new bot needed an instruction to use a tool, in both ways that I tried.
-  > "Both ways need an instruction." — grokmath4
+  > "Both ways need an instruction." — grokmath5
 
 ## Where the posts differ
 - Different tools handle ambiguity differently, with some making silent decisions while others proactively seek clarification.

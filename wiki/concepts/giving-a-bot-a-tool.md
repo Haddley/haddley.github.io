@@ -2,21 +2,23 @@
 type: concept
 slug: giving-a-bot-a-tool
 title: "Giving a bot a tool"
-description: "I gave models and bots tools four ways, and asked of each how the tool is found and how it is called."
-posts: [grokmath4, grokmath3, grokmath2, grokmath1, grokgoogleads5, grokgoogleads1]
+description: "I gave models and bots tools in four setups, and asked of each how the tool is found and how it is called."
+posts: [grokmath5, grokmath4, grokmath3, grokmath2, grokmath1, grokgoogleads5, grokgoogleads1]
 status: current
 checked: "2026-12-16"
 manual: true
 ---
 
-**Summary.** A model only suggests a tool call, and a harness runs it. Every tool raises two questions: how is it found, and how is it called. I answered them for function calling in my own program, for a plain program with a skill on a Grok Bot's computer, and for an MCP server. The sums were the same in each, and a new bot used none of them without being told.
+**Summary.** A model only suggests a tool call, and a harness runs it. Every tool raises two questions: how is it found, and how is it called. I answered them for function calling in my own program, for a plain program with a skill on a Grok Bot's computer, and for an MCP server, first as a command on the bot's computer and then behind a web address on Azure with a key. The sums were the same in each, and a new bot used none of them without being told.
 
 ## The idea
 - The model suggests a call and the harness makes it, so a tool is a property of the harness and not of the model.
 - How a tool is found differs: a list sent with every request, a skill and a memory note, or a server that lists its own tools.
 - How a tool is called differs: a program that runs a function, a shell command, or a request to an MCP server.
+- An MCP server can run as a command on the bot's computer or sit behind a web address, and the harness finds and calls it in the same three messages.
+- A server on the web is called by the harness over HTTPS, and it should check who calls it: I used a function key in a header.
 - Neither a skill nor an MCP server was enough to make a new bot use a tool without being told.
-- The descriptions of tools take up context, which matters with many tools and little with four.
+- The descriptions of tools take up context, which matters with many tools and little with four. Cloudflare reports 1.17 million tokens for 2,500 endpoints as tools, against roughly 1,000 for two tools that let the model write code.
 - The code is not what makes a tool slow: the shell path and the MCP path took the same time on the same sheet.
 
 ## Claims
@@ -32,18 +34,24 @@ manual: true
   > "With a computer, either its own code or calc.py, it was exact on every question." — grokmath2
 - With MCP, the tools/list message is how the tool is found.
   > "In MCP the second message, tools/list, is how the tool is found." — grokmath3
+- The same MCP server code ran as a command and behind a web address.
+  > "The server code did not change." — grokmath4
+- The model does not talk to the server on the web. The harness makes the request.
+  > "The model never talks to Azure." — grokmath4
 - The sums were equal in the two ways.
-  > "On the sums the two ways are equal, because both run calc.py." — grokmath4
+  > "On the sums the two ways are equal, because both run calc.py." — grokmath5
 - A new bot did not use the MCP tools on its own.
-  > "So a new bot did not use the MCP tools on its own." — grokmath4
+  > "So a new bot did not use the MCP tools on its own." — grokmath5
 - Both ways need an instruction.
-  > "Both ways need an instruction." — grokmath4
+  > "Both ways need an instruction." — grokmath5
 - The context sizes are an estimate, and usage was not measured.
-  > "Those sizes are my estimate at four characters per token, and I did not measure usage." — grokmath4
+  > "Those sizes are my estimate at four characters per token, and I did not measure usage." — grokmath5
+- With thousands of endpoints, tool definitions alone would take about a million tokens, so Cloudflare lets the model write code instead.
+  > "Its API has over 2,500 endpoints, and it reports that describing each one as a tool would take about 1.17 million tokens, against roughly 1,000 for two tools, search and execute, with which the model writes code that a sandbox runs" — grokmath5
 - The shell path and the MCP path took the same time on the decimals sheet.
-  > "Is MCP slower? Not in my timing." — grokmath4
+  > "Is MCP slower? Not in my timing." — grokmath5
 - Once the server is installed, the older wording no longer keeps the bot on the shell.
-  > "Once the server is installed, the way 3 wording no longer keeps the bot on the shell, so I named the path on every later sheet." — grokmath4
+  > "Once the server is installed, the way 3 wording no longer keeps the bot on the shell, so I named the path on every later sheet." — grokmath5
 
 ## Where the posts differ
 - Google Ads with Grok sends the model a list of functions with every request, and Math with Grok tells the bot in words or lets the server list its tools.
@@ -51,4 +59,4 @@ manual: true
   > "Nothing forces the bot to use the program. The skill and the note only ask." — grokmath1
 
 ## What I concluded
-Choose how a tool is found and called by what you need to keep. A plain program with a skill is the least to write, and an MCP server is the standard that works with other clients. In both, say in an instruction when the bot should use the tool, because a new bot did not find it on its own.
+Choose how a tool is found and called by what you need to keep. A plain program with a skill is the least to write, and an MCP server is the standard that works with other clients. In both, say in an instruction when the bot should use the tool, because a new bot did not find it on its own. An MCP server on the web adds a key to look after and Azure resources to delete, and it is added with a form and not a pasted message.
