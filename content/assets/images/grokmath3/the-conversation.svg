@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" width="960" height="436" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The bot and an MCP server: three kinds of message</title>
+<desc>The bot sends the server three kinds of message, and the server answers each one. First initialize, which says hello and agrees a protocol version. Then tools/list, which asks what tools exist and returns add, subtract, multiply and divide with their descriptions. Then tools/call, for example multiply with the numbers 48.75 and 36.4, which returns the result 1774.5.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:16px;font-weight:700}.s{fill:#9fb3cc;font-size:13px}.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#e8f0fb}.ln{fill:none;stroke-width:3}.h{font-size:13px;font-weight:700}
+@keyframes r0{0.00%{opacity:0.0}0.30%{opacity:0.0}3.00%{opacity:1}99.00%{opacity:1}100.00%{opacity:0.0}}.r0{animation:r0 18.0s infinite;opacity:0}
+@keyframes r1{0.00%{opacity:0.0}29.71%{opacity:0.0}32.41%{opacity:1}99.00%{opacity:1}100.00%{opacity:0.0}}.r1{animation:r1 18.0s infinite;opacity:0}
+@keyframes r2{0.00%{opacity:0.0}59.12%{opacity:0.0}61.82%{opacity:1}99.00%{opacity:1}100.00%{opacity:0.0}}.r2{animation:r2 18.0s infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){.r0{animation:none;opacity:1}.r1{animation:none;opacity:1}.r2{animation:none;opacity:1}}</style>
+<defs><marker id="m_r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker><marker id="m_l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker></defs>
+<rect class="bg" width="960" height="436" rx="18"/>
+<text class="t" x="24" y="34" style="font-size:19px">A bot and an MCP server: three kinds of message</text>
+<rect class="box" x="24" y="62" width="190" height="356" rx="12" stroke="#c084fc"/>
+<text class="t" x="119" y="90" text-anchor="middle">The bot</text><text class="s" x="119" y="110" text-anchor="middle">the client</text>
+<rect class="box" x="746" y="62" width="190" height="356" rx="12" stroke="#2dd4bf"/>
+<text class="t" x="841" y="90" text-anchor="middle">calc_mcp.py</text><text class="s" x="841" y="110" text-anchor="middle">the server, started by the bot</text>
+<g class="r0">
+<text class="h" x="480" y="114" text-anchor="middle" fill="#4ade80">1. Say hello</text>
+<text class="m" x="480" y="138" text-anchor="middle">initialize</text>
+<path class="ln" d="M224 150 L736 150" stroke="#5eb4ef" marker-end="url(#m_r)"/>
+<path class="ln" d="M736 174 L224 174" stroke="#4ade80" marker-end="url(#m_l)" style="stroke-width:2"/>
+<text class="m" x="480" y="196" text-anchor="middle" style="fill:#9fb3cc">exact-arithmetic 1.0</text>
+</g>
+<g class="r1">
+<text class="h" x="480" y="218" text-anchor="middle" fill="#5eb4ef">2. Ask what exists</text>
+<text class="m" x="480" y="242" text-anchor="middle">tools/list</text>
+<path class="ln" d="M224 254 L736 254" stroke="#5eb4ef" marker-end="url(#m_r)"/>
+<path class="ln" d="M736 278 L224 278" stroke="#4ade80" marker-end="url(#m_l)" style="stroke-width:2"/>
+<text class="m" x="480" y="300" text-anchor="middle" style="fill:#9fb3cc">add, subtract, multiply, divide</text>
+</g>
+<g class="r2">
+<text class="h" x="480" y="322" text-anchor="middle" fill="#fbbf24">3. Use one</text>
+<text class="m" x="480" y="346" text-anchor="middle">tools/call multiply ["48.75", "36.4"]</text>
+<path class="ln" d="M224 358 L736 358" stroke="#5eb4ef" marker-end="url(#m_r)"/>
+<path class="ln" d="M736 382 L224 382" stroke="#4ade80" marker-end="url(#m_l)" style="stroke-width:2"/>
+<text class="m" x="480" y="404" text-anchor="middle" style="fill:#9fb3cc">{"result": "1774.5"}</text>
+</g>
+</svg>

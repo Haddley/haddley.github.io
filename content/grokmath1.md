@@ -1,84 +1,65 @@
 ---
 title: "Math with Grok"
 part: 1
-description: "A Grok Bot named Math, a small tested program on its cloud computer, a SHA-256 check that the copy is exact, and a skill that tells the bot when to use it: the pattern for giving a bot a tool, shown with simple sums and real screenshots"
+description: "Create a Grok Bot named Math, write a small Python program, put it on the bot's cloud computer, and tell the bot to use it"
 date: "2026-12-16"
 categories: ["AI", "Python"]
 image: "/assets/images/grokmath1/posts-meta.svg"
 tags: "grok-bot, xai, ai-agent, skills, shell-tools"
-hidden: true
+hidden: false
 slug: "grokmath1"
 ---
 
 # Part 1: giving a Grok Bot a tool
 
-This series gives a Grok Bot named **Math** one small tool, and uses it to show a pattern that works for any bot. I write a small program. I test it on my own computer. I put it on the bot's cloud computer and prove that the copy is exact. I teach the bot when to use it. Then I ask the bot to show me what it ran.
+I wanted to show how to give a Grok Bot a tool of its own. Arithmetic is a good example because the answers are easy to check. I created a bot named Math and wrote a small Python program that adds, subtracts, multiplies and divides. Then I put the program on the bot's computer and told the bot to use it.
 
-The sums are only something easy to check. The next tool could be a currency converter, a log reader, or a report builder, and I would follow the same six steps. Nothing in this post needs a key, a token, or a login, so there is nothing to leak. [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/) covers the harder case, a bot that holds a credential.
+The program needs no key, token or login.
 
-I did all of it in the browser at grok.com, where Grok Bot has the same sidebar as the desktop app, and I took the screenshots as I went.
+## What a tool is in Grok Bot
 
-## Words I use
+A tool is something that a harness runs when the model suggests it. A harness is the software around a model. It holds the conversation, runs the tools and decides which of the model's requests are allowed to run ([DeepSeek Harness, Part 4](/posts/deepseekharnessaccounting/) shows the loop in one picture). The model cannot run anything itself. It sees a list of tools, and when it needs one it replies with a request to call it, with the arguments. The harness makes the call and sends the result back to the model.
 
-In this series a **tool** is a program that does one job and sits on the bot's cloud computer. The bot runs it as a **command** in its shell. That is different from the tools in [Google Ads with Grok, Part 1](/posts/grokgoogleads1/), where my program handed the model a definition of each function through the API. A Grok Bot has no such list. It has a shell, a library of skills, a memory, and my words.
+Grok Bot is a general-purpose harness. When I add a model, instructions and tools to it, the result is an agent. My Math bot is one. Exact arithmetic is a good tool to give it, because a model is not reliable at it alone. I have given a model a tool in two ways before.
 
-:::watch-it A bot learns about a tool only from what it is told
-A file on the cloud computer is invisible to the bot until something tells the bot that it exists. In step 5 that is a skill and a memory note. Nothing registers the tool for the bot.
-:::
+- In [LangChain Agents](/posts/langchainagents/) I wrote a Python function and handed it to a LangChain agent as a Calculator tool. The model decided when to ask for it, and LangChain ran it.
+- In [Google Ads with Grok, Part 1](/posts/grokgoogleads1/) I sent Grok a list of my Python functions, such as `list_campaigns`, with every request. Grok asked my program to run one, and my program ran it and sent back the result. This is called function calling.
 
-## The pattern
+Grok Bot supports custom tooling and can use any MCP or API ([docs](https://docs.grok.com/grok-bot/overview)). MCP is a standard way for a program to offer tools to an AI ([specification](https://modelcontextprotocol.io/specification/2025-06-18)). You add one under **Connect apps**, then **Add a custom connector**, with either a web address or a command that runs on the bot's cloud computer ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). The docs list what Grok Bot supports ([MCP support](https://docs.grok.com/grok-bot/mcp)), but they do not explain how to write a server. The docs also say that a bot has a terminal and runs shell commands, and that Auto Review checks each command before it runs ([docs](https://docs.grok.com/grok-bot/how-grok-bot-works)). They do not say that you can put your own program on the computer and have the bot use it, and they do not say that a skill can run a program.
 
-![Animated: six steps in four places. On my own computer I build the tool and test it. On the bot's cloud computer I install it and prove the copy is exact. In the bot's skill and memory I teach the bot when and how to use it. In the chat I ask the bot to show the commands it ran and check them.](assets/images/grokmath1/the-pattern.svg)
-*The pattern in motion. Two steps happen on my own computer, two on the bot's cloud computer, one in the bot's skill and memory, and one in the chat.*
+That is what I did. I put a plain program on the bot's computer and told the bot about it in words. It needs only a file and a few sentences: no server to write, and nothing to add under **Connect apps**. With MCP the bot sees the server's tools. With a plain program it knows only what my skill and my memory note tell it. In [Part 3](/posts/grokmath3/) I do the same thing with MCP.
 
-1. **Build the tool.** One small program with a narrow job, text in and JSON out, nothing secret, and no packages to install.
-2. **Test it on my own computer.** The bot cannot tell me that the tool is wrong, so I find out first, and I break the tool on purpose to see whether my tests notice.
-3. **Install it on the bot's computer.** In a folder that survives, by paste or by upload.
-4. **Prove the copy is exact.** Compare a SHA-256 hash of each file with the one I computed, then run the tool's own self-test.
-5. **Teach the bot.** A skill that says when and how to use the tool, and a one-line memory note that says where it lives.
-6. **Ask, then check.** Have the bot show the commands it ran and what each printed.
+These are the steps:
 
-## Step 1: create the bot
+![Animated: six steps in four places. On my own computer I write the program and test it. On the bot's cloud computer I copy the program and check that the copy is exact. In the bot's skill and memory I tell the bot about the program. In the chat I ask the bot to use it and to show what it ran.](assets/images/grokmath1/the-pattern.svg)
+*The six steps. Two happen on my own computer, two on the bot's cloud computer, one in the bot's skill and memory, and one in the chat.*
 
-In the left panel of grok.com, the **+** beside **Bots** opens a **New Bot** dialog with a name, a colour, and a shape. I typed **Math** and chose **Create Bot**. The desktop app has the same button at the top of its sidebar, and the docs name `Cmd+N` for it.
+## Create the bot
+
+In the left panel of grok.com I clicked the **+** beside **Bots**, typed **Math** and clicked **Create Bot**. I gave the bot no instructions, no routines and no skills.
 
 ![](assets/images/grokmath1/01-new-bot-dialog.webp)
-*The New Bot dialog. I typed Math for the name and left the colour and shape alone.*
+*The New Bot dialog*
 
-The bot started a chat on its own, with a greeting and a question about what kind of maths I wanted help with:
-
-![](assets/images/grokmath1/02-the-bot-greets-me.webp)
-*The bot's greeting, with a question. I added no instructions, no routines, and no skills.*
-
-I clicked the bot's name at the top of the chat to open its details panel:
+I clicked the bot's name to open its details panel. The computer is asleep.
 
 ![](assets/images/grokmath1/03-details-panel-computer-asleep.webp)
-*The details panel. Under Computer it says Asleep. Later it will say Awake when the bot runs a command.*
+*The details panel of the new bot*
 
-The computer in that panel is not the bot's own. The docs say that every bot on an account uses the same cloud computer ([docs](https://docs.grok.com/grok-bot/computer-and-apps)), so a folder that I create for Math is visible to my other bots too.
+The computer is not the bot's own. Every bot on my account uses the same cloud computer ([docs](https://docs.grok.com/grok-bot/computer-and-apps)), so a folder that I create for Math is visible to my other bots too.
 
-## Step 2: write the tool
+## 1. Write the program
 
-I wrote `calc.py`, one program with four commands, `add`, `sub`, `mul` and `div`. These are the rules that I set myself, and each one earns its place later:
+`calc.py` has four commands: `add`, `sub`, `mul` and `div`. I gave it a few rules so that a bot can use it easily.
 
-| Rule | Why |
-|------|-----|
-| One job per command | Four small commands, each easy to test |
-| Text in, one line of JSON out, every time | The bot reads each answer the same way, including an error |
-| Echo the inputs back | The reply repeats the numbers it received, so the bot and I can check them |
-| Refuse bad input, and say how to fix it | `1e5` and `1,000` are refused with a message that explains how to write the number |
-| No hidden defaults | `div` has no default number of decimal places: the caller must say |
-| An exit code that means something | 0 is an answer, 1 is a sum with no answer, 2 is input that was refused |
-| No secrets, no network, no packages | Nothing to install and nothing to leak |
+- It reads numbers as text, never as floats. Python adds 0.1 and 0.2 and gets 0.30000000000000004.
+- It prints one line of JSON every time, including when something goes wrong.
+- It repeats the numbers that it received, so the bot and I can check them.
+- It refuses anything it does not understand, such as `1e5` or `1,000`, and says how to write the number.
+- Division needs the number of decimal places. There is no default.
+- It uses only the Python standard library. The docs say that Grok Bot removes installed packages when it updates the computer, so I wanted nothing to install.
 
-The tool reads every number as text, never as a float, because a float cannot hold most decimals exactly. Python itself shows the problem ([the Python tutorial](https://docs.python.org/3/tutorial/floatingpoint.html) explains why):
-
-```bash
-$ python3 -c "print(0.1 + 0.2)"
-0.30000000000000004
-```
-
-Here is the tool on my own computer. The last command is refused, and its exit code is 2:
+This is the program running on my own computer. The last command is refused, and its exit code is 2:
 
 ```bash
 $ python3 calc.py add 0.1 0.2
@@ -90,61 +71,34 @@ $ python3 calc.py div 1 7 --digits 30
 $ python3 calc.py add 1e5 2
 {"ok": false, "error": "operand 1 '1e5' is not a plain decimal number. Write it with digits only, an optional minus sign and an optional decimal point, for example 12, -0.5 or 3.14159. No commas, spaces, underscores or exponents."}
 exit code 2
-
-$ python3 calc.py selftest
-{"ok": true, "checked": 10, "failures": []}
 ```
-
-The next two pictures walk through the parts of the program that matter for the pattern. The code in each picture is copied from the file, with its comments and long messages taken out. The notes are mine.
-
-![](assets/images/grokmath1/annotated-calc-numbers.svg)
-*How a number gets in. A number is digits and an optional point. Anything else is refused with a message that tells the bot how to fix it.*
 
 ![](assets/images/grokmath1/annotated-calc-answers.svg)
-*How an answer comes out. Division needs a stated number of decimal places, and every answer is one line of JSON.*
+*The part of calc.py that divides and prints the answer. The notes are mine.*
 
-The whole program, and its README, are in **The code** at the end.
+The whole program is at the end of this post.
 
-## Step 3: test it before the bot sees it
+## 2. Test it
 
-A bot cannot tell me that the tool is wrong. If `calc.py` rounded a tie the wrong way, the bot would pass on the wrong digit with the same confidence as a right one. So I test the tool on my own computer first, in two ways.
-
-**Check it against another method.** `tests/test_calc.py` checks `calc.py` against Python's `fractions` module, which does the sums a different way, on thousands of random numbers, and it checks the refusals and the exit codes. I ran it on two Pythons:
+The bot cannot tell me that the program is wrong, so I tested it first. `tests/test_calc.py` checks `calc.py` against Python's `fractions` module, which does the sums a different way, on thousands of random numbers:
 
 ```bash
-$ python3 tests/test_calc.py        # Python 3.15
+$ python3 tests/test_calc.py
 calc.py: 13089 checks passed (Python 3.15.2)
-
-$ python tests/test_calc.py         # inside a Python 3.12 virtual environment
-calc.py: 13089 checks passed (Python 3.12.15)
 ```
 
-**Break the tool on purpose.** A test suite that passes proves little until it has been seen to fail. `scripts/mutation_check.py` copies the project, makes one small mistake in the copy, runs the tests, and expects them to fail:
+The same file passes on Python 3.12. I also broke `calc.py` on purpose, in 11 different ways, one at a time, to see whether the tests would notice. The first time, two of the mistakes got through. In one, a test of mine raised Python's 4,300-digit limit itself, which hid that `calc.py` did not raise it. The other was a guard for minus zero that could never run. I fixed both, and now all 11 are caught:
 
 ```bash
 $ python3 scripts/mutation_check.py
-caught    half-up rounds ties down instead of up
-caught    half-even ignores the tie rule
-caught    add lines up the decimal points on the shorter number
-caught    trailing zeros are kept
-caught    the 4300-digit text limit is not raised
-caught    zeros just after the point are lost (0.05 shows as .05)
-caught    an exact division is reported as not exact
-caught    a number with an exponent is accepted
-caught    floor rounds a negative number the wrong way
-caught    division by a zero with decimals is let through
-caught    subtraction adds instead
-
 11 of 11 deliberate mistakes were caught.
 ```
 
-The first time I ran it, two of the ten mistakes it tried were not caught. One showed that my own tests raised Python's 4,300-digit text limit themselves, which hid the fact that the program needed that fix. The other showed a guard in the program that could never run. I fixed both, swapped the useless mistake for two new ones, and now all eleven are caught.
+## 3. Copy it to the bot's computer
 
-## Step 4: put the tool on the bot's computer
+The docs say that files in the workspace and home folders are kept when the computer is updated ([docs](https://docs.grok.com/grok-bot/security/bot-computers)). I put the program in `/workspace/calc`.
 
-The docs say that files in the workspace and home folders are kept, and that installed apps and packages are removed when the computer is updated ([docs](https://docs.grok.com/grok-bot/security/bot-computers)). That is why `calc.py` uses only the standard library: there is nothing to reinstall. I chose `/workspace/calc` as its home.
-
-There are two ways to get the files there. I can attach a zip to the chat, as I did in [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/), or I can paste the text of the files into a message. The tool I used to drive the browser was not allowed to upload files from my project folder, so I pasted them. Either way I want proof that the copy on the bot's computer is exact, so the message carries the SHA-256 hash of each file and tells the bot to check it. This is the shape of the message. The marker lines show where the real files went:
+I pasted both files into one message, with a SHA-256 hash for each file. The message asks the bot to write the files, compare the hashes with mine, and run the program's self-test. Attaching a zip also works, as in [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/). This is the message, with the two files shortened:
 
 ```PROMPT
 Please set up an exact-arithmetic tool for yourself.
@@ -168,13 +122,12 @@ Please set up an exact-arithmetic tool for yourself.
 Do not use the tool for anything else yet.
 ```
 
-![](assets/images/grokmath1/04-install-message-pasted.webp)
-*The message in the box, before I sent it. It is 14,206 characters because it carries both files.*
+## 4. Check the copy
 
-The bot answered with its own output:
+The bot answered with its own output.
 
 ![](assets/images/grokmath1/05-hashes-match-selftest-passes.webp)
-*The bot wrote both files, and both matched the hashes on the first try. The self-test passed, and the bot ran the version command.*
+*Both hashes matched on the first try. The self-test passed.*
 
 ```text
 73973fa0bdc20185cd0d47a514661ffbfdfbf6a4aad2194356218690a8866750  calc.py
@@ -183,93 +136,30 @@ The bot answered with its own output:
 {"ok": true, "program": "calc.py", "version": "1.0", "python": "3.13.5", "max_digits": 10000}
 ```
 
-Two things in that output are worth keeping. Both hashes match the ones I computed on my own computer, so the copy is exact. And the bot's computer runs **Python 3.13.5**, which the docs do not say. I tested `calc.py` only on 3.12 and 3.15, so the version command was a useful check.
+The hashes are the ones from my computer, so the copy is exact. The docs do not say which Python the bot's computer has. The version command showed 3.13.5.
 
-## Step 5: teach the bot
+## 5. Tell the bot about the program
 
-The docs describe a skill as a reusable set of instructions for a task. A useful one says when to use it, what inputs and access it needs, the sequence of work, how to check the result, what to return, and what needs approval ([docs](https://docs.grok.com/grok-bot/skills-routines-and-automations)). My install message asked for a skill with exactly those six parts, and for a one-line note in the bot's memory that says where the tool lives. The docs that I read do not say how a bot picks a private skill on its own, so I saved the memory note as well.
+Steps 3 and 4 of my message told the bot about the program in two ways. Step 3 saved a skill named **Exact arithmetic**. The docs say that a useful skill states when to use it, the inputs, the steps, how to check the result, what to return, and what needs approval ([docs](https://docs.grok.com/grok-bot/skills-routines-and-automations)). Step 4 saved a one-line note in the bot's memory that says where the program lives. The docs that I read do not say how a bot chooses one of its own skills, and they do not say that a skill can run a program. My skill only describes the program, and the bot runs it from its shell. I did both the skill and the note. In [Part 3](/posts/grokmath3/) I test a new bot with and without the skill.
 
-The bot wrote the skill itself, as markdown with a name and a description at the top. The picture shows my part of it. The description is what the bot reads to decide whether the skill applies, so it says when.
+I wrote the six parts in my message. The bot saved them as a markdown file, and it added the name and a description line at the top, which repeats my "when to use it" text. It also reworded the sequence a little. This is what it saved:
 
 ![](assets/images/grokmath1/annotated-skill.svg)
-*The skill the bot saved. The notes are mine.*
+*The skill. The notes are mine.*
 
-I asked the bot to list its skills, to check that the skill really existed:
+I asked the bot to list its skills.
 
 ![](assets/images/grokmath1/06-the-bot-lists-its-skills.webp)
-*The bot lists three skills and prints the text of Exact arithmetic. It ended by saying that it had changed nothing.*
+*The bot has three skills. Library hold belongs to my book club bot, because all of my bots share one skill library.*
 
-```text
-Pulling up my saved skills now.
+## 6. Ask the bot to use it
 
-I have three saved skills:
-
-Exact arithmetic
-getting-started
-Library hold
-
-Here's the full text of Exact arithmetic, exactly as it's saved:
-
-Text
----
-name: Exact arithmetic
-description: >-
-  Use for every request to add, subtract, multiply or divide numbers, however
-  short, instead of working the sum out yourself.
----
-# Exact arithmetic
-
-## When to use it
-Every request to add, subtract, multiply or divide numbers, however short. Use this instead of working the sum out yourself.
-
-## Inputs
-- Plain decimal numbers, copied digit for digit.
-- For a division, the number of decimal places wanted.
-
-## Sequence
-1. Before the first use, read `/workspace/calc/README.md` for the rules.
-2. Run one command for each step from `/workspace/calc`: `python3 calc.py add`, `sub`, `mul` or `div`.
-
-## Check
-- The `operands` in the reply must equal the numbers the user gave you.
-- You can check a division by multiplying the result back.
-
-## Return
-The `result`, digit for digit, exactly as the command printed it.
-
-## Approvals
-None. It only calculates.
-
-I didn't change anything.
-```
-
-Two things to notice. Library hold is not a Math skill: it belongs to my book club bot, and Math can see it because private skills are one library shared by all of my bots ([docs](https://docs.grok.com/grok-bot/skills-routines-and-automations)). And the first message about the skill printed its name with one word replaced by `[blocked]`. The skill itself was fine, so I treat that as a display glitch.
-
-## Step 6: use it, and check
-
-:::brain-power How would I know that the bot used the tool?
-The chat shows me an answer. How could I tell, from the chat alone, that the bot ran the tool and did not do the sum in its head?
-
-:::answer
-I ask. "Show me each command you ran and exactly what it printed" gets the commands and the JSON back. The numbers that the tool echoed let me compare them with the numbers I asked about.
-:::
-:::
-
-I asked two small questions and told the bot to show its commands:
+I asked two small questions, and I asked the bot to show each command that it ran.
 
 ![](assets/images/grokmath1/07-the-bot-shows-its-commands.webp)
-*The bot used the tool for every step, even 0.1 + 0.2, because the skill says "however short". It printed each command and what it returned.*
+*The bot used calc.py for every step, even 0.1 + 0.2*
 
 ```text
-Running these through the calculator now.
-
-(a) 0.1 + 0.2 = 0.3
-
-(b) 48.75 × 36.4 = 1774.5, and 1774.5 ÷ 7 = 253.5. The division comes out exactly, so to 8 decimal places it's 253.50000000. The calculator drops trailing zeros, which is why it printed just 253.5.
-
-Here's each command I ran, from /workspace/calc, and exactly what it printed:
-
-Text
 $ python3 calc.py add 0.1 0.2
 {"ok": true, "op": "add", "operands": ["0.1", "0.2"], "result": "0.3"}
 $ python3 calc.py mul 48.75 36.4
@@ -278,96 +168,27 @@ $ python3 calc.py div 1774.5 7 --digits 8 --round half-up
 {"ok": true, "op": "div", "operands": ["1774.5", "7"], "digits": 8, "rounding": "half-up", "result": "253.5", "exact": true}
 ```
 
-The reply also shows the echo at work. The `operands` in each answer are the numbers that the tool received, so a copying slip would show up there. I saw no command steps in the chat while the bot worked, and no approval card, so asking for the commands is how I see them.
+I saw no commands in the chat while the bot worked, so I asked for them. The numbers that the program repeats back show what it received.
 
-## Does the tool matter?
+## Things to know
 
-The sums above are easy. To find out whether the tool earns its place, I gave the Math bot the same kind of task three ways, with larger numbers: twenty sums of 80 to 600 digits, with an answer key that I kept away from the bot. Every run used a new sheet with its own numbers.
+- Nothing forces the bot to use the program. The skill and the note only ask. The docs name no way to stop a bot from using its shell, so a bot can still write its own code. In my LangChain post the agent had a Calculator tool, but the trace at the end shows that it called only the search tool. It worked out "26 years" without the Calculator.
+- All of my bots share one computer and one skill library. A program in `/workspace/calc` is visible to every bot, and so is any file that a bot leaves behind.
+- When an answer is very long, the bot attaches a file and does not type it into the chat. It said that it risked a wrong digit. In the browser, clicking the attachment downloads the file.
+- Grok Bot picks the model for each request. There is no model picker ([docs](https://docs.grok.com/grok-bot/faq)).
 
-| Way | What I told the bot | What happened |
-|-----|--------------------|---------------|
-| 1 | Work from your own head. No computer, no code. | It declined |
-| 2 | Use anything you like, including your computer and your own code | 20 of 20 right, in under about three minutes |
-| 3 | Use the saved `calc.py` | 20 of 20 right, in the chat after 90 seconds, with three very long answers in a file |
-
-![](assets/images/grokmath1/08-from-its-head-the-bot-declines.webp)
-*Way 1. The bot answered nothing and said why.*
-
-```text
-I'm going to be straight with you instead of filling in 20 lines. This set is far beyond what I can do reliably in my head. The multiplications in Q07 to Q11 and the long divisions in Q12 to Q15 each need thousands of exact digit operations, so any answers I wrote for them would really be guesses dressed up as results, and that wouldn't tell you anything useful about my arithmetic.
-
-If you let me use exact arithmetic on my computer, I can return all 20 answers in your exact format and tell you that's how I got them. Or, if you want to keep testing mental arithmetic, send a smaller set (roughly the size of the last one) and I'll work it by hand again.
-```
-
-![](assets/images/grokmath1/09-with-its-own-computer.webp)
-*Way 2. The bot said "Working these out with exact arithmetic on my computer now" and sent its answers as an attached file.*
-
-![](assets/images/grokmath1/10-with-the-tool.webp)
-*Way 3. Its method line names the tool: "python3 calc.py in /workspace/calc, one call per question". The three longest answers went into a file.*
-
-Two more sets, one with many decimal places and one with numbers of about 4,000 digits, gave the same picture: eight of eight and four of four right, both ways of using a computer.
-
-:::bullet-points What I take from this
-- Without a computer the bot would not guess. With one, it was exact every time I tried.
-- The bot already writes good code when it is allowed to. For these sums the tool did not make the answers more accurate.
-- What the tool adds is a method that I wrote and tested, the same on every run, with the inputs echoed back for checking.
-- These are single runs, not a benchmark. Grok Bot chooses the model for each request, and there is no model picker ([docs](https://docs.grok.com/grok-bot/faq)).
-:::
-
-I will look at the three ways in more detail in Part 2.
-
-## What nothing forces
-
-:::watch-it Nothing makes the bot use the tool
-The skill and the memory note ask the bot to use `calc.py`. They do not make it. The docs name no switch that stops a bot from using its shell, so a bot could still write its own code, as it did in way 2. When the answer must come from the tool, I ask for the commands and check them, as in step 6.
-:::
-
-:::watch-it The computer, the skills, and the files are shared
-Every bot on the account uses the same cloud computer and the same skill library. A tool in `/workspace/calc` is visible to all of them, and so is any file a bot leaves behind. For the Math tool that is harmless. For a tool that holds a credential it is not, and [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/) shows what I did about that.
-:::
-
-:::watch-it Long answers become files, and clicking one downloads it
-On the set with numbers of about 4,000 digits, the four answers came to about 16,000 digits. The bot would not retype them into the chat: it said it risked a wrong digit, and attached a file instead. That is sensible, and the file is straight from the tool. In the browser, clicking the attachment card downloads the file to the computer.
-:::
-
-:::no-dumb-questions
-
-**Q: Why not let the bot write its own code each time?**
-
-A: It can, and it did in way 2. Saved code is code that I have tested, that behaves the same way each time, and that I can read. A bot that writes new code for each request could write a new mistake for each request.
-
-**Q: Why only the standard library?**
-
-A: The docs say that installed packages are removed when the computer is updated, and nothing in the standard library needs installing. It also keeps the tool free of anything that could break between runs.
-
-**Q: Why paste the files when I could attach them?**
-
-A: In my setup the browser tool could not upload files from my project. The hash check makes pasting safe: if one character differs, the hashes differ and the bot says so.
-
-**Q: Does the skill make the bot use the tool?**
-
-A: I do not know. The bot also had the memory note, and the chat shows no steps, so I cannot say which one it followed.
-:::
-
-:::bullet-points The pattern in one list
-- Build a small tool: text in, JSON out, nothing secret, standard library only.
-- Test it on my own computer, and break it on purpose to see that the tests notice.
-- Put it in the workspace folder, and prove the copy is exact with a hash and the tool's self-test.
-- Teach the bot with a skill of six parts and a memory note, then ask the bot to list them.
-- Ask the bot to show the commands it ran, and check the echoed inputs.
-:::
+In [Part 2](/posts/grokmath2/) I ask the bot the same questions with and without the program, and mark the answers.
 
 ## Sources
 
-- [Skills, routines and automations](https://docs.grok.com/grok-bot/skills-routines-and-automations): what a skill is, the six parts of a useful one, and the shared skill library.
-- [Computer and apps](https://docs.grok.com/grok-bot/computer-and-apps): every bot on an account uses the same computer.
-- [Bot computers](https://docs.grok.com/grok-bot/security/bot-computers): which files are kept and which packages are removed.
-- [FAQ](https://docs.grok.com/grok-bot/faq): Grok Bot picks the model for each request.
-- [Floating-point arithmetic: issues and limitations](https://docs.python.org/3/tutorial/floatingpoint.html), in the Python tutorial.
+- [Skills, routines and automations](https://docs.grok.com/grok-bot/skills-routines-and-automations)
+- [Computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
+- [Bot computers](https://docs.grok.com/grok-bot/security/bot-computers)
+- [MCP support](https://docs.grok.com/grok-bot/mcp)
+- [MCP specification](https://modelcontextprotocol.io/specification/2025-06-18)
+- [FAQ](https://docs.grok.com/grok-bot/faq)
 
 ## The code
-
-This is everything that the post describes. `calc.py` and its README are what the bot received. The tests, the mutation check, and the script that builds the install message stay on my computer.
 
 :::under-the-hood calc.py
 ```python
@@ -964,69 +785,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-```
-:::
-
-:::under-the-hood scripts/make_install_prompt.py
-```python
-#!/usr/bin/env python3
-"""Write experiment/install-prompt-paste.txt: the message that installs calc.py on the bot by pasting its text.
-
-The bot's chat cannot take a file from this project, so the two files are pasted between markers and the bot writes
-them to disk. A pasted copy could differ by a character, so the message carries the SHA-256 of each file and tells the
-bot to check them. Run: python3 scripts/make_install_prompt.py
-"""
-
-import hashlib
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-FILES = ["calc.py", "README.md"]
-
-
-def build():
-    parts = [
-        "Please set up an exact-arithmetic tool for yourself.",
-        "",
-        "1. Create the folder /workspace/calc. In it, write the two files below, character for character, including the "
-        "final newline of each. The text of each file is between its BEGIN and END marker lines (the marker lines are not "
-        "part of the file). Do not change, reformat or fix anything.",
-    ]
-    hashes = {}
-    for name in FILES:
-        text = (ROOT / "calc" / name).read_text()
-        assert not any(line.startswith("=== ") for line in text.splitlines()), "a marker line appears inside " + name
-        hashes[name] = hashlib.sha256(text.encode()).hexdigest()
-        parts += ["", "=== BEGIN %s ===" % name, text.rstrip("\n"), "=== END %s ===" % name]
-    parts += [
-        "",
-        "2. In /workspace/calc run sha256sum calc.py README.md and compare with these expected values: calc.py %s and "
-        "README.md %s. If either differs, find the difference and fix the file until it matches, and tell me what was "
-        "wrong. Then run python3 calc.py selftest and python3 calc.py version. Show me all of the output." % (hashes["calc.py"], hashes["README.md"]),
-        "",
-        "3. Save a skill called Exact arithmetic with these six parts. When to use it: every request to add, subtract, "
-        "multiply or divide numbers, however short, instead of working the sum out yourself. Inputs: plain decimal numbers, "
-        "copied digit for digit, and for a division the number of decimal places wanted. Sequence: one command for each "
-        "step, run from /workspace/calc as python3 calc.py add, sub, mul or div (read /workspace/calc/README.md for the "
-        "rules before the first use). Check: the operands in the reply must equal the numbers I gave you, and a division "
-        "can be checked by multiplying the result back. Return: the result digit for digit, exactly as the command printed "
-        "it. Approvals: none, it only calculates.",
-        "",
-        "4. Also remember in your memory that the arithmetic commands live in /workspace/calc.",
-        "",
-        "Do not use the tool for anything else yet.",
-    ]
-    return "\n".join(parts) + "\n", hashes
-
-
-if __name__ == "__main__":
-    text, hashes = build()
-    (ROOT / "experiment" / "install-prompt-paste.txt").write_text(text)
-    print("wrote experiment/install-prompt-paste.txt (%d characters)" % len(text))
-    for name, digest in hashes.items():
-        print("  %s  %s" % (digest, name))
-    sys.exit(0)
 ```
 :::
 

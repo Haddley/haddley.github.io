@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" font-family="Arial, Helvetica, sans-serif">
-<title>The pattern for a Grok Bot with a tool</title>
+<title>Giving a Grok Bot a tool: six steps</title>
 <desc>Six steps in four places. On your own computer: build the tool, then test it. On the bot's cloud computer: install it, then prove the copy is exact with a SHA-256 check and the tool's selftest. In the bot's skills and memory: teach the bot when and how to use it. In the chat: ask the bot to show the commands it ran, then check them.</desc>
 <style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:16px;font-weight:700}.s{fill:#9fb3cc;font-size:13px}.cap{font-size:15px;font-weight:700}.ln{fill:none;stroke-width:3}.zone{fill:#9fb3cc;font-size:12px}.zl{stroke:#2c4363;stroke-width:2;fill:none}.num{fill:#0f1b2d;font-size:12px;font-weight:700}
 @keyframes a_n0{0.00%{opacity:0.3}2.50%{opacity:1}15.67%{opacity:1}16.57%{opacity:0.3}100.00%{opacity:0.3}}.a_n0{animation:a_n0 24.0s infinite;opacity:0.3}
@@ -22,7 +22,7 @@
 @media (prefers-reduced-motion:reduce){.a_n0{animation:none;opacity:1}.a_n1{animation:none;opacity:1}.a_n2{animation:none;opacity:1}.a_n3{animation:none;opacity:1}.a_n4{animation:none;opacity:1}.a_n5{animation:none;opacity:1}.a_e1{animation:none;opacity:1}.a_e2{animation:none;opacity:1}.a_e3{animation:none;opacity:1}.a_e4{animation:none;opacity:1}.a_e5{animation:none;opacity:1}.cp{display:none}.still{display:block}}.still{display:none}</style>
 <defs><marker id="m_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker></defs>
 <rect class="bg" width="960" height="340" rx="18"/>
-<text class="t" x="24" y="34" style="font-size:19px">The pattern: six steps, four places</text>
+<text class="t" x="24" y="34" style="font-size:19px">Giving a bot a tool: six steps</text>
 <text class="zone" x="12" y="68">On your Mac</text><path class="zl" d="M12 76 L308 76"/>
 <text class="zone" x="332" y="68">On the bot's cloud computer</text><path class="zl" d="M332 76 L628 76"/>
 <text class="zone" x="652" y="68">The bot's skill</text><path class="zl" d="M652 76 L788 76"/>

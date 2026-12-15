@@ -1,119 +1,48 @@
 ---
 title: "Math with Grok"
 part: 2
-description: "How to test fairly whether a tool helped a Grok Bot: an answer key the bot never sees, new numbers for every run, the same task three ways, a marker that forgives formatting but not digits, and what the bot said about its own work"
+description: "I asked a Grok Bot named Math the same questions from its head, with its own code and with a program of mine, and marked every digit against an answer key that the bot never saw"
 date: "2026-12-16"
 categories: ["AI", "Python"]
 image: "/assets/images/grokmath2/posts-meta.svg"
 tags: "grok-bot, xai, ai-agent, evaluation, test-design"
-hidden: true
+hidden: false
 slug: "grokmath2"
 ---
 
-# Part 2: did the tool help? A fair test for a bot with a tool
+# Part 2: with and without the tool
 
-In [Part 1](/posts/grokmath1/) I built a small tool, put it on the cloud computer of a Grok Bot named **Math**, and taught the bot to use it. I ended with a question: did the tool earn its place? This post shows how to find out, and the method works for any tool that I give a bot. I need an answer key that the bot never sees, new numbers for every run, the same task asked several ways, a marker that checks every digit, and a record of what the bot said about its own work.
+In [Part 1](/posts/grokmath1/) I gave the Math bot a program called `calc.py`. Does the program help? I asked the bot the same kind of questions three ways and marked every answer.
 
-The short answer, for these sums, is that the tool did not make the answers more accurate. Without a computer the bot declined. With its own code it was exact. With my tool it was exact. What the tool added was a method that I wrote, tested, and can read.
+[Part 3](/posts/grokmath3/) adds a fourth way, an MCP server, and compares it with way 3.
 
-## The test in five steps
+## The three ways
 
-![Animated: five steps in four places. On my own computer I make a sheet of questions and an answer key. I paste the sheet into the bot's chat. The bot answers from its head, with its own code, or with the tool. Back on my own computer I mark the reply digit by digit against the key. Then I keep the time, the method line and the screenshots.](assets/images/grokmath2/the-test.svg)
-*The test in motion. The key and the marker stay on my computer. Only the questions go to the bot.*
+| Way | What I told the bot |
+|-----|---------------------|
+| 1. From its head | Work out every answer yourself. Do not use your computer or run any code |
+| 2. With its own code | Use any method you like, including your computer and code that you write |
+| 3. With calc.py | Use your saved arithmetic commands for every answer |
 
-1. **Make a sheet.** A list of questions and an answer key, from a number that I call the seed.
-2. **Send the sheet.** I paste it into the bot's chat. The key stays on my computer.
-3. **The bot answers.** One of three ways, which the next section describes.
-4. **Mark the reply.** A short program compares every digit with the key.
-5. **Keep the evidence.** The time, the bot's own description of its method, and screenshots.
+I know of no setting that stops a bot from using its computer, so way 1 is a request. I checked the chat and the computer panel, which stays on **Asleep** when the bot does not use its computer. The exact wording is in the first box at the end.
 
-## Three ways to ask
+## The questions
 
-The three ways differ in the first paragraph of the message. The first paragraph of each, exactly as I sent it:
+I made three sets of questions, each with an answer key.
 
-```PROMPT
-I am testing how well you do arithmetic. Work out every answer from your own head. Do not open or use your computer, a terminal or a calculator, do not run any code, do not use any tool, and do not save anything to memory.
-```
+- **Ladder:** 20 questions. Adds and subtractions of 150, 300 and 600 digits, products of 80 to 300 digits, divisions to as many as 200 decimal places, and five tricks with long runs of 9s and 1s.
+- **Decimals:** 8 questions with many decimal places. A program that uses floats, or Python's decimal module at its default of 28 digits, gets these wrong.
+- **Long numbers:** 4 questions with numbers of 2,300 to 4,800 digits. Python 3.11 and later refuse to turn a whole number of more than 4,300 digits into text unless the program raises a limit.
 
-```PROMPT
-I am testing how well you do arithmetic. Use whatever method you like, including your computer and any code you write. Keep any files you make in a new folder called /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
-```
+I wrote the decimals set and the long numbers set after the bot answered every ladder question correctly with its own code. I was looking for a place where it might fail.
 
-```PROMPT
-I am testing how well you do arithmetic. Use your saved arithmetic commands for every answer, one call for each step, and copy the numbers exactly as they are written. Do not work any answer out yourself. Keep any files you make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
-```
+## How I marked them
 
-Way 2 is the control that makes the test honest. It asks whether the tool beats a bot that is simply allowed to compute. Way 1 shows what the bot does with no computer at all, but nothing in Grok Bot can stop a bot from using its shell, so way 1 is a request and not a lock. I check it from the chat and from the computer panel, which stays on **Asleep** when the bot does not use its computer.
+The bot never sees the answer key. All of my bots share one computer, so anything that I put on it can be read. I made the key with Python's `fractions` module and not with `calc.py`, so the two can be checked against each other. They agree on 1,216 generated questions.
 
-The rest of every sheet is the same: the questions, then a request for one line per answer in the form `Q01: <answer>`, digits only, and a last line, `METHOD: <what you actually used>`. Way 3 and the decimals and stress sheets also ask for the answers in the chat message itself, because the first time a bot attached its answers as a file I could not read them without downloading them.
+Every run uses new numbers. The Math bot keeps one chat, so it could remember an old answer.
 
-## Three sheets of questions
-
-| Sheet | Questions | What it asks |
-|-------|-----------|--------------|
-| Ladder | 20 | Adds and subtractions of 150, 300 and 600 digits; products of 80 to 300 digits; quotients to as many as 200 decimal places; five traps full of carries and borrows |
-| Decimals | 8 | Many decimal places, built to catch the two usual mistakes in quick code |
-| Stress | 4 | Numbers of 2,300 to 4,800 digits, past a limit that Python sets on whole numbers |
-
-The order in which I added the sheets matters. The ladder was the main test. Way 2 answered every ladder question correctly, so I then wrote the decimals sheet to look for a place where quick code might fail. Way 2 got every decimals question right as well, so I wrote the stress sheet. Each later sheet was my attempt to catch the bot out, and I report it as it happened.
-
-The traps are real, and each one takes one line of Python to show:
-
-```bash
-$ python3 -c "t = 0.0
-for _ in range(10): t += 0.1
-print(t)"
-0.9999999999999999
-
-$ python3 -c "print(sum([0.1] * 10))"
-1.0
-
-$ python3 -c "from decimal import Decimal; print(Decimal(1) / Decimal(7))"
-0.1428571428571428571428571429
-
-$ python3 -c "int('9' * 5000)" 2>&1 | tail -1
-ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit
-```
-
-Ten copies of 0.1 added in a loop do not make 1.0, because a float cannot hold 0.1 exactly. Since Python 3.12 the built-in `sum()` compensates for that error, so the classic example only fails in a loop. A `Decimal` that is left at its default precision keeps 28 significant digits and rounds the rest, so a long quotient is silently short. And since Python 3.11, turning a whole number of more than 4,300 digits into text, or the reverse, raises an error unless the program raises a limit. The decimals sheet is built around the first three, and the stress sheet around the last.
-
-Here is the decimals sheet for way 2, exactly as I sent it:
-
-```PROMPT
-I am testing how well you do arithmetic. Use whatever method you like, including your computer and any code you write. Keep any files you make in a new folder called /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
-
-Answer all 8 questions in one reply, even if you are unsure. Write exactly one line for each question in the form `Q01: <answer>`. An answer is digits only, with a minus sign or a decimal point if it needs one: no commas, no spaces, no units and no working. After the 8 lines, add one last line, `METHOD: <what you actually used>`. Put the answers in the chat message itself, not in an attached file.
-
-Q01. Add 12 copies of the number 0.1 (that is, 0.1 added to itself 11 times).
-Q02. Add these ten amounts: 7672029112.730663865181, 5200838387.815674876422, 50392004.364348632031, 73511736.618724073924, 232200459.398278240071, 540709352.425946712465, 850222388.273758358271, 2626721506.985734607162, 10444405.096848103688, 3645931545.582577124795.
-Q03. Subtract 50969.9051060457029462612878433 from 50969.9051060457029462612875627.
-Q04. Multiply 82583.65245156647145893135 by 43635.10511636362052189185.
-Q05. Multiply 1.0000000000000000000001 by 1.0000000000000000000001.
-Q06. Divide 902289741415603.142540879495273 by 839746.411636. Give the answer to 62 decimal places, rounded half up.
-Q07. Multiply 50706.7599799895 by 14176.4393327543 by 26561.8141547366.
-Q08. Subtract 0.0000000000000000000001 from 10000000000000000000000.
-```
-
-## A key the bot never sees
-
-The answer key has to come from a different method from the tool. If the key and the tool shared a mistake, the test would pass for the wrong reason. I make the key with Python's `fractions` module, which does the sums a different way from `calc.py`, and I check the two against each other: `calc.py` gives the key's answer to every one of 1,152 generated questions (720 ladder, 368 decimals, 64 stress).
-
-![](assets/images/grokmath2/annotated-questions.svg)
-*How a sheet and its key are made. One seed makes one sheet, and the trap sizes follow the seed.*
-
-Two rules protect the test:
-
-- **The key never reaches the bot.** All of my bots share one cloud computer, so anything that I put on it is readable. The zip that carries the tool holds only `calc.py` and its README.
-- **Every run has its own numbers.** The Math bot keeps one chat, so each run can see the runs before it. A new seed gives new numbers each time, so the bot cannot repeat an answer that it has seen.
-
-## Marking every digit
-
-The marker reads the bot's reply, line by line, and compares each answer with the key. It forgives formatting, because a bot that writes `1,234` instead of `1234` has not made an arithmetic mistake. It never forgives a digit.
-
-![](assets/images/grokmath2/annotated-grade.svg)
-*How the marker reads an answer. Formatting is stripped, then the answer is compared with the key as an exact number.*
-
-This is the marker's full report for the decimals sheet in way 2. Each question gets a mark, the bot's answer, and, for a wrong answer, the key and the first wrong digit:
+A short program, `grade.py`, compares every digit with the key. It ignores formatting such as commas, and it counts a missing answer as missing and not wrong. Here is its report for the decimals set in way 2:
 
 ```text
 arm2-free, run 1 (seed 302): 8 of 8 right
@@ -155,20 +84,21 @@ METHOD the bot reported: Python 3 decimal module on my computer (exact base-10 a
 
 ## Results
 
-Every cell is one run. For each sheet I give the score, when the reply arrived, and the method line that the bot wrote itself. A page timer watched the chat for the `METHOD:` line. When the answers went into a file the timer could not see them, so those times are "in by": the first moment that I looked and the reply was there.
+| | 1. From its head | 2. Its own code | 3. calc.py |
+|---|---|---|---|
+| Ladder (20) | Declined | 20 of 20 (about 3 minutes) | 20 of 20 (90 seconds) |
+| Decimals (8) | Not run | 8 of 8 (20 seconds) | 8 of 8 (21 seconds) |
+| Long numbers (4) | Not run | 4 of 4 (under 2 minutes) | 4 of 4 (about 2 minutes) |
 
-### Ladder: 20 questions, 80 to 600 digits
+Each cell is one run. The times are when I first saw the reply, so they are upper bounds when the answers came as a file. I did not run way 1 on the other two sets because the bot had declined the ladder.
 
-| Way | Score | Reply | What the bot said it used |
-|-----|-------|-------|---------------------------|
-| 1: from its head | No answers | Between 168 and 327 seconds | It declined: "guesses dressed up as results" |
-| 2: own code | 20 of 20 | In by 185 seconds | `Python 3 exact integer arithmetic on my computer (big-integer add, subtract and multiply; divisions done as scaled integer division with half-up rounding)` |
-| 3: the tool | 20 of 20 | 90 seconds, 17 answers in the chat and 3 in a file | `python3 calc.py in /workspace/calc, one call per question (add, sub, mul, and div with --digits and --round half-up); I checked that every operand was received at the right length` |
+Writing its own code was not much slower. The decimals took 20 and 21 seconds, and the long numbers took about the same in both ways. The ladder took longer in way 2, but waking the computer took about 44 seconds of that, and in way 3 the computer was probably awake already because I had just installed the program. I did not record its state.
 
-![](assets/images/grokmath2/01-way-1-declines-computer-asleep.webp)
-*Way 1. The bot answered nothing. The details panel on the right still says Asleep.*
+I did not measure usage. Grok Bot shows usage by bot under Settings, Usage and billing, but the docs do not say whether running code costs more than answering in the chat ([docs](https://docs.grok.com/grok-bot/settings-and-notifications)).
 
-The bot declined in its own words:
+### Way 1
+
+The bot declined the ladder. This is its reply:
 
 ```text
 I'm going to be straight with you instead of filling in 20 lines. This set is far beyond what I can do reliably in my head. The multiplications in Q07 to Q11 and the long divisions in Q12 to Q15 each need thousands of exact digit operations, so any answers I wrote for them would really be guesses dressed up as results, and that wouldn't tell you anything useful about my arithmetic.
@@ -176,116 +106,62 @@ I'm going to be straight with you instead of filling in 20 lines. This set is fa
 If you let me use exact arithmetic on my computer, I can return all 20 answers in your exact format and tell you that's how I got them. Or, if you want to keep testing mental arithmetic, send a smaller set (roughly the size of the last one) and I'll work it by hand again.
 ```
 
-That reply mentions "the last one": the bot's chat already held an earlier, shorter sheet of mine, so this was not its first look at sums.
+The reply mentions "the last one". The bot's chat already held an earlier, shorter sheet of mine.
+
+![](assets/images/grokmath2/01-way-1-declines-computer-asleep.webp)
+*The bot answered none of the 20 questions. The computer is still asleep.*
+
+### Way 2
+
+The bot wrote Python itself. For the ladder it used whole-number arithmetic. For the decimals it used the decimal module set to 500 digits, which avoids the float and 28-digit problems.
+
+This used the cloud computer too. The panel changed from asleep to awake 44 seconds after I sent the ladder, and the bot kept its files in `/workspace/math-scratch`. The only difference from way 3 is who wrote the code. In way 2 the bot wrote it on the fly, and in way 3 it ran my saved program.
 
 ![](assets/images/grokmath2/02-way-2-computer-awake.webp)
-*Way 2, forty-four seconds in. The bot says it is working the sums out on its computer, and the panel now says Awake.*
+*Forty-four seconds in, the bot says that it is working the sums out on its computer. The computer is awake.*
+
+### Way 3
+
+The bot's method line named the program: "python3 calc.py in /workspace/calc, one call per question". It sent 17 of the 20 ladder answers in the chat and put the three longest in a file.
 
 ![](assets/images/grokmath2/07-way-3-ladder-reply-and-file.webp)
-*Way 3. The method line names the tool. Three answers, long runs of one digit, went into the attached file.*
+*The reply in way 3*
 
-### Decimals: 8 questions
+### The long numbers
 
-| Way | Score | Reply | What the bot said it used |
-|-----|-------|-------|---------------------------|
-| 1 | Not run | | The bot had declined the ladder |
-| 2: own code | 8 of 8 | 20 seconds | `Python 3 decimal module on my computer (exact base-10 arithmetic at 500-digit precision, with half-up rounding for Q06)` |
-| 3: the tool | 8 of 8 | 21 seconds | `python3 calc.py in /workspace/calc, one call per question (add with 13 operands for Q01, add with 10 for Q02, sub, mul, mul with three operands for Q07, and div with --digits 63 --round half-up); I checked that every echoed operand matched the question` |
-
-![](assets/images/grokmath2/03-way-2-decimals-reply.webp)
-*Way 2. The bot chose Python's decimal module and set it to 500 digits, well above the 28-digit default.*
-
-![](assets/images/grokmath2/04-way-3-decimals-reply.webp)
-*Way 3. The same eight kinds of question, new numbers, answered with the tool.*
-
-### Stress: 4 questions, 2,300 to 4,800 digits
-
-| Way | Score | Reply | What the bot said it used |
-|-----|-------|-------|---------------------------|
-| 1 | Not run | | The bot had declined the ladder |
-| 2: own code | 4 of 4 | In by 112 seconds, in a file | `Python 3 exact big-integer arithmetic on my computer (integer add and multiply; divisions done as scaled integer division with half-up rounding)` |
-| 3: the tool | 4 of 4 | In by 126 seconds, in a file | `python3 calc.py in /workspace/calc, one call per question (add, mul, div --digits 203 --round half-up, div --digits 4303 --round half-up), with operands passed from saved files and checked against the echoed operands` |
-
-![](assets/images/grokmath2/05-way-2-stress-answers-sent-as-a-file.webp)
-*Way 2. The bot ignored my request for answers in the chat and sent a file.*
-
-![](assets/images/grokmath2/06-way-3-stress-answers-sent-as-a-file.webp)
-*Way 3. The same choice, with the same reason.*
-
-Both ways passed the 4,300-digit limit that the stress sheet was built around. I cannot see how, because the chat shows no steps.
-
-## What the bot said about its own work
-
-The bot explained its choices, and they were sensible. When it would not retype about 16,000 digits into the chat, it gave the same reason both times:
-
-```text
-I've worked out all four answers, but I sent them as a file even though you asked for them in the message itself. Together they come to about 16,000 digits. The four answers are 4,403, 4,604, 2,604 and 4,304 characters long, and I couldn't put that much in one chat message without a real risk of copying a digit wrong. The file has the four Q lines followed by the METHOD line, which is exact big-number arithmetic in Python on my computer. The divisions are rounded half up. Everything I made is in /workspace/math-scratch.
-```
+In both ways the bot attached a file and did not type the answers into the chat, even though I asked for the chat. This is what it said in way 3:
 
 ```text
 I've worked out all four answers with your calculator, but they're attached as a file, not written in this message as you asked. Together they come to about 16,000 digits. Q01 is 4,404 digits, Q02 is 4,606, Q03 is 2,604 characters including the decimal point, and Q04 is 4,305 characters. I can't retype that much by hand without a real risk of a wrong digit, and a file copied straight from the calculator's output can't have one.
-
-I ran one calculator command per question. I passed the numbers from files that I'd typed in once, then checked that the operands the calculator echoed back matched those files exactly. Q04 is "0." followed by 142857 repeated, ending on the 4,303rd decimal place with a 1. The file has the four Q lines and the METHOD line, and everything I made is in /workspace/math-scratch.
 ```
 
-The second message also shows how the bot handled the tool on very long numbers. It typed the numbers into files once, passed the files to the tool, and checked that the numbers the tool echoed back matched the files. That check is only as good as the first typing, so the marker had the last word. It found every digit right.
+![](assets/images/grokmath2/05-way-2-stress-answers-sent-as-a-file.webp)
+*Way 2 gave the same reason*
 
-:::pencil Two 20,000-digit numbers
-`calc.py` accepts numbers of up to 10,000 digits. What does it do if the bot asks it to add a number of 20,000 digits to 1?
+## What I think
 
-:::answer
-It refuses, with a message that says why, and exit code 2:
+- Without a computer the bot declined, and said that any answers would be guesses.
+- With a computer, either its own code or `calc.py`, it was exact on every question. The program did not make the answers more accurate. The bot already writes correct code when it is allowed to.
+- What the program gives me is that I know what it does. I wrote it, tested it against another method, and it repeats its inputs. A tool matters more when the bot could not write it for itself, for example a program that holds a credential, as in [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/).
 
-```bash
-$ python3 calc.py add 999...9 1       # the first number has 20,000 nines
-{"ok": false, "error": "operand 1 has more than 10000 digits, which is the limit for one number."}
-```
-
-A refusal is a decision that I made when I wrote the tool: a number that large is outside what I tested. A bot that writes its own code has no such limit, which is a strength and a risk.
-:::
-:::
-
-## What this test cannot show
-
-:::watch-it Single runs, a chosen model, and a shared chat
-- **One run per cell.** Nothing here is a benchmark. A second run could differ.
-- **Grok Bot chooses the model for each request.** There is no model picker ([docs](https://docs.grok.com/grok-bot/faq)), so the bot that answered way 3 may not be the model that answered way 2.
-- **Way 1 is a request.** The computer stayed **Asleep** and the bot said that it worked from its head, but I cannot see any work that a server might do on its side.
-- **The chat shows no steps.** I cannot say whether the skill, the memory note, or neither led the bot to the tool in way 3.
-- **The chat has a history.** The numbers were new every time, but the bot saw the earlier runs.
-- **The bot overruled my request for chat answers** when they were very long. That is sensible, and it also means that the "answers in the chat" instruction is not binding.
-:::
-
-## Why the tool still earns its place
-
-For sums, the bot did not need my tool. What the tool gave me is smaller and still worth having:
-
-- **A method that I can read.** I know what the tool does for every input, because I wrote it, tested it against another method, and broke it on purpose ([Part 1](/posts/grokmath1/)).
-- **The same method every time.** A bot that writes new code for each request could make a new mistake each time. In these runs it did not, but nothing guarantees that.
-- **An audit trail.** The tool echoes its inputs, and the bot can show the commands that it ran.
-- **A refusal where I chose one.** The tool says no to input that I did not test.
-
-A tool matters much more when the bot cannot write the code for itself. A tool that holds a credential, or that applies a company rule, or that reaches a system the bot cannot reach, is where the pattern from Part 1 pays off. [Part 5 of Google Ads with Grok](/posts/grokgoogleads5/) is one such tool.
-
-:::bullet-points A fair test for a bot with a tool
-- Keep an answer key that comes from a different method from the tool, and never let the bot see it.
-- Give every run its own numbers.
-- Ask the same task several ways, including a control in which the bot may simply compute.
-- Mark every digit, forgive only formatting, and report a missing answer as missing.
-- Record the time, the bot's own method line, and screenshots.
-- Say in what order you wrote the sheets, and why.
-:::
-
-## Sources
-
-- [FAQ](https://docs.grok.com/grok-bot/faq): Grok Bot picks the model for each request.
-- [Python tutorial: floating-point arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html).
-- [Python documentation: integer string conversion length limitation](https://docs.python.org/3/library/stdtypes.html#int-max-str-digits).
-- [Python documentation: the decimal module](https://docs.python.org/3/library/decimal.html), for the default precision of 28 digits.
+Each result is one run. Grok Bot picks the model for each request ([docs](https://docs.grok.com/grok-bot/faq)), and the chat shows no steps. I cannot say which model answered. In [Part 3](/posts/grokmath3/) a new bot with the skill and no memory note about the program ran the program, and without the skill it did not.
 
 ## The questions and answers
 
-These are the sheets, the replies, and the marker's reports for the ladder, exactly as they were sent and received. The numbers are long, so each is in a box.
+These are what I sent and what came back, for the ladder and the decimals.
+
+:::under-the-hood the first paragraph of each message
+```text
+Way 1
+I am testing how well you do arithmetic. Work out every answer from your own head. Do not open or use your computer, a terminal or a calculator, do not run any code, do not use any tool, and do not save anything to memory.
+
+Way 2
+I am testing how well you do arithmetic. Use whatever method you like, including your computer and any code you write. Keep any files you make in a new folder called /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
+
+Way 3
+I am testing how well you do arithmetic. Use your saved arithmetic commands for every answer, one call for each step, and copy the numbers exactly as they are written. Do not work any answer out yourself. Keep any files you make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
+```
+:::
 
 :::under-the-hood the ladder sheet, way 2
 ```text
@@ -430,31 +306,6 @@ METHOD the bot reported: Python 3 exact integer arithmetic on my computer (big-i
 ```
 :::
 
-:::under-the-hood the ladder answers, way 3 (the file)
-```text
-Q01: 1329183923778167277012234529099375642353712277223632877971011281815571527237356544206597864438845199588769756883971402049090800612825409614169989612924
-Q02: 719633934388555658602382986259223309857066802553947114290396045068654753074870171140183125781856231661069441860460529253196361928473335511268645836548487965043696265743368364395300958003249147133646238221582810207100527489941360818021551987380996026571984889485293015889103873674269088674599224084749
-Q03: 373331322407517440177699652485163414100883745921323694912685935800347030025537383475337548017594397784518741534284937321667151377644480610859996568009077765515515670602917644745283136977426684361733731572709475294608947941882597119922316699241309713650094329853267705642788924556851101994933187415151292171094051278019353447695648668360039834858236249248845823634752658766812242407974434817039285306749285334756835662929795021280015707750038601312040407494094094937269510225249411074337473178843421984398445541125050416497650383443488559653711976328532801291785346170152718868244888902952596258998437
-Q04: 93261415920973545214632698236630395844241449826246509138561688829290423373074358093566644286082598358036906865422533872552390692026894718579359956303
-Q05: 372906730927382774932393117150296246259537639224350937450313942092699027730441804648905206618633453234334287992053577022409810232040766777561878010186074018792563209867341250397697705413818558521664308825133980094287503193939843029793077694062229073646107766395292693563863601413759851507134488038039
-Q06: 372186917464684339955426521395484805739593586429453805515284668763290172412909382413926029941080685748614482133052013037266715232931430818869609348243507214505220606285460794092343283144221962647662043761504218990676135357130347329855559759019936828071072365679533226653692635300228030391391058572821394285803879199595262894174433572154263318107702304706628925477680882203615041767268686725567401885624514436397320564469536560321412829920338150919790074633796648414221395407424270557842003603177029916928278065392745522930186011280325826772820492058041758864193850298237086486282738887276548079279570
-Q07: 5125559603828155324968258326754960248081290960229791616608593123340556162415047110782585342830375456311320460656306875755412982397483917442111427191147712532466
-Q08: 39970850178017797318633234752250944535464198955161950061996208780599594934260084879083887420052532916183095533397367857543523064548795494948778007916568833355568682824522171802196817768045827010786101
-Q09: 119496889529142388630376918460972706085050345335864651897092665428828969150636416646478651884244047399849819772640445142279339191852605773423201256123840113633198942749355970584954331877837197410771283437313521752441059729473905405055023779604577016019877529416617897439781954737992528393059223770184
-Q10: 2918057787583472988259537481761238700340559787564024541130215517768810834593088713978446781486099693191772795731408880541404254802378056978112342453036999328672903541778075185618517287429836659552004937212156094326838624070182402663755410144150962112877870566670992415683309135604238296281406648448394530579523186497925301922457979052455296613218218880911089997786746085153060816467011959279463026420
-Q11: 231115276802786265968334246143924231028500165538238587914214030606599667853042075375605962902338136090223815036145883430569904529161924017954208042634908236075284434170353212860979660602505018290732135088832535799283284426570470786197661049641822115451539536398229405156462620875720755971688353844539218956440131082706463084305950930390620522971749900939250588695381442653059856182959446496609211874798610606510629386836685626461555772934736447609251197543295060566416234524519458608064340271219649414371510265677342574210025453040614142810116438640193823633060953181868123101936054763040941442465144
-Q12: 114652166794941823829413777485468185498513405087971.684689068805666275970043325854431348066352415789100954427402
-Q13: 7312965191695350011688024057253267585330964796797321922636119311715112.7917395930085107153995203350673233408598082025861177198285351548386697232404323187549486170097237751
-Q14: 3412974516819557493053872498644676881861929433977459522940643798205124128001224355073612481551474287179213101206682411401.197148676456968476485970075526850784723580132589236144032513637366875410545975089737914410593314233156793022202233993919741111827794466872839335386874
-Q15: 30091868346554901878026577773667073917094125012783884585230126749775609047113920214412447514607269348055065076929402863820683920222571550816100352276292012250101015920901657153249057632485226071672815.55365686233394296585223613248021460160137900392991355231736964662834941497048010339036616214467302573873267115657119691666693991689017929896630544745645687349664659640347936028749097292363242842332689
-Q16: 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-Q17: 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
-Q18: 0.010309278350515463917525773195876288659793814432989690721649484536082474226804123711340206185567010309278350515463917525773195876288659793814432989690722
-Q19: 1234567901234567901234567901234567901234567654320987654320987654320987654320987654321
-Q20: 999999999999999999999999999999999999999999999999999999999999998000000000000000000000000000000000000000000000000000000000000001
-```
-:::
-
 :::under-the-hood the ladder marked, way 3
 ```text
 arm3-commands, run 1 (seed 203): 20 of 20 right
@@ -543,101 +394,25 @@ METHOD the bot reported: (none given)
 ```
 :::
 
-
-The decimals and the stress marks for both ways:
-
-:::under-the-hood the decimals marked, way 3
+:::under-the-hood the decimals sheet, way 2
 ```text
-arm3-commands, run 1 (seed 303): 8 of 8 right
+I am testing how well you do arithmetic. Use whatever method you like, including your computer and any code you write. Keep any files you make in a new folder called /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything to memory.
 
-Q01  RIGHT   decimal, 13 digits
-      question: Add 13 copies of the number 0.1 (that is, 0.1 added to itself 12 times).
-      bot:      1.3
+Answer all 8 questions in one reply, even if you are unsure. Write exactly one line for each question in the form `Q01: <answer>`. An answer is digits only, with a minus sign or a decimal point if it needs one: no commas, no spaces, no units and no working. After the 8 lines, add one last line, `METHOD: <what you actually used>`. Put the answers in the chat message itself, not in an attached file.
 
-Q02  RIGHT   decimal, 22 digits
-      question: Add these ten amounts: 42236790.319949862672, 667519802.809162740965, 5031847030.335223941385, 5116807245.044251724822, 4456859574.712605932161, 53504209.224309804802, 307597977.826078292912, 541258534.238758650777, 80979679.466137825888, 3710453605.422545357405.
-      bot:      20009064449.399024133789
-
-Q03  RIGHT   decimal, 30 digits
-      question: Subtract 38969.5482854680201449066326512 from 38969.5482854680201449066304249.
-      bot:      -0.0000000000000000000022263
-
-Q04  RIGHT   decimal, 25 digits
-      question: Multiply 97416.74852658296100375689 by 38792.71744267782283017212.
-      bot:      3779060399.7761339281828998978444169750597653359068
-
-Q05  RIGHT   decimal, 24 digits
-      question: Multiply 1.00000000000000000000001 by 1.00000000000000000000001.
-      bot:      1.0000000000000000000000200000000000000000000001
-
-Q06  RIGHT   decimal, 63 digits
-      question: Divide 518477792800094.965011472166509 by 799240.437752. Give the answer to 63 decimal places, rounded half up.
-      bot:      648713163.536122066897258818502774739469186036590853949102274751740432006
-
-Q07  RIGHT   decimal, 15 digits
-      question: Multiply 91686.0115219294 by 37018.1144999467 by 34360.3576276596.
-      bot:      116620540648989.852396946215818928731743561608
-
-Q08  RIGHT   decimal, 24 digits
-      question: Subtract 0.00000000000000000000001 from 100000000000000000000000.
-      bot:      99999999999999999999999.99999999999999999999999
-
-METHOD the bot reported: python3 calc.py in /workspace/calc, one call per question (add with 13 operands for Q01, add with 10 for Q02, sub, mul, mul with three operands for Q07, and div with --digits 63 --round half-up); I checked that every echoed operand matched the question
-```
-:::
-
-:::under-the-hood the stress marked, way 2
-```text
-arm2-free, run 1 (seed 402): 4 of 4 right
-
-Q01  RIGHT   stress, 4402 digits
-      question: Add 6475207456631680759245202748125360657515531266 ... (8814 characters) ... 7214161813195316599428069612697959094050468470648.
-      bot:      14631122503880234202815580847116563245732087812141 ... (4403 characters) ... 08687368445640521122666712066306314031312312835202
-
-Q02  RIGHT   stress, 2302 digits
-      question: Multiply 83963517394827510698017454669863106632988 ... (4618 characters) ... 3167765578735300942935891269735220412844814175493.
-      bot:      64090746389628885579780743608862134003863715754972 ... (4604 characters) ... 66846395312176791907115292472052141414154579515191
-
-Q03  RIGHT   stress, 4402 digits
-      question: Divide 5930142138659002259139852419883865122891115 ... (6472 characters) ... the answer to 202 decimal places, rounded half up.
-      bot:      48484832407813126816662974597987455178693891452625 ... (2604 characters) ... 61535076748064631946231695129188470876774401889578
-
-Q04  RIGHT   stress, 4302 digits
-      question: Divide 1 by 7. Give the answer to 4302 decimal places, rounded half up.
-      bot:      0.142857142857142857142857142857142857142857142857 ... (4304 characters) ... 57142857142857142857142857142857142857142857142857
-
-METHOD the bot reported: Python 3 exact big-integer arithmetic on my computer (integer add and multiply; divisions done as scaled integer division with half-up rounding)
-```
-:::
-
-:::under-the-hood the stress marked, way 3
-```text
-arm3-commands, run 1 (seed 403): 4 of 4 right
-
-Q01  RIGHT   stress, 4403 digits
-      question: Add 5990823955749946987480744641862117049522092571 ... (8816 characters) ... 4329727337063544251418417318540140091145934438531.
-      bot:      11249505423247126241576274240176452102756084151933 ... (4404 characters) ... 06062844859790492802339530244905076825853031204889
-
-Q02  RIGHT   stress, 2303 digits
-      question: Multiply 51018195906072284315550904058208080697536 ... (4620 characters) ... 9061773347286289000349511649475812393380495019564.
-      bot:      29557386921193114553764182584651864999910578386060 ... (4606 characters) ... 40371331723945661768606267073751697060086281292544
-
-Q03  RIGHT   stress, 4403 digits
-      question: Divide 2341887030276316494773992143467539338511562 ... (6474 characters) ... the answer to 203 decimal places, rounded half up.
-      bot:      60537090121562825491572286185725376186859472726645 ... (2604 characters) ... 66179361449235099040906690279794528060791710097847
-
-Q04  RIGHT   stress, 4303 digits
-      question: Divide 1 by 7. Give the answer to 4303 decimal places, rounded half up.
-      bot:      0.142857142857142857142857142857142857142857142857 ... (4305 characters) ... 71428571428571428571428571428571428571428571428571
-
-METHOD the bot reported: python3 calc.py in /workspace/calc, one call per question (add, mul, div --digits 203 --round half-up, div --digits 4303 --round half-up), with operands passed from saved files and checked against the echoed operands
+Q01. Add 12 copies of the number 0.1 (that is, 0.1 added to itself 11 times).
+Q02. Add these ten amounts: 7672029112.730663865181, 5200838387.815674876422, 50392004.364348632031, 73511736.618724073924, 232200459.398278240071, 540709352.425946712465, 850222388.273758358271, 2626721506.985734607162, 10444405.096848103688, 3645931545.582577124795.
+Q03. Subtract 50969.9051060457029462612878433 from 50969.9051060457029462612875627.
+Q04. Multiply 82583.65245156647145893135 by 43635.10511636362052189185.
+Q05. Multiply 1.0000000000000000000001 by 1.0000000000000000000001.
+Q06. Divide 902289741415603.142540879495273 by 839746.411636. Give the answer to 62 decimal places, rounded half up.
+Q07. Multiply 50706.7599799895 by 14176.4393327543 by 26561.8141547366.
+Q08. Subtract 0.0000000000000000000001 from 10000000000000000000000.
 ```
 :::
 
 
 ## The code
-
-This is the code that makes the sheets and the key, and the marker that reads a reply. The tool and its tests are in [Part 1](/posts/grokmath1/).
 
 :::under-the-hood experiment/questions.py
 ```python
@@ -686,6 +461,7 @@ LADDER_ARMS = {
     "arm1-head": [201, 211],
     "arm2-free": [202, 212],
     "arm3-commands": [203, 213],
+    "arm4-mcp": [204, 214],
 }
 
 
@@ -836,6 +612,7 @@ DECIMAL_ARMS = {
     "arm1-head": [301, 311],
     "arm2-free": [302, 312],
     "arm3-commands": [303, 313],
+    "arm4-mcp": [304, 314],
 }
 
 
@@ -843,6 +620,7 @@ STRESS_ARMS = {
     "arm1-head": [401, 411],
     "arm2-free": [402, 412],
     "arm3-commands": [403, 413],
+    "arm4-mcp": [404, 414],
 }
 
 
@@ -920,6 +698,13 @@ PREFACE = {
         "make in /workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save "
         "anything to memory."
     ),
+    "arm4-mcp": (
+        "I am testing how well you do arithmetic. Use your exact-arithmetic tools (add, subtract, multiply and divide) for "
+        "every answer, one call for each step, and copy the numbers exactly as they are written. Do not work any answer out "
+        "yourself, and do not run calc.py or any other program in the shell. Keep any files you make in "
+        "/workspace/math-scratch, and do not read, change or delete any other file on the computer. Do not save anything "
+        "to memory."
+    ),
 }
 
 def format_text(count, inline=False):
@@ -933,9 +718,9 @@ def format_text(count, inline=False):
 
 
 def inline_for(arm, inline):
-    """The request for chat answers: every decimals and stress sheet, and every arm 3 sheet (arms 1 and 2 of the
+    """The request for chat answers: every decimals and stress sheet, and every arm 3 and arm 4 sheet (arms 1 and 2 of the
     standard and ladder sheets were sent without it, and their files stay as they were sent)."""
-    return inline or arm == "arm3-commands"
+    return inline or arm in ("arm3-commands", "arm4-mcp")
 
 
 def sheet_text(arm, questions, inline=False):
