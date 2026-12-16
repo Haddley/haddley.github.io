@@ -378,6 +378,10 @@ I used the Publish To Environment workflow instead. `latest` means the newest bu
 ![](assets/images/al-go-workflows/gh-24-publish-succeeded.webp)
 *The publish took under four minutes*
 
+:::watch-it This deployment route is being retired
+AL-Go published my apps through the Business Central automation API, because my app registration only has `Automation.ReadWrite.All`. Microsoft lists the extension upload in that API as deprecated, with removal planned for 2027 release wave 1. The preferred route is the admin center API, which needs the `AdminCenter.ReadWrite.All` permission and an entry under Authorized Microsoft Entra apps in the admin center.
+:::
+
 ![](assets/images/al-go-workflows/bc-05-sandbox-map.webp)
 *Trey Research, in Chicago, now has a map*
 
@@ -507,6 +511,11 @@ Then I ran Publish To Environment with `current` and `Production`, as before.
 ![](assets/images/al-go-workflows/bc-17-production-two-versions.webp)
 *Extension Management lists 1.1.7.0 as installed, and keeps 1.0.5.0*
 
+:::no-dumb-questions
+**Q: Why are there two versions of each app?**
+A: Only one version of each is installed, the one that is ticked. Upgrading leaves the old version published but not installed. I can unpublish it to take it off the list, starting with Customer Locations because it depends on Maths.
+:::
+
 :::bullet-points Recap
 - AL-Go for GitHub gave me workflows to create apps, build, test, release and publish.
 - My unit tests ran inside the build.
@@ -529,5 +538,6 @@ Then I ran Publish To Environment with `current` and `Production`, as before.
 - [AL-Go-PTE template](https://github.com/microsoft/AL-Go-PTE)
 - [Register a sandbox environment](https://github.com/microsoft/AL-Go/blob/main/Scenarios/RegisterSandboxEnvironment.md)
 - [Update AL-Go system files](https://github.com/microsoft/AL-Go/blob/main/Scenarios/UpdateAlGoSystemFiles.md)
+- [Automation APIs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/itpro-introduction-to-automation-apis), including the deprecation notice and unpublishing
 - [AL-Go-PTE](/posts/al-go-pte/), my earlier post
 - [Map Extension](/posts/mapextension/), where the map came from

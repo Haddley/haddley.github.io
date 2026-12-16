@@ -8,7 +8,7 @@ topics: ["ci-cd-pipelines", "business-central-development", "github-actions", "a
 tools: ["AL-Go", "GitHub Actions", "Business Central", "Microsoft Entra", "Leaflet", "Google Maps"]
 status: current
 checked: "2026-12-16"
-source_hash: "a7b755ed8e57"
+source_hash: "73141c793cba"
 generated_by: gemma4:12b
 ---
 
@@ -38,4 +38,4 @@ generated_by: gemma4:12b
 I built a pipeline that builds and tests both apps on each push and deploys to a sandbox. A release reaches Production when I run Publish To Environment.
 
 ## Caveats
-The use of a direct Google Maps tile address is for demonstration only and may violate terms of service for production use.
+The use of a direct Google Maps tile address is for demonstration only and may violate terms of service for production use. The deployment used the Business Central automation API, whose extension upload Microsoft lists as deprecated.
