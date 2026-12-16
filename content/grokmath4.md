@@ -77,7 +77,7 @@ Without the key, or with a wrong one, the function answers 401 and nothing runs.
 
 The key has to get from Azure into Grok without my seeing it. I read it with the Azure CLI straight onto the clipboard, so it was never on the screen, in a file or in this post. I pasted it into the form myself and cleared the clipboard. From then on, whatever makes the calls must hold the key and send it with every request. I did not look at how Grok stores it. If it leaked, I would make a new key in the Azure portal or with the CLI and update the connector.
 
-The Azure docs describe a stronger choice: built-in authentication (in preview) that follows the OAuth rules of the MCP authorization specification, so that a client signs in with Microsoft Entra ID, and key checking is switched off ([docs](https://learn.microsoft.com/azure/azure-functions/functions-mcp-tutorial#remote-mcp-server-authorization)). The docs describe it for servers made with the extension or with an SDK, and I did not try it on my plain function. The specification's way for a web server is a short-lived access token in an `Authorization: Bearer` header on every request ([specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)). Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves ([Cloudflare](https://blog.cloudflare.com/code-mode-mcp/)). The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send. I did not test OAuth.
+The Azure docs describe a stronger choice: built-in authentication (in preview) that follows the OAuth rules of the MCP authorization specification, so that a client signs in with Microsoft Entra ID, and key checking is switched off ([docs](https://learn.microsoft.com/azure/azure-functions/functions-mcp-tutorial#remote-mcp-server-authorization)). The docs describe it for servers made with the extension or with an SDK. The specification's way for a web server is a short-lived access token in an `Authorization: Bearer` header on every request ([specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)). Cloudflare's MCP server for its own API is a real example: it follows OAuth 2.1 and gives the agent only the permissions that the user approves ([Cloudflare](https://blog.cloudflare.com/code-mode-mcp/)). The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send to the plain function. A server that asks for a sign-in gets a different form, and I tried that on the extension version. It is in the section about OAuth below.
 
 ## 3. Add it to the bot
 
@@ -295,6 +295,83 @@ My own call with no session header logged `False`, and my own call with one logg
 I first added a fifth tool, `session_probe`, whose input schema had an empty `required` list. After that redeploy the bot said twice that exact-arithmetic-ext was no longer installed, although Settings still listed it as connected and the server answered my own requests. I then gave the tool one required argument and redeployed. The connector came back, but the bot still saw four tools, and calling the fifth failed with "not found". So the bot seems to keep the tool list from the day that I added the connector. I do not know whether the empty list or the redeploy made the connector vanish, and I did not test it. A tool that I add later may need the connector to be added again.
 :::
 
+## Does Grok Bot work with OAuth sign-in?
+
+Yes, with some work. I tested it on the extension version, because the docs describe built-in authentication for servers made with the extension or with an SDK. The steps and commands are in a box at the end, with placeholders for the names.
+
+**1. Turn it on.** In the Azure portal I opened the function app, then **AI**, then **Turn on MCP authentication**, and gave a new Entra app registration a name. That registration stands for the server, and it has one scope, `user_impersonation`. The page says that it turns off key-based access. A request with no sign-in now gets a 401 and a `WWW-Authenticate` header that points to the server's protected resource metadata. The old key alone gets a 401 too. The metadata names Microsoft Entra ID as the place to sign in, and the scope `user_impersonation`.
+
+![](assets/images/grokmath4/06-the-portal-says-mcp-authentication-is-on.webp)
+*I turned on MCP authentication in the portal, and the AI page now says that authentication is on. The server name is hidden.*
+
+**2. Add it to Grok with no header.** Grok asks for the address first. The form is the one from section 3, with a name and a server URL, and I left the header empty. I clicked **Add MCP**.
+
+![](assets/images/grokmath4/14-grok-add-mcp-server-asks-for-a-name-and-address.webp)
+*Grok's first form asks for a name and the server address. I left the header empty. The server name is hidden.*
+
+Grok then contacted the address, and the form changed to **OAuth Credentials Required**. It had read the metadata and filled in Microsoft's authorize address, token address and scopes by itself. It asked for a client ID, and the client secret was optional. Entra cannot register a client on request ([Microsoft says so](https://learn.microsoft.com/azure/app-service/configure-authentication-mcp)), so Grok needs a client ID from me. Grok's docs describe an OAuth Client ID field in the desktop app's form ([docs](https://docs.grok.com/grok-bot/computer-and-apps)). The browser form had no such field, and asked for the client ID only after it had the address.
+
+![](assets/images/grokmath4/07-grok-asks-for-oauth-credentials.webp)
+*Grok asked for OAuth credentials. It had filled in Microsoft's endpoints and the scopes itself, and I still had to give it a client ID. The tenant and the app are hidden.*
+
+**3. Create a client for Grok.** The client ID that Grok asks for is the ID of an app registration in Entra that stands for Grok. I made a second app registration, for my tenant only: a public client with no secret, because Grok's form says that PKCE only is recommended. The Azure CLI command is one line, and it prints the **Application (client) ID**, which is the client ID that Grok asks for.
+
+```text
+az ad app create --display-name <grok client> --sign-in-audience AzureADMyOrg --is-fallback-public-client true --query appId -o tsv
+```
+
+**4. Give Grok the client ID.** I pasted the client ID into the **Client ID** box, left **Client Secret** empty, and kept **Token Auth Method** on `none (PKCE only, recommended)`. The endpoints and scopes were already filled in. Clicking **Save & Connect** makes Grok build a sign-in request and open a Microsoft popup.
+
+![](assets/images/grokmath4/15-grok-oauth-form-with-the-client-id.webp)
+*The OAuth form with the client ID pasted in. The secret stays empty, and the method is PKCE only. The tenant, the app and the client ID are hidden.*
+
+**5. Register Grok's reply address.** Entra also needs the reply address: the address that Microsoft sends the browser back to, with a one-time code, after the sign-in. OAuth calls it the redirect URI, and Entra keeps it on the client's registration. I did not know Grok's, so I read it from the sign-in request that Grok builds when I click **Save & Connect**. The request asks for an authorization code with PKCE, and its reply address is `https://grok.com/connectors-oauth-exchange-code/`. I registered exactly that address, with the slash at the end, on the Grok client as a public client reply address. Both of my Grok connectors signed in through it.
+
+The Azure CLI command that registers it is one line. Entra then lists the address under **Authentication**, then **Redirect URI configuration**, on the platform **Mobile and desktop applications**.
+
+```text
+az ad app update --id <grok client id> --public-client-redirect-uris https://grok.com/connectors-oauth-exchange-code/
+```
+
+![](assets/images/grokmath4/13-entra-lists-groks-redirect-uri.webp)
+*Entra's Authentication page for the Grok client. Its own text calls the address a redirect URI, or reply URL, and it is listed under Mobile and desktop applications.*
+
+**6. Let the server accept Grok.** The one-click feature allows only Visual Studio Code, both as a pre-authorized client and as an allowed client application. I added Grok's client to both lists. A pre-authorized client gets no approval screen from Microsoft, and I did not test whether the allowed list was needed.
+
+**7. Sign in, with pre-authorization.** With the reply address registered and the server's lists updated, I clicked **Save & Connect** again. Grok's dialog closed by itself within about six seconds, and Settings showed the connector as connected. Nothing asked me to approve anything, because I had pre-authorized the client.
+
+![](assets/images/grokmath4/09-manage-apps-lists-the-oauth-connector-as-connected.webp)
+*Manage apps now lists exact-arithmetic-oauth, the connector that I signed in with, as Connected. The key connector from before is beside it.*
+
+I asked the bot to use only that connector for `add` with 5 and 6, and `multiply` with 48.75 and 36.4. It answered 11 and 1774.5. The server saw two requests from an address in the United States, `add` and then `multiply`. Both returned 200, and the `add` call carried a session ID. The old key no longer passes, so the calls can only have come through the sign-in.
+
+![](assets/images/grokmath4/10-the-bot-answers-through-the-oauth-connector.webp)
+*The bot's answer through exact-arithmetic-oauth: 11 and 1774.5. What it says about its own tool list is wrong, as the next box explains.*
+
+:::watch-it The bot's account of its own tools was wrong
+The bot said that the new connector's tools were not in its tool list, and that looking the connector up by name gave a "not found" error. In the same reply it said that the calls to it went through, and the server log agrees. So I trust the log and not the bot's description of its tool list.
+:::
+
+**8. Sign in again, with the approval screens.** I wanted to see Microsoft's approval screens, so I removed Grok's client from the pre-authorized list and added the connector again with a new name, `exact-arithmetic-oauth2`. This time Grok's popup ended on its own page, **Unable to authorize app**, which says nothing about the cause.
+
+To see Microsoft's answer, I replayed Grok's request in a browser tab, with a temporary `http://localhost` reply address on the client, so that the answer showed in the address bar. It was `error=invalid_client` with `AADSTS650052`: the server's app registration had no service principal (an enterprise application) in my tenant. I did not check whether it had one during my first sign-in. I created it with `az ad sp create`, and I removed the `localhost` address afterwards.
+
+Microsoft then showed two approval screens. The first is for Grok's client. It asks to access my server, to maintain access to data that I have given it access to, and to view my basic profile.
+
+![](assets/images/grokmath4/11-microsoft-asks-for-permissions-1-of-2.webp)
+*Microsoft's first approval screen, for the Grok client, which is marked as not published by Microsoft. My email and domain are hidden.*
+
+The second is for the server's own registration. It has a box, **Consent on behalf of your organization**, that was ticked when the page opened.
+
+![](assets/images/grokmath4/12-microsoft-asks-for-permissions-2-of-2.webp)
+*The second approval screen. The ticked box means that the approval covers everyone in my organization.*
+
+I clicked **Next** and then **Accept**, and I left the box ticked. The grants that it made are for everyone in the organization (`AllPrincipals`), for the scopes `user_impersonation` and `offline_access`.
+
+After the approval I clicked **Save & Connect** again, and Grok connected. I asked the bot to use only `exact-arithmetic-oauth2` for `add` with 7 and 8, and `multiply` with 12.5 and 0.4. It answered 15 and 5. The server saw both calls, each with a 200, from an address in the United States, and the `add` call carried a session ID.
+
+I did not wait for the access token to expire, so I did not test the refresh that Grok's `offline_access` scope asks for.
+
 ## Clean up
 
 The demo made seven resources, and some of them bill for what they use. I did not check what the demo cost. One command removes the resource group and everything in it, and with the function app goes the key:
@@ -305,9 +382,11 @@ az group delete -n <resource-group>
 
 I ran it after taking the screenshots, and the function's address no longer resolves. I also disconnected the connector in **Manage apps**, which now says "Nothing installed yet".
 
+The extension and OAuth tests made more, and I removed all of it. The second resource group had eight resources, and I deleted it the same way, so its address no longer resolves either. In Microsoft Entra I deleted the two app registrations, their two service principals and the consent grants that covered everyone in my organization. Entra keeps a deleted registration in its recycle bin for 30 days, so I could still restore the two registrations until then. I disconnected the three connectors in **Manage apps**, which says "Nothing installed yet" again.
+
 ## What I did not test
 
-I did not test OAuth sign-in or the built-in MCP authentication, a second bot using the Azure connector, which server the bot picks when I do not name one, the ladder or the long numbers through Azure, the extension version on a decimals sheet, whether the bot keeps one session for several calls, what made the connector vanish for the bot, or another MCP client. I ran one decimals sheet, once.
+I did not test a token that has expired, a second bot using the Azure connector, the plain function with built-in authentication, which server the bot picks when I do not name one, the ladder or the long numbers through Azure, the extension version on a decimals sheet, whether the bot keeps one session for several calls, what made the connector vanish for the bot, or another MCP client. I ran one decimals sheet, once.
 
 ## The code
 
@@ -685,6 +764,154 @@ def divide(a: str, b: str, digits: int, rounding: str = "half-up") -> str:
         return json.dumps({"ok": False, "error": str(problem)})
     return json.dumps({"ok": True, "op": "div", "operands": [a, b], "digits": digits, "rounding": rounding,
                        "result": result, "exact": exact})
+```
+:::
+
+:::under-the-hood the steps for OAuth sign-in between Grok Bot and the extension version
+```text
+# The steps for OAuth sign-in between Grok Bot and the extension version, with placeholders for the names and ids.
+
+# 1. In the Azure portal: the function app > AI > Turn on MCP authentication > a name for the new app registration > Save.
+#    It creates an Entra app registration for the server, sets WEBSITE_AUTH_PRM_DEFAULT_WITH_SCOPES, and turns key checking off.
+
+# 2. A registration for Grok: a public client with no secret, and Grok's reply address.
+az ad app create --display-name <grok client> --sign-in-audience AzureADMyOrg --is-fallback-public-client true
+az ad app update --id <grok client id> --public-client-redirect-uris https://grok.com/connectors-oauth-exchange-code/
+
+# 3. Optional: pre-authorize Grok's client on the server's registration, with Microsoft Graph. A pre-authorized client gets no approval screen.
+#    The body keeps the entries that are there and adds one.
+az rest --method PATCH --uri https://graph.microsoft.com/v1.0/applications/<server registration object id> --headers Content-Type=application/json --body @preauth-body.json
+#    preauth-body.json: {"api": {"preAuthorizedApplications": [ <the existing entries>, {"appId": "<grok client id>", "delegatedPermissionIds": ["<id of the user_impersonation scope>"]} ]}}
+
+# 3b. Without pre-authorization, Microsoft needs a service principal for the server's registration, or the sign-in fails with AADSTS650052.
+#     Create it, and Microsoft then shows two approval screens. A box on the second one, "Consent on behalf of your organization", makes the approval cover everyone.
+az ad sp create --id <server app id>
+
+# 4. Allow Grok's client in App Service Authentication. Read the version 2 settings, add the client id to
+#    properties.identityProviders.azureActiveDirectory.validation.defaultAuthorizationPolicy.allowedApplications, and write the whole object back.
+az rest --method GET --uri "https://management.azure.com/subscriptions/<subscription>/resourceGroups/<resource-group>/providers/Microsoft.Web/sites/<app>/config/authsettingsV2?api-version=2023-12-01"
+az rest --method PUT --uri "<the same address>" --headers Content-Type=application/json --body @authsettings-v2.json
+
+# 5. In Grok: Settings > Connect Apps > Add a custom connector > Add MCP Server, with a name and the server address and no header.
+#    Grok then asks for OAuth credentials. Paste <grok client id> in Client ID, leave Client Secret empty, keep "none (PKCE only)", and click Save & Connect.
+```
+:::
+
+:::under-the-hood OAuth sign-in: what the server, Entra and Grok did
+```text
+Built-in MCP authentication on the extension server (Azure Functions, Microsoft Entra ID), 2026-12-15 UTC.
+Addresses and GUIDs are replaced by <app> and <guid>. No key or token is in this file.
+
+== 1. Requests to the server after the portal's Turn on MCP authentication (my own curl, 23:15Z and later)
+POST with no credentials -> 401
+WWW-Authenticate: Bearer realm="<app>", scope="api://<guid>/user_impersonation", resource_metadata="https://<app>/.well-known/oauth-protected-resource/runtime/webhooks/mcp"
+POST with the old mcp_extension key only -> 401
+GET /.well-known/oauth-protected-resource -> 200
+GET /.well-known/oauth-protected-resource/runtime/webhooks/mcp -> 200
+{"resource":"https://<app>/runtime/webhooks/mcp","authorization_servers":["https://login.microsoftonline.com/<guid>/v2.0"],"scopes_supported":["api://<guid>/user_impersonation"]}
+Entra: /.well-known/openid-configuration -> 200, /.well-known/oauth-authorization-server -> 404 (the Entra metadata is OpenID Connect only)
+
+== 2. What the one-click feature set up
+App registration created: 1 (single tenant), scope user_impersonation, pre-authorized client applications: 1 (Visual Studio Code)
+Allowed client applications in App Service Authentication: 1 (Visual Studio Code). Unauthenticated requests: Return401.
+App settings added: AzureFunctionsJobHost__extensions__mcp__system__webhookAuthorizationLevel (key checking off), WEBSITE_AUTH_PRM_DEFAULT_WITH_SCOPES
+
+== 3. What Grok showed after Add MCP with a name and the address and no headers
+Heading: OAuth Credentials Required. 'This server requires OAuth. Enter the credentials from your OAuth app registration.'
+Fields: Client ID (empty), Client Secret (optional, empty), Authorization Endpoint (auto-discovered: Entra v2.0 authorize), Token Endpoint (auto-discovered: Entra v2.0 token),
+        Scopes (auto-discovered: api://<guid>/user_impersonation and offline_access), Token Auth Method: none (PKCE only, recommended)
+
+== 4. The request that Grok built for the popup (read by wrapping window.open in the Grok tab)
+host login.microsoftonline.com, path /<guid>/oauth2/v2.0/authorize, response_type=code, code_challenge_method=S256, a state value, client_id set,
+redirect_uri=https://grok.com/connectors-oauth-exchange-code/, scope=api://<guid>/user_impersonation offline_access
+
+== 5. First tries, with a client ID that had no reply address registered
+Three popups, each: AADSTS500113: No reply address is registered for the application. (23:18:12Z, 23:21:34Z, 23:22:32Z)
+
+== 6. The fix, with the Azure CLI and Microsoft Graph
+Client registration grokmath-grok-client: single tenant, public client (no secret), reply address https://grok.com/connectors-oauth-exchange-code/ as a public client redirect
+Server registration: Grok's client added to its pre-authorized client applications (now 2: Visual Studio Code and Grok)
+App Service Authentication: Grok's client added to the allowed client applications (now 2)
+
+== 7. After the fix (23:24:45Z Save & Connect)
+Grok's dialog closed by itself within about six seconds. Settings > Connect Apps: 2 connected, exact-arithmetic-oauth listed.
+Requests that reached the server after the bot was asked to use exact-arithmetic-oauth (Application Insights, 23:25:06Z prompt):
+   23:25:36Z add 200 United States | session_check tool=add has_session_id=True fields=arguments,name,sessionid,transport
+   23:25:42Z multiply 200 United States 
+   (The bot asked for add 5 6 then multiply 48.75 36.4. The first of two requests is add, the second multiply. All from outside New Zealand, so from Grok's side.)
+
+== 8. What the bot said (full text in runs/extension-oauth-transcript.txt)
+5 + 6 = 11 and 48.75 x 36.4 = 1774.5, 'both came from the exact-arithmetic-oauth connector only'. The bot also said that this connector's tools were not in its tool list and that
+looking it up by name gave a 'not found' error, but that 'calls to it still went through'. The server log above agrees that the calls went through: both reached the server and
+returned 200. The old key no longer passes (section 1), so the calls can only have come through the OAuth connector.
+
+== 9. The same sign-in WITHOUT pre-authorization, to see Microsoft's approval screens (23:48Z to 23:55Z)
+I removed Grok's client from the server registration's pre-authorized client applications (now 1: Visual Studio Code), and added a new connector, exact-arithmetic-oauth2.
+Grok's popup ended on grok.com/connectors-oauth-error: 'Unable to authorize app. We couldn't connect your account.' It says nothing about the cause.
+To see Microsoft's answer I replayed the same authorize request in a browser tab, with a temporary reply address http://localhost on the Grok client, so that the answer showed in the address bar:
+   error=invalid_client, error_description=AADSTS650052: The app is trying to access a service '<guid>' (grokmath-mcp-ext-test) that your organization '<guid>' lacks a service principal for.
+Service principals (enterprise applications) before: server registration 0, Grok client registration 0. The tenant lets users consent to apps (ManagePermissionGrantsForSelf ... allow-consent-apps).
+Fix: az ad sp create --id <server app id>. The temporary localhost reply address was removed afterwards.
+Replaying the request again, Microsoft showed two approval screens (images 11 and 12 in the post):
+   1 of 2: grokmath-grok-client, 'This application is not published by Microsoft.' It would: access grokmath-mcp-ext-test; maintain access to data you have given it access to; view your basic profile. Buttons: Cancel, Next.
+   2 of 2: grokmath-mcp-ext-test, 'not published by Microsoft'. It would: view users' basic profile; maintain access to data you have given it access to. A box 'Consent on behalf of your organization' was ticked when the page opened.
+           Text: 'If you accept, this app will get access to the specified resources for all users in your organization. No one else will be prompted to review these permissions.' Buttons: Cancel, Accept.
+I clicked Next and then Accept, with the box ticked as it was. Resulting consent grants for the Grok client: consentType AllPrincipals (everyone in the organization), scopes offline_access and user_impersonation.
+
+== 10. After the approval: Save & Connect at 23:54:17Z
+Grok's dialog closed, Settings > Connect Apps said 3 connected. The prompt of 23:54:37Z asked the bot to use only exact-arithmetic-oauth2 (full reply in runs/extension-oauth2-transcript.txt).
+Requests that reached the server (Application Insights):
+   23:55:07Z add 200 United States | session_check tool=add has_session_id=True fields=arguments,name,sessionid,transport
+   23:55:07Z multiply 200 United States 
+```
+:::
+
+:::under-the-hood OAuth sign-in with pre-authorization: the bot's reply
+```text
+Grok Bot, Math bot, one message about the connector exact-arithmetic-oauth (the extension version, added with no header, signed in with Microsoft
+Entra ID through OAuth 2.1 and PKCE). The prompt is mine, the reply is the bot's, copied from the chat. Time 12:25 PM NZDT (23:25 UTC).
+
+--- prompt ---------------------------------------------------------------------------------------------------------------------
+First list the exact arithmetic tools you can see and say which connector or server each one comes from. Then use only the tools from the connector named exact-arithmetic-oauth: call add with 5 and 6, then call multiply with 48.75 and 36.4. Show each tool name, the arguments you sent and the result. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+--- reply ----------------------------------------------------------------------------------------------------------------------
+Checking which arithmetic tools I can see now.
+
+5 + 6 = 11, and 48.75 × 36.4 = 1774.5. Both came from the exact-arithmetic-oauth connector only.
+
+What I can see. Three exact-arithmetic connectors are installed and marked connected. Each one has 4 tools.
+
+exact-arithmetic (user-exact-arithmetic) is the server we set up earlier. It's the only one whose tools show up in my tool list: add, subtract, multiply and divide.
+exact-arithmetic-ext (user-exact-arithmetic-ext-xai) is marked connected with 4 tools. Its tools aren't in my tool list right now.
+exact-arithmetic-oauth (user-exact-arithmetic-oauth-xai) is also marked connected with 4 tools. Its tools aren't in my list either, and looking it up by name gave a "not found" error, so I can't show you its tool names from the list. Calls to it still went through.
+
+The calls, both to exact-arithmetic-oauth:
+
+Tool add with arguments {"numbers": ["5", "6"]} returned {"ok": true, "op": "add", "operands": ["5", "6"], "result": "11"}.
+Tool multiply with arguments {"numbers": ["48.75", "36.4"]} returned {"ok": true, "op": "mul", "operands": ["48.75", "36.4"], "result": "1774.5"}.
+
+I didn't run any shell commands or touch any files.
+```
+:::
+
+:::under-the-hood OAuth sign-in with the approval screens: the bot's reply
+```text
+Grok Bot, Math bot, one message about the connector exact-arithmetic-oauth2 (the extension version, added with no header, signed in with Microsoft
+Entra ID through OAuth 2.1 and PKCE, WITHOUT pre-authorization: Microsoft showed two approval screens and I approved). The prompt is mine, the reply is the
+bot's, copied from the chat. Time 12:54 PM NZDT (23:54 UTC).
+
+--- prompt ---------------------------------------------------------------------------------------------------------------------
+Use only the tools from the connector named exact-arithmetic-oauth2. Call add with 7 and 8, then call multiply with 12.5 and 0.4. Show each tool name, the arguments you sent and the result. Do not run calc.py or any shell command, and do not create, change or delete any files.
+
+--- reply ----------------------------------------------------------------------------------------------------------------------
+Checking for the exact-arithmetic-oauth2 connector now.
+
+7 + 8 = 15 and 12.5 × 0.4 = 5. Both answers came from the exact-arithmetic-oauth2 connector only.
+
+Tool add with arguments {"numbers": ["7", "8"]} returned {"ok": true, "op": "add", "operands": ["7", "8"], "result": "15"}.
+Tool multiply with arguments {"numbers": ["12.5", "0.4"]} returned {"ok": true, "op": "mul", "operands": ["12.5", "0.4"], "result": "5"}.
+
+exact-arithmetic-oauth2 is installed and shows as connected with 4 tools. Its tools don't appear in my tool list yet, but calls to it go through. I didn't run any shell commands or touch any files.
 ```
 :::
 
