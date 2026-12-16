@@ -3,13 +3,13 @@ type: concept
 slug: oauth-and-entra-sign-in
 title: "OAuth and Microsoft Entra sign-in"
 description: "I use OAuth to sign users and bots in to my own servers and to other services, with Microsoft Entra ID, GitHub and Google as the providers: the client, the resource, the redirect address, the secret and the approval screen."
-posts: [grokmath4, grokgoogleads5, grokgoogleads1, grokgoogleadsprivacy, businesscentralmcpclaudecode, configurecopilotsinglesignonforweb, spring-boot-6, customconnectorsappregistrations, azure-active-directory2, azure-active-directory]
+posts: [al-go-workflows, grokmath4, grokgoogleads5, grokgoogleads1, grokgoogleadsprivacy, businesscentralmcpclaudecode, configurecopilotsinglesignonforweb, spring-boot-6, customconnectorsappregistrations, azure-active-directory2, azure-active-directory]
 status: current
 checked: "2026-12-16"
 manual: true
 ---
 
-**Summary.** I used OAuth in ten posts, with Microsoft Entra ID as the provider in six, GitHub in one and Google in three. The same pieces came up each time: an app registration for the client, a second one for the resource when the resource is my own, the address that the provider sends the browser back to, a secret or PKCE, the scopes, and an approval screen. The post that goes furthest is the Grok Bot one, where I signed a bot in to my own MCP server through Entra and then followed the approval screens, the service principal and the clean-up.
+**Summary.** I used OAuth in eleven posts, with Microsoft Entra ID as the provider in seven, GitHub in one and Google in three. The same pieces came up each time: an app registration for the client, a second one for the resource when the resource is my own, the address that the provider sends the browser back to, a secret or PKCE, the scopes, and an approval screen. The post that goes furthest is the Grok Bot one, where I signed a bot in to my own MCP server through Entra and then followed the approval screens, the service principal and the clean-up.
 
 ## The idea
 - In OAuth an application gets access to a resource for a user, and the application never sees the user's password.
@@ -23,6 +23,11 @@ manual: true
 - Files that hold a secret or a refresh token are credentials, and I keep them out of Git.
 
 ## Claims
+- A GitHub workflow that deploys to Business Central signs in as an app of its own, which I registered in the Azure Portal.
+  > "To deploy, the workflows need their own identity. I registered an app in the Azure Portal." — al-go-workflows
+- With no user signed in, the app takes an application permission, which an administrator grants.
+  > "*I chose Application permissions and ticked Automation.ReadWrite.All*" — al-go-workflows
+  > "*I clicked Grant admin consent*" — al-go-workflows
 - In OAuth an application accesses a resource on behalf of a user.
   > "In OAuth 2 an application accesses a resource on behalf of a user." — customconnectorsappregistrations
 - With GitHub as the provider, my application never sees the user's password.

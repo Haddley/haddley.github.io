@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "slug": "al-go-workflows",
+      "title": "AL-Go workflows",
+      "description": "Build, test, deploy and release",
+      "date": "2026-12-17",
+      "categories": [
+        "Business Central",
+        "DevOps",
+        "Microsoft Dynamics"
+      ],
+      "tags": "al-go, github-actions, al-language, unit-testing, app-registration, ci-cd"
+    },
+    {
       "slug": "grokmath5",
       "title": "Math with Grok (Part 5)",
       "description": "I ran the Part 2 questions through the MCP server from Part 3, tested whether a new bot uses a tool without being told, and compared the MCP server with the plain program",
@@ -3725,5 +3737,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-16T01:31:22.831Z"
+  "generatedAt": "2026-12-16T20:28:00.228Z"
 }
