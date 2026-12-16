@@ -675,6 +675,32 @@ I checked the map, ran Create release with tag 1.2.0, and then ran Publish To En
 ![](assets/images/al-go-workflows/bc-26-production-road-map.webp)
 *Production has the road map*
 
+## Clean up after the demo
+
+When I had finished, I removed everything that let GitHub sign in to Business Central.
+
+First I tidied Production. I unpublished the old versions by hand, starting with Customer Locations. The 1.2.9.0 apps stayed installed.
+
+![](assets/images/al-go-workflows/bc-27-production-after-clean-up.webp)
+*Production lists one version of each app*
+
+I deleted the AL-Go deployment record from Microsoft Entra Applications in Production and in SandboxRun11. Business Central deletes the matching user along with the record.
+
+![](assets/images/al-go-workflows/bc-28-entra-applications-after.webp)
+*Microsoft Entra Applications in Production no longer lists AL-Go deployment*
+
+I deleted the app registration in the Azure portal. Azure can restore a deleted registration for 30 days.
+
+![](assets/images/al-go-workflows/az-13-deleted-applications.webp)
+*AL-Go deployment is now under Deleted applications*
+
+Last, I deleted the two repository secrets, the two GitHub environments and the fine-grained token.
+
+![](assets/images/al-go-workflows/gh-45-no-secrets.webp)
+*The repository has no secrets*
+
+The workflows can no longer deploy these apps. To deploy again, or to run Update AL-Go System Files, I would repeat the setup.
+
 :::bullet-points Recap
 - AL-Go for GitHub gave me workflows to create apps, build, test, release and publish.
 - My unit tests ran inside the build.
