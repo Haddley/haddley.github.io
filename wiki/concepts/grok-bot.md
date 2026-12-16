@@ -19,6 +19,7 @@ manual: true
 - Instructions are manners, not locks, so the real limit has to sit in the credentials.
 - A scheduled run can find nothing to do, and chat is the override.
 - A bot can be given a tool of its own, as a plain program on the shared computer with a skill, or as an MCP server. A new bot did not use either on its own without being told.
+- A connector added with the Add MCP Server form switches to an OAuth form when the server asks for a sign-in. It worked with Microsoft Entra ID once I gave it a client ID, registered its reply address, and either pre-authorized the client or approved Microsoft's two screens.
 - A connector added with the Add MCP Server form worked with a server that answers as an event stream and uses sessions, and the bot sent back the session ID. It seemed to keep the connector's tool list from the day that I added it.
 
 ## Claims
@@ -50,6 +51,12 @@ manual: true
   > "So the Grok Bot app keeps the entry with the account, and it is not a file on the computer." — grokmath3
 - A server added with the Add MCP Server form appears under Manage apps, and a server that a bot added by command does not.
   > "The server that the bot added by command in Part 3 never appeared there." — grokmath4
+- When an OAuth sign-in fails, Grok Bot's popup shows its own page and hides Microsoft's reason.
+  > "This time Grok's popup ended on its own page, **Unable to authorize app**, which says nothing about the cause." — grokmath4
+- Grok Bot's browser form asks for the server address first, and asks for an OAuth client ID only after it has contacted the server.
+  > "The browser form had no such field, and asked for the client ID only after it had the address." — grokmath4
+- Grok Bot asks for a client ID when a server needs an OAuth sign-in, and its reply address is a fixed address.
+  > "its reply address is `https://grok.com/connectors-oauth-exchange-code/`." — grokmath4
 - Grok Bot sends back the session ID that an MCP server gives it at initialize.
   > "So Grok sends back the session ID that `initialize` gave it." — grokmath4
 - The bot seems to keep a connector's tool list from the day it was added.

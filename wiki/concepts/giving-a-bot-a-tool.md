@@ -45,6 +45,8 @@ manual: true
   > "The extension version is a second copy of the tools, and the model reads less about each one." — grokmath4
 - Grok Bot sends back the session ID that the Azure Functions MCP extension gives it.
   > "So Grok sends back the session ID that `initialize` gave it." — grokmath4
+- Grok Bot can sign in to an MCP server through OAuth with Microsoft Entra ID, once it has a client ID, which is an Entra app registration that I create for it, and its reply address is registered. Microsoft asks the user to approve, unless the client is pre-authorized, and one approval can cover everyone in the organization.
+  > "Both returned 200, and the `add` call carried a session ID." — grokmath4
 - The bot seems to keep a connector's tool list from the day it was added.
   > "So the bot seems to keep the tool list from the day that I added the connector." — grokmath4
 - The plain function keeps one definition of the tools, and the same file serves the command and the web address.
@@ -72,4 +74,4 @@ manual: true
   > "Nothing forces the bot to use the program. The skill and the note only ask." — grokmath1
 
 ## What I concluded
-Choose how a tool is found and called by what you need to keep. A plain program with a skill is the least to write, and an MCP server is the standard that works with other clients. In both, say in an instruction when the bot should use the tool, because a new bot did not find it on its own. An MCP server on the web adds a key to look after and Azure resources to delete, and it is added with a form and not a pasted message. On Azure, a plain function around a file that is already tested keeps one definition of the tools. The Azure Functions MCP extension needs no protocol code, but it is a second copy of the tools with less for the model to read, and Grok Bot worked with it, reading the event stream and sending the session ID.
+Choose how a tool is found and called by what you need to keep. A plain program with a skill is the least to write, and an MCP server is the standard that works with other clients. In both, say in an instruction when the bot should use the tool, because a new bot did not find it on its own. An MCP server on the web adds a key to look after and Azure resources to delete, and it is added with a form and not a pasted message. The key can be replaced by an OAuth sign-in, which Grok Bot handled once I registered a client ID and its reply address. Microsoft then asks the user to approve, unless the client is pre-authorized, and an approval can cover everyone in the organization. On Azure, a plain function around a file that is already tested keeps one definition of the tools. The Azure Functions MCP extension needs no protocol code, but it is a second copy of the tools with less for the model to read, and Grok Bot worked with it, reading the event stream and sending the session ID.

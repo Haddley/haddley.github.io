@@ -14,10 +14,11 @@ manual: true
 ## The idea
 - An Azure Function runs my code when something calls its address, so another system can use a job that it cannot do itself, such as drawing a QR code or saving a record.
 - A function can be an MCP server. For the Foundry voice agent I used the Azure Functions MCP extension, which turns a Python function into a tool. For the Grok Bot I wrote one plain HTTP function around a server file that I had already tested.
-- Who may call it is a choice. The QR code function was anonymous. The two MCP servers need a function key in a header. Microsoft Entra sign-in is the stronger choice: the Foundry template shipped with it and I replaced it with a key, and I did not test it on the plain function.
+- Who may call it is a choice. The QR code function was anonymous. The two MCP servers need a function key in a header. Microsoft Entra sign-in is the stronger choice: the Foundry template shipped with it and I replaced it with a key, and I later tested it with Grok Bot on the extension version, not on the plain function.
 - Both MCP servers ran on the Flex Consumption plan with Application Insights, and Application Insights is where I read what had been called.
 - A demo is easiest to remove when it has a resource group of its own, because one command then removes everything, including the key.
 - Locally, the extension needs Azure Functions Core Tools and the Azurite storage emulator.
+- Built-in MCP authentication, which is Microsoft Entra ID sign-in in front of the server, worked with Grok Bot once I registered a client ID and its reply address and added Grok's client to the server's allowed clients, because the one-click feature allows only Visual Studio Code. Without pre-authorization, Microsoft also needed a service principal for the server and asked me to approve two screens.
 - Grok Bot worked with the extension version: it read the event stream and sent back the session ID, but it seemed to keep the tool list from the day that I added the connector, and it lost the connector after a redeploy.
 
 ## Claims
@@ -61,6 +62,22 @@ manual: true
   > "It answers only as an event stream, and it replies 406 to a client that does not accept both JSON and event streams." — grokmath4
 - The bot lost the connector after a redeploy, and I do not know why.
   > "I do not know whether the empty list or the redeploy made the connector vanish, and I did not test it." — grokmath4
+- The one-click feature makes an Entra app registration for the server, with one scope.
+  > "That registration stands for the server, and it has one scope, `user_impersonation`." — grokmath4
+- The client ID that Grok asks for belongs to a second Entra app registration that stands for Grok.
+  > "The client ID that Grok asks for is the ID of an app registration in Entra that stands for Grok." — grokmath4
+- Built-in MCP authentication made the server answer 401 with a pointer to its protected resource metadata.
+  > "A request with no sign-in now gets a 401 and a `WWW-Authenticate` header that points to the server's protected resource metadata." — grokmath4
+- The one-click feature allows only Visual Studio Code, so Grok's client had to be added.
+  > "The one-click feature allows only Visual Studio Code, both as a pre-authorized client and as an allowed client application." — grokmath4
+- A pre-authorized client gets no approval screen.
+  > "A pre-authorized client gets no approval screen from Microsoft, and I did not test whether the allowed list was needed." — grokmath4
+- Without pre-authorization, Microsoft refused the sign-in until the server's registration had a service principal.
+  > "the server's app registration had no service principal (an enterprise application) in my tenant." — grokmath4
+- Microsoft showed two approval screens, and a ticked box made the approval cover everyone in the organization.
+  > "The grants that it made are for everyone in the organization (`AllPrincipals`), for the scopes `user_impersonation` and `offline_access`." — grokmath4
+- After the OAuth sign-in, both calls from Grok returned 200.
+  > "Both returned 200, and the `add` call carried a session ID." — grokmath4
 - The plain function keeps one definition of the tools.
   > "The plain function keeps one definition of the tools, and the same file runs as a command in Part 3 and on the web here." — grokmath4
 - One command removes the demo's resource group, and the key goes with it.
@@ -81,4 +98,4 @@ manual: true
   > "The publish takes one or two minutes and prints the address" — grokmath4
 
 ## What I concluded
-An Azure Function is a good size for a service that one other system calls. Decide first who may call it: nobody needs to be checked for a harmless QR code, a server that runs for a bot needs at least a function key, and Entra sign-in is the stronger choice that I removed from the Foundry template and did not test on the plain function. Decide next how to write an MCP server: the extension saves protocol code only when starting from nothing, and my plain function kept one tested file. Grok Bot worked with both. Give a demo a resource group of its own, read what was called in Application Insights, and check the cost, which I did not do for the Grok demo.
+An Azure Function is a good size for a service that one other system calls. Decide first who may call it: nobody needs to be checked for a harmless QR code, a server that runs for a bot needs at least a function key, and Entra sign-in is the stronger choice. I removed it from the Foundry template, and later tested it with Grok Bot on the extension version, where it worked once I had registered a client ID and its reply address, and, without pre-authorization, created a service principal and approved two Microsoft screens. Decide next how to write an MCP server: the extension saves protocol code only when starting from nothing, and my plain function kept one tested file. Grok Bot worked with both. Give a demo a resource group of its own, read what was called in Application Insights, and check the cost, which I did not do for the Grok demo.

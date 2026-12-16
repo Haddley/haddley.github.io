@@ -19,6 +19,7 @@ manual: true
 - Integrating multiple MCP servers allows an AI to consult different sources, such as official documentation, before processing data.
 - Custom tools can act as a bridge between AI-generated drafts and final actions by requiring human approval.
 - The Azure Functions MCP extension simplifies the process of turning Python functions into usable tools.
+- Built-in MCP authentication on the extension version worked with Grok Bot through OAuth, once I registered a client ID and its reply address. Microsoft asked me to approve two screens unless the client was pre-authorized.
 - I wrote the same four calculator tools for the extension and ran them on my Mac and on Azure: the records matched my plain server and Grok Bot called them, sending the session ID, but the tool list carries only a name, a description and argument types.
 - A command-type MCP server on Grok Bot runs on the bot's computer and is registered with the account, and the Grok Bot docs do not seem to explain how to write one.
 
@@ -59,8 +60,16 @@ manual: true
   > "If a client cannot start a command, a server on the web, as in Part 4, reaches it, with a key to look after and Azure resources to delete." — grokmath5
 - A remote MCP server on Azure Functions can require a function key in a header.
   > "Without the key, or with a wrong one, the function answers 401 and nothing runs." — grokmath4
-- The Add MCP Server form sends only a fixed header, so OAuth sign-in was not tested.
-  > "The Add MCP Server form has only a name, an address and headers, so a fixed header was what I could send." — grokmath4
+- The Add MCP Server form sends a fixed header, so it suits a key, and a server that asks for a sign-in gets a different OAuth form.
+  > "so a fixed header was what I could send to the plain function." — grokmath4
+- Grok Bot read an MCP server's protected resource metadata and filled in Microsoft's addresses and scopes by itself.
+  > "It had read the metadata and filled in Microsoft's authorize address, token address and scopes by itself." — grokmath4
+- The client ID for a client such as Grok Bot is the ID of an Entra app registration that I create for it.
+  > "The client ID that Grok asks for is the ID of an app registration in Entra that stands for Grok." — grokmath4
+- Entra cannot register a client on request, so a client such as Grok Bot needs a client ID that I register.
+  > "so Grok needs a client ID from me." — grokmath4
+- Without pre-authorization, an MCP server behind Entra needs a service principal, and Microsoft asks the user to approve two screens.
+  > "the server's app registration had no service principal (an enterprise application) in my tenant." — grokmath4
 - The Azure Functions MCP extension would have been less code than my plain function only if I had started from nothing.
   > "If I had started from nothing, the extension would have been less code, because none of it would be MCP." — grokmath4
 - Written for the extension, the same four tools gave the same records, but the model reads less about each tool.
@@ -78,4 +87,4 @@ manual: true
   > "Question 3, California in 2023, found that the sales tables end in January 2014 and reported no sales, without inventing a figure." — fabriclakehouse6
 
 ## What I concluded
-The Model Context Protocol provides a robust framework for building reliable AI agents by defining clear boundaries and specific tool sets. By combining MCP with careful configuration, I can ensure that AI models remain within their intended capabilities while interacting with complex systems. In Math with Grok I ran the same MCP server as a command on a bot's computer and behind an Azure Function, where it needs a key or a sign-in. I also wrote the tools for the Azure Functions MCP extension, which answers the MCP messages itself, and compared the two on my Mac and on Azure, with Grok Bot connected to the extension version.
+The Model Context Protocol provides a robust framework for building reliable AI agents by defining clear boundaries and specific tool sets. By combining MCP with careful configuration, I can ensure that AI models remain within their intended capabilities while interacting with complex systems. In Math with Grok I ran the same MCP server as a command on a bot's computer and behind an Azure Function, where it needs a key or a sign-in. I also wrote the tools for the Azure Functions MCP extension, which answers the MCP messages itself, and compared the two on my Mac and on Azure, with Grok Bot connected to the extension version, first with a key and then through OAuth sign-in, with and without Microsoft's approval screens.
