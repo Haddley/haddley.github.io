@@ -699,7 +699,12 @@ Last, I deleted the two repository secrets, the two GitHub environments and the 
 ![](assets/images/al-go-workflows/gh-45-no-secrets.webp)
 *The repository has no secrets*
 
-The workflows can no longer deploy these apps. To deploy again, or to run Update AL-Go System Files, I would repeat the setup.
+I ran CI/CD once more. It built both apps, and all 10 unit tests and the page script passed. The deploy job was skipped, because there was nowhere to deploy to.
+
+![](assets/images/al-go-workflows/gh-46-ci-cd-without-secrets.webp)
+*CI/CD passes without the secrets, and Deploy is skipped*
+
+To deploy again, or to run Update AL-Go System Files, I would repeat the setup.
 
 :::bullet-points Recap
 - AL-Go for GitHub gave me workflows to create apps, build, test, release and publish.
