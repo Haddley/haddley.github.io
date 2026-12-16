@@ -49,3 +49,7 @@ temp-*
 scripts/temp/
 scripts/backup/
 test-results/
+
+# .NET build output in the sample projects (the SDK writes the current commit id into it, so it changes after every commit)
+obj/
+bin/
