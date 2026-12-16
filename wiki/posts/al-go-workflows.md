@@ -3,40 +3,40 @@ type: post
 slug: al-go-workflows
 title: "AL-Go workflows"
 date: "2026-12-17"
-builds_on: ["al-go-pte", "mapextension"]
-topics: ["ci-cd-pipelines", "business-central-automation", "github-actions", "automated-testing"]
-tools: ["AL-Go", "GitHub Actions", "Business Central", "Microsoft Entra", "Leaflet", "Google Maps"]
+builds_on: ["al-go-pte", "leaflet", "mapextension"]
+topics: ["ci-cd-pipelines", "automated-testing", "github-actions", "business-central-deployment"]
+tools: ["AL-Go", "GitHub Actions", "Business Central", "Azure Portal", "Microsoft Entra", "Leaflet"]
 status: current
 checked: "2026-12-16"
-source_hash: "73141c793cba"
+source_hash: "2b53dfedead8"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I demonstrate how to use AL-Go workflows to automate the lifecycle of Business Central applications. I show how to build, test, deploy, and release apps using GitHub Actions and the Business Central automation API.
+**Summary.** I demonstrate how to use AL-Go workflows to automate the lifecycle of Business Central applications. I show how to build, test, and deploy apps to both sandbox and production environments using GitHub Actions.
 
 ## What I did
-- I set up a demo repository using the AL-Go-PTE template.
-- I created two apps, one for math calculations and one for customer locations.
-- I configured a Microsoft Entra app to provide the necessary permissions for automation.
-- I configured GitHub environments and secrets to manage deployment targets.
-- I released 1.0.0 and 1.1.0 and published each to Production with Publish To Environment.
+- I set up a repository using the AL-Go-PTE template.
+- I created and updated two apps with unit tests and custom logic.
+- I configured Azure and GitHub environments for secure deployment.
+- I released 1.0.0, 1.1.0 and 1.2.0, and published each to Production with Publish To Environment.
+- I integrated page scripting to validate UI behavior during the build.
 
 ## Claims
 - I used GitHub Actions to handle the build process instead of a local machine.
   > "This time GitHub Actions did the building."
-- A commit made by a workflow using its own token does not trigger another workflow.
+- A commit made by a workflow with its own token does not trigger another workflow.
   > "A: A commit that a workflow makes with its own token does not start another workflow."
-- Microsoft lists the extension upload in the automation API, which my deployment used, as deprecated.
+- My apps were published through the automation API, whose extension upload Microsoft lists as deprecated.
   > "Microsoft lists the extension upload in that API as deprecated, with removal planned for 2027 release wave 1."
-- I used a specific workflow to update the system files instead of editing them manually.
-  > "*I ran Update AL-Go System Files, and left Direct Commit unticked*"
-- The 'Source' column indicates if the source code is available for download from that page.
-  > "A: The column says whether the source code of an app can be downloaded from that page."
-- The (Production) suffix on the GitHub environment name stops CI/CD deploying to Production.
-  > "The name in brackets tells AL-Go that this is production, so CI/CD does not deploy to it."
+- I enabled a setting to automatically unpublish old versions in the sandbox.
+  > "I turned it on for the sandbox only, where new builds pile up, and left Production as it was."
+- The Page Scripting tool can replay recordings to check values on a page.
+  > "The Page Scripting tool in Business Central records what I do in the web client, and AL-Go can replay the recording in the build."
+- A green job status does not always mean that an action was successfully performed.
+  > "Read the annotations, because a green job can still have done nothing."
 
 ## Outcome
-I built a pipeline that builds and tests both apps on each push and deploys to a sandbox. A release reaches Production when I run Publish To Environment.
+I built a pipeline that builds and tests both apps on each push, replays a page script, and deploys to a sandbox. A release reaches Production when I run Publish To Environment.
 
 ## Caveats
-The deployment used the automation API, whose extension upload Microsoft plans to remove in 2027 release wave 1. The direct Google tile address is outside the Google Maps terms and is for demonstration only.
+The page script does not look at the map. The direct Google tile address is outside the Google Maps terms and is for demonstration only. The deployment used the automation API, whose extension upload Microsoft plans to remove in 2027 release wave 1.

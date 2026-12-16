@@ -220,7 +220,7 @@ codeunit 50201 "Customer Locations Install"
 }
 ```
 
-The map is the Leaflet map from my [Map Extension](/posts/mapextension/) post, in a control add-in.
+The map is the [Leaflet](/posts/leaflet/) map from my [Map Extension](/posts/mapextension/) post, in a control add-in.
 
 ```javascript
 function ShowLocation(latitude, longitude, customerName) {
@@ -516,12 +516,173 @@ Then I ran Publish To Environment with `current` and `Production`, as before.
 A: Only one version of each is installed, the one that is ticked. Upgrading leaves the old version published but not installed. I can unpublish it to take it off the list, starting with Customer Locations because it depends on Maths.
 :::
 
+## Rolling back
+
+An upgrade leaves the old version published, so it looks like a way back. It is not much of one. The deploy script in the version of AL-Go that my repository uses does not downgrade. If I publish the older release over a newer version, it warns that a higher version is installed, and that the higher one has to be uninstalled first.
+
+To undo a change, I go forward instead:
+
+1. Click Revert on the merged pull request.
+2. Let Pull Request Build test it, then merge. CI/CD deploys it to the sandbox.
+3. Run Create release, then Publish To Environment to Production.
+
+Each GitHub release keeps its `.app` files, so removing an old version from an environment does not lose it.
+
+:::watch-it Restoring is for data, and it costs you recent work
+The Business Central admin center can restore an environment to a time within the last 28 days, as a new environment. Anything entered after that time is not in it.
+:::
+
+## Clean up old versions
+
+AL-Go has a setting, off by default, that unpublishes old versions after a deployment. I turned it on for the sandbox only, where new builds pile up, and left Production as it was.
+
+![](assets/images/al-go-workflows/bc-18-sandbox-old-versions.webp)
+*SandboxRun11 before, with two versions of each app*
+
+![](assets/images/al-go-workflows/gh-40-unpublish-old-versions-setting.webp)
+*I added DeployToSandboxRun11 to .github/AL-Go-Settings.json*
+
+```json
+"DeployToSandboxRun11": {
+  "unpublishOldVersions": true
+}
+```
+
+The change to the settings built and deployed by itself. The sandbox upgraded to version 1.2.8.0, and the deployment then unpublished the four older packages.
+
+```text
+Unpublishing old app versions
+Unpublishing Customer Locations v1.0.5.0
+Unpublishing Customer Locations v1.1.7.0
+Unpublishing Maths v1.1.7.0
+Unpublishing Maths v1.0.5.0
+```
+
+![](assets/images/al-go-workflows/bc-24-sandbox-after-cleanup.webp)
+*SandboxRun11 now lists one version of each app*
+
+## Test the map style
+
+I changed the map once more, this time to Google style `r`, a road map. This time I wanted a test that fails if the map does not change.
+
+A test cannot easily see the picture of a map, but it can check what the map is asked to draw. I moved the tile address out of the JavaScript and into AL.
+
+```al
+codeunit 50202 "Map Style"
+{
+    procedure TileUrl(): Text
+    begin
+        // Google style r: a road map
+        exit('https://mt{s}.google.com/vt/lyrs=r&x={x}&y={y}&z={z}');
+    end;
+}
+```
+
+```al
+[Test]
+procedure TheMapAsksForTheRoadMapStyle()
+var
+    MapStyle: Codeunit "Map Style";
+begin
+    // [THEN] the tile address asks Google for style r
+    Assert.IsTrue(StrPos(MapStyle.TileUrl(), 'lyrs=r&') > 0, 'The map should ask for style r');
+
+    // [THEN] and no longer for the hybrid style y
+    Assert.AreEqual(0, StrPos(MapStyle.TileUrl(), 'lyrs=y&'), 'The map should not ask for style y');
+end;
+```
+
+The page passes that address to the control add-in. A second, small test runs `CustomerMap.js` with stand-ins for Leaflet, and checks that the map draws with the address that AL sends. It has a workflow of its own, called Map Tests.
+
+```javascript
+test('the map draws its tiles from the address that AL sends', () => {
+    const { page, tileAddresses } = loadMap();
+
+    page.ShowLocation(41.8781, -87.6298, 'Trey Research', 'https://tiles.example/{z}/{x}/{y}?style=r');
+
+    assert.deepStrictEqual(tileAddresses, ['https://tiles.example/{z}/{x}/{y}?style=r']);
+});
+```
+
+## End-to-end tests
+
+The Page Scripting tool in Business Central records what I do in the web client, and AL-Go can replay the recording in the build. I recorded one in SandboxRun11.
+
+![](assets/images/al-go-workflows/bc-23-settings-page-scripting.webp)
+*I opened Settings and chose Page scripting*
+
+![](assets/images/al-go-workflows/bc-19-page-scripting-pane.webp)
+*I chose Start new*
+
+![](assets/images/al-go-workflows/bc-20-page-scripting-validate.webp)
+*I opened the Maths Calculator, right-clicked a value and chose Validate*
+
+![](assets/images/al-go-workflows/bc-21-page-scripting-recording.webp)
+*The recording checks two values on the calculator and two on a customer*
+
+![](assets/images/al-go-workflows/bc-22-page-scripting-save.webp)
+*I saved the recording as a file*
+
+The file is YAML. I put it in a `pagescripts` folder in the repository.
+
+```yaml
+  - type: validate
+    target:
+      - page: Maths Calculator
+        runtimeRef: bch
+      - field: DistanceKm
+    operation: =
+    value: 947.5
+```
+
+Then I told AL-Go where to find it, in `.AL-Go/settings.json`.
+
+```json
+"pageScriptingTests": ["pagescripts/*.yml"]
+```
+
+![](assets/images/al-go-workflows/gh-41-pull-request-with-tests.webp)
+*I opened one pull request with the map change and all of the tests*
+
+Recording was the only manual step. From now on every Pull Request Build and CI/CD run creates a Business Central container, runs the AL tests, and then replays the recording in a browser. A step that fails makes the build fail.
+
+:::watch-it Page scripting cannot look at the map
+Microsoft says that the tool does not automate control add-ins, so the recording checks the numbers on the page and not the map. It also picked Trey Research as the second row of the list, not by name. If the list changes order, the test opens a different customer.
+:::
+
+The first run passed: ten AL tests, and then the recording, which took 21 seconds to replay.
+
+![](assets/images/al-go-workflows/gh-42-test-results-with-page-scripting.webp)
+*Pull Request Build ran the AL tests and replayed my recording*
+
+![](assets/images/al-go-workflows/gh-43-checks-passed-with-map-tests.webp)
+*All checks passed, including Map Tests, so I merged*
+
+The recording passed with a different map, because it never looks at the map. The AL test fails if the app asks for the wrong style, and the JavaScript test fails if the map ignores what the app asks for.
+
+## Release 1.2
+
+The merge built version 1.2.9.0, ran all of the tests again, deployed it to SandboxRun11 and removed 1.2.8.0 on the way.
+
+![](assets/images/al-go-workflows/bc-25-sandbox-road-map.webp)
+*SandboxRun11 shows the road map*
+
+I checked the map, ran Create release with tag 1.2.0, and then ran Publish To Environment with `current` and `Production`.
+
+![](assets/images/al-go-workflows/gh-44-release-v1-2.webp)
+*Release v1.2 holds the change*
+
+![](assets/images/al-go-workflows/bc-26-production-road-map.webp)
+*Production has the road map*
+
 :::bullet-points Recap
 - AL-Go for GitHub gave me workflows to create apps, build, test, release and publish.
 - My unit tests ran inside the build.
 - CI/CD deploys to sandbox environments. Production takes a release and Publish To Environment.
 - GitHub needs a Microsoft Entra app with the Automation permission, and Business Central needs to know about it.
 - Read the annotations, because a green job can still have done nothing.
+- Undo a change by releasing a higher version, not by publishing an older one.
+- AL tests check the code and a page script checks the screens. Neither looks at the picture of the map.
 :::
 
 :::test-drive Try it yourself
@@ -538,6 +699,10 @@ A: Only one version of each is installed, the one that is ticked. Upgrading leav
 - [AL-Go-PTE template](https://github.com/microsoft/AL-Go-PTE)
 - [Register a sandbox environment](https://github.com/microsoft/AL-Go/blob/main/Scenarios/RegisterSandboxEnvironment.md)
 - [Update AL-Go system files](https://github.com/microsoft/AL-Go/blob/main/Scenarios/UpdateAlGoSystemFiles.md)
+- [AL-Go settings](https://github.com/microsoft/AL-Go/blob/main/Scenarios/settings.md), including `unpublishOldVersions`
+- [Page scripting](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-page-scripting)
+- [Restoring an environment in the admin center](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-backup-restore)
 - [Automation APIs](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/itpro-introduction-to-automation-apis), including the deprecation notice and unpublishing
 - [AL-Go-PTE](/posts/al-go-pte/), my earlier post
 - [Map Extension](/posts/mapextension/), where the map came from
+- [Leaflet](/posts/leaflet/), my post about the map library
