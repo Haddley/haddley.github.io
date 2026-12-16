@@ -16,7 +16,7 @@ manual: true
 - A function can be an MCP server. For the Foundry voice agent I used the Azure Functions MCP extension, which turns a Python function into a tool. For the Grok Bot I wrote one plain HTTP function around a server file that I had already tested.
 - Who may call it is a choice. The QR code function was anonymous. The two MCP servers need a function key in a header. Microsoft Entra sign-in is the stronger choice: the Foundry template shipped with it and I replaced it with a key, and I later tested it with Grok Bot on the extension version, not on the plain function.
 - Both MCP servers ran on the Flex Consumption plan with Application Insights, and Application Insights is where I read what had been called.
-- A demo is easiest to remove when it has a resource group of its own, because one command then removes everything, including the key.
+- A demo is easiest to remove when it has a resource group of its own, because one command then removes everything, including the key. The OAuth tests also made Entra registrations, service principals, consent grants and Grok connectors, which I removed one by one.
 - Locally, the extension needs Azure Functions Core Tools and the Azurite storage emulator.
 - Built-in MCP authentication, which is Microsoft Entra ID sign-in in front of the server, worked with Grok Bot once I registered a client ID and its reply address and added Grok's client to the server's allowed clients, because the one-click feature allows only Visual Studio Code. Without pre-authorization, Microsoft also needed a service principal for the server and asked me to approve two screens.
 - Grok Bot worked with the extension version: it read the event stream and sent back the session ID, but it seemed to keep the tool list from the day that I added the connector, and it lost the connector after a redeploy.
@@ -82,6 +82,10 @@ manual: true
   > "The plain function keeps one definition of the tools, and the same file runs as a command in Part 3 and on the web here." — grokmath4
 - One command removes the demo's resource group, and the key goes with it.
   > "One command removes the resource group and everything in it, and with the function app goes the key:" — grokmath4
+- For the OAuth tests I also deleted two Entra app registrations, their two service principals and an organization-wide consent grant.
+  > "In Microsoft Entra I deleted the two app registrations, their two service principals and the consent grants that covered everyone in my organization." — grokmath4
+- Entra keeps a deleted registration in its recycle bin for 30 days.
+  > "Entra keeps a deleted registration in its recycle bin for 30 days, so I could still restore the two registrations until then." — grokmath4
 - I did not check what the Grok demo cost.
   > "I did not check what the demo cost." — grokmath4
 
@@ -98,4 +102,4 @@ manual: true
   > "The publish takes one or two minutes and prints the address" — grokmath4
 
 ## What I concluded
-An Azure Function is a good size for a service that one other system calls. Decide first who may call it: nobody needs to be checked for a harmless QR code, a server that runs for a bot needs at least a function key, and Entra sign-in is the stronger choice. I removed it from the Foundry template, and later tested it with Grok Bot on the extension version, where it worked once I had registered a client ID and its reply address, and, without pre-authorization, created a service principal and approved two Microsoft screens. Decide next how to write an MCP server: the extension saves protocol code only when starting from nothing, and my plain function kept one tested file. Grok Bot worked with both. Give a demo a resource group of its own, read what was called in Application Insights, and check the cost, which I did not do for the Grok demo.
+An Azure Function is a good size for a service that one other system calls. Decide first who may call it: nobody needs to be checked for a harmless QR code, a server that runs for a bot needs at least a function key, and Entra sign-in is the stronger choice. I removed it from the Foundry template, and later tested it with Grok Bot on the extension version, where it worked once I had registered a client ID and its reply address, and, without pre-authorization, created a service principal and approved two Microsoft screens. Decide next how to write an MCP server: the extension saves protocol code only when starting from nothing, and my plain function kept one tested file. Grok Bot worked with both. Give a demo a resource group of its own, remove what an OAuth test adds to Entra and to the client, read what was called in Application Insights, and check the cost, which I did not do for the Grok demo.
