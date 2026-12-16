@@ -21,5 +21,6 @@
   {"slug": "terraform", "title": "Terraform", "tags": ["terraform"]},
   {"slug": "kubernetes", "title": "Kubernetes", "tags": ["kubernetes", "kind"]},
   {"slug": "giving-a-bot-a-tool", "title": "Giving a bot a tool", "tags": ["tool-use", "shell-tools"]},
-  {"slug": "azure-functions", "title": "Azure Functions", "tags": ["azure-functions"]}
+  {"slug": "azure-functions", "title": "Azure Functions", "tags": ["azure-functions"]},
+  {"slug": "oauth-and-entra-sign-in", "title": "OAuth and Microsoft Entra sign-in", "tags": ["oauth", "entra-id", "azure-ad", "app-registration"]}
 ]
