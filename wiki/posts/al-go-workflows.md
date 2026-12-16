@@ -8,7 +8,7 @@ topics: ["ci-cd-pipelines", "business-central-development", "github-actions", "a
 tools: ["AL-Go", "GitHub Actions", "Business Central", "Microsoft Entra", "Leaflet", "Google Maps"]
 status: current
 checked: "2026-12-16"
-source_hash: "d2d6b37c4a45"
+source_hash: "a7b755ed8e57"
 generated_by: gemma4:12b
 ---
 

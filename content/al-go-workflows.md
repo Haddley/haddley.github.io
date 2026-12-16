@@ -481,6 +481,32 @@ Loading tiles straight from that Google address is outside the Google Maps terms
 ![](assets/images/al-go-workflows/gh-36-map-checks-passed.webp)
 *The checks passed, so I merged the map change*
 
+## Release 1.1 and promote the change
+
+Merging was all that the sandbox needed. CI/CD built the apps as version 1.1.7.0 and deployed them to SandboxRun11.
+
+![](assets/images/al-go-workflows/gh-37-merge-build-passed.webp)
+*The build of the merged change passed, including Deploy to SandboxRun11*
+
+![](assets/images/al-go-workflows/gh-38-no-updates-available.webp)
+*All nine tests passed, and the warning about updates was gone*
+
+![](assets/images/al-go-workflows/bc-15-sandbox-new-map.webp)
+*SandboxRun11 shows road and place names on the map*
+
+I checked the map in the sandbox, then ran Create release again with tag 1.1.0.
+
+![](assets/images/al-go-workflows/gh-39-release-v1-1.webp)
+*Release v1.1 lists the two pull requests as what changed*
+
+Then I ran Publish To Environment with `current` and `Production`, as before.
+
+![](assets/images/al-go-workflows/bc-16-production-new-map.webp)
+*Production has the new map style*
+
+![](assets/images/al-go-workflows/bc-17-production-two-versions.webp)
+*Extension Management lists 1.1.7.0 as installed, and keeps 1.0.5.0*
+
 :::bullet-points Recap
 - AL-Go for GitHub gave me workflows to create apps, build, test, release and publish.
 - My unit tests ran inside the build.
