@@ -8,7 +8,7 @@ topics: ["ci-cd-pipelines", "automated-testing", "github-actions", "business-cen
 tools: ["AL-Go", "GitHub Actions", "Business Central", "Azure Portal", "Microsoft Entra", "Leaflet"]
 status: current
 checked: "2026-12-17"
-source_hash: "adcf496d3e48"
+source_hash: "b940dc27d86e"
 generated_by: gemma4:12b
 ---
 

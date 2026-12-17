@@ -9,7 +9,7 @@ slug: "al-go-workflows"
 image: "/assets/images/al-go-workflows/posts-meta.svg"
 ---
 
-I used the [AL-Go for GitHub](https://github.com/microsoft/AL-Go) workflows to build two Business Central apps, run their unit tests, deploy them to a sandbox and release them to production.
+I used the [AL-Go for GitHub](https://github.com/microsoft/AL-Go) workflows to build two Business Central apps, run their unit tests and an end-to-end test, deploy them to a sandbox and release them to production.
 
 In [an earlier post](/posts/al-go-pte/) I set up AL-Go with Docker on a Windows laptop. This time GitHub Actions did the building.
 
