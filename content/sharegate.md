@@ -36,7 +36,7 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.15.19-PM.webp)
 *I navigated to Connect on the VM and downloaded the RDP file*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.16.21-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.16.21-PM.webp)
 *macOS prompted me to enter credentials to connect to the VM via RDP*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.25.42-PM.webp)
@@ -69,31 +69,31 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.30.25-PM.webp)
 *The installation progress screen showed AD DS and related features being installed*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.30.48-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.30.48-PM.webp)
 *Server Manager showed feature installation in progress in the notifications area*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.33.32-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.33.32-PM.webp)
 *The feature installation succeeded on haddley-sharepo*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.34.09-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.34.09-PM.webp)
 *I opened the Start menu and saw the Microsoft SharePoint Products folder alongside the Windows Server tools*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.36.11-PM.webp)
 *Server Manager showed a post-deployment notification prompting me to promote the server to a domain controller*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.38.19-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.38.19-PM.webp)
 *I opened the AD DS Configuration Wizard and added a new forest with the root domain name "sharepoint.haddley.com"*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.38.52-PM.webp)
 *I set the forest and domain functional levels to Windows Server 2016 and entered the DSRM password*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.39.09-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.39.09-PM.webp)
 *The DNS Options page showed a warning that a delegation could not be created, which I acknowledged*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.39.30-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.39.30-PM.webp)
 *The NetBIOS domain name was automatically set to "SHAREPOINT"*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.39.51-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.39.51-PM.webp)
 *I left the default paths for the AD DS database, log files, and SYSVOL folder*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.40.05-PM.webp)
@@ -105,16 +105,16 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.41.19-PM.webp)
 *The server was successfully configured as a domain controller and I was signed out for a reboot*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.49.06-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.49.06-PM.webp)
 *After the reboot, Server Manager showed the AD DS and DNS roles had been added successfully*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.50.49-PM.webp)
 *I searched for "sql server developer edition" in the browser inside the VM*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.53.33-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.53.33-PM.webp)
 *I navigated to the SQL Server downloads page on microsoft.com*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.53.59-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.53.59-PM.webp)
 *The SQL Server 2025 Standard Developer Edition installer downloaded to the Downloads folder*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.54.19-PM.webp)
@@ -123,10 +123,10 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.54.35-PM.webp)
 *I accepted the Microsoft SQL Server licence terms*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.54.46-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.54.46-PM.webp)
 *I left the default install location at C:\Program Files\Microsoft SQL Server*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-5.55.00-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-5.55.00-PM.webp)
 *SQL Server 2025 was downloading the install package at around 290 Mbps*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-5.57.11-PM.webp)
@@ -138,19 +138,19 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-6.02.29-PM.webp)
 *I clicked Connect Now to verify the installation via SQLCMD*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.02.43-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.02.43-PM.webp)
 *SQLCMD confirmed SQL Server 2025 RTM (17.0.1000.7) was running on the server*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.03.19-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.03.19-PM.webp)
 *I opened the Start menu and found the SharePoint Products Configuration Wizard under Microsoft SharePoint Products*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.03.43-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.03.43-PM.webp)
 *The SharePoint Products Configuration Wizard welcomed me and explained what it would need*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.03.58-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.03.58-PM.webp)
 *A warning appeared that IIS, SharePoint Administration Service, and SharePoint Timer Service may need to be restarted — I clicked Yes*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.04.43-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.04.43-PM.webp)
 *I chose to create a new server farm*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-6.07.09-PM.webp)
@@ -174,23 +174,23 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-6.21.16-PM.webp)
 *The SharePoint Products configuration completed successfully and I clicked Finish*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.23.19-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.23.19-PM.webp)
 *The browser prompted me to sign in to the SharePoint Central Administration site on the SHAREPOINT domain*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-6.24.02-PM.webp)
 *The Initial Farm Configuration Wizard asked about telemetry participation — I selected No*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.25.51-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.25.51-PM.webp)
 *SharePoint Central Administration opened, asking how I wanted to configure the farm — I clicked Start the Wizard*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-6.26.27-PM.webp)
 *The Service Applications and Services page showed available services to configure for the farm*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-6.26.41-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-6.26.41-PM.webp)
 *SharePoint displayed "Working on it..." while provisioning the service applications*
 
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.11.14-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.11.14-PM.webp)
 *I configured the first site collection, entering the title "Home" and selecting the Team site template*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.12.45-PM.webp)
@@ -199,10 +199,10 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.12.55-PM.webp)
 *The wizard showed the Hybrid features section for SharePoint Server Subscription Edition — I clicked Finish*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.21.40-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.21.40-PM.webp)
 *The on-premises SharePoint "Home" team site loaded successfully at haddley-sharepo*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.22.13-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.22.13-PM.webp)
 *I searched for "sharegate download" in Bing inside the VM*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.22.33-PM.webp)
@@ -211,7 +211,7 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.25.16-PM.webp)
 *I logged into ShareGate with my Microsoft 365 account neil@haddleyoffice365.onmicrosoft.com*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.29.35-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.29.35-PM.webp)
 *I was in the ShareGate workspace showing the Migrate and Protect products, with a 14-day free trial active*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.30.03-PM.webp)
@@ -229,19 +229,19 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.31.24-PM.webp)
 *ShareGate Migrate setup completed successfully and I clicked Finish to launch it*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.32.04-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.32.04-PM.webp)
 *ShareGate Migrate opened and prompted me to connect my first environment — it detected my SHAREPOINT\neil credentials*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.33.35-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.33.35-PM.webp)
 *I entered the on-premises site address https://haddley-sharepo/ and clicked Connect*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.33.47-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.33.47-PM.webp)
 *ShareGate Migrate showed "Connecting..." while establishing the connection*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.34.41-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.34.41-PM.webp)
 *ShareGate loaded the on-premises site and showed a "Let's get started" welcome popup — I clicked "I'm good, take me to the app"*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.35.12-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.35.12-PM.webp)
 *A Microsoft sign-in page appeared so I could add my Microsoft 365 account as the migration destination*
 
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.36.24-PM.webp)
@@ -256,37 +256,37 @@ image: "/assets/images/shareGate/posts-meta.svg"
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-7.38.36-PM.webp)
 *I confirmed the SharePoint Online sites were accessible from within the VM*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.42.54-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.42.54-PM.webp)
 *I navigated to the on-premises SharePoint Documents library — it was empty*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.45.29-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.45.29-PM.webp)
 *I used the browser print function to save the Documents list as a PDF to create a test file to migrate*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.45.40-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.45.40-PM.webp)
 *I saved the printed PDF as "Home - Documents - All Documents" to the Downloads folder*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.02-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.02-PM.webp)
 *I uploaded the PDF to the on-premises SharePoint Documents library*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.16-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.16-PM.webp)
 *The PDF appeared in the on-premises Documents library*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.46-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.46-PM.webp)
 *ShareGate Migrate Explore view showed the document visible in the Haddley-sharepo Documents folder*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.57-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.46.57-PM.webp)
 *I selected the document in ShareGate and the action panel appeared on the right with migration and management options*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-7.47.19-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-7.47.19-PM.webp)
 *The action panel showed options including Download, Check in, Break inheritance, Edit, and Delete permanently*
 
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.20.28-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.20.28-PM.webp)
 *I opened the Copy section in ShareGate Migrate and selected "Copy existing structure and content" to begin the migration*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.20.58-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.20.58-PM.webp)
 *I entered http://haddley-sharepo/ as the source site address with my SHAREPOINT\\neil credentials*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.22.34-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.22.34-PM.webp)
 *ShareGate connected to the on-premises site and listed the Home site collection as the source*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.23.47-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.23.47-PM.webp)
 *I entered https://haddleyoffice365.sharepoint.com/ as the destination and clicked Connect using Browser authentication*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.24.10-PM.webp)
 *A browser authentication window opened asking me to sign in with neil@haddleyoffice365.onmicrosoft.com*
@@ -294,13 +294,13 @@ image: "/assets/images/shareGate/posts-meta.svg"
 *I entered my password for the Microsoft 365 destination tenant*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.24.59-PM.webp)
 *Microsoft asked "Stay signed in?" and I clicked Yes*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.25.17-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.25.17-PM.webp)
 *ShareGate asked for consent to access the Haddleyoffice365 Microsoft 365 tenant — I clicked "Consent through Microsoft"*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.25.45-PM.webp)
 *Microsoft showed the list of permissions requested by the ShareGate Migrate app for my organisation*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.25.56-PM.webp)
 *I reviewed the full permissions list and clicked Accept to grant the ShareGate app access*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.26.15-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.26.15-PM.webp)
 *The browser prompted me to open ShareGate Migrate to complete the authentication callback — I clicked Open*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.27.31-PM.webp)
 *I opened SharePoint Online to create a destination site, choosing between Team site and Communication site*
@@ -316,19 +316,19 @@ image: "/assets/images/shareGate/posts-meta.svg"
 *I confirmed Neil Haddley as a member and clicked Finish to provision the site*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.29.20-PM.webp)
 *The new OnPremHome team site loaded successfully in SharePoint Online*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.32.13-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.32.13-PM.webp)
 *Back in ShareGate I entered the OnPremHome site URL as the migration destination and clicked Connect*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.32.26-PM.webp)
 *Browser authentication opened again to sign in to the OnPremHome destination site*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.32.36-PM.webp)
 *I entered my password to authenticate to the OnPremHome destination site*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.33.08-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.33.08-PM.webp)
 *ShareGate confirmed the OnPremHome site was connected as the destination and I clicked Next*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.33.18-PM.webp)
 *The Copy structure view showed the on-premises Home site on the left and OnPremHome on the right with matching lists and libraries*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.33.44-PM.webp)
 *I selected the Documents library on both sides and clicked Start copy, dismissing the off-peak hours suggestion*
-![](assets/images/shareGate/Screenshot-2026-04-30-at-8.33.57-PM.png)
+![](assets/images/shareGate/Screenshot-2026-04-30-at-8.33.57-PM.webp)
 *A warning appeared that this is a trial edition and some items may be randomly skipped — I clicked Continue*
 ![](assets/images/shareGate/Screenshot-2026-04-30-at-8.35.18-PM.webp)
 *The migration report showed the copy in progress with 4 items queued including the file, content, library and session*

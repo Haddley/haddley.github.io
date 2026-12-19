@@ -9,7 +9,7 @@ topics: [prompt-flow, langchain, docker-containers, ai-deployment]
 tools: [Azure Prompt Flow, LangChain, Python, pip, DuckDuckGo, Docker]
 status: current
 checked: "2026-11-06"
-source_hash: "2c9e6d9a4f49"
+source_hash: "89632f9d3cbe"
 generated_by: gemma4:12b
 ---
 

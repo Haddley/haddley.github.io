@@ -442,7 +442,7 @@ n = int(0.9 * len(data))
 train_data, val_data = data[:n], data[n:]   # 90 / 10 split
 ```
 
-![](assets/images/minigpt-grown/tiny-shakespeare.png)
+![](assets/images/minigpt-grown/tiny-shakespeare.webp)
 *The notebook printed the 65 letters and the practice and exam split*
 
 ### 2.5 Create Minibatches for Next-Token Prediction
@@ -500,12 +500,12 @@ The first configuration is deliberately tiny: the exhibit's settings.
 
 Both surprise scores, on the practice text and on the exam text, start near 4.20, roughly an even wheel's 4.17, and then fall steadily.
 
-![](assets/images/minigpt-grown/baseline-training-log.png)
+![](assets/images/minigpt-grown/baseline-training-log.webp)
 *The baseline training log: the surprise score on the practice and exam text, every few hundred steps*
 
 ### 2.10 Plot Training and Validation Loss (baseline)
 
-![](assets/images/minigpt-grown/baseline-loss.png)
+![](assets/images/minigpt-grown/baseline-loss.webp)
 *My reproduction of the paper's Figure 1: the practice and exam scores fall to about 1.53 and 1.71 by step 3,000, with no sign of memorising*
 
 By step 3,000, my exam score was 1.71: as unsure as choosing between about 5.5 letters. The run took 89 seconds on my Mac Studio's GPU. The output is not good Shakespeare yet, but every part of the pipeline works.
@@ -553,7 +553,7 @@ The exam score starts at 4.29 and drops fast. It was best at **step 1,500**, at 
 
 This is [the student who memorised the textbook](#the-student-who-memorised-the-textbook), caught in the act.
 
-![](assets/images/minigpt-grown/stronger-loss.png)
+![](assets/images/minigpt-grown/stronger-loss.webp)
 *My reproduction of the paper's Figure 2: the exam score is best at step 1,500 (step 1,750 in the paper), then gets worse while the practice score keeps improving*
 
 What happens after step 1,500 is the most useful part of the experiment. The practice score keeps improving, down to 0.61 by step 5,000, but the exam score climbs back to 1.71, no better than the tiny baseline's. The machine is memorising the practice text. The last copy is not the best one, which is why the notebook keeps the copy with the best exam score.
@@ -579,7 +579,7 @@ Ay, if with him, he conceal'd me.
 
 It is not coherent, but the shape is unmistakable: speaker names in capitals, colons, line breaks, verse-like line lengths, plausible Shakespearean vocabulary. A machine that only ever sees one letter at a time picked all of that up from 1 MB of text, in under an hour.
 
-![](assets/images/minigpt-grown/generation-romeo.png)
+![](assets/images/minigpt-grown/generation-romeo.webp)
 *I generated 800 letters from the "ROMEO:" prompt using the best copy*
 
 ### My runs against the paper's

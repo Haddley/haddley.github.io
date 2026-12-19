@@ -28,7 +28,7 @@ generate a very simple React 17 example that uses ReactDOM.render() API.
 ![](assets/images/claudecode7/Screenshot-2026-01-26-at-5.49.11-PM.webp)
 *Claude generated index.js using the React 17 ReactDOM.render() API*
 
-![](assets/images/claudecode7/Screenshot-2026-01-26-at-5.49.25-PM.png)
+![](assets/images/claudecode7/Screenshot-2026-01-26-at-5.49.25-PM.webp)
 *The app ran at http://localhost:3000*
 
 ## Without Context7
@@ -84,7 +84,7 @@ How would you migrate this React 17 project to React 18? **use context7**
 ![](assets/images/claudecode7/Screenshot-2026-01-26-at-5.58.59-PM.webp)
 *I approved the bash command to install the React 18 packages*
 
-![](assets/images/claudecode7/Screenshot-2026-01-26-at-5.59.14-PM.png)
+![](assets/images/claudecode7/Screenshot-2026-01-26-at-5.59.14-PM.webp)
 *The updated app ran at http://localhost:3000*
 
 The key change Claude applied in both cases:

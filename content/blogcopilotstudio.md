@@ -17,16 +17,16 @@ I created a Business Central extension that allows Business Central users to "ch
 A Business Central user wants to ask a question about something that is not in Business Central at all. What would a chat page inside Business Central have to be connected to, and what would it need in order to start a conversation?
 :::
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.37.07-pm-1836x1063.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.37.07-pm-1836x1063.webp)
 *I created a "Blog Copilot" Copilot*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.37.19-pm-1836x1056.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.37.19-pm-1836x1056.webp)
 *I watched the animation*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.38.01-pm-1836x1064.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.38.01-pm-1836x1064.webp)
 *The Copilot was provisioned*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.38.22-pm-1836x1063.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.38.22-pm-1836x1063.webp)
 *I switched to No authentication*
 
 :::no-dumb-questions
@@ -43,22 +43,22 @@ A: The Copilot only answers questions about the content of this public blog, so 
 With No authentication, anyone who has the endpoint can talk to the Copilot. That is acceptable when it only draws on public blog posts, but do not choose it for a Copilot that can see private or company data.
 :::
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.38.32-pm-1836x1063.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.38.32-pm-1836x1063.webp)
 *I clicked Save*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.39.05-pm-1836x1060.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.39.05-pm-1836x1060.webp)
 *I published the Copilot*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.39.52-pm-1836x1062.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-12.39.52-pm-1836x1062.webp)
 *I copied the Token Endpoint*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-6.57.47-pm-1836x544.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-6.57.47-pm-1836x544.webp)
 *With the Business Central extension deployed I navigated to the Blog Copilot page using the search function*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-6.58.22-pm-1836x1023.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-6.58.22-pm-1836x1023.webp)
 *I asked the Blog Copilot "What is NGRX"?*
 
-![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-6.58.54-pm-1836x1021.png)
+![](assets/images/blogcopilotstudio/screenshot-2024-03-24-at-6.58.54-pm-1836x1021.webp)
 *I asked the Blog Copilot "What is an API Gateway" and "What is Java"?*
 
 :::test-drive Try it yourself

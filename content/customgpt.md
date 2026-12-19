@@ -22,7 +22,7 @@ To get started, I needed a ChatGPT Plus subscription.
 ![](assets/images/customgpt/Screenshot-2025-10-03-at-8.05.44-AM.webp)
 *I entered my credit card details to upgrade*
 
-![](assets/images/customgpt/Screenshot-2025-10-03-at-8.07.28-AM.png)
+![](assets/images/customgpt/Screenshot-2025-10-03-at-8.07.28-AM.webp)
 *I confirmed I can cancel at any time*
 
 ![](assets/images/customgpt/Screenshot-2025-10-03-at-8.08.16-AM.webp)
@@ -32,7 +32,7 @@ To get started, I needed a ChatGPT Plus subscription.
 
 Here's how I built my custom GPT using the GPT Builder. I wanted to create something that could help me with B2B sales research for my SaaS ERP business.
 
-![](assets/images/customgpt/Screenshot-2025-10-03-at-9.51.06-AM.png)
+![](assets/images/customgpt/Screenshot-2025-10-03-at-9.51.06-AM.webp)
 *I selected the GPTs menu and clicked Create*
 
 ![](assets/images/customgpt/Screenshot-2025-10-03-at-8.08.53-AM.webp)

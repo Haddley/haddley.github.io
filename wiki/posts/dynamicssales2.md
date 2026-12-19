@@ -9,7 +9,7 @@ topics: [dynamics-365-sales, lead-conversion, business-process-flow, solution-ma
 tools: [Dynamics 365 Sales, Power Platform]
 status: current
 checked: "2026-11-05"
-source_hash: "feef0d19b687"
+source_hash: "834a15709f5c"
 generated_by: gemma4:12b
 ---
 

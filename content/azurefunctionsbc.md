@@ -117,34 +117,34 @@ I navigated to portal.azure.com
 
 I clicked + Create a resource
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-143133.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-143133.webp)
 *I clicked + Create a resource*
 
 I clicked Function App|Create
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-143149.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-143149.webp)
 *I clicked "Create"*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-143606.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-143606.webp)
 *I selected a hosting option*
 
 I filled in:
 
 Name: qrcode-generator-function
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-144520.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-144520.webp)
 *I provided a Resource Group and Function App name*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-144553.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-144553.webp)
 *I clicked Create*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-144904.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-144904.webp)
 *I clicked Go to resource*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-150010.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-150010.webp)
 *I clicked Deployment|Deployment Center and entered Github project details*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-150036.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-150036.webp)
 *I previewed the Github action details*
 
 ## .github/workflows/main_qrcode-generator-function.yml
@@ -232,13 +232,13 @@ jobs:
           
 ```
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-151229.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-151229.webp)
 *The Github action built the Function App and deployed to Azure*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-151509.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-151509.webp)
 *I reviewed the QRCodeGenerator function details*
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-152033.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-152033.webp)
 *Testing the QRCodeGenerator function in the Azure portal*
 
 ![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-152054.webp)
@@ -262,7 +262,7 @@ The code sets authLevel to anonymous, so anyone who has the address can call it.
 In the Deployment Center I entered my GitHub project details, and Azure added a GitHub Actions workflow file to the repository. The workflow built the Function App and deployed it, so a push to the repository updates the function.
 :::
 
-![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-152132.png)
+![](assets/images/azurefunctionsbc/Screenshot-2025-12-15-152132.webp)
 
 [Test results](https://qrcode-generator-function-e5c2d8dwcabsbbfe.eastus-01.azurewebsites.net/api/QRCodeGenerator?text=Neil)
 

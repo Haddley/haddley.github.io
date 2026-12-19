@@ -11,25 +11,25 @@ image: "/assets/images/pwa/posts-meta.svg"
 
 I created a GitHub project/repository.
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-1.26.13-pm-1380x488.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-1.26.13-pm-1380x488.webp)
 *I started a project*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-1.26.40-pm-1382x1052.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-1.26.40-pm-1382x1052.webp)
 *I named the project "clock"*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-1.27.31-pm-1376x808.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-1.27.31-pm-1376x808.webp)
 *I clicked the "Create repository" button*
 
 ![](assets/images/pwa/screen-shot-2021-07-22-at-1.33.03-pm-1836x999.webp)
 *I clicked the "Code" dropdown. I selected the "Open with GitHub Desktop" button.*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-1.33.17-pm-1030x640.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-1.33.17-pm-1030x640.webp)
 *I opened the project using GitHub Desktop*
 
 ![](assets/images/pwa/screen-shot-2021-07-22-at-1.36.39-pm-1836x1260.webp)
 *The repository was cloned to my laptop.*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-1.38.16-pm-1836x549.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-1.38.16-pm-1836x549.webp)
 *I added an index.html page*
 
 ![](assets/images/pwa/screen-shot-2021-07-22-at-5.01.07-pm-1824x1128.webp)
@@ -45,28 +45,28 @@ I created a GitHub project/repository.
 
 I navigated to the Azure Portal.
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.05.56-pm-1800x422.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.05.56-pm-1800x422.webp)
 *I used the filter to locate "Static Web Apps"*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.06.15-pm-1800x302.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.06.15-pm-1800x302.webp)
 *I created a Static Web App*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.06.40-pm-1794x1086.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.06.40-pm-1794x1086.webp)
 *I created the Static Web App in a new Resource Group*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.07.04-pm-1802x1080.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.07.04-pm-1802x1080.webp)
 *I selected the "Free" hosting plan. I clicked the "Sign in with GitHub" button.*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.07.26-pm-1028x1206.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.07.26-pm-1028x1206.webp)
 *I allowed Azure to access GitHub*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.07.54-pm-1794x1086.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.07.54-pm-1794x1086.webp)
 *I selected the clock repository I created earlier*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.08.44-pm-1798x1090.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.08.44-pm-1798x1090.webp)
 *I specified the build details.*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-5.09.07-pm-1800x1086.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-5.09.07-pm-1800x1086.webp)
 *I clicked the "Create" button*
 
 ![](assets/images/pwa/screen-shot-2021-07-22-at-5.22.07-pm-1836x1064.webp)
@@ -79,7 +79,7 @@ from here: [https://github.com/Haddley/clock](https://nice-island-028ba9d10.azur
 
 to here: [https://nice-island-028ba9d10.azurestaticapps.net/](https://nice-island-028ba9d10.azurestaticapps.net/)
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-8.43.57-pm-1836x1126.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-8.43.57-pm-1836x1126.webp)
 *The web page ran and displayed the clock*
 
 
@@ -87,13 +87,13 @@ to here: [https://nice-island-028ba9d10.azurestaticapps.net/](https://nice-islan
 
 To convert the web page to a Progressive Web Application, I added a manifest and a service worker.
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-6.30.13-pm-1814x1284.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-6.30.13-pm-1814x1284.webp)
 *The manifest file describes the Progressive Web Application*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-6.31.24-pm-1830x380.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-6.31.24-pm-1830x380.webp)
 *I added a manifest file reference to the index.html web page*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-8.54.03-pm-1836x452.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-8.54.03-pm-1836x452.webp)
 *I added code to the index.html page to register the service worker.*
 
 
@@ -111,7 +111,7 @@ I used the pwa-asset-generator to generate a set of application images and icons
 ![](assets/images/pwa/screen-shot-2021-07-22-at-6.39.16-pm-1836x1144.webp)
 *I copied the `<link rel=apple...` tags from the terminal to the head section of the index.html page*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-6.39.49-pm-1836x1145.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-6.39.49-pm-1836x1145.webp)
 *I copied the details of the generated icons to the manifest.json file*
 
 
@@ -124,7 +124,7 @@ To have the app run offline, I defined `install` and `fetch` event handlers. The
 ![](assets/images/pwa/screen-shot-2021-07-24-at-4.11.16-pm-1836x1109.webp)
 *The service worker was registered*
 
-![](assets/images/pwa/screen-shot-2021-07-24-at-4.12.18-pm-1836x1107.png)
+![](assets/images/pwa/screen-shot-2021-07-24-at-4.12.18-pm-1836x1107.webp)
 *The offline.html file was copied to Cache Storage*
 
 
@@ -146,16 +146,16 @@ I installed the Progressive Web Application on an Apple mobile phone.
 
 I installed the Progressive Web Application on an Android mobile phone.
 
-![](assets/images/pwa/218393640-224505342860807-4269059075052798195-n-720x607.png)
+![](assets/images/pwa/218393640-224505342860807-4269059075052798195-n-720x607.webp)
 *I selected the Install app menu item*
 
-![](assets/images/pwa/218456919-367382621414522-3645697656728876533-n-720x446.png)
+![](assets/images/pwa/218456919-367382621414522-3645697656728876533-n-720x446.webp)
 *I confirmed the installation*
 
-![](assets/images/pwa/217628966-181149494000738-7175079271432635419-n-720x613.png)
+![](assets/images/pwa/217628966-181149494000738-7175079271432635419-n-720x613.webp)
 *The application was added to the Android Home Screen*
 
-![](assets/images/pwa/218449402-540617857358530-1249974336792165683-n-720x459.png)
+![](assets/images/pwa/218449402-540617857358530-1249974336792165683-n-720x459.webp)
 *The running application*
 
 
@@ -166,10 +166,10 @@ I installed the Progressive Web Application on a MacBook.
 ![](assets/images/pwa/screen-shot-2021-07-22-at-9.52.52-pm-1836x1126.webp)
 *The Clock app can be "installed" onto a MacBook*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-9.53.04-pm-924x376.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-9.53.04-pm-924x376.webp)
 *I confirmed the installation*
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-9.53.22-pm-1604x1166.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-9.53.22-pm-1604x1166.webp)
 *The Clock Application running on the MacBook*
 
 
@@ -177,16 +177,16 @@ I installed the Progressive Web Application on a MacBook.
 
 I installed the Progressive Web Application on a Windows 10 laptop.
 
-![](assets/images/pwa/microsoftteams-image-1-1293x715.png)
+![](assets/images/pwa/microsoftteams-image-1-1293x715.webp)
 *The Clock app can be "installed" onto a Windows 10 laptop*
 
-![](assets/images/pwa/microsoftteams-image-2-611x345.png)
+![](assets/images/pwa/microsoftteams-image-2-611x345.webp)
 *I confirmed the installation*
 
-![](assets/images/pwa/microsoftteams-image-3-1248x1019.png)
+![](assets/images/pwa/microsoftteams-image-3-1248x1019.webp)
 *Launching the Clock application from the start menu*
 
-![](assets/images/pwa/microsoftteams-image-4-1092x584.png)
+![](assets/images/pwa/microsoftteams-image-4-1092x584.webp)
 *The Clock Application running on the Windows 10 laptop*
 
 
@@ -194,7 +194,7 @@ I installed the Progressive Web Application on a Windows 10 laptop.
 
 I ran the Lighthouse report in Google Chrome DevTools to evaluate the Progressive Web Application.
 
-![](assets/images/pwa/screen-shot-2021-07-22-at-9.18.29-pm-1836x1009.png)
+![](assets/images/pwa/screen-shot-2021-07-22-at-9.18.29-pm-1836x1009.webp)
 *I reviewed the Lighthouse report*
 
 

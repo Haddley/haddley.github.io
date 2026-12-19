@@ -141,7 +141,7 @@ At 09:07, a little over an hour later, the model reported that the build was com
 
 I opened the game in the browser and played. The screen matched the specification: five rows of aliens, the red UFO crossing the top, arched green shields taking damage, the score and wave counter, and the lives shown as small cannons.
 
-![](assets/images/deepseekharnessollama/game-running-local-model.png)
+![](assets/images/deepseekharnessollama/game-running-local-model.webp)
 *The game qwen3-coder:30b built, running in my browser: score 80, the UFO overhead, a few aliens down, and one life already lost*
 
 **[▶ Play the game qwen3-coder:30b built](/invaders-deepseek-harness-ollama/index.html)** — press Space or Enter to start, arrow keys or A/D to move, Space to fire.

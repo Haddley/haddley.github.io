@@ -46,19 +46,19 @@ A: Three things. First, Microsoft says it will not build any new features in Azu
 A: No, according to the announcement. It says that retiring Azure Spring Apps does not change Microsoft's overall commitment to Java on Azure, and it describes Azure Container Apps as offering enhanced Java features for managing, monitoring and troubleshooting Java apps at scale.
 :::
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.56.47-am-2136x1150.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.56.47-am-2136x1150.webp)
 *I clicked the Azure Spring Apps Create button*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.57.01-am-2136x1157.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.57.01-am-2136x1157.webp)
 *I reviewed the overview and clicked the Create button*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.57.46-am-2136x1151.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.57.46-am-2136x1151.webp)
 *I specified a resource group name (haddley-spring-rg)*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.58.33-am-2136x1151.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.58.33-am-2136x1151.webp)
 *I specified a service details name (haddley-spring)*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.58.47-am-2136x1157.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.58.47-am-2136x1157.webp)
 *I selected the entry level and clicked the Deploy sample project option*
 
 :::no-dumb-questions
@@ -78,25 +78,25 @@ A: The video says to wait about 10 minutes. In my run, the deployment started at
 
 ## Deploy the sample and look around
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.59.18-am-2136x1151.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.59.18-am-2136x1151.webp)
 *I clicked the Create button*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.59.39-am-2136x1154.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-11.59.39-am-2136x1154.webp)
 *Deployment in progress*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.51.39-pm-2136x1156.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.51.39-pm-2136x1156.webp)
 *Deployment is complete*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.00-pm-2136x1153.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.00-pm-2136x1153.webp)
 *The haddley-spring overview: Succeeded (Running), the Basic pricing tier, in East US*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.19-pm-2136x1154.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.19-pm-2136x1154.webp)
 *The Apps page lists hello-world-app as Deployed, with 1 of 1 instances running*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.34-pm-2136x1157.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.34-pm-2136x1157.webp)
 *The hello-world-app overview, with its public URL, 1 vCPU and 2 GiB of memory*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.48-pm-2136x1229.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.52.48-pm-2136x1229.webp)
 *The sample at its public URL, answering with Hello World*
 
 :::under-the-hood What the video does from the command line
@@ -105,10 +105,10 @@ Instead of the portal, the presenter uses the Azure CLI. The az spring app creat
 The presenter says that a production deployment would normally turn the public endpoint off and send requests to the app from a load balancer, over a private URL.
 :::
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.54.11-pm-2136x1113.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.54.11-pm-2136x1113.webp)
 *Scale up: the app has 1 vCPU and 2 GiB of memory*
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.54.34-pm-2136x1113.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.54.34-pm-2136x1113.webp)
 *Scale out: manual scale with an instance count of 1, or a custom autoscale*
 
 :::pencil Scale up or scale out?
@@ -119,21 +119,21 @@ Scale out is the usual first choice for many visitors at once, because more inst
 :::
 :::
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.55.39-pm-2136x1113.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.55.39-pm-2136x1113.webp)
 *I clicked Stop, and Azure asked me to confirm. It warns that stop and start is designed to save cost and is not a way to recover a service*
 
 :::watch-it A running service can keep costing money
 I stopped the service after I had looked around. The create page described the entry-level plan as starting from 170.82 USD a month, so check what your plan charges while the service is running, and stop or delete the resources when you have finished.
 :::
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.56.25-pm-2136x1116.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-12.56.25-pm-2136x1116.webp)
 *The Quickstarts page offers a first app, a first web app and a first event-driven app*
 
 ## GreetingController.java
 
 The sample application is small. Its GreetingController is a Spring MVC controller with one method that answers requests to / with the text Hello World. I ran the same sample on my own machine, from the project's complete folder.
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-2.50.38-pm-2136x968.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-2.50.38-pm-2136x968.webp)
 *GreetingController.java in Visual Studio Code, and the ./mvnw spring-boot:run command in the terminal*
 
 ![](assets/images/sprint-apps1/screenshot-2023-10-24-at-2.49.29-pm-2136x1245.webp)
@@ -143,7 +143,7 @@ The sample application is small. Its GreetingController is a Spring MVC controll
 The mvnw script is the Maven wrapper that comes with a Spring Boot project, so I do not need to install Maven first. The spring-boot:run goal compiles the application and starts it with an embedded Tomcat server. That is why the log says Tomcat initialized with port 8080: the application brings its own web server, and nothing else needs to be installed to run it.
 :::
 
-![](assets/images/sprint-apps1/screenshot-2023-10-24-at-2.49.57-pm-2136x268.png)
+![](assets/images/sprint-apps1/screenshot-2023-10-24-at-2.49.57-pm-2136x268.webp)
 *The same Hello World at localhost:8080*
 
 :::test-drive Try it yourself

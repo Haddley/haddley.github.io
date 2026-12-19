@@ -9,7 +9,7 @@ topics: [static-generation, server-side-rendering, data-fetching, catch-all-rout
 tools: [Next.js, SWR, npm]
 status: current
 checked: "2026-11-06"
-source_hash: "77bbf3c064d6"
+source_hash: "e0f6ecc52b3e"
 generated_by: gemma4:12b
 ---
 

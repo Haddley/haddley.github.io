@@ -11,7 +11,7 @@ image: "/assets/images/ngrx/poster.svg"
 
 I used NgRx, which is inspired by the Redux pattern. NgRx stores a single state and uses actions to express state changes.
 
-![](assets/images/ngrx/state-management-lifecycle-1836x1033.png)
+![](assets/images/ngrx/state-management-lifecycle-1836x1033.webp)
 *NGRX state management lifecycle*
 
 
@@ -27,7 +27,7 @@ I created a new Angular project using "ng new"
 % ng new haddley-ngrx
 ```
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-3.16.50-pm-1150x684.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-3.16.50-pm-1150x684.webp)
 *ng new haddley-ngrx*
 
 
@@ -35,16 +35,16 @@ I created a new Angular project using "ng new"
 
 The state of the haddley-ngrx application is a number between 1 and 6.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-3.48.37-pm-1836x256.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-3.48.37-pm-1836x256.webp)
 *The app component template displays the "value"*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-3.47.45-pm-1836x447.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-3.47.45-pm-1836x447.webp)
 *The app component class sets the "value"*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-3.42.02-pm-1836x589.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-3.42.02-pm-1836x589.webp)
 *The app component style ensures the value is big enough to see at a distance*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-3.42.08-pm-1254x596.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-3.42.08-pm-1254x596.webp)
 *A random number between 1 and 6.*
 
 
@@ -54,19 +54,19 @@ Every time I refreshed the haddley-ngrx app a random number was displayed.
 
 I updated the code so that the number is updated in response to a mouse click.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.03.37-pm-1380x341.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.03.37-pm-1380x341.webp)
 *I added (click)="updateValue()" to app component template*
 
 ![](assets/images/ngrx/screen-shot-2022-11-27-at-4.05.03-pm-1380x343.png)
 *I added code to update "this.value" to app component class*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.08.28-pm-1380x409.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.08.28-pm-1380x409.webp)
 *I refactored the code*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.09.00-pm-1380x423.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.09.00-pm-1380x423.webp)
 *I created a "valueBetween1And6" function*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.09.30-pm-1380x469.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.09.30-pm-1380x469.webp)
 *I updated the declaration of value to use the "valueBetween1And6" function*
 
 
@@ -76,13 +76,13 @@ I ran "ng test" to check that the haddley-ngrx application was working properly.
 
 Two tests passed and one test failed.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.31.42-pm-1836x361.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.31.42-pm-1836x361.webp)
 *ng test*
 
 ![](assets/images/ngrx/screen-shot-2022-11-27-at-4.32.24-pm-1836x969.webp)
 *karma page*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.36.09-pm-1836x803.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.36.09-pm-1836x803.webp)
 *'haddley-ngrx app is running'?*
 
 
@@ -96,10 +96,10 @@ I don't want the application to display 'haddley-ngrx app is running'.
 
 So I updated the last test.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.45.52-pm-1836x584.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.45.52-pm-1836x584.webp)
 *app component should render a number between 1 and 6*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-4.43.54-pm-1836x254.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-4.43.54-pm-1836x254.webp)
 *ng test*
 
 
@@ -121,7 +121,7 @@ I created a dice actions typescript file and defined three actions: {roll, rollS
 
 The app component dispatches a "roll" Action in response to a click. It does not dispatch the rollSuccess or rollFailure Actions directly.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-5.53.50-pm-1836x307.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-5.53.50-pm-1836x307.webp)
 *npm i @ngrx/store*
 
 
@@ -131,7 +131,7 @@ I created a dice state typescript file and defined a DiceState interface.
 
 NgRx doesn't throw exceptions when an action is dispatched — instead, a Selector returns a result to the component indicating success or failure. For completeness, I included a nullable error value in the DiceState interface.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-5.48.56-pm-1836x273.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-5.48.56-pm-1836x273.webp)
 *DiceState interface*
 
 
@@ -143,7 +143,7 @@ The rollSuccess action updates `state.value` to the number passed as a property.
 
 It might seem odd that the roll Action updates the state.error but does not update the state.value (see Effects below).
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-6.08.17-pm-1836x479.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-6.08.17-pm-1836x479.webp)
 *diceReducer*
 
 
@@ -155,7 +155,7 @@ With that in mind I have created an app.state interface that can be used in the 
 
 I added an app.state typescript file to the state folder.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-6.54.08-pm-1836x235.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-6.54.08-pm-1836x235.webp)
 *app.state interface*
 
 
@@ -165,7 +165,7 @@ The app component accesses the dice state using selectors.
 
 I added the dice.selectors typescript file and created the two selectors the app.component needs.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-6.58.27-pm-1836x501.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-6.58.27-pm-1836x501.webp)
 *dice.selectors*
 
 
@@ -175,7 +175,7 @@ To get NGRX to work I needed to add two modules to the app.module file.
 
 First I added StoreModule
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-7.04.48-pm-1836x579.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-7.04.48-pm-1836x579.webp)
 *adding StoreModule to app.module*
 
 
@@ -183,13 +183,13 @@ First I added StoreModule
 
 I updated app component template and app component class to make use of the selectDiceValue and selectDiceError selectors.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-7.31.49-pm-1836x714.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-7.31.49-pm-1836x714.webp)
 *app component class*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-7.33.16-pm-1836x144.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-7.33.16-pm-1836x144.webp)
 *app component template*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-7.36.00-pm-1260x586.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-7.36.00-pm-1260x586.webp)
 *ng serve -o(click) seems to do nothingrefreshing the page seems to work*
 
 
@@ -205,10 +205,10 @@ After these updates, the tests failed.
 
 To get the ng tests to pass I added a "mock store".
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-7.49.48-pm-1836x770.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-7.49.48-pm-1836x770.webp)
 *provideMockStore*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-7.51.03-pm-1836x653.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-7.51.03-pm-1836x653.webp)
 *ng test success*
 
 
@@ -220,10 +220,10 @@ I created a DiceEffects class that responds to "roll" Actions.
 
 When the DiceEffects class spots/notices/is notified of a roll Action it calculates a random value between 1 and 6 and then (some moments later) dispatches a corresponding rollSuccess or rollFailure Action.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-8.19.31-pm-1836x798.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-8.19.31-pm-1836x798.webp)
 *dice.effects*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-8.16.52-pm-1836x599.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-8.16.52-pm-1836x599.webp)
 *EffectsModule import added to AppModule*
 
 
@@ -231,10 +231,10 @@ When the DiceEffects class spots/notices/is notified of a roll Action it calcula
 
 The result was an Angular application using NgRx for state management.
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-8.20.53-pm-1836x1021.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-8.20.53-pm-1836x1021.webp)
 *ng test*
 
-![](assets/images/ngrx/screen-shot-2022-11-27-at-8.23.22-pm-1256x592.png)
+![](assets/images/ngrx/screen-shot-2022-11-27-at-8.23.22-pm-1256x592.webp)
 *ng serve -o*
 ## References
 

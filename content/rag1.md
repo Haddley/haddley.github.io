@@ -597,7 +597,7 @@ docker compose up -d --build frontend
 
 Opened in a real browser at `http://localhost:5174`:
 
-![](assets/images/rag1/toy-rag-frontend.png)
+![](assets/images/rag1/toy-rag-frontend.webp)
 *The real, working result — typed into an actual browser, hitting the actual FastAPI backend, which called the actual Ollama embeddings endpoint Phase 1 tested by hand*
 
 ### Making changes to the frontend
@@ -694,22 +694,22 @@ This starts a local web UI (`http://127.0.0.1:6274`, with an auth token in the U
 
 The page opens on the **Servers** tab, with the server already listed but **not yet connected**:
 
-![](assets/images/rag1/inspector-servers-disconnected.png)
+![](assets/images/rag1/inspector-servers-disconnected.webp)
 *The real starting state — the `docker compose exec` command Inspector will run is already filled in, but the toggle on the right still reads "Disconnected." Nothing happens until it is clicked.*
 
 Click that toggle. It spawns the `docker compose exec -T backend python mcp_server.py` process for real, performs the actual MCP handshake (`initialize`, then `notifications/initialized`) and, once connected, automatically asks the server what it offers — the four requests logged on the right (`resources/templates/list`, `prompts/list`, `tools/list`, `resources/list`), each answered for real, in under 100ms:
 
-![](assets/images/rag1/inspector-servers-connected.png)
+![](assets/images/rag1/inspector-servers-connected.webp)
 *Now genuinely connected — the toggle is blue, the status reads "Connected," and the message log on the right shows four real, completed round trips to the actual spawned process*
 
 Click **Tools** in the top navigation, then click **`search_toy_rag`** in the list on the left, and type a query into the **Query** field:
 
-![](assets/images/rag1/inspector-tool-form.png)
+![](assets/images/rag1/inspector-tool-form.webp)
 *Real Inspector, connected to the real `toy-rag` server — the tool's docstring rendered directly from `mcp_server.py`'s own source, a form generated from `search_toy_rag`'s one parameter, and `puppies playing outside` typed into it, ready to send*
 
 Clicking **Execute Tool** sends a real `tools/call` request over a real stdio connection to the running server, and the result surfaces a genuine, non-obvious detail of this particular `mcp` SDK version:
 
-![](assets/images/rag1/inspector-tool-result.png)
+![](assets/images/rag1/inspector-tool-result.webp)
 *Three separate result blocks — one per dict in the returned list — plus the clean, pre-parsed "Structured Output" section below them, and the real `tools/call` message logged on the right at 599ms, matching the same three distances this post's earlier `curl` test returned*
 
 A tool returning `list[dict]`, exactly as `search_toy_rag` does, does not land as one JSON array — `mcp==2.0.0` serializes each dict in the list as its own separate `TextContent` block instead, which is why the result above shows three separate entries rather than one. The "Structured Output" section underneath is Inspector's own rendering of `structured_content`, the same field a Python client would read via `result.structured_content["result"]` to get the tool's actual return value back pre-parsed, regardless of how many separate text blocks the plain version was split into.
@@ -782,12 +782,12 @@ A real JSON-RPC response, with `"id":1` matching the request that triggered it, 
 
 **To actually connect it:** with the stack running (`docker compose up -d`), open Claude Code in the `rag-toy-stack` directory. A project-scoped `.mcp.json` it has not seen before prompts for approval before its tools become available:
 
-![](assets/images/rag1/claude-code-mcp-approval-prompt.png)
+![](assets/images/rag1/claude-code-mcp-approval-prompt.webp)
 *The real, first-run prompt — this exact screen, not a paraphrase of it. "Use this MCP server" approves `toy-rag` for this session; "Use this and all future MCP servers in this project" remembers the choice in `.claude/settings.local.json` so it never asks again for this project; "Continue without" skips it entirely.*
 
 Approve it, and the tool is available for the rest of that session — no separate step, no restart needed, straight into an ordinary conversation:
 
-![](assets/images/rag1/claude-code-mcp-interactive-session.png)
+![](assets/images/rag1/claude-code-mcp-interactive-session.webp)
 *A real interactive session, not `-p` mode — asked in plain English, it calls `toy-rag` on its own, summarizes the real result, and sits ready for the next question exactly like any other conversation turn*
 
 `/mcp` at any point lists it as a connected server along with `search_toy_rag`. If Claude Code was already running in that directory before `.mcp.json` was added, restart the session (or reconnect MCP servers) to pick it up; it will not appear retroactively in an already-running session — which is exactly what happened when reproducing this post: `.mcp.json` was momentarily saved inside `frontend/` rather than the project root, and `/mcp` showed nothing from it until the file moved to the right place and Claude Code was restarted.
@@ -801,7 +801,7 @@ claude -p "search the toy RAG store for something about pets"
 
 `claude` is the Claude Code command-line tool itself. `-p` runs it in "print" mode: send one prompt, let it work autonomously to completion, print the result, and exit — rather than opening its normal interactive, conversational interface. The double-quoted text after it is that one prompt, in plain English, deliberately vague about exactly what to search for ("something about pets") to see whether Claude Code narrows it down sensibly on its own, which the transcript below shows it doing.
 
-![](assets/images/rag1/claude-code-mcp-transcript.png)
+![](assets/images/rag1/claude-code-mcp-transcript.webp)
 *A real, separate `claude -p` invocation — not this session, a distinct process, started fresh in the `rag-toy-stack` directory. It discovers the tool, calls it with `query: "pets"`, gets back the real Postgres/Ollama result, and reasons over it correctly*
 
 Two things worth noticing in that transcript, both real rather than assumed: **`ToolSearch` runs first**, before the actual tool call — MCP tools, like a lot of tools available to Claude Code, are discovered on demand rather than all loaded up front, so the first step is finding `mcp__toy-rag__search_toy_rag` by name before it can be called; the `mcp__toy-rag__` prefix is how Claude Code namespaces every tool by the MCP server it came from, avoiding any collision with an unrelated tool that happened to share the plain name `search_toy_rag`. **The query Claude Code actually sent was `"pets"`**, not the full sentence it was asked — it distilled the request down to the search term itself before calling the tool, which is why the exact distances (0.393, 0.476) differ slightly from this post's earlier "puppies playing outside" run: a different embedded string produces a different, but still correctly-ranked, result. The tool itself, the function it calls, and the Postgres query underneath are identical either way.

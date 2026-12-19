@@ -8,7 +8,7 @@ topics: [custom-gpt-creation, saas-sales-automation, openai-api-integration, pro
 tools: [ChatGPT Plus, GPT Builder, OpenAI API]
 status: current
 checked: "2026-11-05"
-source_hash: "378ccf5f8b6f"
+source_hash: "56f3d395bc93"
 generated_by: gemma4:12b
 ---
 

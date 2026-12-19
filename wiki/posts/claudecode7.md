@@ -9,7 +9,7 @@ topics: [mcp-servers, context-injection, llm-limitations, react-migration]
 tools: [Claude Code, Context7, React, Model Context Protocol]
 status: current
 checked: "2026-11-05"
-source_hash: "524aa74b256b"
+source_hash: "d897a01e380a"
 generated_by: gemma4:12b
 ---
 

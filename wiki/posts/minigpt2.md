@@ -9,7 +9,7 @@ topics: [byte-pair-encoding, tokenization, weight-tying, information-theory]
 tools: [tiktoken, tokenizers, Colab, PyTorch, MLX]
 status: current
 checked: "2026-11-05"
-source_hash: "7e32a280ce33"
+source_hash: "0c60afccee4e"
 generated_by: gemma4:12b
 ---
 

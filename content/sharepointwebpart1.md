@@ -39,7 +39,7 @@ I tested the web part by running "gulp serve".
 
 When I ran gulp serve, the web parts were available in the local workbench.
 
-![SharePoint Workbench](/assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-10.40.53-am-1764x1264.png)
+![SharePoint Workbench](/assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-10.40.53-am-1764x1264.webp)
 *SharePoint Workbench*
 
 
@@ -53,19 +53,19 @@ I added a context property of type WebPartContext to the ICalendarProps interfac
 
 I ran "gulp serve" again to test the result in the Local Workbench and on a SharePoint site using the /_layouts/15/workbench.aspx page.
 
-![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.43.01-pm-1900x1342.png)
+![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.43.01-pm-1900x1342.webp)
 *Adding context:WebPartContext to ICalendarProps interface*
 
 ![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.43.32-pm-1900x1343.webp)
 *Updating CalendarWebPart to pass context to Calendar React Component*
 
-![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.43.55-pm-1900x1346.png)
+![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.43.55-pm-1900x1346.webp)
 *Updating Calendar React Component to use context*
 
-![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.40.17-pm-1754x1266.png)
+![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.40.17-pm-1754x1266.webp)
 *Testing the Web Part using the Local Workbench*
 
-![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.47.37-pm-1750x1260.png)
+![](assets/images/sharepointwebpart1/screen-shot-2021-02-12-at-1.47.37-pm-1750x1260.webp)
 *Testing the Web Part using the /_layouts/15/workbench.aspx SharePoint page*
 
 
@@ -81,5 +81,5 @@ I reimplemented the Calendar React component as a function component, which made
 
 If the Calendar component needs to maintain state, I can use [React useState and useEffect hooks](/posts/reactusestateuseeffect/).
 
-![React FunctionComponent](/assets/images/sharepointwebpart1/screen-shot-2021-02-13-at-10.10.01-am-1836x1299.png)
+![React FunctionComponent](/assets/images/sharepointwebpart1/screen-shot-2021-02-13-at-10.10.01-am-1836x1299.webp)
 *Calendar component as a function component*

@@ -9,7 +9,7 @@ topics: [spring-mvc, thymeleaf-templating, web-routing, crud-operations]
 tools: [Spring Boot, Thymeleaf, Bootstrap, jQuery, H2 Database]
 status: current
 checked: "2026-11-06"
-source_hash: "be0d4ff52e13"
+source_hash: "7c4e5407b5f6"
 generated_by: gemma4:12b
 ---
 

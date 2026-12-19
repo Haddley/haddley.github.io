@@ -9,7 +9,7 @@ topics: [dynamics-365-sales, many-to-one-relationships, form-customization, solu
 tools: [Dynamics 365 Sales, Power Apps]
 status: current
 checked: "2026-11-05"
-source_hash: "e4341d8998a1"
+source_hash: "67a11162c08a"
 generated_by: gemma4:12b
 ---
 

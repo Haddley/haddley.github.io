@@ -29,7 +29,7 @@ I started by asking Claude what it needed to know:
 I would like to create a web page LISP Interpreter. Do you have any questions?
 ```
 
-![](assets/images/claudecode8/Screenshot-2026-02-01-at-4.53.54-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-01-at-4.53.54-PM.webp)
 *I described the project and asked Claude if it had questions*
 
 Claude asked a series of clarifying questions to nail down the design:
@@ -155,7 +155,7 @@ Claude proposed using Jest and began setting up the test suite:
 How do I ensure that this code is deployed to Azure everytime it is pushed to github (assuming that the tests pass)?
 ```
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.51.38-AM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.51.38-AM.webp)
 *I asked Claude how to set up CI/CD to Azure*
 
 ![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.52.17-AM.webp)
@@ -174,39 +174,39 @@ Claude created the GitHub Actions workflow:
 
 I created the Static Web App resource in the Azure portal:
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.27.46-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.27.46-PM.webp)
 *I navigated to portal.azure.com and created a new resource*
 
 ![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.28.27-PM.webp)
 *I selected Static Web App*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.29.14-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.29.14-PM.webp)
 *I created a new Resource Group for the app*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.33.30-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.33.30-PM.webp)
 *I selected the Free plan and linked it to the GitHub repository*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.33.42-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.33.42-PM.webp)
 *I configured the build details*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.34.19-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.34.19-PM.webp)
 *I clicked Create*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.35.00-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.35.00-PM.webp)
 *Deployment complete*
 
 ![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.35.19-PM.webp)
 *I opened the app link*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.35.52-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.35.52-PM.webp)
 *The app was live on Azure Static Web Apps*
 
 I connected the Azure deployment token to GitHub Actions:
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.51.15-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.51.15-PM.webp)
 *The GitHub Action was running*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.59.10-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-2.59.10-PM.webp)
 *I added the Azure deployment secret to the GitHub repository settings*
 
 ## Making a change end-to-end
@@ -223,16 +223,16 @@ update --accent and --accent-hover colors to be brighter
 ![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.04.38-PM.webp)
 *Claude updated the CSS and pushed the change*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.05.41-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.05.41-PM.webp)
 *The GitHub Action triggered — tests passed and the app deployed*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.06.17-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.06.17-PM.webp)
 *The deploy job completed successfully*
 
 ![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.07.08-PM.webp)
 *The updated accent colour was visible in the app*
 
-![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.07.35-PM.png)
+![](assets/images/claudecode8/Screenshot-2026-02-02-at-3.07.35-PM.webp)
 *The full app running on Azure with the new colour scheme*
 
 ## Try it yourself

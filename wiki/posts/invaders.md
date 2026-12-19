@@ -8,7 +8,7 @@ topics: [ai-coding-agents, model-comparison, automated-debugging, prompt-enginee
 tools: [OpenCode, Big Pickle, DeepSeek V4 Pro, Claude Code, Sonnet 4.6, Web Audio API]
 status: current
 checked: "2026-11-05"
-source_hash: "a6f17d116447"
+source_hash: "393a3f0c750f"
 generated_by: gemma4:12b
 ---
 

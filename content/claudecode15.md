@@ -20,7 +20,7 @@ I typed the first prompt straight into an empty composer, not knowing whether Cl
 I have a TINKEKIT LCD MODULE attached to this laptop. Can you see it?
 ```
 
-![](assets/images/claudecode15/Screenshot-2026-09-04-at-4.28.59-AM.png)
+![](assets/images/claudecode15/Screenshot-2026-09-04-at-4.28.59-AM.webp)
 *I typed the prompt into a fresh composer — no project open yet*
 
 Claude queried the macOS `IOUSB` registry directly and found it: a `/dev/cu.usbmodem1101` serial device enumerating as `USB IO Board`, idVendor `10189` (0x27CD), idProduct `32784` (0x8010) — an ATmega32u4-class board built on the same chip as an Arduino Leonardo or Micro, sitting behind a Genesys Logic USB hub. It correctly identified this as consistent with a TinkerKit LCD Module and noted there was no project directory yet, asking what I wanted to do with it.

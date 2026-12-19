@@ -8,7 +8,7 @@ topics: [teams-development, spfx-framework, teams-toolkit, sharepoint-integratio
 tools: [Teams Toolkit, SPFx, Visual Studio Code, Microsoft Teams, SharePoint]
 status: current
 checked: "2026-11-06"
-source_hash: "5f0abcf02bac"
+source_hash: "39a141c255c9"
 generated_by: gemma4:12b
 ---
 

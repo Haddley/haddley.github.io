@@ -113,11 +113,11 @@ The tool result (the new contact object) is appended to the conversation as a to
 ![](assets/images/claudecode10/Screenshot-2026-03-18-at-2.04.50-PM.webp)
 *The Dynamics 365 Sandbox showing My Active Contacts with Jane Doe and John Smith*
 
-![](assets/images/claudecode10/Screenshot-2026-03-18-at-2.05.15-PM.png)
+![](assets/images/claudecode10/Screenshot-2026-03-18-at-2.05.15-PM.webp)
 *The CRM Agent app showing the Contacts page with both contacts synced from Dynamics*
 
 
-![](assets/images/claudecode10/Screenshot-2026-03-18-at-6.38.19-PM.png)
+![](assets/images/claudecode10/Screenshot-2026-03-18-at-6.38.19-PM.webp)
 *I typed "Update Jane Doe to John Doe" into the AI Chat*
 
 ![](assets/images/claudecode10/Screenshot-2026-03-18-at-6.38.56-PM.webp)

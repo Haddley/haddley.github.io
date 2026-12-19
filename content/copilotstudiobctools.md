@@ -26,7 +26,7 @@ You ask an agent "Who do we buy stuff from?" How would it know that this questio
 ![](assets/images/copilotstudiobctools/screenshot-2025-09-24-at-4.56.56-pm.webp)
 *I created a New Agent*
 
-![](assets/images/copilotstudiobctools/screenshot-2025-09-24-at-4.57.38-pm.png)
+![](assets/images/copilotstudiobctools/screenshot-2025-09-24-at-4.57.38-pm.webp)
 *I clicked the Create button*
 
 ![](assets/images/copilotstudiobctools/screenshot-2025-09-24-at-5.17.33-pm.webp)

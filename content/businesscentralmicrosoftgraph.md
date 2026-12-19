@@ -20,19 +20,19 @@ Graph Explorer is a web-based tool provided by Microsoft that allows developers 
 Two people open the same item in Business Central, and both change its price. Whoever saves second could overwrite the first change without knowing. How would a web API stop that?
 :::
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.17.04-am-1836x929.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.17.04-am-1836x929.webp)
 *I navigated to Business Central and reviewed the three companies listed.*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-2.05.32-pm-1836x1025.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-2.05.32-pm-1836x1025.webp)
 *In the Evaluation company the ATHENS Desk item had a unit price of $1,000.80*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.17.44-am-1836x928.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.17.44-am-1836x928.webp)
 *I navigated to https://developer.microsoft.com/en-us/graph/graph-explorer and clicked the login button*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.17.59-am-1836x924.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.17.59-am-1836x924.webp)
 *I logged in using the same credentials*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.19.33-am-1836x865.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.19.33-am-1836x865.webp)
 *I switched to the beta endpoint. Typeahead suggested financials*
 
 :::no-dumb-questions
@@ -45,44 +45,44 @@ A: A web tool from Microsoft that lets me send requests to Microsoft Graph and r
 A: In my run, the beta endpoint was where the typeahead offered financials, and financials/companies is where I started. I then added the company id, then customers, agedAccountsReceivable and items to the address.
 :::
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.20.42-am-1836x873.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.20.42-am-1836x873.webp)
 *I added companies and made a GET request to https://graph.microsoft.com/beta/financials/companies.*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.21.14-am-1836x872.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.21.14-am-1836x872.webp)
 *I added the id of company Evaluation (shown above) to the request url. Typeahead provided a list of options.*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.22.45-am-1836x871.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.22.45-am-1836x871.webp)
 *I selected customers from the typeahead. I made a GET request to https://graph.../customers*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.23.31-am-1836x871.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.23.31-am-1836x871.webp)
 *I added the id of customer Adatum Corporation to the get request URL.*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.28.20-am-1836x871.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.28.20-am-1836x871.webp)
 *I updated the request URL to https://graph.../agedAccountsReceivable to return accounts receivable details*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.23.53-am-1836x871.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.23.53-am-1836x871.webp)
 *I updated the request URL to https://graph.../items*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.25.08-am-1836x866.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.25.08-am-1836x866.webp)
 *I added the ATHENS Desk item id to the URL*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.36.18-am-1836x1090.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.36.18-am-1836x1090.webp)
 *I noticed that the unit price for an ATHENS Desk was $1,000.80*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.39.56-am-1836x1087.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.39.56-am-1836x1087.webp)
 *I noted that the eTag value was ...JzE50zY4N..., a unique identifier associated with a specific version of the resource*
 
 :::under-the-hood What the eTag and If-Match header do
 The eTag identifies one version of the record. When I send a PATCH, I put the eTag that I last read into an If-Match header. If it still matches, the update goes through and the record gets a new eTag, as the response showed. If someone else changed the record in the meantime, the tags no longer match and the update is refused.
 :::
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.52.05-am-1836x1092.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.52.05-am-1836x1092.webp)
 *I created a Request body, updated the http verb to PATCH and added an If-Match header to the Request headers. The If-Match header was used to pass the latest eTag value. Notice that the Response returned confirms that the unit price has been updated to $1,000.90*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.52.44-am-1836x1090.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.52.44-am-1836x1090.webp)
 *Notice that the Request body included the new unit price and that the Response eTag value was updated to ...JzE50zU5N..*
 
-![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.53.08-am-1836x1094.png)
+![](assets/images/businesscentralmicrosoftgraph/screen-shot-2023-12-18-at-9.53.08-am-1836x1094.webp)
 *Executing the same PATCH request with the old eTag value resulted in an error.*
 
 :::pencil Why did the second PATCH fail?

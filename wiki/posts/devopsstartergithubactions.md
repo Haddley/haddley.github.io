@@ -8,7 +8,7 @@ topics: [devops-automation, azure-deployment, github-actions, api-development]
 tools: [Azure, GitHub Actions, GitHub Desktop, Visual Studio Code]
 status: current
 checked: "2026-11-05"
-source_hash: "ddad5e8077df"
+source_hash: "8ff95114321f"
 generated_by: gemma4:12b
 ---
 

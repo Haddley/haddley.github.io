@@ -27,7 +27,7 @@ The Moon Rider code is available for download from GitHub
 
 [https://github.com/supermedium/moonrider](https://github.com/supermedium/moonrider)
 
-![](assets/images/webvr/image0-4-1334x750.png)
+![](assets/images/webvr/image0-4-1334x750.webp)
 *Moon Rider in Oculus Quest 2 Browser*
 
 Moon Rider later became the starting point for a project of my own. In [SingSaber](/posts/singsaber/), I changed a copy of its code so that the songs from my own music library become playable levels, with synced karaoke lyrics on screen.

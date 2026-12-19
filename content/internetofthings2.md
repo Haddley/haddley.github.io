@@ -21,7 +21,7 @@ Node-RED is able to subscribe to MQTT broker messages.
 $ docker run -it -p 1880:1880 nodered/node-red
 ```
 
-![](assets/images/internetofthings2/screen-shot-2021-03-04-at-7.46.57-pm-1136x736.png)
+![](assets/images/internetofthings2/screen-shot-2021-03-04-at-7.46.57-pm-1136x736.webp)
 *I ran the node-red Docker image*
 
 ![](assets/images/internetofthings2/screen-shot-2021-03-06-at-11.35.48-pm-1836x1045.webp)
@@ -116,7 +116,7 @@ The # wildcard matches multiple topic name levels.
 
 The + wildcard matches a single topic name level.
 
-![](assets/images/internetofthings2/screen-shot-2021-03-07-at-3.27.31-pm-1836x938.png)
+![](assets/images/internetofthings2/screen-shot-2021-03-07-at-3.27.31-pm-1836x938.webp)
 *I reviewed Humidity sensor readings from the 2nd floor of building 3.*
 
 

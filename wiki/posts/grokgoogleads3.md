@@ -10,7 +10,7 @@ topics: [sqlite, docker, alerts, audit-log]
 tools: [SQLite, Docker, Slack webhook, FastAPI]
 status: current
 checked: "2026-12-16"
-source_hash: "c613210f7b9b"
+source_hash: "3a6d37c63cc1"
 generated_by: manual
 ---
 

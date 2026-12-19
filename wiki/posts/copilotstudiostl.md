@@ -8,7 +8,7 @@ topics: ["copilot-studio", "3d-printing", "pay-as-you-go-billing", "image-to-stl
 tools: ["Microsoft Copilot Studio", "Microsoft Copilot harness", "Bambu Studio", "Bambu Lab P1S", "Azure", "Power Platform"]
 status: current
 checked: "2026-11-26"
-source_hash: "5c176bf3c354"
+source_hash: "136a18068271"
 generated_by: gemma4:12b
 ---
 

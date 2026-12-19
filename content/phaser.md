@@ -15,10 +15,10 @@ I created a [getting started sample](https://haddley.github.io/phaser/index.html
 
 I used the preload function to load the Phaser assets and the create function to add assets to the scene.
 
-![](assets/images/phaser/screen-shot-2022-01-23-at-1.53.03-pm-1836x870.png)
+![](assets/images/phaser/screen-shot-2022-01-23-at-1.53.03-pm-1836x870.webp)
 *Getting Started - index.htm*
 
-![](assets/images/phaser/screen-shot-2022-01-23-at-2.22.32-pm-1836x1110.png)
+![](assets/images/phaser/screen-shot-2022-01-23-at-2.22.32-pm-1836x1110.webp)
 *Getting Started - running*
 
 

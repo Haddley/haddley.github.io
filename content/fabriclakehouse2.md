@@ -77,7 +77,7 @@ I opened the table properties, then **Advanced options**, and scrolled down to t
 
 The checkbox is easy to miss, because it is greyed out. Here is the same box close up.
 
-![](assets/images/fabriclakehouse2/dv-track-changes-zoom.png)
+![](assets/images/fabriclakehouse2/dv-track-changes-zoom.webp)
 *Track changes is the second checkbox on the left: ticked, greyed out and locked*
 
 ## Link the table to Fabric

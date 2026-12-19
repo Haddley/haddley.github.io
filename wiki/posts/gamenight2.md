@@ -9,7 +9,7 @@ topics: [webrtc-connectivity, stun-and-turn, network-topology, nat-traversal]
 tools: [WebRTC, PeerJS, Metered]
 status: current
 checked: "2026-11-05"
-source_hash: "2712433c7569"
+source_hash: "18a717285dd4"
 generated_by: gemma4:12b
 ---
 

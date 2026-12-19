@@ -416,7 +416,7 @@ I need a box (enclosure) that I can 3d print for the uno+tft lcd shield with cut
 
 Claude checked that OpenSCAD was installed and wrote a parametric model, `uno_tft_case.scad`, in `~/Documents/tft-lcd-shield/enclosure/`. It then rendered the two parts as STL files that open in Bambu Studio.
 
-![](assets/images/claudecode17/case-preview.png)
+![](assets/images/claudecode17/case-preview.webp)
 *The preview that Claude rendered: the base on the left, and the lid with its screen window behind it*
 
 - **Base.** Four standoffs hold the Uno 4 mm off the floor, so the solder points under the board do not touch it. Each standoff has a pilot hole, so an M3 self-tapping screw through one of the Uno's mounting holes holds the board down. The left wall has an opening for the USB-B jack, and a second opening for the DC jack that I can switch off.

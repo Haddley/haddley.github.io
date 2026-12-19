@@ -9,7 +9,7 @@ topics: [spec-driven-development, ai-agent-workflows, automated-code-review, pro
 tools: [BMAD, OpenSpec, Spec-Kit, Claude Code]
 status: current
 checked: "2026-11-06"
-source_hash: "9ee7bf96c194"
+source_hash: "7605c8a4f522"
 generated_by: gemma4:12b
 ---
 

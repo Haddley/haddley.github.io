@@ -9,7 +9,7 @@ topics: [prompt-flow, visual-studio-code, python-environments, llm-integration]
 tools: [Prompt Flow, Visual Studio Code, Python, LangChain, OpenAI]
 status: current
 checked: "2026-11-06"
-source_hash: "8850fcb2cfeb"
+source_hash: "7c86676ac45a"
 generated_by: gemma4:12b
 ---
 

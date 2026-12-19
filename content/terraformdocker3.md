@@ -310,19 +310,19 @@ The database container took 6 seconds because Terraform waited for the health ch
 
 I opened a page on each of the three ports and then took a screenshot of the first one:
 
-![](assets/images/terraformdocker3/step1-first-visit.png)
+![](assets/images/terraformdocker3/step1-first-visit.webp)
 *Version 3.0 on port 8080. Each container has counted its own visits, and the products come from the database*
 
 Docker Desktop listed four containers: the database, which publishes no port, and the three web copies on ports 8080 to 8082:
 
-![](assets/images/terraformdocker3/docker-desktop-containers-4.png)
+![](assets/images/terraformdocker3/docker-desktop-containers-4.webp)
 *Docker Desktop showed the SQL Server container and the three web containers. The database row has the SQL Server image and no port*
 
 ## Step 2: three copies, one database
 
 I loaded the pages on all three ports several times, and then opened the third:
 
-![](assets/images/terraformdocker3/step2-shared-counter.png)
+![](assets/images/terraformdocker3/step2-shared-counter.webp)
 *Port 8082 showed the visits recorded by all three containers, not only its own*
 
 The counts are the same whichever copy answers, because they are all asking the same database. With three copies of Part 2's site, each would have kept its own count, and the total would have been unknowable.
@@ -356,7 +356,7 @@ docker_container.site[0]: Creation complete after 0s
 Apply complete! Resources: 4 added, 0 changed, 4 destroyed.
 ```
 
-![](assets/images/terraformdocker3/step3-code-change.png)
+![](assets/images/terraformdocker3/step3-code-change.webp)
 *Version 3.1 with the new card. The visit counts are still there, even though every web container is new*
 
 The old containers are gone, but their rows are still in the table, so the page lists them too. The data survived because it lives in the database, not in the containers.
@@ -393,7 +393,7 @@ terraform_data.db_schema: Creation complete after 0s
 Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
 ```
 
-![](assets/images/terraformdocker3/step4-procedure-change.png)
+![](assets/images/terraformdocker3/step4-procedure-change.webp)
 *The products now run from $24.00 down to $4.20. The web site was not rebuilt or restarted, because only the stored procedure changed*
 
 This is the part I like most. A change to database code is visible in the plan, in version control and in a reviewable diff, like any other change.
@@ -408,12 +408,12 @@ $ docker rm -f terraform-demo-db
 
 The web site noticed straight away:
 
-![](assets/images/terraformdocker3/step5-database-down.png)
+![](assets/images/terraformdocker3/step5-database-down.webp)
 *With the database gone, the page showed a database error and did not crash*
 
 Docker Desktop showed three web containers and no database:
 
-![](assets/images/terraformdocker3/docker-desktop-containers-no-db.png)
+![](assets/images/terraformdocker3/docker-desktop-containers-no-db.webp)
 *Docker Desktop with the database container missing*
 
 ```PROMPT
@@ -452,10 +452,10 @@ Apply complete! Resources: 2 added, 0 changed, 1 destroyed.
 **Volume:** It creates only what is missing, and `CREATE OR ALTER` only replaces the procedures. The rows stay.
 :::
 
-![](assets/images/terraformdocker3/step5-data-survived.png)
+![](assets/images/terraformdocker3/step5-data-survived.webp)
 *The new database container came up with all of the visit counts intact, because the data lives in the volume*
 
-![](assets/images/terraformdocker3/docker-desktop-containers-db-back.png)
+![](assets/images/terraformdocker3/docker-desktop-containers-db-back.webp)
 *Docker Desktop with a new database container next to the three web containers that were never touched*
 
 ![](assets/images/terraformdocker3/replace-keep-data.svg)
@@ -499,7 +499,7 @@ Terraform refused, and nothing was destroyed: all four containers were still run
 Destroy complete! Resources: 10 destroyed.
 ```
 
-![](assets/images/terraformdocker3/docker-desktop-containers-destroyed.png)
+![](assets/images/terraformdocker3/docker-desktop-containers-destroyed.webp)
 *After I removed the guard and destroyed everything, Docker Desktop had no containers left*
 
 ## What Terraform gave me

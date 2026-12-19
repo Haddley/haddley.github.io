@@ -8,7 +8,7 @@ topics: [sharepoint-deployment, azure-virtual-machines, active-directory-setup, 
 tools: [Azure Portal, SharePoint Server 2019, SQL Server, Microsoft Remote Desktop, SSMS]
 status: current
 checked: "2026-11-06"
-source_hash: "d11e587b2173"
+source_hash: "ac46bd53a26d"
 generated_by: gemma4:12b
 ---
 

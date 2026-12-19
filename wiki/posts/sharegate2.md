@@ -9,7 +9,7 @@ topics: ["content-type-migration", "sharepoint-online-migration", "metadata-pres
 tools: ["ShareGate", "SharePoint 2019", "SharePoint Online", "Excel", "Azure Cost Analysis"]
 status: current
 checked: "2026-11-16"
-source_hash: "3794cf75ec3e"
+source_hash: "3fdf136cca51"
 generated_by: gemma4:12b
 ---
 

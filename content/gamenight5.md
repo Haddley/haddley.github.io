@@ -14,7 +14,7 @@ The first four parts of this series covered how [haddley.github.io/games](https:
 
 Every game is one self-contained HTML file with an inline `<script>`. There's nothing to `require()`. The state, the connection, the UI — it's all just global variables in a page that only makes sense once a real browser has loaded it and a real peer has connected to it. None of the usual advice ("just import the function and test it") applies. 286 tests run in about six seconds with no browser at all, and a separate suite drives real browsers over real PeerJS connections — and getting both of those to work meant a few genuinely unusual techniques.
 
-![](assets/images/gamenight5/hero-bidders-rail.png)
+![](assets/images/gamenight5/hero-bidders-rail.webp)
 *Going, Going, GONE!'s bidder rail — the exact live state a 3-minute end-to-end test records a transcript against, further down this post*
 
 ## Testing code that was never meant to be imported

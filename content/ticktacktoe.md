@@ -30,43 +30,43 @@ Here's an example implementation of the above steps:
 
 ...
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-2.56.33-pm-1802x844.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-2.56.33-pm-1802x844.webp)
 *project name*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-2.57.24-pm-1804x874.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-2.57.24-pm-1804x874.webp)
 *google analytics?*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-2.58.10-pm-1690x910.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-2.58.10-pm-1690x910.webp)
 *project is ready*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-3.03.30-pm-1836x913.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-3.03.30-pm-1836x913.webp)
 *I added a web app*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-3.04.16-pm-1836x977.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-3.04.16-pm-1836x977.webp)
 *sdk setup*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.17.39-am-1836x567.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.17.39-am-1836x567.webp)
 *I added a Realtime Database*
 
 ![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.18.28-am-1836x530.webp)
 *I created a database*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.19.05-am-1836x634.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.19.05-am-1836x634.webp)
 *database location*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.19.16-am-1836x783.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.19.16-am-1836x783.webp)
 *security rules (authentication is not enabled yet)*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.19.37-am-1836x571.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.19.37-am-1836x571.webp)
 *Realtime Database is empty*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-8.57.48-am-1366x828.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-8.57.48-am-1366x828.webp)
 *example implementation*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-5.41.12-pm-1142x274.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-09-at-5.41.12-pm-1142x274.webp)
 *I created a folder*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.00.13-pm-1836x643.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.00.13-pm-1836x643.webp)
 *I opened the project with Live Server*
 
 ![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.38.28-am-1836x1189.webp)
@@ -75,16 +75,16 @@ Here's an example implementation of the above steps:
 ![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.41.28-am-1836x1156.webp)
 *firebase init*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.42.33-am-1836x465.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.42.33-am-1836x465.webp)
 *firebase deploy*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.44.06-am-1598x1100.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.44.06-am-1598x1100.webp)
 *The public folder was uploaded to Firebase*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.45.53-am-1460x542.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.45.53-am-1460x542.webp)
 *I copied the HTML, CSS and JavaScript files to the public folder*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.46.35-am-1836x1189.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-9.46.35-am-1836x1189.webp)
 *The code was deployed to Firebase (https://haddley-tick-tack-toe.web.app/)*
 
 
@@ -98,16 +98,16 @@ Here's an updated version of the makeMove function that incorporates user authen
 
 ...
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.00.57-pm-1836x625.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.00.57-pm-1836x625.webp)
 *dashboard*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.01.09-pm-1836x450.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.01.09-pm-1836x450.webp)
 *authentication*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.01.20-pm-1836x764.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.01.20-pm-1836x764.webp)
 *Anonymous*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.01.30-pm-1836x729.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-12.01.30-pm-1836x729.webp)
 *Anonymous Enabled*
 
 
@@ -134,7 +134,7 @@ Overall, this code provides the functionality for playing a tic-tac-toe game in 
 ![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-3.06.41-pm-1836x1175.webp)
 *updated code*
 
-![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-3.10.52-pm-1452x540.png)
+![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-3.10.52-pm-1452x540.webp)
 *firebase deploy*
 
 ![](assets/images/ticktacktoe/screen-shot-2023-05-10-at-3.14.17-pm-1836x1248.webp)

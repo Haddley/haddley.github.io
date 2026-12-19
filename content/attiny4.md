@@ -115,10 +115,10 @@ The board also needs a case, and the finished, printed box goes into the bike fr
 
 I model it in OpenSCAD with named parameters, in the same way as the parts in my [3D printing post](/posts/3dprinting3/), so that I can change the size to suit the space. Here is the first version:
 
-![](assets/images/attiny4/case-open.png)
+![](assets/images/attiny4/case-open.webp)
 *The first version of the case, drawn in OpenSCAD: the base on the left and the lid on the right, upside down as it would print*
 
-![](assets/images/attiny4/case-closed.png)
+![](assets/images/attiny4/case-closed.webp)
 *The same case closed, with the lid in place*
 
 Here is a preview of the finished item, with the lid beside the base. This picture is drawn from the same layout as the diagram above, so the parts are where the diagram puts them.

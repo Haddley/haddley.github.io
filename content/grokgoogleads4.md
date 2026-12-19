@@ -18,7 +18,7 @@ I added two reports to the control plane from [Part 2](/posts/grokgoogleads2/): 
 
 A search term is the exact words someone typed into Google before they saw my ad. Wasted spend often hides there. The control plane returns the report at `/v1/search_terms`, and Grok can ask for it as the tool `search_term_report`.
 
-![](assets/images/grokgoogleads4/p4-01-search-terms.png)
+![](assets/images/grokgoogleads4/p4-01-search-terms.webp)
 *I called `/v1/search_terms?days=7` and got the eight search terms that cost the most*
 
 ## Ask for recommendations
@@ -33,7 +33,7 @@ Only the pause and the budget cut are draftable, which means the control plane c
 
 The default limits suit a larger account, so I lowered them for a campaign that spends $1 a day ([Part 5](/posts/grokgoogleads5/) shows how).
 
-![](assets/images/grokgoogleads4/p4-02-recommend.png)
+![](assets/images/grokgoogleads4/p4-02-recommend.webp)
 *I called `/v1/recommend` with the lowered limits: three notes, nothing draftable, and a warning that no conversions are recorded*
 
 ## Turn suggestions into drafts
@@ -47,7 +47,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 A draft changes nothing in Google Ads. Its CONFIRM code goes to my notification file or webhook, and only the separate approver token can use it ([Part 2](/posts/grokgoogleads2/)). Nothing is changed through the control plane until I send a CONFIRM code. The local agent from Part 1 does not go through the control plane, so it can change the account without one.
 
-![](assets/images/grokgoogleads4/p4-03-materialize-drafts.png)
+![](assets/images/grokgoogleads4/p4-03-materialize-drafts.webp)
 *I ran it with `materialize=true` and no draft was created, because no rule proposed a write*
 
 ## Run it on my campaign
@@ -79,7 +79,7 @@ The two flagged terms cost $1.23 in a week, so this case is a rehearsal. As of 1
 
 ## Who does what
 
-![](assets/images/grokgoogleads4/p4-04-hybrid-raci.png)
+![](assets/images/grokgoogleads4/p4-04-hybrid-raci.webp)
 *Who does what when a bot and an agency share an account. In my case the agency is also me.*
 
 - The agency plans the strategy and creative, runs the monthly experiments and adds negatives in bulk. I sign off on each.

@@ -8,7 +8,7 @@ topics: [general-posting-setup, ledger-accounts, posting-groups, inventory-manag
 tools: [General Posting Setup page, Ledger Entries]
 status: current
 checked: "2026-11-05"
-source_hash: "4ca83194f12e"
+source_hash: "25ab35f988de"
 generated_by: gemma4:12b
 ---
 

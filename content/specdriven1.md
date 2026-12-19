@@ -27,7 +27,7 @@ I wrote the feature requests the way I would naturally ask for them, not enginee
 
 The calculator lives at [github.com/Haddley/specdriven](https://github.com/Haddley/specdriven). The calculation engine (`calculator-logic.js`) is separated from the DOM wiring (`calculator.js`), so it is directly testable: twelve tests cover the four operations, chained entry, decimal input, and division by zero. Operators chain left-to-right as entered, the way a plain calculator works, not by operator precedence — a design decision I wrote down in the README before any spec-driven tool got involved, since that is exactly the kind of thing a tool could otherwise silently assume differently.
 
-![](assets/images/specdriven1/calculator-baseline.png)
+![](assets/images/specdriven1/calculator-baseline.webp)
 *The baseline calculator, freshly loaded — flat, boxed, monochrome, no gradients or rounded corners*
 
 ```bash
@@ -144,17 +144,17 @@ npm test
 
 All 29 pass — the original twelve plus seventeen new ones, hand-traced correctly. I then loaded the page and clicked through it myself.
 
-![](assets/images/specdriven1/programmer-mode-default.png)
+![](assets/images/specdriven1/programmer-mode-default.webp)
 *Programmer Mode's default state — Decimal active, the new mode row above the keypad, hex-only keys A–F already greyed out*
 
 I typed `255` in Decimal and switched to Hexadecimal:
 
-![](assets/images/specdriven1/programmer-mode-hex-ff.png)
+![](assets/images/specdriven1/programmer-mode-hex-ff.webp)
 *255 becomes FF on switching to Hexadecimal — exactly the scenario `spec.md` specified, and the decimal point key is now disabled*
 
 Then switched straight to Binary:
 
-![](assets/images/specdriven1/programmer-mode-binary-disabled.png)
+![](assets/images/specdriven1/programmer-mode-binary-disabled.webp)
 *255 as 11111111 in Binary, with digits 2–9 and A–F all disabled — the per-base digit restriction working as designed, not just as specified*
 
 It matches the spec exactly, including the detail I would have expected to trip something up: positive values are not zero-padded to 32 bits (`FF`, not `000000FF`), only negative values fill the full word, which is what `toRadixString` actually does and what the spec's own scenario called for.
@@ -245,12 +245,12 @@ npm test
 
 All 46 pass — the 29 from before plus 17 new ones. I told it so in a follow-up turn, and it finished marking `tasks.md` and updating the README, again flagging honestly that it could not verify the browser UI itself. So I did:
 
-![](assets/images/specdriven1/statistics-mode-active.png)
+![](assets/images/specdriven1/statistics-mode-active.webp)
 *Statistics mode active: n=0, Add/Sum/Avg/Std keys present, and — as specified — the arithmetic operators, equals, and the DEC/HEX/OCT/BIN base toggle are all disabled*
 
 I entered `2`, `4`, and `6`, pressing Add after each:
 
-![](assets/images/specdriven1/statistics-mode-stddev.png)
+![](assets/images/specdriven1/statistics-mode-stddev.webp)
 *After Add ×3 (n=3) and pressing Std: 1.6329931619 — the population standard deviation of {2, 4, 6}, matching the spec's scenario to six decimal places*
 
 It matches. Two genuinely different apply runs against the same command, same repo, same non-interactive constraint — one self-declared with a caveat, one stopped and asked — a reminder that these are stochastic sessions, not a fixed script, even when the surrounding conditions are identical.

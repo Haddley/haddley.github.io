@@ -71,13 +71,13 @@ Claude wrote `solution.xml`, `customizations.xml` and `pack.sh`, and built `Todo
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.41.57-PM.webp)
 *The Todo App model-driven app appeared in Apps*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.42.29-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.42.29-PM.webp)
 *The app opened on an empty All Todos view*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.42.58-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.42.58-PM.webp)
 *I created a Todo record, "Go shopping"*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.43.11-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.43.11-PM.webp)
 *The record saved and appeared in the list*
 
 ## Release to the second environment
@@ -99,7 +99,7 @@ Importing into development gives me an unmanaged solution I can keep changing. T
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.44.51-PM.webp)
 *I exported as **Managed (recommended)**. The portal proposed version 1.0.0.1, one higher than the 1.0.0.0 I had imported*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.45.39-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.45.39-PM.webp)
 *The export finished and offered the zip to download*
 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.46.04-PM.webp)
@@ -120,13 +120,13 @@ Importing into development gives me an unmanaged solution I can keep changing. T
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.50.21-PM.webp)
 *The Todo App is available in the second environment*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.50.49-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.50.49-PM.webp)
 *It opens on an empty list, because data does not travel with the solution*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.51.22-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.51.22-PM.webp)
 *I created a record directly in the managed environment*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.51.37-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.51.37-PM.webp)
 *It saved*
 
 Note that the portal raises the version at export time. Dev was at 1.0.0.0 and the managed package is 1.0.0.1, so the next change has to be numbered higher than that.
@@ -139,7 +139,7 @@ Note that the portal raises the version at export time. Dev was at 1.0.0.0 and t
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.52.42-PM.webp)
 *Claude edited the XML in place and kept the existing columns, GUIDs and schema names. It warns that importing over dev overwrites anything I changed in the form or views, and that its own generator script is out of date*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.53.26-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.53.26-PM.webp)
 *I imported the new zip into the development environment*
 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.53.52-PM.webp)
@@ -151,7 +151,7 @@ Note that the portal raises the version at export time. Dev was at 1.0.0.0 and t
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.54.19-PM.webp)
 *The import details show the installed version (1.0.0.1) and the version in the update (1.0.0.2)*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.55.11-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.55.11-PM.webp)
 *The import succeeded*
 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.55.25-PM.webp)
@@ -163,13 +163,13 @@ Note that the portal raises the version at export time. Dev was at 1.0.0.0 and t
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.56.32-PM.webp)
 *The app is still there*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.56.43-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.56.43-PM.webp)
 *The existing record is untouched*
 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.57.41-PM.webp)
 *The form has Notes and Done Date fields. I created a second record*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.57.51-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-1.57.51-PM.webp)
 *Both records are listed*
 
 Then I released it the same way: export as managed from development, and import into the second environment.
@@ -192,10 +192,10 @@ Then I released it the same way: export as managed from development, and import 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.00.39-PM.webp)
 *Exported*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.00.59-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.00.59-PM.webp)
 *In the second environment I chose Import solution again*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.01.09-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.01.09-PM.webp)
 *No file chosen yet*
 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.01.26-PM.webp)
@@ -210,13 +210,13 @@ Then I released it the same way: export as managed from development, and import 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.04.19-PM.webp)
 *The app is there*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.04.33-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.04.33-PM.webp)
 *The record I created earlier in this environment survived the upgrade*
 
 ![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.05.25-PM.webp)
 *The managed app's form shows Notes and Done Date*
 
-![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.05.36-PM.png)
+![](assets/images/claudecode13/Screenshot-2026-10-18-at-2.05.36-PM.webp)
 *Both records are listed*
 
 ## How the Skill Works

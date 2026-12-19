@@ -17,7 +17,7 @@ I have since replaced the in-browser model and the open Ollama server with one h
 
 I've added a conversational AI assistant to this blog — the 💬 button in the bottom-right corner of every page. It runs with no cloud API fees, using one of two model backends: **WebLLM** (in-browser, no setup) or **Hosted** (a real Ollama server I run and manage, reachable by any visitor over HTTPS).
 
-![](assets/images/localagent/chat-bubble.png)
+![](assets/images/localagent/chat-bubble.webp)
 *The chat button appears on every page — click it to open the assistant panel. The "Blog AI Assistant" title in the panel header now links to [Part 2](/posts/localagent2/), which explains how the agent works today.*
 
 ## Choosing a Backend

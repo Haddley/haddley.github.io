@@ -9,7 +9,7 @@ topics: [power-pages, dataverse-relationships, business-central-integration, tab
 tools: [Power Pages, Dataverse, Microsoft Dynamics 365 Business Central]
 status: current
 checked: "2026-11-06"
-source_hash: "9aac6e6479d4"
+source_hash: "e2533597d485"
 generated_by: gemma4:12b
 ---
 

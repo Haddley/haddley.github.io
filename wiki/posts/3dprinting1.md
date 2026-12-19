@@ -9,7 +9,7 @@ topics: [resin-printing, 3d-modeling, slicing-software, post-processing]
 tools: [Tinkercad, CHITUBOX, ELEGOO Mars 3 Pro]
 status: current
 checked: "2026-11-05"
-source_hash: "54af71da642a"
+source_hash: "ef2945b6b732"
 generated_by: gemma4:12b
 ---
 

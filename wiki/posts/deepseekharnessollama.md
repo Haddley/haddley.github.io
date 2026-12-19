@@ -9,7 +9,7 @@ topics: [local-llms, prompt-engineering, software-architecture, llm-orchestratio
 tools: [DeepSeek Harness, Ollama, Qwen3-Coder, Mac Studio]
 status: current
 checked: "2026-11-05"
-source_hash: "61a16873f754"
+source_hash: "9e22f8b7d7cd"
 generated_by: gemma4:12b
 ---
 

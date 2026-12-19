@@ -8,7 +8,7 @@ topics: [business-central-extensions, copilot-studio, token-endpoints, authentic
 tools: [Business Central, Copilot Studio, AL Language]
 status: current
 checked: "2026-11-05"
-source_hash: "fca4326447a2"
+source_hash: "776c69c3ca25"
 generated_by: gemma4:12b
 ---
 

@@ -130,7 +130,7 @@ My Mac has a graphics processor, an Apple M1 Max, so I also ran the PyTorch loop
 
 The chapter is in the notebook that goes with the book, [12_custom_models_and_training_with_tensorflow.ipynb](https://github.com/ageron/handson-ml3/blob/main/12_custom_models_and_training_with_tensorflow.ipynb). I ran everything before the exercise solutions, which took less than a minute on my Mac Studio, because its models are small and train for only a few epochs. Then I looked through the results in JupyterLab.
 
-![](assets/images/sklearn12/jupyter-tensors.png)
+![](assets/images/sklearn12/jupyter-tensors.webp)
 *Tensors behave much like NumPy arrays: a 2 × 3 matrix, its shape and type, slices of it, and arithmetic on every element*
 
 ![](assets/images/sklearn12/jupyter-huber-loss.webp)

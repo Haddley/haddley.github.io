@@ -8,7 +8,7 @@ topics: [angular-integration, firebase-authentication, firestore-database, web-d
 tools: [Angular, Firebase, npm, Bootstrap, Firestore]
 status: current
 checked: "2026-11-05"
-source_hash: "7162c6b82bde"
+source_hash: "0f9c7db3f87b"
 generated_by: gemma4:12b
 ---
 

@@ -20,22 +20,22 @@ Amazon also offers the Amazon Elastic Container Service (Amazon ECS).
 
 To demonstrate that I could use the same kubectl client to deploy containers to a laptop or Amazon EKS, I used this Docker Desktop example.
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.16.52-pm-1836x1039.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.16.52-pm-1836x1039.webp)
 *No containers were running*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.17.46-pm-1836x1182.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.17.46-pm-1836x1182.webp)
 *I ran kubectl apply -f ./blog.yaml*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.18.30-pm-1836x1041.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.18.30-pm-1836x1041.webp)
 *The cluster was running*
 
 ![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.18.57-pm-1836x1076.webp)
 *I accessed the Docker Desktop cluster*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.20.10-pm-1836x1075.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.20.10-pm-1836x1075.webp)
 *I logged in to aws.amazon.com*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.21.06-pm-1836x1048.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.21.06-pm-1836x1048.webp)
 *I navigated to the AWS Management Console*
 
 
@@ -43,13 +43,13 @@ To demonstrate that I could use the same kubectl client to deploy containers to 
 
 I used the aws command line tool to manage the Amazon Web Services cloud.
 
-![](assets/images/amazoneks/screen-shot-2021-08-16-at-8.07.43-pm-902x618.png)
+![](assets/images/amazoneks/screen-shot-2021-08-16-at-8.07.43-pm-902x618.webp)
 *I opened My Security Credentials*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.06.57-pm-1836x758.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.06.57-pm-1836x758.webp)
 *I created a new AWS access key*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.07.09-pm-1472x456.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.07.09-pm-1472x456.webp)
 *The access key was created*
 
 
@@ -79,10 +79,10 @@ I used eksctl, a simple CLI tool for creating clusters on Amazon EKS.
 ![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.48.33-pm-1836x1091.webp)
 *I found the eksctl project on GitHub*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.48.04-pm-1138x738.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.48.04-pm-1138x738.webp)
 *I installed eksctl*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.52.44-pm-1836x934.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-7.52.44-pm-1836x934.webp)
 *No clusters were running*
 
 
@@ -103,13 +103,13 @@ Optional arguments:
 ![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.41.19-pm-1836x1185.webp)
 *I used eksctl to create a cluster (node type t2.nano)*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.43.21-pm-1836x953.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-8.43.21-pm-1836x953.webp)
 *The blog-cluster was being created*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.03.14-pm-1836x951.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.03.14-pm-1836x951.webp)
 *The blog-cluster was active*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.03.31-pm-1836x954.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.03.31-pm-1836x954.webp)
 *The blog-cluster EC2 nodes were created*
 
 ![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.03.56-pm-1836x1188.webp)
@@ -118,10 +118,10 @@ Optional arguments:
 
 ## kubectl apply
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.06.36-pm-1836x1180.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.06.36-pm-1836x1180.webp)
 *I used kubectl apply to deploy containers*
 
-![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.48.29-pm-1836x924.png)
+![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.48.29-pm-1836x924.webp)
 *I reviewed the cluster workloads*
 
 
@@ -133,7 +133,7 @@ I retrieved information about blog-service.
 kubectl get service/blog-service | awk {'print $1" " $2 " " $4 " " $5'} | column -t
 ```
 
-![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.44.50-pm-1836x258.png)
+![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.44.50-pm-1836x258.webp)
 *I retrieved the load balancer URL*
 
 ![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.45.19-pm-1836x1158.webp)
@@ -152,7 +152,7 @@ I used eksctl delete to remove the cluster.
 ![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.38.35-pm-1836x1181.webp)
 *I ran eksctl delete cluster*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.40.30-pm-1836x954.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.40.30-pm-1836x954.webp)
 *The cluster was deleted*
 
 
@@ -165,7 +165,7 @@ I switched back to using Docker Desktop.
 ```
 
 
-![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.10.40-pm-1836x1036.png)
+![](assets/images/amazoneks/screen-shot-2021-08-15-at-2.10.40-pm-1836x1036.webp)
 *I switched back to docker-desktop*
 
 
@@ -173,14 +173,14 @@ I switched back to using Docker Desktop.
 
 Publishing AWS access keys is not a great idea, so I deleted mine.
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.47.55-pm-1836x956.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.47.55-pm-1836x956.webp)
 *I selected the Delete link*
 
 ![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.48.09-pm-1836x953.webp)
 *I clicked the Deactivate button*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.49.34-pm-1836x955.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.49.34-pm-1836x955.webp)
 *I confirmed the access key name and clicked Delete*
 
-![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.49.50-pm-1836x956.png)
+![](assets/images/amazoneks/screen-shot-2021-08-12-at-9.49.50-pm-1836x956.webp)
 *The access key was deleted*

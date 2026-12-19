@@ -9,7 +9,7 @@ topics: [3d-printing, resin-printing, tinkercad-design, mechanical-fastening]
 tools: [Raspberry Pi 4, Tinkercad, Resin Printer, M3 Tap]
 status: current
 checked: "2026-11-05"
-source_hash: "9d76b93c1bcb"
+source_hash: "44a1fcf69adb"
 generated_by: gemma4:12b
 ---
 

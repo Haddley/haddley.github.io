@@ -9,7 +9,7 @@ topics: [large-language-models, transformer-architecture, attention-mechanisms, 
 tools: [PyTorch, MiniGPT, llama.cpp]
 status: current
 checked: "2026-11-05"
-source_hash: "7625f77297ce"
+source_hash: "a1c4ad867d9c"
 generated_by: gemma4:12b
 ---
 

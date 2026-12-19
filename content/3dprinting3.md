@@ -50,10 +50,10 @@ I worked with Claude Code in VS Code. Claude Code wrote every version of both mo
 
 The part is an open tray, 105 mm long, 28 mm wide, and 8 mm deep. Its outer wall is the rim. Inside the rim is a gutter, then a low inner wall. Two large bosses carry the studs, each with a hex pocket for the bolt head. Two smaller pillars carry the screws. A hole in the middle takes the cable, and four deep slots sit in the gutters. The outside face is flat.
 
-![](assets/images/3dprinting3/model-tray.png)
+![](assets/images/3dprinting3/model-tray.webp)
 *The tray side: the rim, the gutter, the inner wall, the two stud bosses with hex pockets, the two screw pillars, the cable hole, and the slots*
 
-![](assets/images/3dprinting3/model-outside.png)
+![](assets/images/3dprinting3/model-outside.webp)
 *The flat outside face, with the countersunk screw holes and the stud and cable holes*
 
 ## Design 1 — The copy that fits the gap
@@ -143,7 +143,7 @@ As a check, it ran the same fit on the red line, where the right answer was know
 ![](assets/images/3dprinting3/trace-closeup-near-final.jpg)
 *A later closeup: the black ink line of the original and the red ink line of our part*
 
-![](assets/images/3dprinting3/fit-overlay.png)
+![](assets/images/3dprinting3/fit-overlay.webp)
 *The black ink trace in millimetres (grey dots) and the fitted outline (black line)*
 
 The fit said four things about the original:
@@ -215,7 +215,7 @@ Claude Code measured the geometry first. The boss reached 3.59 mm from the outer
 | Nose | short chamfer and flat | one rounded nose, 1.9 mm further out |
 | Stud bosses | on the hole line | 1.5 mm down, 0.25 mm further in |
 
-![](assets/images/3dprinting3/model-3d.png)
+![](assets/images/3dprinting3/model-3d.webp)
 *Design 1 from an angle: the low inner wall and screw pillars, the taller stud bosses, and the thinner outer wall*
 
 ## Design 2 — The cable leaves through the side
@@ -304,7 +304,7 @@ I am proposing not having underside flat
 
 Claude Code had kept the underside of the clamp flat, filled down to the outside face, so that it would print without supports. I preferred a round tube, clear of the base, with a rounded free end and a flared mouth that is kind to the cable jacket. A round tube sticking out of a wall needs supports, and I had to turn them on in Bambu Studio for the print.
 
-![](assets/images/3dprinting3/side-exit-clamp.png)
+![](assets/images/3dprinting3/side-exit-clamp.webp)
 *The clamp: a round tube with a 1 mm slit, a groove for the zip tie, a rounded end and a flared mouth*
 
 ### Design 2 in numbers
@@ -319,7 +319,7 @@ Claude Code had kept the underside of the clamp flat, filled down to the outside
 | Cable | straight hole through the floor | 10 mm radius bend, leaving through the edge wall 10 mm below the open face |
 | Clamp | none | round clamp, 14 mm long, 10 mm across, 5.0 mm bore |
 
-![](assets/images/3dprinting3/side-exit-tray.png)
+![](assets/images/3dprinting3/side-exit-tray.webp)
 *Design 2 from the tray side, with the clamp sticking out of the edge where the cable leaves*
 
 ## Printing both designs

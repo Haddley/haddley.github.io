@@ -94,7 +94,7 @@ function setNetState(state) {
 
 It only appears once you're actually in a room — there's nothing useful to say before that — and tapping it explains itself in plain English rather than leaving anyone to decode an icon:
 
-![](assets/images/gamenight2/connection-badge-tapped.png)
+![](assets/images/gamenight2/connection-badge-tapped.webp)
 *Tapping the badge on a phone that just joined a TV on the same test machine — "Same network 🏠"*
 
 `?net=0` on any game's URL hides the badge for good and `?net=1` brings it back, sticky per browser — a couple of playtesters found it distracting once they trusted it, and I wanted that to be a one-tap decision rather than something I had to build a settings screen for.

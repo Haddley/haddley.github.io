@@ -97,7 +97,7 @@ The `dv-connect` skill first looked for existing PAC CLI sign-ins on my Mac and 
 ![](assets/images/claudecode16/dataverse-auth-device-code.webp)
 *Claude ran `dataverse auth create` with `--deviceCode` and gave me a code to enter*
 
-![](assets/images/claudecode16/enter-device-code.png)
+![](assets/images/claudecode16/enter-device-code.webp)
 *I opened login.microsoft.com/device and entered the code*
 
 ![](assets/images/claudecode16/permissions-requested.webp)
@@ -107,7 +107,7 @@ The `dv-connect` skill first looked for existing PAC CLI sign-ins on my Mac and 
 The consent screen shows the Dataverse CLI as **unverified**, with the warning "This application is not published by Microsoft or your organization". I signed in as the administrator of a development tenant, so the screen also offered to consent on behalf of the whole organisation. In a real tenant, that box grants the app to every user, so it is a decision for whoever owns the tenant. The plugin does not get round this: as Microsoft's post puts it, "the plugin automates configuration, not authorization."
 :::
 
-![](assets/images/claudecode16/signed-in.png)
+![](assets/images/claudecode16/signed-in.webp)
 *After I accepted, the browser said I had signed in to the Dataverse CLI and could close the window*
 
 ![](assets/images/claudecode16/pac-auth-device-code.webp)

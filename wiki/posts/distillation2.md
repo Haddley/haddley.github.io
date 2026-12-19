@@ -9,7 +9,7 @@ topics: [model-distillation, lora-fine-tuning, memory-optimization, llm-evaluati
 tools: [Llama-3.1-8B, DeepSeek, MLX, UltraChat-200k, LoRA]
 status: current
 checked: "2026-11-05"
-source_hash: "4f6ed697100b"
+source_hash: "e998a47e6fb5"
 generated_by: gemma4:12b
 ---
 

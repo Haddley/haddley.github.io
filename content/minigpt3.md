@@ -71,7 +71,7 @@ Lines 1 and 2 only write steps down: the whole trip forward through the machine 
 :::
 :::
 
-![](assets/images/minigpt3/notebook-lazy.png)
+![](assets/images/minigpt3/notebook-lazy.webp)
 *The follow-along notebook in Jupyter on my Mac, timing lazy evaluation: writing a big multiplication down took 0.05 milliseconds, and the work, 63 milliseconds, happened at `mx.eval`*
 
 ![](assets/images/minigpt3/lazy.svg)
@@ -94,7 +94,7 @@ I raced three engines on the same machine, the same batch of 32 snippets of 256 
 | MLX, not compiled | 45,106 | 3.72 GB |
 | MLX, compiled | **56,136** | 3.89 GB |
 
-![](assets/images/minigpt3/bench.png)
+![](assets/images/minigpt3/bench.webp)
 *The same three runs as bars: speed on the left, memory on the right*
 
 Two things stand out:
@@ -110,15 +110,15 @@ This is one small machine, one setting, on one Mac: not a general benchmark. The
 
 A faster engine is no use if it changes the answers. The two versions do not start from exactly the same random numbers, because the two libraries draw their starting parameters differently, so their training curves cannot lie exactly on top of each other. But they should end up in the same place, and they do: after 3,000 steps, the MLX machine scores **0.689 bits per byte** on the test stories, and the PyTorch machine from Part 3 scores **0.697**. That gap is about the size of the luck between two random starts of the same machine: in [Part 5](/posts/minigpt4/#how-much-is-luck), three random starts of one design scored up to 0.007 apart.
 
-![](assets/images/minigpt3/notebook-engines.png)
+![](assets/images/minigpt3/notebook-engines.webp)
 *The notebook built the same machine in both engines, and counted exactly the same 13,882,368 numbers in each*
 
-![](assets/images/minigpt3/loss-curves.png)
+![](assets/images/minigpt3/loss-curves.webp)
 *Bits per byte on the test stories while training, PyTorch against MLX*
 
 And they write the same kind of story:
 
-![](assets/images/minigpt3/generation.png)
+![](assets/images/minigpt3/generation.webp)
 *The MLX machine continuing "Once upon a time"*
 
 Tim has a dirty sock, the sock stays the subject of the story, and the story has a beginning, a middle, and an end. It makes the same kinds of slips as the PyTorch machine, such as "watched and wave", and longer samples drift in the same way. The port made the same machine, not just a machine with a similar score.
@@ -255,17 +255,17 @@ for step in range(args.iters + 1):
     mx.eval(state)          # the step is calculated here
 ```
 
-![](assets/images/minigpt3/notebook-training.png)
+![](assets/images/minigpt3/notebook-training.webp)
 *The MLX training run in the notebook: 3,000 steps, the same 8k tokeniser and stories as Part 3, finishing at 0.6885 bits per byte*
 
 ### The race: `bench.py`
 
 `bench.py --framework torch`, `--framework mlx-nocompile`, and `--framework mlx` each time 200 training steps of the same machine, after 20 warm-up steps, and report tokens per second and the most memory used. Each runs as its own program, so one cannot inherit another's memory.
 
-![](assets/images/minigpt3/bench-output.png)
+![](assets/images/minigpt3/bench-output.webp)
 *The three races*
 
-![](assets/images/minigpt3/notebook-race.png)
+![](assets/images/minigpt3/notebook-race.webp)
 *The same race, run again later in the notebook: this time compiled MLX was 20% faster than PyTorch*
 
 ### Writing: `generate_mlx.py`

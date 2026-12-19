@@ -8,7 +8,7 @@ topics: [copilot-studio, business-central, global-variables, generative-ai, data
 tools: [Microsoft Copilot Studio, Microsoft Dynamics 365 Business Central]
 status: current
 checked: "2026-11-05"
-source_hash: "ffcfa5b718ed"
+source_hash: "60741062f732"
 generated_by: gemma4:12b
 ---
 

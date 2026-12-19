@@ -96,7 +96,7 @@ Comparing perplexity between the two would be rigged — each model would simply
 5. **Told the judge to privately weigh what a genuinely good answer would contain before comparing A and B** — not to write one out itself, just to use it silently as the yardstick so the choice is closer-to-correct rather than merely closer-to-the-other-flawed-answer, and explicitly not to favour whichever answer just sounded longer or more confident.
 6. **Tallied the picks** across all 100 prompts and checked the result against a one-sided binomial test, to rule out the win margin being noise from a 100-prompt sample.
 
-![](assets/images/distillation/judge-results.png)
+![](assets/images/distillation/judge-results.webp)
 *100 held-out prompts, neither model trained on.*
 
 **`distilled` won 60, `baseline` won 36, 4 ties** — a 62.5% win rate excluding ties, with a one-sided binomial test putting this at p ≈ 0.009. Modest, not dramatic, but real: on identical prompts, identical architecture, and identical pretraining, the model trained on the better teacher's answers won more often than not, and not by chance.

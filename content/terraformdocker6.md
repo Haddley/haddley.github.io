@@ -180,7 +180,7 @@ uat      | default | 28841 | t
 
 The columns are the directory, the Terraform workspace (`default`, because I did not use workspaces), the size in bytes, and whether the state contains a field called `result`. That is where the `random` provider stores a generated password. Dev, UAT and prod contain one. The platform does not.
 
-![](assets/images/terraformdocker6/docker-desktop-state-store.png)
+![](assets/images/terraformdocker6/docker-desktop-state-store.webp)
 *Docker Desktop with everything running: the cluster node, the three environment databases and `tfstate-db`, the new state store, on port 5544*
 
 :::watch-it
@@ -288,7 +288,7 @@ bootstrap: Destroy complete! Resources: 14 destroyed.
 
 The order matters: the state store is last, because the other four need it to run. Docker's `kind` network was left behind again, as in Parts 4 and 5, so I removed it by hand.
 
-![](assets/images/terraformdocker6/docker-desktop-all-destroyed.png)
+![](assets/images/terraformdocker6/docker-desktop-all-destroyed.webp)
 *After everything was destroyed, Docker Desktop had no containers left*
 
 :::fireside-chat Two commands, one state

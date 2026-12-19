@@ -9,7 +9,7 @@ topics: [rest-api, dotnet-core, swagger-documentation, static-files]
 tools: [.NET Core, Swagger, React, Microsoft]
 status: current
 checked: "2026-11-05"
-source_hash: "2f76128a693c"
+source_hash: "16e5d9048b3d"
 generated_by: gemma4:12b
 ---
 

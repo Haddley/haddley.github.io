@@ -13,13 +13,13 @@ image: "/assets/images/devopsstarterazuredevops/poster.svg"
 
 DevOps Starter makes it easy to get started on Azure using either GitHub actions or Azure DevOps
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.13.17-pm-810x140.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.13.17-pm-810x140.webp)
 *I clicked "here" to switch between GitHub actions and Azure DevOps*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.14.02-pm-1836x1035.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.14.02-pm-1836x1035.webp)
 *I selected Azure DevOps and Node*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.14.37-pm-1836x1035.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.14.37-pm-1836x1035.webp)
 *I selected Express*
 
 ![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.14.54-pm-1836x1033.webp)
@@ -31,31 +31,31 @@ DevOps Starter makes it easy to get started on Azure using either GitHub actions
 ![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.27.04-pm-1836x1032.webp)
 *Azure resources were deployed*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.27.50-pm-1836x988.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.27.50-pm-1836x988.webp)
 *The CI/CD pipeline completed*
 
 ![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.29.05-pm-1836x993.webp)
 *I clicked Clone to edit code*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.31.23-pm-1200x386.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.31.23-pm-1200x386.webp)
 *I opened Visual Studio Code*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.41.06-pm-1836x1081.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.41.06-pm-1836x1081.webp)
 *I made an update by adding an extra description line*
 
 ![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.42.19-pm-1836x1084.webp)
 *I pushed changes to Azure git*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.42.44-pm-1836x989.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.42.44-pm-1836x989.webp)
 *The new commit was successful*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.45.48-pm-1836x985.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.45.48-pm-1836x985.webp)
 *The pipeline was running*
 
 ![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.48.20-pm-1836x989.webp)
 *The pipeline completed*
 
-![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.49.29-pm-1836x986.png)
+![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.49.29-pm-1836x986.webp)
 *The updated code was deployed to production*
 
 ![](assets/images/devopsstarterazuredevops/screen-shot-2021-04-26-at-5.58.49-pm-1836x1419.webp)

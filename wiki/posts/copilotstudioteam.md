@@ -8,7 +8,7 @@ topics: ["multi-agent-orchestration", "copilot-studio", "prompt-engineering", "e
 tools: ["Copilot Studio", "Microsoft Copilot Harness"]
 status: current
 checked: "2026-11-26"
-source_hash: "05a09f059c9a"
+source_hash: "b853732eac75"
 generated_by: gemma4:12b
 ---
 

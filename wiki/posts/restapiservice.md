@@ -8,7 +8,7 @@ topics: [rest-apis, node-js, express-framework, http-methods, docker-containers]
 tools: [Node.js, Express, npm, Visual Studio Code, Docker]
 status: current
 checked: "2026-11-06"
-source_hash: "93a5b701b2f2"
+source_hash: "6aa3712213dd"
 generated_by: gemma4:12b
 ---
 

@@ -9,7 +9,7 @@ topics: [model-driven-apps, business-process-flows, data-modeling, power-platfor
 tools: [Power Platform, Dynamics 365, Freepik, Flaticon]
 status: current
 checked: "2026-11-05"
-source_hash: "9492a4945ad4"
+source_hash: "0c6c3113ea6e"
 generated_by: gemma4:12b
 ---
 

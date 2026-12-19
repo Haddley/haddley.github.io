@@ -10,7 +10,7 @@ topics: [function-calling, google-ads-api, oauth, local-agent, negative-keywords
 tools: [Grok, xAI API, Google Ads API, Python, google-ads]
 status: current
 checked: "2026-12-16"
-source_hash: "195bd597fc14"
+source_hash: "c2cc6c29761d"
 generated_by: manual
 ---
 

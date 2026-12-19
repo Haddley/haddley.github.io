@@ -8,7 +8,7 @@ topics: [inventory-posting, sales-accounting, tax-setup, receivables-management]
 tools: [Business Central]
 status: current
 checked: "2026-11-06"
-source_hash: "61dc0958467d"
+source_hash: "69da2847a95e"
 generated_by: gemma4:12b
 ---
 

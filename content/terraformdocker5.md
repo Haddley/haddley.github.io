@@ -295,7 +295,7 @@ uat         site   NodePort   10.96.75.248   80:30280/TCP
 
 One pod for dev, two for UAT and three for prod, each environment in its own namespace. Docker Desktop shows only the cluster's node and the three databases, because the pods run inside the node:
 
-![](assets/images/terraformdocker5/docker-desktop-cluster-and-databases.png)
+![](assets/images/terraformdocker5/docker-desktop-cluster-and-databases.webp)
 *Docker Desktop: the cluster node, which publishes the three environment ports, and one SQL Server container for each environment. The pods are inside the node*
 
 ## Round 1: build in dev, then promote to UAT
@@ -332,7 +332,7 @@ Read it as Kubernetes would. A new image is built and loaded into the cluster, a
 
 While I applied the saved plan, a program sent a request every tenth of a second to dev. All 197 succeeded, with version 1.0.0 answering at first and 1.1.0 after:
 
-![](assets/images/terraformdocker5/step1-dev-v110.png)
+![](assets/images/terraformdocker5/step1-dev-v110.webp)
 *Dev on version 1.1.0, with the free-delivery banner and the products listed dearest first*
 
 Then I asked the other two environments what they thought:
@@ -346,7 +346,7 @@ Their pins had not moved, so neither environment had anything to do. Dev can cha
 
 **Promoting to UAT** is the same one-line change in UAT's directory, from `v1.0.0` to `v1.1.0`. The plan was again `3 to add, 1 to change, 3 to destroy`. While I applied it, the same kind of request loop ran against UAT. Of 186 requests, 184 succeeded and 2 failed, about two tenths of a second apart. I did not investigate why. A request that is in flight when an old pod stops can fail, even in a rolling update.
 
-![](assets/images/terraformdocker5/step1-uat-v110.png)
+![](assets/images/terraformdocker5/step1-uat-v110.webp)
 *UAT on version 1.1.0, ready for the testers*
 
 ## UAT feedback (simulated)
@@ -377,12 +377,12 @@ I made the three changes in the module, committed them, and tagged the result `v
 
 I moved dev to `v1.2.0` first, and the plan was `3 to add, 1 to change, 3 to destroy`. When dev looked right, I moved UAT to `v1.2.0` with the same plan. Of 185 requests sent while it rolled, 183 succeeded and 2 failed. This is what the testers saw the second time:
 
-![](assets/images/terraformdocker5/step2-uat-v120.png)
+![](assets/images/terraformdocker5/step2-uat-v120.webp)
 *UAT on version 1.2.0: a prominent banner, prices in AUD, and the cheapest products first*
 
 The testers accepted it (also simulated). At that moment the three environments were on three different versions: dev and UAT on 1.2.0, and prod still on 1.0.0. That is the point of pinning:
 
-![](assets/images/terraformdocker5/step2-three-environments.png)
+![](assets/images/terraformdocker5/step2-three-environments.webp)
 *Dev and UAT on version 1.2.0, and prod unchanged on 1.0.0. The live system has not moved through two rounds of change*
 
 Prod's plan at this point said `No changes`.
@@ -411,7 +411,7 @@ site-56b6d9fc55   3         3         3       20s
 site-78fbc7f5dc   0         0         0       2m48s
 ```
 
-![](assets/images/terraformdocker5/step3-prod-v120.png)
+![](assets/images/terraformdocker5/step3-prod-v120.webp)
 *Prod on version 1.2.0, released after UAT sign-off. The table also lists the pods that no longer exist, because their visit counts live in the database*
 
 Then I ran a plan in all three directories, and all three said `No changes`. Every environment matched its pinned version.
@@ -437,7 +437,7 @@ A rollback puts the old code and the old stored procedure back. It does not put 
 
 I destroyed the environments one directory at a time, then the platform. Each `terraform destroy` removed only its own resources: 11 for prod, 11 for UAT, 11 for dev and 1 for the cluster. Docker's `kind` network, which the cluster creates, was left behind, as in Part 4, so I removed it by hand.
 
-![](assets/images/terraformdocker5/docker-desktop-all-destroyed.png)
+![](assets/images/terraformdocker5/docker-desktop-all-destroyed.webp)
 *After the four destroys, Docker Desktop had no containers left. No volumes from the environments remained either*
 
 ## What the layout gave me

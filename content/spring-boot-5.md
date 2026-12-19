@@ -16,10 +16,10 @@ I built a [GraphQL](/posts/graphql/) application using Spring for GraphQL and Gr
 A REST API usually has one URL for each kind of thing. If a client wants a book, the names of its authors, and nothing else, how many requests would that take, and how much extra data would come back?
 :::
 
-![](assets/images/spring-boot-5/screenshot-2023-10-30-at-12.13.17-pm-1253x813.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-30-at-12.13.17-pm-1253x813.webp)
 *I created a new GitHub repository*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-30-at-12.46.56-pm-1251x1056.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-30-at-12.46.56-pm-1251x1056.webp)
 *I used spring initializr to create a new project*
 
 
@@ -27,25 +27,25 @@ A REST API usually has one URL for each kind of thing. If a client wants a book,
 
 I used http://localhost:8080/graphiql to demonstrate the finished code (in line with my [node GraphQL](/posts/graphql/) implementation)
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.07.53-am-1432x1011.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.07.53-am-1432x1011.webp)
 *books*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.10.30-am-1433x515.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.10.30-am-1433x515.webp)
 *author(id: 6)*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.17.34-am-1430x386.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.17.34-am-1430x386.webp)
 *addAuthor*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.20.06-am-1433x540.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.20.06-am-1433x540.webp)
 *addBook*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.22.12-am-1429x591.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.22.12-am-1429x591.webp)
 *SELECT * FROM AUTHOR*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.22.36-am-1434x515.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.22.36-am-1434x515.webp)
 *SELECT * FROM BOOK*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.23.00-am-1433x553.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.23.00-am-1433x553.webp)
 *SELECT * FROM BOOK_AUTHORS*
 
 :::pencil Why is there a BOOK_AUTHORS table?
@@ -61,34 +61,34 @@ One book can have several authors, and one author can write several books, so ne
 
 I reviewed the Java implementation details below.
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.24.59-am-2136x1230.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.24.59-am-2136x1230.webp)
 *application.properties*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.29.07-am-2136x1231.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.29.07-am-2136x1231.webp)
 *SeedDataConfig.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.34.19-am-2136x1227.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.34.19-am-2136x1227.webp)
 *Author.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.43.31-am-2136x1231.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.43.31-am-2136x1231.webp)
 *Book.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.44.20-am-2136x883.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.44.20-am-2136x883.webp)
 *AuthorRepository.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.45.39-am-2136x713.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.45.39-am-2136x713.webp)
 *BookRepository.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.47.25-am-2136x923.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.47.25-am-2136x923.webp)
 *schema.graphqls*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.49.44-am-2136x1182.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.49.44-am-2136x1182.webp)
 *AuthorController.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.52.27-am-2136x1175.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.52.27-am-2136x1175.webp)
 *BookController.java*
 
-![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.53.42-am-2136x1017.png)
+![](assets/images/spring-boot-5/screenshot-2023-10-31-at-10.53.42-am-2136x1017.webp)
 *pom.xml*
 
 :::no-dumb-questions

@@ -9,7 +9,7 @@ topics: [claude-code, deepseek-api, llm-cost-optimization, local-vs-cloud-models
 tools: [Claude Code, DeepSeek, Ollama, Live Server]
 status: current
 checked: "2026-11-05"
-source_hash: "dfe60db17f3c"
+source_hash: "72bb2ee802b9"
 generated_by: gemma4:12b
 ---
 

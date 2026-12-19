@@ -9,7 +9,7 @@ topics: [blazor-server, microsoft-graph, azure-active-directory, asp-net-core]
 tools: [Microsoft Graph, Blazor, ASP.NET Core, Azure Active Directory, dotnet CLI]
 status: current
 checked: "2026-11-05"
-source_hash: "5f11c4b321bd"
+source_hash: "89498757c765"
 generated_by: gemma4:12b
 ---
 

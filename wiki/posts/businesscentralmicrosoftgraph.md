@@ -8,7 +8,7 @@ topics: [microsoft-graph, business-central, concurrency-control, web-apis]
 tools: [Microsoft Graph, Graph Explorer, Business Central]
 status: current
 checked: "2026-11-05"
-source_hash: "3ab4b0e7e258"
+source_hash: "6b53f46bd3aa"
 generated_by: gemma4:12b
 ---
 

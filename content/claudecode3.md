@@ -41,10 +41,10 @@ As a session grows, the conversation history takes up more of Claude's context w
 
 When I move to a completely new task, I run `/clear` to wipe the session history entirely and start fresh. This avoids earlier conversation bleeding into unrelated work.
 
-![](assets/images/claudecode3/Screenshot-2026-01-21-at-1.22.50-PM.png)
+![](assets/images/claudecode3/Screenshot-2026-01-21-at-1.22.50-PM.webp)
 *I ran /clear to reset the session*
 
-![](assets/images/claudecode3/Screenshot-2026-01-21-at-1.23.03-PM.png)
+![](assets/images/claudecode3/Screenshot-2026-01-21-at-1.23.03-PM.webp)
 *The context window was empty — ready for a new task*
 
 In practice I use `/compact` to stay within a long session and `/clear` when switching topics entirely. ESC ESC is most useful when I want to explore an alternative without losing my current progress.

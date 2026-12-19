@@ -9,7 +9,7 @@ topics: [classification, precision-and-recall, confusion-matrices, stochastic-gr
 tools: [Scikit-Learn, MNIST, JupyterLab, SGDClassifier]
 status: current
 checked: "2026-11-06"
-source_hash: "9bd473284e5f"
+source_hash: "50ff4218807c"
 generated_by: gemma4:12b
 ---
 

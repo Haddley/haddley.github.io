@@ -49,7 +49,7 @@ source .venv312/bin/activate
 pip install -r requirements.txt
 ```
 
-![](assets/images/grokgoogleads1/p1-01-project-scaffold.png)
+![](assets/images/grokgoogleads1/p1-01-project-scaffold.webp)
 *The project layout after setup*
 
 ## 2. Configure the keys
@@ -71,26 +71,26 @@ The script writes `google-ads.yaml`, which holds a refresh token. Anyone who has
 
 Each tool checks its inputs, calls Google Ads and returns JSON. The system prompt tells Grok to report only what the tools return. Grok can ignore that, so I check any number that matters.
 
-![](assets/images/grokgoogleads1/p1-08-tool-catalog.png)
+![](assets/images/grokgoogleads1/p1-08-tool-catalog.webp)
 *The tools that I send to Grok with every request*
 
 ## 4. List campaigns
 
 I started the program with `python -m bot.main` and asked "list my campaigns and status".
 
-![](assets/images/grokgoogleads1/p1-03-list-campaigns.png)
+![](assets/images/grokgoogleads1/p1-03-list-campaigns.webp)
 *My real campaigns. The REMOVED one is old, and the Google Ads web page hides it.*
 
 ## 5. Performance
 
 I asked "How did we perform last 7 days?" and added "Read-only: do not change anything", which Grok could ignore. The account has no conversion tracking, so 0 means none recorded. Google counts days in the account's time zone (America/Chicago) and my Mac clock was several hours ahead, so the spend guard in [Part 2](/posts/grokgoogleads2/) reads the account's time zone.
 
-![](assets/images/grokgoogleads1/p1-04-performance-7d.png)
+![](assets/images/grokgoogleads1/p1-04-performance-7d.webp)
 *Seven days: 715 impressions, 43 clicks, $7.12 of spend and no recorded conversions*
 
 ## 6. Which keywords cost the most
 
-![](assets/images/grokgoogleads1/p1-05-keyword-performance.png)
+![](assets/images/grokgoogleads1/p1-05-keyword-performance.webp)
 *Top keywords by cost over seven days. One broad-match keyword took all 43 clicks and $7.12.*
 
 Broad match lets Google show the ad for loosely related searches. [Part 4](/posts/grokgoogleads4/) looks at the search terms behind it.
@@ -115,10 +115,10 @@ Grok must choose a match type each time: exact blocks only that search, phrase b
 
 Before the real change I sent one validate-only request, which asks Google whether a change would be allowed without making it. Then I approved the exact words and made one call to `add_negative_keywords` with my admin login: "houma city" and "tech play games", both exact match. It reported two created.
 
-![](assets/images/grokgoogleads1/p1-09-negative-keyword-checks.png)
+![](assets/images/grokgoogleads1/p1-09-negative-keyword-checks.webp)
 *Top: the refusal. Middle: the real call. Bottom: the read-back with the read-only login.*
 
-![](assets/images/grokgoogleads1/p1-11-web-negative-keywords.png)
+![](assets/images/grokgoogleads1/p1-11-web-negative-keywords.webp)
 *The Google Ads web page shows both on the campaign with exact match, which it draws as square brackets*
 
 I made that call from Python. In a chat test with the read-only login, Grok asked me to confirm the campaign, the two words and the match type before it asked for any tool, and I did not run the final "yes". I cannot yet say that the two words saved anything, because I need more weeks of numbers. To undo the change I would ask the local agent to remove the words, or remove them in the Google Ads web page.
@@ -127,7 +127,7 @@ I made that call from Python. In a chat test with the read-only login, Grok aske
 
 Three tools handle ordinary keywords on one ad group: `add_keywords`, `set_keyword_status` and `remove_keywords`. Adding a keyword can raise my spend. A paused keyword can be switched back on, but a removed one has to be added again without its history, so the system prompt tells Grok to offer pausing first. The code refuses to add a keyword that a negative keyword on the campaign would block.
 
-![](assets/images/grokgoogleads1/p1-12-keyword-checks.png)
+![](assets/images/grokgoogleads1/p1-12-keyword-checks.webp)
 *Four validate-only calls with my admin login. The last was refused because "houma city" is already a negative keyword.*
 
 I tested these tools with offline tests and validate-only requests. I did not change a real keyword.

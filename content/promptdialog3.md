@@ -17,10 +17,10 @@ I extended the PromptDialog to render Markdown-formatted LLM responses as HTML. 
 A language model often answers with Markdown: headings, bullets, tables and bold text. What would a user see if the page showed that text as it is, and what would you need to do to show it properly?
 :::
 
-![](assets/images/promptdialog3/screenshot202025-05-2320at205.36.56e280afpm-2136x962.png)
+![](assets/images/promptdialog3/screenshot202025-05-2320at205.36.56e280afpm-2136x962.webp)
 *I provided a prompt that would return a Markdown formatted response*
 
-![](assets/images/promptdialog3/screenshot202025-05-2320at205.48.51e280afpm-2136x951.png)
+![](assets/images/promptdialog3/screenshot202025-05-2320at205.48.51e280afpm-2136x951.webp)
 *The Markdown formatted result was hard to read*
 
 :::no-dumb-questions
@@ -33,10 +33,10 @@ A: A way to run JavaScript and HTML inside a Business Central page. A text field
 A: A JavaScript library that converts Markdown into HTML. The add-in loads showdown.min.js and my MarkdownBoxFunctions.js, and I turned on its table support.
 :::
 
-![](assets/images/promptdialog3/screenshot202025-05-2320at207.24.56e280afpm-2136x1196.png)
+![](assets/images/promptdialog3/screenshot202025-05-2320at207.24.56e280afpm-2136x1196.webp)
 *I added a controladdin to the PromptDialog*
 
-![](assets/images/promptdialog3/screenshot202025-05-2320at206.24.52e280afpm-1915x837.png)
+![](assets/images/promptdialog3/screenshot202025-05-2320at206.24.52e280afpm-1915x837.webp)
 *The CreateHTMLFromMarkdown JavaScript function is the key move*
 
 :::under-the-hood What CreateHTMLFromMarkdown does
@@ -47,10 +47,10 @@ The function finds the control add-in's container and clears it. It then creates
 The function sets innerHTML from text that a language model wrote. If a model can be influenced by what it reads, it could produce markup that you do not want on the page. Think about whether the output should be sanitized before it is displayed, especially if the prompt can include text from other people.
 :::
 
-![](assets/images/promptdialog3/screenshot202025-05-2320at207.17.39e280afpm-1472x617.png)
+![](assets/images/promptdialog3/screenshot202025-05-2320at207.17.39e280afpm-1472x617.webp)
 *I opened the file in the Sources panel*
 
-![](assets/images/promptdialog3/screenshot202025-05-2320at207.04.50e280afpm-1476x568.png)
+![](assets/images/promptdialog3/screenshot202025-05-2320at207.04.50e280afpm-1476x568.webp)
 *Debugging the JavaScript*
 
 

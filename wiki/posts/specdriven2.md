@@ -9,7 +9,7 @@ topics: [spec-driven-development, ai-agent-workflows, automated-testing, softwar
 tools: [OpenSpec, Spec-Kit, uv, Python, Bash]
 status: current
 checked: "2026-11-06"
-source_hash: "ff641b924547"
+source_hash: "f3dc4665809e"
 generated_by: gemma4:12b
 ---
 

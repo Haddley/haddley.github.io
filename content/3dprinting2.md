@@ -22,10 +22,10 @@ I updated an existing Tinkercad design to create a part to securely hold a Raspb
 **Updated design**
 [https://www.tinkercad.com/things/fQPX9bFkoC3-raspberry-pi-4-and-mini-breadboard-mount](https://www.tinkercad.com/things/fQPX9bFkoC3-raspberry-pi-4-and-mini-breadboard-mount)
 
-![](assets/images/3dprinting2/screen-shot-2023-07-20-at-9.19.04-am-1836x1024.png)
+![](assets/images/3dprinting2/screen-shot-2023-07-20-at-9.19.04-am-1836x1024.webp)
 *I updated the design in Tinkercad*
 
-![](assets/images/3dprinting2/screen-shot-2023-07-20-at-9.35.25-am-1836x959.png)
+![](assets/images/3dprinting2/screen-shot-2023-07-20-at-9.35.25-am-1836x959.webp)
 *I sliced the part*
 
 :::pencil How tall is the part?

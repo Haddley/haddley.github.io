@@ -41,7 +41,7 @@ For 4 positions: 1 + 2 + 3 + 4 = 10 matches. For 8: 1 + 2 + … + 8 = 36. For 1,
 :::
 
 
-![](assets/images/minigpt6/notebook-matches.png)
+![](assets/images/minigpt6/notebook-matches.webp)
 *The follow-along notebook in Jupyter on my Mac, counting the matches for one head. Full attention's count quadruples with each doubling of the row; the window's only doubles*
 
 Every one of those matches is a number the machine has to hold while it trains, in every head of every block. Double the row and you need about four times the memory for attention. On a machine with one fixed pool of memory, that is the wall you hit first.
@@ -68,7 +68,7 @@ To actually save memory, the machine must never build the full grid. So the row 
 ![](assets/images/minigpt6/window-in-motion.svg)
 *The same window, built both ways. The mask builds all 256 squares and throws most of them away; the chunks only ever build 112.*
 
-![](assets/images/minigpt6/notebook-chunked.png)
+![](assets/images/minigpt6/notebook-chunked.webp)
 *The notebook checked that the chunks give the right answers: against full attention when the window covers the whole row, and against the mask when it does not. Both differences are rounding*
 
 :::watch-it
@@ -87,10 +87,10 @@ Changing *what* attention may look at does not change what it *costs*. A mask ch
 | 8,192 | not run: about 120 GB | not run | 30.0 GB |
 | 16,384 | not run: about 450 GB | not run | 59.4 GB |
 
-![](assets/images/minigpt6/mem-sweep.png)
+![](assets/images/minigpt6/mem-sweep.webp)
 *Most memory used, against row length. Full attention and the masked window are the same line; the chunked window climbs much more gently*
 
-![](assets/images/minigpt6/notebook-race.png)
+![](assets/images/minigpt6/notebook-race.webp)
 *The notebook's shorter race, up to 2,048 positions. Already at 2,048, the chunks use 7.2 GB against full attention's 11.2 GB*
 
 - **The mask column matches full attention at every length**, exactly as the last section predicted.
@@ -106,12 +106,12 @@ A window is only useful if the machine still works. I trained the modern machine
 | full | 0.6805 | 9.8 | 8.39 GB |
 | 256-position window | **0.6727** | 9.0 | 7.66 GB |
 
-![](assets/images/minigpt6/train-1024.png)
+![](assets/images/minigpt6/train-1024.webp)
 *Bits per byte at a 1,024-position row. The windowed machine is not behind*
 
 The windowed machine came out slightly *ahead*, but only by 0.008, about the size of the luck between two random starts (see [Part 5](/posts/minigpt4/#how-much-is-luck)), so the two are level. It also trained faster and in less memory. And its 0.6727 is inside the band of Part 5's 256-position machine (0.672 to 0.678, over three random starts): on these stories, a longer row did not help at all, because most stories are only a few hundred tokens long, so there is nothing further back worth seeing. TinyStories is the wrong text to show what a long row is *for*, so the next section builds a test that is not. The point here is the memory: on these stories, the windowed machine learns just as well, while its attention cost stays flat as the row grows.
 
-![](assets/images/minigpt6/generation.png)
+![](assets/images/minigpt6/generation.webp)
 *The windowed machine, with a 1,024-position row, continuing "Once upon a time"*
 
 A bird named Bob, a fish that helps him, and "they became good friends": the same shape of story as every machine in this series. The window cost it nothing you can see.
@@ -130,7 +130,7 @@ TinyStories cannot show what a long row is for, so I built a test that can. Each
 ![](assets/images/minigpt6/secret-word.svg)
 *The same results as a picture. Inside 256 pieces, all three machines find the word every time; beyond it, only full attention does*
 
-![](assets/images/minigpt6/p7-secret.png)
+![](assets/images/minigpt6/p7-secret.webp)
 *The window machine's own run: it learned the trick close up, and guessed beyond its window*
 
 - **All three learned the trick.** Whenever the secret was inside what they could see, all three got it right every time.

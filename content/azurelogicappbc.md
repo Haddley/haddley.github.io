@@ -144,46 +144,46 @@ This integration enables **business process automation** by connecting Business 
 
 
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-184607.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-184607.webp)
 *I clicked Create a resource*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-195158.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-195158.webp)
 *I created a Logic App*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-195507.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-195507.webp)
 *I selected Consumption*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201534.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201534.webp)
 *I selected the Resource Group*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201613.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201613.webp)
 *I entered the Logic App name*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201706.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201706.webp)
 *I clicked Create*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201736.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201736.webp)
 *The deployment was in progress*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201802.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201802.webp)
 *I opened the Logic App designer*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201822.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201822.webp)
 *I added a trigger*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201857.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201857.webp)
 *I searched for business central*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201919.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-201919.webp)
 *I created a connection*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202006.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202006.webp)
 *I selected SANDBOX27*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202030.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202030.webp)
 *I selected CONUS USA, Inc.*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202101.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202101.webp)
 *I selected customers*
 
 :::no-dumb-questions
@@ -196,29 +196,29 @@ A: The event that starts a workflow. A trigger is followed by actions, so the pa
 A: A polling trigger checks Business Central at regular intervals and picks up what is new or changed since the last check. A webhook trigger is told by Business Central when something happens, so it is closer to real time but needs Business Central to be set up for it.
 :::
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202124.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202124.webp)
 *I clicked Save*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202159.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202159.webp)
 *I added a Send an email (V2) action*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202218.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202218.webp)
 *I signed in*
 
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202412.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202412.webp)
 *I configured Send an email (V2)*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202506.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202506.webp)
 *I clicked Customers +New*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202527.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202527.webp)
 *I selected Customer Company*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202613.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202613.webp)
 *I created an example customer*
 
-![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202659.png)
+![](assets/images/azurelogicappbc/Screenshot-2025-12-12-202659.webp)
 *The email notification was sent*
 
 :::pencil Choose a trigger

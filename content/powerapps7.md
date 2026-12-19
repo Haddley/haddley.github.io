@@ -16,10 +16,10 @@ In this post I walked through the full lifecycle on a new **Time Off Request** t
 
 I started by creating a new unmanaged solution and adding a Time Off Request table to it.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.34.34-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.34.34-AM.webp)
 *I created a new solution called "Time Off Request" to keep the customizations isolated.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.36.15-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.36.15-AM.webp)
 *I selected New > Table from the solution explorer.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.36.34-AM.webp)
@@ -42,17 +42,17 @@ Status Reason is different. Dataverse groups its choices by Status, so the Activ
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.38.26-AM.webp)
 *The Status Reason column editor showed two groups — Active and Inactive — each with their default choice.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.38.39-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.38.39-AM.webp)
 *The Active group contained a single choice: "Active" with value 1.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.38.50-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.38.50-AM.webp)
 *The Inactive group contained a single choice: "Inactive" with value 2.*
 
 ## Building a model-driven app to test with
 
 I needed a live app to see how the Activate and Deactivate buttons behave, so I created a model-driven app against the new table.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.41.20-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.41.20-AM.webp)
 *I selected New > App > Model-driven app from the solution menu.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.41.50-AM.webp)
@@ -70,7 +70,7 @@ I needed a live app to see how the Activate and Deactivate buttons behave, so I 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.43.37-AM.webp)
 *The app designer now showed a Time Off Requests view in the navigation.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.44.13-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.44.13-AM.webp)
 *The app preview showed the Deactivate button in the command bar — ready to test.*
 
 ## Default activate/deactivate behaviour
@@ -80,10 +80,10 @@ I published and opened the live app to see how the default Activate and Deactiva
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.44.41-AM.webp)
 *The live app showed the Active Time Off Requests view with a dropdown to switch to the Inactive view.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.44.46-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.44.46-AM.webp)
 *I hovered over the New button — ready to create my first test record.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.45.21-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.45.21-AM.webp)
 *I created a new record called "Example Time Off Request" and saved it.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.45.58-AM.webp)
@@ -92,7 +92,7 @@ I published and opened the live app to see how the default Activate and Deactiva
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.13-AM.webp)
 *The Confirm Deactivation dialog appeared — but there was no Status Reason field. It just asked me to confirm.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.25-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.25-AM.webp)
 *After confirming, the Active view was empty — the record had been deactivated with no reason captured.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.41-AM.webp)
@@ -101,10 +101,10 @@ I published and opened the live app to see how the default Activate and Deactiva
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.51-AM.webp)
 *The Confirm Activation dialog also had no Status Reason field — the same no-prompt behaviour as Deactivate.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.56-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.46.56-AM.webp)
 *After confirming, the Inactive view was empty again.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.47.17-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-6.47.17-AM.webp)
 *The record was back in the Active view. With only the default options, neither dialog prompted for a reason.*
 
 The key finding: with only the default "Active" and "Inactive" choices, Power Platform skips the Status Reason picker entirely on both dialogs. The next step is to add custom choices.
@@ -160,12 +160,12 @@ Status is a read-only system field, so I locked it down in properties to make th
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.01.04-AM.webp)
 *I opened the Status field properties and checked Read-only so users can see the status but not change it directly.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.01.41-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.01.41-AM.webp)
 *I clicked Publish All Customizations to push the form changes to the live app.*
 
 With the header updated, the record now showed both fields prominently.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.02.27-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.02.27-AM.webp)
 *The saved record showed "Submitted (Pending Approval)" as the Status Reason and "Active" as the Status in the form header.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.02.45-AM.webp)
@@ -173,7 +173,7 @@ With the header updated, the record now showed both fields prominently.
 
 I updated the record to "Approved by Manager" to test the deactivation flow now that Status Reason was on the form.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.03.00-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.03.00-AM.webp)
 *The record was set to "Approved by Manager". I hovered over the Deactivate button to trigger the dialog.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.03.26-AM.webp)
@@ -182,15 +182,15 @@ I updated the record to "Approved by Manager" to test the deactivation flow now 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.03.38-AM.webp)
 *I selected "Approved (Time Taken)" from the Inactive Status Reason options before confirming.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.03.57-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.03.57-AM.webp)
 *The record was now read-only showing "Approved (Time Taken)" as the Status Reason and "Inactive" as the Status.*
 
 Adding Status Reason to the form header is the mechanism that makes the Deactivate dialog prompt for a reason. Without it on the form, the Confirm Deactivation dialog skips the picker entirely.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.04.08-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.04.08-AM.webp)
 *The Active Time Off Requests view was empty — the record had been moved to Inactive.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.04.22-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.04.22-AM.webp)
 *The Inactive view showed "Example Time Off Request".*
 
 ## Adding Status Reason to views
@@ -206,7 +206,7 @@ To surface the Status Reason in list views, I opened the table's Views in the mo
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.05.26-AM.webp)
 *In the view editor I could see Status Reason was now in the column header, and the Status field (statecode) properties panel was visible on the left.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.05.40-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.05.40-AM.webp)
 *The view editor saved and published the Active view with Status Reason added as a column.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.06.09-AM.webp)
@@ -221,7 +221,7 @@ This feature lives in the **classic Solution Explorer**, not the modern maker po
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.20.12-AM.webp)
 *I clicked the "..." menu on the Solutions page and selected "Switch to classic" to open the legacy Solution Explorer.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.22.17-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.22.17-AM.webp)
 *The classic Solution Explorer listed all solutions — I selected the Time Off Request solution.*
 
 Inside the solution I navigated to Entities > Time Off Request > Fields, found statuscode (Status Reason), and opened it.
@@ -234,7 +234,7 @@ Inside the solution I navigated to Entities > Time Off Request > Fields, found s
 
 I clicked **Edit Status Reason Transitions** to open the transitions dialog.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.26.03-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.26.03-AM.webp)
 *The Status Reason Transitions dialog opened. I checked "Enable Status Reason Transitions" to activate the feature. The dialog showed all Status Reasons in the Current Status Reasons column, with empty New Status Reasons fields to define allowed transitions.*
 
 For each current Status Reason I clicked the "..." button to open the Select Status Reason picker and chose which options should be reachable next. The transition logic I configured:
@@ -261,7 +261,7 @@ For each current Status Reason I clicked the "..." button to open the Select Sta
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.30.37-AM.webp)
 *Clicking OK produced a "Transition Not Defined" warning because the terminal Inactive states had no outgoing transitions. I clicked OK to continue — dead-end states are intentional.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.31.11-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.31.11-AM.webp)
 *Back in the Status Reason field editor I clicked "Save and Close" to save the field with its transition configuration.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.31.46-AM.webp)
@@ -271,7 +271,7 @@ For each current Status Reason I clicked the "..." button to open the Select Sta
 
 I created a new record — "Second Example Time Off Request" — to walk through the enforced workflow.
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.34.42-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.34.42-AM.webp)
 *On the new unsaved record, the Status Reason dropdown showed only "Submitted (Pending Approval)" and "Approved by Manager" as starting options — "HR Review" wasn't reachable directly because no transition leads to it from the beginning.*
 
 I saved the record, then advanced the Status Reason step by step.
@@ -279,10 +279,10 @@ I saved the record, then advanced the Status Reason step by step.
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.35.11-AM.webp)
 *With Status Reason set to "Approved by Manager", the dropdown now offered only "Approved by Manager" and "HR Review" — transitions restricted the allowable next step.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.35.34-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.35.34-AM.webp)
 *After moving to "HR Review", the dropdown showed only "HR Review" — users couldn't go backwards or skip ahead.*
 
-![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.35.44-AM.png)
+![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.35.44-AM.webp)
 *I hovered over the Deactivate button with the record in "HR Review" status.*
 
 ![](assets/images/powerapps7/Screenshot-2026-05-24-at-7.35.59-AM.webp)

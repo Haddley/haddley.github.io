@@ -13,10 +13,10 @@ image: "/assets/images/powerappsapplication/posts-meta.svg"
 
 I navigated to [https://make.powerapps.com/](https://make.powerapps.com/) and selected the Apps menu item.
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.14.52-pm-1292x340.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.14.52-pm-1292x340.webp)
 *+ New app | Canvas*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.18.39-pm-698x316.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.18.39-pm-698x316.webp)
 *Blank app | Phone layout*
 
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.19.43-pm-1836x945.webp)
@@ -27,13 +27,13 @@ I navigated to [https://make.powerapps.com/](https://make.powerapps.com/) and se
 
 I added three extra blank screens and renamed the four screens: BrowseScreen, DetailScreen, EditScreen, and NewScreen.
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.23.34-pm-960x384.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.23.34-pm-960x384.webp)
 *New Screen*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.24.06-pm-1448x680.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.24.06-pm-1448x680.webp)
 *Three additional screens added*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.25.13-pm-1432x646.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.25.13-pm-1432x646.webp)
 *All four screens renamed*
 
 
@@ -41,7 +41,7 @@ I added three extra blank screens and renamed the four screens: BrowseScreen, De
 
 I selected the + menu item and clicked the "Get more components" button.
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.27.07-pm-1460x772.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.27.07-pm-1460x772.webp)
 *Get more components*
 
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.28.21-pm-1836x1056.webp)
@@ -59,10 +59,10 @@ I selected the + menu item and clicked the "Get more components" button.
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.32.49-pm-1836x1056.webp)
 *I added an EditHeader component to the NewScreen*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.33.55-pm-1836x1054.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.33.55-pm-1836x1054.webp)
 *I set the "Title" property of the Header component in each screen to "Parent.Name"*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.36.07-pm-1836x1051.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.36.07-pm-1836x1051.webp)
 *Every Header component is now displaying the name of the screen it is on.*
 
 
@@ -88,16 +88,16 @@ NewScreen| EditHeader_2
 OnSelectAccept = Navigate(BrowseScreen)
 OnSelectCancel = Navigate(BrowseScreen)
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.56.15-pm-1836x391.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.56.15-pm-1836x391.webp)
 *esp8266*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.56.52-pm-928x312.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.56.52-pm-928x312.webp)
 *I previewed the app*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.57.59-pm-1836x1055.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.57.59-pm-1836x1055.webp)
 *I clicked the + icon*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.58.07-pm-1836x1056.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-7.58.07-pm-1836x1056.webp)
 *I clicked X or the tick to return to the BrowseScreen*
 
 
@@ -105,25 +105,25 @@ OnSelectCancel = Navigate(BrowseScreen)
 
 I selected the database menu item and clicked the "Add data" button.
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.04.33-pm-1632x792.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.04.33-pm-1632x792.webp)
 *Add data*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.05.13-pm-1404x730.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.05.13-pm-1404x730.webp)
 *I selected the Books Custom Connector*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.12.59-pm-838x330.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.12.59-pm-838x330.webp)
 *I added a Vertical gallery control to the BrowseScreen*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.48.24-pm-1836x1051.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-8.48.24-pm-1836x1051.webp)
 *The Gallery had no data source yet; the Items property was set to "CustomGallerySample"*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.00.14-pm-1836x1053.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.00.14-pm-1836x1053.webp)
 *BrowseHeader_1 | OnSelectRefresh = ClearCollect(colBooks,haddley_power_app_api.BookGET())*
 
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.03.14-pm-1836x1111.webp)
 *Sample data appeared in the gallery; I clicked the refresh button to update the colBooks collection*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.02.39-pm-1836x1049.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.02.39-pm-1836x1049.webp)
 *I selected the Collections menu item to view the colBooks collection*
 
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.04.01-pm-1836x1048.webp)
@@ -135,22 +135,22 @@ I selected the database menu item and clicked the "Add data" button.
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.04.42-pm-1836x1048.webp)
 *I updated the layout*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.07.23-pm-1836x1048.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.07.23-pm-1836x1048.webp)
 *Gallery1 | OnSelect = Navigate(DetailScreen)*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.26.12-pm-1836x1049.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.26.12-pm-1836x1049.webp)
 *I added four Text labels to the DetailsScreen*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.29.19-pm-1836x1048.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.29.19-pm-1836x1048.webp)
 *Gallery1.Selected.id*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.31.04-pm-1836x1051.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.31.04-pm-1836x1051.webp)
 *Gallery1.Selected.title*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.33.21-pm-1836x1052.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.33.21-pm-1836x1052.webp)
 *haddley_power_app_api.BookByIdDELETE(Gallery1.Selected.id);Navigate(BrowseScreen)*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.37.02-pm-1836x1052.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.37.02-pm-1836x1052.webp)
 *TextInput3 | Default = Gallery1.Selected.title*
 
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.39.20-pm-1836x1051.webp)
@@ -159,10 +159,10 @@ I selected the database menu item and clicked the "Add data" button.
 ![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.45.49-pm-1836x1048.webp)
 *EditHeader_2 | OnSelectAccept = haddley_power_app_api.BookPOST({id:TextInput4.Text,title:TextInput3_1.Text});Navigate(BrowseScreen)*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.54.51-pm-1836x1049.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.54.51-pm-1836x1049.webp)
 *NewScreen | OnVisible = UpdateContext({resetText: true});UpdateContext({resetText: false})*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.57.01-pm-1836x1053.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-10.57.01-pm-1836x1053.webp)
 *BrowseScreen | OnVisible = ClearCollect(colBooks,haddley_power_app_api.BookGET())*
 
 
@@ -209,29 +209,29 @@ NewScreen | EditHeader_2
 OnSelectAccept = haddley_power_app_api.BookPOST({id:TextInput4.Text,title:TextInput3_1.Text});Navigate(BrowseScreen)
 OnSelectCancel = Navigate(BrowseScreen);
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.12.49-pm-1836x1112.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.12.49-pm-1836x1112.webp)
 *Two items returned by API*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.03-pm-1836x1048.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.03-pm-1836x1048.webp)
 *Details of the first item. I clicked the Delete button.*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.17-pm-1836x1051.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.17-pm-1836x1051.webp)
 *Only second item remains*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.28-pm-1836x1050.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.28-pm-1836x1050.webp)
 *Details of second item*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.50-pm-1836x1046.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.13.50-pm-1836x1046.webp)
 *Editing second item's title*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.14.01-pm-1836x1044.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.14.01-pm-1836x1044.webp)
 *The second item's title updated*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.16.30-pm-1836x1049.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.16.30-pm-1836x1049.webp)
 *I added a new item*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.41.31-pm-1836x1049.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.41.31-pm-1836x1049.webp)
 *New item added*
 
-![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.41.40-pm-1836x1119.png)
+![](assets/images/powerappsapplication/screen-shot-2021-07-13-at-11.41.40-pm-1836x1119.webp)
 *Text values reset*

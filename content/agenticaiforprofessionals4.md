@@ -25,7 +25,7 @@ Dominic Reyes bought a new Caldwell Trailmaster GX SUV for $58,240. It went back
 
 Uploading the statement of claim directly produces a rename-suggestion box, then a real generated Intake Summary. The caption, parties, key facts, and attorney notes are all pulled from the uploaded pleading.
 
-![](assets/images/agenticaiforprofessionals4/03-title-suggestion.png)
+![](assets/images/agenticaiforprofessionals4/03-title-suggestion.webp)
 *The rename-suggestion box right after upload*
 
 ![](assets/images/agenticaiforprofessionals4/04-intake-summary.webp)
@@ -51,19 +51,19 @@ From the case theory, the app proposes five arguments and ranks them, with three
 4. The plaintiff has suffered loss and damage due to the vehicle's defects
 5. The defendants have breached their statutory warranty obligations under the Australian Consumer Law
 
-![](assets/images/agenticaiforprofessionals4/05-argue-proposals.png)
+![](assets/images/agenticaiforprofessionals4/05-argue-proposals.webp)
 *Argue tab: three of five arguments selected*
 
 No manual rewriting this run — arguments 1 through 3 go into Develop exactly as the LLM proposed them, wording and all.
 
-![](assets/images/agenticaiforprofessionals4/06-argue-argument1-expanded.png)
+![](assets/images/agenticaiforprofessionals4/06-argue-argument1-expanded.webp)
 *Argument 1 expanded, showing its real factual support and strategic value*
 
 ## Beat 3 — Develop argument 1: search NSW Caselaw the way a non-specialist would
 
 The Develop tab starts honestly empty for a fresh brief.
 
-![](assets/images/agenticaiforprofessionals4/07-develop-empty.png)
+![](assets/images/agenticaiforprofessionals4/07-develop-empty.webp)
 *Develop tab before any authority has been fetched — three argument cards, no authority database yet*
 
 Searching NSW Caselaw for the target case deliberately avoids two traps a real non-specialist would actually hit: typing the case's own name, which nobody would know in advance, and the colloquial American term "lemon law," which NSW Caselaw's live keyword search handles badly — a separately-verified search for "NSW car lemon laws" turns up *Regina v Lemon* [2000] NSWCCA 232, a defendant literally surnamed Lemon, and nothing on point. Typing the plain-English `defective motor vehicle` instead returns a real, on-topic result set with the target case as the **second** hit:
@@ -155,7 +155,7 @@ Redeveloping argument 3 once more, now that both McNally and Safi are in the dat
 
 Back in Argue, re-selecting argument 4 ("The plaintiff has suffered loss and damage due to the vehicle's defects") brings a fourth card into Develop, alongside the three already developed.
 
-![](assets/images/agenticaiforprofessionals4/16-argue-added-fourth.png)
+![](assets/images/agenticaiforprofessionals4/16-argue-added-fourth.webp)
 *Argue tab: a fourth argument re-selected*
 
 Developing it grounds immediately, on both authorities at once — this heading squarely matches what McNally and Safi each actually hold, and both were already sitting in the shared authority database from Beats 3 and 6, with no fetch done specifically for this argument:

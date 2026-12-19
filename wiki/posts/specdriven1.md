@@ -9,7 +9,7 @@ topics: [spec-driven-development, ai-tool-evaluation, automated-documentation, s
 tools: [OpenSpec, Node.js, Git]
 status: current
 checked: "2026-11-06"
-source_hash: "d17ea365ae65"
+source_hash: "6b2f27070004"
 generated_by: gemma4:12b
 ---
 

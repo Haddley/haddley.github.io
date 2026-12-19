@@ -8,7 +8,7 @@ topics: [amazon-ecs, amazon-eks, container-orchestration, aws-management]
 tools: [Amazon ECS, Amazon EKS, Amazon Fargate, kubectl, aws-cli, eksctl]
 status: current
 checked: "2026-11-05"
-source_hash: "f4de5aac52c2"
+source_hash: "0efe65648fe8"
 generated_by: gemma4:12b
 ---
 

@@ -9,7 +9,7 @@ topics: [integration-tables, datavense-integration, al-table-proxy, business-cen
 tools: [Dynamics 365 Business Central, Dataverse, AL Table Proxy Generator, Power Platform]
 status: current
 checked: "2026-11-05"
-source_hash: "73daef8a6454"
+source_hash: "67b7ddd28a96"
 generated_by: gemma4:12b
 ---
 

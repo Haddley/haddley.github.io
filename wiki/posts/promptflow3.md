@@ -9,7 +9,7 @@ topics: [semantic-kernel, prompt-flow, ai-agents, python-development]
 tools: [Microsoft Semantic Kernel, Azure Prompt Flow, Python, OpenAI]
 status: current
 checked: "2026-11-06"
-source_hash: "0f373f048dbb"
+source_hash: "01fb0c5530c5"
 generated_by: gemma4:12b
 ---
 

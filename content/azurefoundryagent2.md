@@ -75,7 +75,7 @@ The Foundry portal showed a **Create an agent** button that was greyed out and h
 ![](assets/images/azurefoundryagent2/foundry-home-create-agent-locked.jpg)
 *The Create an agent button on the Foundry home page was locked*
 
-![](assets/images/azurefoundryagent2/create-an-agent-locked-zoom.png)
+![](assets/images/azurefoundryagent2/create-an-agent-locked-zoom.webp)
 *I zoomed in on the locked button*
 
 I am the Owner of the subscription, but that was not enough. Creating skills and agents calls a Foundry data action, `Microsoft.CognitiveServices/accounts/AIServices/agents/write`, which the **Foundry User** role carries and the Owner role does not. The first upload of my skill failed with exactly that message.

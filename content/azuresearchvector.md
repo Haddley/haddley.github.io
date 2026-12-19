@@ -156,19 +156,19 @@ The search service deployed successfully.
 
 I viewed the haddleyaisearch overview showing the service is Running.
 
-![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-5.57.01-PM.png)
+![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-5.57.01-PM.webp)
 *The haddleyaisearch service overview showing Running status and the search endpoint URL*
 
 ## Indexing with RAG
 
 I clicked Import data (new) and selected Azure Blob Storage as the data source.
 
-![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-5.57.16-PM.png)
+![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-5.57.16-PM.webp)
 *I selected Azure Blob Storage as the data source for the import wizard*
 
 I selected RAG as the scenario to enable AI-powered answers.
 
-![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-5.57.25-PM.png)
+![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-5.57.25-PM.webp)
 *I selected the RAG scenario to ingest text for AI-powered answers*
 
 I connected the wizard to my haddleystoragecontainer.
@@ -227,7 +227,7 @@ I skipped image vectorization and moved to the advanced settings.
 
 I enabled the semantic ranker and kept the indexing schedule set to Once.
 
-![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-6.05.13-PM.png)
+![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-6.05.13-PM.webp)
 *I enabled the semantic ranker in the advanced settings*
 
 I reviewed the RAG configuration and clicked Create.
@@ -249,7 +249,7 @@ I opened the Search explorer and tested the index with a sample question about h
 
 Back in the Foundry home, I clicked Start building and selected Create agent.
 
-![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-6.08.16-PM.png)
+![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-6.08.16-PM.webp)
 *I clicked Start building and selected Create agent from the dropdown*
 
 I named the new agent haddley-health-plan-agent.
@@ -274,7 +274,7 @@ I confirmed the Azure AI Search tool selection.
 
 No existing connections were available so I created a new one.
 
-![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-6.10.04-PM.png)
+![](assets/images/azuresearchvector/Screenshot-2026-03-10-at-6.10.04-PM.webp)
 *No Azure AI Search connections were available — I clicked Connect to new resource*
 
 I connected to the haddleyaisearch service using an API key.

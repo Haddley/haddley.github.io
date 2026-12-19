@@ -10,7 +10,7 @@ topics: [search-terms, recommendations, raci, case-study]
 tools: [Google Ads API, FastAPI, Python]
 status: current
 checked: "2026-12-16"
-source_hash: "66df8f7e83b9"
+source_hash: "f77004ae30d2"
 generated_by: manual
 ---
 

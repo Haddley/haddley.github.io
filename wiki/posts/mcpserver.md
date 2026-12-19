@@ -9,7 +9,7 @@ topics: [model-context-protocol, typescript-development, ai-agent-tools, visual-
 tools: [TypeScript, MCP Inspector, Visual Studio Code, npx]
 status: current
 checked: "2026-11-05"
-source_hash: "42ceed36db51"
+source_hash: "e3f52fbc0b1d"
 generated_by: gemma4:12b
 ---
 

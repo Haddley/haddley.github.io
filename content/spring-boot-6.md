@@ -17,16 +17,16 @@ I implemented OAuth2 authentication using Spring Security and GitHub.
 Every website that asks for a password has to store it safely, and every user has to invent another one. What if the website never saw a password at all, and let a service you already trust vouch for you? What would that service have to tell the website?
 :::
 
-![](assets/images/spring-boot-6/screenshot-2023-11-01-at-1.43.58-pm-1433x943.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-01-at-1.43.58-pm-1433x943.webp)
 *I used spring initializr to create a new project with a dependency on Spring Web and OAuth2 Client*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.10.29-am-1229x1116.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.10.29-am-1229x1116.webp)
 *I made a small change to the SpringOauth2Application.java file (see above) and ran the project.The project generated a temporary password*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.10.55-am-1308x404.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.10.55-am-1308x404.webp)
 *I accessed the running code on http://localhost:8080 and I was redirected to a login page*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.11.47-am-1307x185.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.11.47-am-1307x185.webp)
 *I entered the username "user" and the generated a temporary password and the home page was displayed*
 
 :::no-dumb-questions
@@ -46,32 +46,32 @@ A: GitHub has to know which application is asking. I registered the application 
 
 To switch to using GitHub as an OAuth2 authentication service I needed a github.client-id and a github.client-secret.
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.47.31-am-1307x726.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.47.31-am-1307x726.webp)
 *I logged into my GitHub account and clicked on the Settings menu item*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.47.51-am-1309x1284.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.47.51-am-1309x1284.webp)
 *I clicked on the Developer settings menu item*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.48.11-am-1307x543.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.48.11-am-1307x543.webp)
 *I selected the existing localhost OAuth application (if it had not already existed I would have created it)*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.48.23-am-1306x1285.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.48.23-am-1306x1285.webp)
 *I updated the Authorization callback URL and took a note of the Client ID and a newly generated Client Secret*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.51.22-am-1229x289.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-8.51.22-am-1229x289.webp)
 *I added the github.client-id and a github.client-secret values to my application.properties file*
 
 :::watch-it Keep the client secret out of your repository
 A client secret is a password for the application. If application.properties is committed to a public GitHub repository, anyone can read the secret. Keep the real values in environment variables or in a file that Git ignores, and generate a new secret if one is ever exposed.
 :::
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.15.52-am-1306x820.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.15.52-am-1306x820.webp)
 *Now when I tried to access http://localhost:8080 I was redirected to a GitHub page*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.16.04-am-1308x767.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.16.04-am-1308x767.webp)
 *I provided the Authentication code from my two-factor authentication app*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.21.11-am-1306x153.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-02-at-9.21.11-am-1306x153.webp)
 *I was redirected back to the http://localhost:8080 home page*
 
 :::under-the-hood What happened during the sign-in
@@ -84,13 +84,13 @@ The screenshots show the steps in order. I asked for the home page, and the appl
 I added an admin, user and index view.
 I added a USER role and an ADMIN role
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-3.02.01-pm-1474x383.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-3.02.01-pm-1474x383.webp)
 *I added a Thymeleaf dependency*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.29.08-pm-1661x862.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.29.08-pm-1661x862.webp)
 *I created a SecurityFilterChain Bean to control access*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.29.37-pm-1663x868.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.29.37-pm-1663x868.webp)
 *I created a service that assigns security Roles to users (user with GitHub ID=15018162 is the only ADMIN)*
 
 :::pencil Who can open what?
@@ -101,40 +101,40 @@ They are given only the USER role, so they can open /, /user and /api/v1/user. T
 :::
 :::
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.32.46-pm-1665x589.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.32.46-pm-1665x589.webp)
 *REST Controller (not used here because we are generating pages server-side only)*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.33.54-pm-1661x867.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.33.54-pm-1661x867.webp)
 *ModelAndView Controller*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.30.20-pm-1665x656.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.30.20-pm-1665x656.webp)
 *index view*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.30.43-pm-1666x696.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.30.43-pm-1666x696.webp)
 *navbar fragment*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.34.49-pm-1413x869.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.34.49-pm-1413x869.webp)
 *Home view*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.35.41-pm-1413x866.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.35.41-pm-1413x866.webp)
 *I clicked on the Login button*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.36.13-pm-1412x870.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.36.13-pm-1412x870.webp)
 *I entered an Authentication code*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.37.30-pm-1413x870.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.37.30-pm-1413x870.webp)
 *Home view with User Menu Item, Admin Menu Item and User Avatar.*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.38.09-pm-1411x867.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.38.09-pm-1411x867.webp)
 *User view*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.38.32-pm-1414x868.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.38.32-pm-1414x868.webp)
 *Admin view*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.39.20-pm-1414x272.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.39.20-pm-1414x272.webp)
 *user api result*
 
-![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.39.41-pm-1416x235.png)
+![](assets/images/spring-boot-6/screenshot-2023-11-04-at-10.39.41-pm-1416x235.webp)
 *admin api result*
 
 :::test-drive Try it yourself

@@ -18,13 +18,13 @@ I used the Admin Center to create a development/sandbox environment.
 You want to try something risky with your company's real data. How would you do it without putting the real data at risk?
 :::
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-11.25.26-am-1836x965.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-11.25.26-am-1836x965.webp)
 *I used the Settings|Admin Center link to navigate to the Admin Center (portal). Notice that the Safari browser is not supported.*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-11.25.42-am-1836x972.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-11.25.42-am-1836x972.webp)
 *I clicked on the "Production" Environment*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.27.14-pm-1836x403.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.27.14-pm-1836x403.webp)
 *I clicked the Copy link*
 
 :::no-dumb-questions
@@ -37,29 +37,29 @@ A: A copy of the company's Business Central environment that I can use for devel
 A: The first screenshot notes that the Safari browser is not supported by the Admin Center, so I used a different browser for it.
 :::
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.01-pm-1836x715.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.01-pm-1836x715.webp)
 *I selected Sandbox environment type and entered "MySandbox" as the new environment name*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.20-pm-1836x708.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.20-pm-1836x708.webp)
 *I clicked the Yes link*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.40-pm-1836x717.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.40-pm-1836x717.webp)
 *The copy was scheduled*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.52-pm-1836x714.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-12.28.52-pm-1836x714.webp)
 *The MySandbox environment was listed in the Environments tab as "Preparing"*
 
 :::watch-it Wait for Active
 The copy does not finish at once. The environment is listed as Preparing, and then its state changes to Active. I waited for Active before I opened it.
 :::
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-1.00.00-pm-1836x714.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-1.00.00-pm-1836x714.webp)
 *The Sandbox state was updated to "Active"*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-1.08.43-pm-1836x711.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-1.08.43-pm-1836x711.webp)
 *I clicked the link*
 
-![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-1.12.12-pm-1836x929.png)
+![](assets/images/businesscentraladmincenter/screen-shot-2023-08-18-at-1.12.12-pm-1836x929.webp)
 *I was able to switch between the Production and Sandbox environment*
 
 :::test-drive Try it yourself

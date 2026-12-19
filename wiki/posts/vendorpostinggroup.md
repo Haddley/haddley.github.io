@@ -8,7 +8,7 @@ topics: [sub-ledgers, posting-groups, general-ledger, accounts-payable]
 tools: [Business Central, General Journal, Vendor Posting Groups page]
 status: current
 checked: "2026-11-06"
-source_hash: "a03681bd06ac"
+source_hash: "89daf541636c"
 generated_by: gemma4:12b
 ---
 

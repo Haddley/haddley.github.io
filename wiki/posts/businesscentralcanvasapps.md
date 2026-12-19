@@ -8,7 +8,7 @@ topics: [canvas-apps, business-central-integration, power-platform-environments,
 tools: [Microsoft Dynamics 365 Business Central, Power Platform, Canvas Apps, Power Apps]
 status: current
 checked: "2026-11-05"
-source_hash: "cd530b656859"
+source_hash: "a0e22b91544d"
 generated_by: gemma4:12b
 ---
 

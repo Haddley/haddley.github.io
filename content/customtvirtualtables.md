@@ -17,13 +17,13 @@ I created two related Business Central tables and connected to them as Power Pla
 You build your own tables in Business Central, such as car brands and car models. How could a Power Apps app work with them without anyone copying the data into Dataverse?
 :::
 
-![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.07.14pm-1836x923.png)
+![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.07.14pm-1836x923.webp)
 *I edited the Car Brand table using the Car Brand List page*
 
-![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.07.45pm-1836x921.png)
+![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.07.45pm-1836x921.webp)
 *I edited the Car Model table using the Car Model List page*
 
-![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.09.07pm-1836x1059.png)
+![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.09.07pm-1836x1059.webp)
 *I reviewed the Car Brand and Car Model tables in the Available Tables list*
 
 :::no-dumb-questions
@@ -36,13 +36,13 @@ A: The Car Brand List and Car Model List pages gave me a way to type in the data
 A: A Car Model has a Brand Id, which is the SystemId of a Car Brand. The code sets ValidateTableRelation to false, and notes a blog post that explains why.
 :::
 
-![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.09.51pm-1836x1063.png)
+![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.09.51pm-1836x1063.webp)
 *I viewed the contents of the Car Brands table using a Model Driven App View*
 
-![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.10.02pm-1836x1064.png)
+![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.10.02pm-1836x1064.webp)
 *I viewed the contents of the Car Models table using a Model Driven App View*
 
-![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.10.15pm-1836x1062.png)
+![](assets/images/customtvirtualtables/screenshot-2024-05-07-at-6.10.15pm-1836x1062.webp)
 *I updated a Car Model record using a Model Driven App Form*
 
 :::under-the-hood What the AL code defines

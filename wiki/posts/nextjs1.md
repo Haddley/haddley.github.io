@@ -9,7 +9,7 @@ topics: [nextjs-framework, client-side-navigation, css-modules, styled-component
 tools: [Next.js, React, CSS Modules, Styled Components, Babel]
 status: current
 checked: "2026-11-06"
-source_hash: "3b8d0a87285e"
+source_hash: "d307d597e482"
 generated_by: gemma4:12b
 ---
 

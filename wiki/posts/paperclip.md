@@ -8,7 +8,7 @@ topics: ["ai-agents", "autonomous-software-engineering", "multiplayer-game-devel
 tools: ["Paperclip", "Claude Code", "Azure", "Docker", "Vite", "Socket.io"]
 status: current
 checked: "2026-11-16"
-source_hash: "e2f155ba5de1"
+source_hash: "059d542ef135"
 generated_by: gemma4:12b
 ---
 

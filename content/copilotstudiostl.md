@@ -18,26 +18,26 @@ This post follows the whole trip: sign-up, one line of instructions, a message a
 
 I went to the Copilot Studio sign-up page. It recognised my account and asked me to select Continue.
 
-![](assets/images/copilotstudiostl/signup-continue.png)
+![](assets/images/copilotstudiostl/signup-continue.webp)
 *I selected Continue*
 
-![](assets/images/copilotstudiostl/signup-confirmed.png)
+![](assets/images/copilotstudiostl/signup-confirmed.webp)
 *Microsoft thanked me for signing up for Copilot Studio*
 
 The home page greeted me with three cards: Agent, Workflow and App (preview). A small badge said **Uses Copilot Credits**.
-![](assets/images/copilotstudiostl/studio-home.png)
+![](assets/images/copilotstudiostl/studio-home.webp)
 *The home page offered Agent, Workflow and App (preview)*
 
 ## One line of instructions
 
 The new agent opened as "Untitled Agent". The right-hand panel already had a model set to Auto, a tool called Work IQ and a knowledge source called Search all websites. The instructions box held a template asking for five things: what the agent should accomplish, what is in and out of scope, how it should communicate, when it should use knowledge or take action, and when it should act alone, ask for input or stop.
 
-![](assets/images/copilotstudiostl/untitled-agent.png)
+![](assets/images/copilotstudiostl/untitled-agent.webp)
 *The template asked for five things*
 
 I wrote one sentence and named the agent **STL file generator**.
 
-![](assets/images/copilotstudiostl/instructions.png)
+![](assets/images/copilotstudiostl/instructions.webp)
 *I wrote one line of instructions*
 
 ```PROMPT
@@ -51,12 +51,12 @@ My instructions say nothing about scale, thickness, file format details or what 
 ## The first attempt
 
 In the Preview tab I attached two photos and typed a request.
-![](assets/images/copilotstudiostl/preview-prompt.png)
+![](assets/images/copilotstudiostl/preview-prompt.webp)
 *I attached two photos and asked for a file*
 
 The agent stopped with an error message.
 
-![](assets/images/copilotstudiostl/out-of-credits.png)
+![](assets/images/copilotstudiostl/out-of-credits.webp)
 *The agent said the environment was out of credits*
 
 The message said that the environment was out of credits, and gave the error code `EnforcementUsageCredits`. I had not set up any billing, so the environment had no credits to spend. The fix was mine to make: I had to set up pay-as-you-go billing.
@@ -67,7 +67,7 @@ Copilot Studio runs every agent on a harness, which is the runtime between the m
 
 My agent runs on the **Microsoft Copilot harness**. This is how I created it:
 
-![](assets/images/copilotstudiostl/new-agent-menu.png)
+![](assets/images/copilotstudiostl/new-agent-menu.webp)
 *The New agent menu offered Agent, Customer conversation agent and Agent (Standard)*
 
 Here is what points to that harness:
@@ -103,30 +103,30 @@ The fix took me out of Copilot Studio and into two other Microsoft portals.
 
 First, in the Azure portal, I created a resource group named CopilotStudioResourceGroup in East US, under my Azure subscription.
 
-![](assets/images/copilotstudiostl/resource-group-create.png)
+![](assets/images/copilotstudiostl/resource-group-create.webp)
 *I created a resource group in Azure*
 
-![](assets/images/copilotstudiostl/resource-group-list.png)
+![](assets/images/copilotstudiostl/resource-group-list.webp)
 *The new resource group appeared in the list*
 
 Then, in the Power Platform admin center, I opened Licensing and Billing plans. The list said "No data to display".
 
-![](assets/images/copilotstudiostl/billing-plans-empty.png)
+![](assets/images/copilotstudiostl/billing-plans-empty.webp)
 *I had no billing plans*
 
 I selected New billing plan. The dialog warned me that creating the plan turns on pay-as-you-go billing for every resource in the environments I select, charged to an Azure subscription. I named the plan CopilotStudioBillingPlan and ticked two meters: Copilot Studio and Windows 365 for Agents.
 
-![](assets/images/copilotstudiostl/new-billing-plan.png)
+![](assets/images/copilotstudiostl/new-billing-plan.webp)
 *I ticked the Copilot Studio and Windows 365 for Agents meters*
 
 Next I chose the United States region and the one environment I had, haddley.com (default).
 
-![](assets/images/copilotstudiostl/select-environment.png)
+![](assets/images/copilotstudiostl/select-environment.webp)
 *I selected my default environment*
 
 The plan appeared with the status Enabled.
 
-![](assets/images/copilotstudiostl/billing-plan-enabled.png)
+![](assets/images/copilotstudiostl/billing-plan-enabled.webp)
 *The billing plan was enabled*
 
 :::no-dumb-questions
@@ -141,12 +141,12 @@ A: Nope.
 
 I went back to the preview chat, attached the same two photos and typed the request again.
 
-![](assets/images/copilotstudiostl/agent-thinking.png)
+![](assets/images/copilotstudiostl/agent-thinking.webp)
 *The agent showed Working on it, with two Thought process steps and a Thinking step*
 
 This time the agent worked. After a pause it replied with a long message. I have summarised what it said, because the details are the interesting part.
 
-![](assets/images/copilotstudiostl/agent-result.png)
+![](assets/images/copilotstudiostl/agent-result.webp)
 *The agent reported two STL files and a preview image*
 
 - It made **two** STL models and a preview image. One file was smooth, with a clean flat top. The other, the textured one, added the pitted, crumbly surface from my photo, up to 0.8 mm deep.
@@ -186,19 +186,19 @@ Three parts did the work:
 
 I downloaded the textured STL and opened it in a file viewer. I saw a flat gingerbread man with a pitted top and a steep edge with fine vertical streaks.
 
-![](assets/images/copilotstudiostl/textured-stl-quicklook.png)
+![](assets/images/copilotstudiostl/textured-stl-quicklook.webp)
 *The textured STL looked like a thick, crumbly slab in the shape of my cookie*
 
 ## From STL to print job
 
 I opened only the textured file in Bambu Studio. I did not slice or print the smooth one. I used my Bambu Lab P1S with a 0.4 mm nozzle, PLA Basic filament and the 0.20 mm Standard process.
 
-![](assets/images/copilotstudiostl/slicer-preview.png)
+![](assets/images/copilotstudiostl/slicer-preview.webp)
 *Bambu Studio sliced the model without complaint*
 
 The slicer reported 2.85 m of filament, 8.64 g and a total time of 34 minutes and 33 seconds, for a cost of 0.14. I sent that one job to the printer.
 
-![](assets/images/copilotstudiostl/send-print-job.png)
+![](assets/images/copilotstudiostl/send-print-job.webp)
 *The slicer reported that it successfully sent the job*
 
 A file that a slicer accepts without repair is a good sign. It is not the same as a part that fits.
@@ -221,22 +221,22 @@ A file that a slicer accepts without repair is a good sign. It is not the same a
 
 I wanted to share the agent. I selected Publish. The dialog told me to add a channel so people can start conversations, and that without a channel, triggers run the agent automatically.
 
-![](assets/images/copilotstudiostl/publish-dialog.png)
+![](assets/images/copilotstudiostl/publish-dialog.webp)
 *Publish asked me to add a channel*
 
 I published without a channel first. Copilot Studio said the agent was published but not on any channel yet, so nobody could reach it.
 
-![](assets/images/copilotstudiostl/published-no-channel.png)
+![](assets/images/copilotstudiostl/published-no-channel.webp)
 *Published, but available to nobody*
 
 A red badge appeared on the Review button. I also noticed that the Work IQ tool, which reads Microsoft 365 data, was still attached to a program that only needs photographs. I selected its X, and Copilot Studio asked me to confirm the removal.
 
-![](assets/images/copilotstudiostl/remove-work-iq.png)
+![](assets/images/copilotstudiostl/remove-work-iq.webp)
 *Copilot Studio asked whether I wanted to remove Work IQ*
 
 I opened the settings. Under Safety and access, the Authentication setting offered two choices: **No authentication** and **Authenticate with Microsoft**. A note on top said that changes take effect after I save and publish.
 
-![](assets/images/copilotstudiostl/safety-access.png)
+![](assets/images/copilotstudiostl/safety-access.webp)
 *The Authentication list offered No authentication or Authenticate with Microsoft*
 
 Further down the same page, a setting called Pause agent after repeated failures was switched on. It pauses the agent after ten failed runs in a row within 24 hours, to reduce failures and credit use.
@@ -249,17 +249,17 @@ My agent runs on a pay-as-you-go plan. Its authentication setting offered No aut
 
 I added the Demo website channel, and Copilot Studio told me that my agent published successfully.
 
-![](assets/images/copilotstudiostl/published-success.png)
+![](assets/images/copilotstudiostl/published-success.webp)
 *The agent published to the configured channel*
 
 The Share dialog gave me a link for team members to try the agent, an Open demo website button and an Embed tab.
 
-![](assets/images/copilotstudiostl/share-link.png)
+![](assets/images/copilotstudiostl/share-link.webp)
 *I could copy a link to the demo website*
 
 The demo website opened with a big headline announcing my new agent and the chat on the right. The page described itself as a testing space before you roll the agent out to a broader audience.
 
-![](assets/images/copilotstudiostl/demo-website.png)
+![](assets/images/copilotstudiostl/demo-website.webp)
 *The demo website greeted me as STL file generator*
 
 Microsoft calls it a demo website, and the page says so.

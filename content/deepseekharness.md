@@ -68,7 +68,7 @@ The agent first located and read both documents before writing any code.
 ![DeepSeek Harness session Build invaders game from PRD with the prompt and agent steps](assets/images/deepseekharness/session-build-invaders.webp)
 *I started the session and the agent set about reading both documents before building anything*
 
-![Session trace showing the agent globbing and reading PRD.md and PDD.md](assets/images/deepseekharness/session-steps-strip.png)
+![Session trace showing the agent globbing and reading PRD.md and PDD.md](assets/images/deepseekharness/session-steps-strip.webp)
 *The agent globbed for the two documents and read both before writing a line of code*
 
 ## What It Built
@@ -131,7 +131,7 @@ Since ES modules need a static server, I served the folder with:
 python3 -m http.server 8081
 ```
 
-![Terminal showing python3 -m http.server 8081 with the project files in the explorer](assets/images/deepseekharness/http-server-8081.png)
+![Terminal showing python3 -m http.server 8081 with the project files in the explorer](assets/images/deepseekharness/http-server-8081.webp)
 *I served the project with python3 -m http.server 8081 — the explorer shows the PRD, PDD, index.html, and the src folder the agent built*
 
 ![Terminal showing the http server serving the src JavaScript modules with 200 status](assets/images/deepseekharness/http-server-logs.webp)
@@ -139,7 +139,7 @@ python3 -m http.server 8081
 
 Opening `http://localhost:8081` displayed the finished game: the alien swarm in its red, cyan, and green bands, four shields, the player cannon, and a HUD showing score, hi-score, wave, and lives — with faithful pixel-art sprites and the marching-animation feel.
 
-![Space Invaders game running in the browser showing the alien formation and shield bunkers](assets/images/deepseekharness/game-running.png)
+![Space Invaders game running in the browser showing the alien formation and shield bunkers](assets/images/deepseekharness/game-running.webp)
 *The finished Space Invaders game at localhost — the alien formation, shield bunkers, player cannon, and HUD exactly as the PRD specified*
 
 Controls: arrow keys or A/D to move, Space to fire (hold for rapid fire), and Space or Enter to start and restart.

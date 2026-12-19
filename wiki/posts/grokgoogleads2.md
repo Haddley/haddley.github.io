@@ -10,7 +10,7 @@ topics: [control-plane, confirm-code, spend-guard, audit-log, test-driven-fixes]
 tools: [FastAPI, Python, SQLite, Google Ads API]
 status: current
 checked: "2026-12-16"
-source_hash: "9f9f36ca246d"
+source_hash: "2dad39960270"
 generated_by: manual
 ---
 

@@ -8,7 +8,7 @@ topics: [purchase-invoices, general-ledger-posting, inventory-management, tax-se
 tools: [Business Central]
 status: current
 checked: "2026-11-06"
-source_hash: "76fb80bbed81"
+source_hash: "7e55a33bc342"
 generated_by: gemma4:12b
 ---
 

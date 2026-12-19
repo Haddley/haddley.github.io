@@ -9,7 +9,7 @@ topics: [opengl-graphics, glfw-library, macos-development, cpp-programming]
 tools: [Xcode, OpenGL, GLFW, macOS]
 status: current
 checked: "2026-11-06"
-source_hash: "f09a28418425"
+source_hash: "0a5ddac783ec"
 generated_by: gemma4:12b
 ---
 

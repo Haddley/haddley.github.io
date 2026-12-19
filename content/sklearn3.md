@@ -90,7 +90,7 @@ A: A linear model has one layer, so starting every weight at zero does no harm. 
 
 The chapter is in the notebook that goes with the book, [03_classification.ipynb](https://github.com/ageron/handson-ml3/blob/main/03_classification.ipynb). I ran everything before the exercise solutions, which took about 31 minutes on my Mac Studio, almost all of it in the cells that train on all 60,000 images three times over for cross-validation. Then I looked through the results in JupyterLab.
 
-![](assets/images/sklearn3/jupyter-first-digit.png)
+![](assets/images/sklearn3/jupyter-first-digit.webp)
 *The first image in MNIST: 784 pixels, drawn as a 28 × 28 grid, and labelled as a 5*
 
 ![](assets/images/sklearn3/jupyter-hundred-digits.webp)

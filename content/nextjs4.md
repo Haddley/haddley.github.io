@@ -19,34 +19,34 @@ image: "/assets/images/nextjs4/posts-meta.svg"
 ```
 
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.25.59-pm-1126x734.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.25.59-pm-1126x734.webp)
 *npx create-next-app*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.27.44-pm-1836x986.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.27.44-pm-1836x986.webp)
 *localhost:3000*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.27.59-pm-1294x176.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.27.59-pm-1294x176.webp)
 *Azure App Service: Deploy to Web App*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.08-pm-1276x162.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.08-pm-1276x162.webp)
 *I selected the folder to deploy*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.16-pm-1270x172.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.16-pm-1270x172.webp)
 *Create new Web App...*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.44-pm-1302x278.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.44-pm-1302x278.webp)
 *haddley-nextjs-blog*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.52-pm-1284x308.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.52-pm-1284x308.webp)
 *Node 14 LTS*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.58-pm-1272x248.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.28.58-pm-1272x248.webp)
 *I selected a pricing tier*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.29.48-pm-1684x684.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.29.48-pm-1684x684.webp)
 *Deploying*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.35.07-pm-1836x993.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-2.35.07-pm-1836x993.webp)
 *Deployed*
 
 
@@ -59,16 +59,16 @@ I created `/articles` and `/articles/[id]` pages.
 
 I deployed the update.
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.05.58-pm-1066x688.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.05.58-pm-1066x688.webp)
 *Deploy*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.00.59-pm-944x204.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.00.59-pm-944x204.webp)
 *The deployment completed*
 
 ![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.00.10-pm-1836x944.webp)
 */articles*
 
-![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.00.20-pm-1836x944.png)
+![](assets/images/nextjs4/screen-shot-2021-11-11-at-3.00.20-pm-1836x944.webp)
 */articles/[id]*
 
 
@@ -79,40 +79,40 @@ I deployed the update.
 ```
 
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.59.47-am-1836x694.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.59.47-am-1836x694.webp)
 *Deploy update to Azure*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-8.13.42-am-1836x1127.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-8.13.42-am-1836x1127.webp)
 *GitHub OAuth Application*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-5.40.25-pm-1836x937.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-5.40.25-pm-1836x937.webp)
 *next-auth URL, Client ID and Client Secret added to Azure App Service*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.17-am-1636x852.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.17-am-1636x852.webp)
 *User must be signed in to access /articles*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.27-am-1632x846.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.27-am-1632x846.webp)
 *User must be signed in to access /articles/1*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.46.54-am-1836x1037.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.46.54-am-1836x1037.webp)
 *Sign in*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.40-am-1626x842.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.40-am-1626x842.webp)
 *Sign in with GitHub*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.47.17-am-1836x898.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.47.17-am-1836x898.webp)
 *Authorize the Haddley Nextjs Blog app*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.47.33-am-1836x635.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.47.33-am-1836x635.webp)
 *Authorize Haddley*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.52-am-1632x842.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.55.52-am-1632x842.webp)
 *Signed in*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.56.07-am-1628x846.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-10.56.07-am-1628x846.webp)
 */articles page*
 
-![](assets/images/nextjs4/screen-shot-2021-11-12-at-11.02.13-am-1630x854.png)
+![](assets/images/nextjs4/screen-shot-2021-11-12-at-11.02.13-am-1630x854.webp)
 */articles/1 page*
 
 
@@ -120,19 +120,19 @@ I deployed the update.
 
 I used `AzureADProvider` from `next-auth/providers/azure-ad` to connect Next.js with Azure Active Directory.
 
-![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.11.13-am-1836x926.png)
+![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.11.13-am-1836x926.webp)
 *environment settings*
 
-![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.14.22-am-1836x925.png)
+![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.14.22-am-1836x925.webp)
 *Application (client) ID, Directory (tenant) ID and 1 secret*
 
-![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.14.42-am-1836x934.png)
+![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.14.42-am-1836x934.webp)
 *Client Secret*
 
 ![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.16.04-am-1836x983.webp)
 *Redirect URIs and Implicit flows*
 
-![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.17.40-am-1836x1100.png)
+![](assets/images/nextjs4/screen-shot-2022-01-13-at-11.17.40-am-1836x1100.webp)
 */api/auth/signin*
 
 

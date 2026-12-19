@@ -108,7 +108,7 @@ Simply training `distilled` on whatever survived that length filter would have l
 
 Both arms — `baseline` on UltraChat's answers, `distilled` on DeepSeek's, same matched training positions, same LoRA recipe, same base checkpoint — were judged on 200 held-out conversations neither had trained on. The judge is [Llama-3.1-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct) (4-bit, via [mlx-community](https://huggingface.co/mlx-community/Meta-Llama-3.1-70B-Instruct-4bit)) again — a different lineage from both Llama-based students and both teachers, so it has no stake in either answer's style — comparing each arm's own generated reply to the same final turn, position-swapped per conversation exactly as Part 1's judge worked.
 
-![](assets/images/distillation2/judge-results.png)
+![](assets/images/distillation2/judge-results.webp)
 *200 held-out conversations, neither arm trained on.*
 
 **`distilled` won 118, `baseline` won 81, 1 tie** — a **59.3% win rate** excluding ties, one-sided binomial p ≈ 0.0053. Not a landslide, and the losses are as informative as the wins.

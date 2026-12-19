@@ -8,7 +8,7 @@ topics: [test-driven-development, refactoring, separation-of-concerns, unit-test
 tools: [Visual Basic, SQL Server, ChatGPT, NUnit, .NET Framework]
 status: current
 checked: "2026-11-06"
-source_hash: "3377f6ee174e"
+source_hash: "f4cba709b965"
 generated_by: gemma4:12b
 ---
 

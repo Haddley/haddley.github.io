@@ -8,7 +8,7 @@ topics: [customer-posting-groups, accounts-receivable, general-ledger-accounting
 tools: [Customer Posting Groups page, General Journal, Preview Posting]
 status: current
 checked: "2026-11-05"
-source_hash: "1270b830dc3a"
+source_hash: "1e7560fc8b20"
 generated_by: gemma4:12b
 ---
 

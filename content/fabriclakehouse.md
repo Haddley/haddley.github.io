@@ -57,7 +57,7 @@ Fabric created the Lakehouse and, at the same time, a SQL analytics endpoint for
 
 I clicked **Upload files**, chose `sales.csv`, and clicked **Upload**. The file landed in **Files**, because a CSV is a file, not a table yet.
 
-![](assets/images/fabriclakehouse/upload-sales-csv.png)
+![](assets/images/fabriclakehouse/upload-sales-csv.webp)
 *The upload finished: sales.csv, 10 KB*
 
 ## Turn the file into a Delta table

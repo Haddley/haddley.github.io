@@ -8,7 +8,7 @@ topics: [copilot-studio, business-central, agent-tools, data-integration]
 tools: [Copilot Studio, Business Central]
 status: current
 checked: "2026-11-05"
-source_hash: "99bd3d3f645b"
+source_hash: "8250529b5c6d"
 generated_by: gemma4:12b
 ---
 

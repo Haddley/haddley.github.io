@@ -9,7 +9,7 @@ topics: ["mqtt-protocols", "iot-architecture", "node-red-integration", "wildcard
 tools: ["Node-RED", "MQTT", "ESP8266", "AWS IoT Core"]
 status: current
 checked: "2026-11-27"
-source_hash: "23ad82dab2f3"
+source_hash: "70a923cd521e"
 generated_by: gemma4:12b
 ---
 

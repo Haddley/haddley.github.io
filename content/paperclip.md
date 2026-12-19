@@ -17,7 +17,7 @@ I started by running the onboarding command.
 npx paperclipai onboard --yes
 ```
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-2.15.59-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-2.15.59-PM.webp)
 *I ran the onboard command to get started*
 
 The onboarding opens a local web UI with a four-step wizard: Company, Agent, Task, Launch.
@@ -27,7 +27,7 @@ The onboarding opens a local web UI with a four-step wizard: Company, Agent, Tas
 
 I named the company "Face With Rolling Eyes" — a multiplayer gaming platform — and gave it the mission "Any group. Any screen. Anywhere. Play together."
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-2.28.28-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-2.28.28-PM.webp)
 *I filled in the company name and mission statement*
 
 For the first agent I created a CEO role, backed by Claude Code running locally. The adapter check passed immediately.
@@ -42,7 +42,7 @@ I gave the CEO a first task: hire a founding engineer and create a hiring plan.
 
 The launch screen confirmed everything was ready.
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-2.29.39-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-2.29.39-PM.webp)
 *I saw all three items checked — company, agent, and task — ready to launch*
 
 I clicked "Create & Open Issue" and the CEO agent started immediately.
@@ -142,12 +142,12 @@ And the client.
 
 The PlaySpace app appeared in the browser — a clean dark UI with a name field and room join/create options.
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-3.01.38-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-3.01.38-PM.webp)
 *I saw the PlaySpace app running in the browser — "Who are you?" and room controls*
 
 I entered my name.
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-3.01.55-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-3.01.55-PM.webp)
 *I typed "Neil" as my display name*
 
 I created a room and opened a second browser window in incognito. Karen joined with the room code COOLEAGLE95.
@@ -277,7 +277,7 @@ FAC-11 — containerise the server — came back done. The Founding Engineer had
 
 I asked the CEO about costs — the B1 Linux App Service Plan runs ~$13-15/month. It also explained how to delete the plan entirely to pause billing between experiments.
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-4.36.17-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-4.36.17-PM.webp)
 *I read the cost breakdown — B1 plan ~$13-15/month with WebSocket support included*
 
 ![](assets/images/Paperclip/Screenshot-2026-03-28-at-4.37.52-PM.webp)
@@ -310,7 +310,7 @@ It planned the implementation: use the existing room/lobby system, render the 3�
 
 Finally I ran Paperclip in run mode to keep the agents processing autonomously.
 
-![](assets/images/Paperclip/Screenshot-2026-03-28-at-5.55.10-PM.png)
+![](assets/images/Paperclip/Screenshot-2026-03-28-at-5.55.10-PM.webp)
 *I ran `npx paperclipai run` to keep the agents running*
 
 In a few hours, two Claude agents had gone from a blank company to a working multiplayer games platform: session management, a trivia game, a PWA web client, and a live Azure deployment — all without me writing a line of code. Paperclip is worth watching.

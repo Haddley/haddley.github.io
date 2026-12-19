@@ -18,7 +18,7 @@ I built a small web server that holds the right to change my Google Ads account,
 
 The local agent from [Part 1](/posts/grokgoogleads1/) changes the account as soon as Grok asks for a change, and nothing records who changed a budget or when. A control plane is a small web server that holds that right instead. A program asks it for a draft, the server checks the draft against limits that I set, and the change happens once, only when I send the draft's CONFIRM code. Every step is recorded.
 
-![](assets/images/grokgoogleads2/confirm-flow.png)
+![](assets/images/grokgoogleads2/confirm-flow.webp)
 *A change is requested, saved as a draft, approved by me with a code, and then made once*
 
 The server has no AI in it, and I call it myself with `curl`. It accepts two actions only: pause or enable a campaign, and change a daily budget.
@@ -39,21 +39,21 @@ uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 
 `/v1/confirm` needs the approver token, and every other path except `/v1/health` needs the proposer token. I ran the steps from a script. For the one real change I pointed `GOOGLE_ADS_YAML` at my admin login. The screenshots show my real account with the keys and IDs hidden.
 
-![](assets/images/grokgoogleads2/p2-01-control-plane-boot.png)
+![](assets/images/grokgoogleads2/p2-01-control-plane-boot.webp)
 *I started the server and called `/v1/health`*
 
 ## Read the daily digest
 
 I called `/v1/digest?days=7` with the read-only login.
 
-![](assets/images/grokgoogleads2/p2-02-digest.png)
+![](assets/images/grokgoogleads2/p2-02-digest.webp)
 *Search - Game Night spent $7.12 in seven days*
 
 ## Check the spend guard
 
 The guard compares today so far with the seven-day daily average. It warns at 120% and marks the result critical at 150%. It only raises alerts and never pauses anything.
 
-![](assets/images/grokgoogleads2/p2-03-spend-guard.png)
+![](assets/images/grokgoogleads2/p2-03-spend-guard.webp)
 *I called `/v1/guard`: $0.89 against a seven-day average of about $1.02, and no alerts*
 
 This screenshot is from before the time-zone fix below, so its "today" was really the last full day.
@@ -62,21 +62,21 @@ This screenshot is from before the time-zone fix below, so its "today" was reall
 
 I created a draft that raises the daily budget of Search - Game Night from $1.00 to $1.10. The response had a draft ID, a one-time CONFIRM code and a 30-minute expiry, and nothing changed in Google Ads. This screenshot is from before the two-token fix below, so the response carried the code. It does that now only with `RETURN_CONFIRM_CODE=1`.
 
-![](assets/images/grokgoogleads2/p2-04-create-draft.png)
+![](assets/images/grokgoogleads2/p2-04-create-draft.webp)
 *The response to my draft says that no change has happened yet*
 
 ## Send a wrong code
 
 I sent a code for a draft that does not exist. The server also rejects expired drafts, reused codes and budget jumps over `MAX_BUDGET_JUMP_PCT`, but I tried only the wrong code on the live account.
 
-![](assets/images/grokgoogleads2/p2-05-confirm-rejected.png)
+![](assets/images/grokgoogleads2/p2-05-confirm-rejected.webp)
 *I sent CONFIRM d_dead-beef and got HTTP 400, Unknown draft_id*
 
 ## Send the right code
 
 I sent the exact code. The server changed the budget once, and I read the campaign back from Google Ads: $1.10. I put it back the same way, with a new draft and a new code, and read back $1.00. My script had checked that the budget was exactly $1.00 first, and it was ready to restore it directly if anything failed halfway.
 
-![](assets/images/grokgoogleads2/p2-06-confirm-executed.png)
+![](assets/images/grokgoogleads2/p2-06-confirm-executed.webp)
 *I sent the right code, and the budget went from 1.0 to 1.1*
 
 This run used one token for both calls. Now `/v1/confirm` needs the approver token.
@@ -85,7 +85,7 @@ This run used one token for both calls. Now `/v1/confirm` needs the approver tok
 
 I called `/v1/audit`. Each change appears as `draft_created`, `confirm_accepted` and `draft_executed`. The record survives a restart, as [Part 3](/posts/grokgoogleads3/) shows.
 
-![](assets/images/grokgoogleads2/p2-07-audit-log.png)
+![](assets/images/grokgoogleads2/p2-07-audit-log.webp)
 *The audit trail lists both changes from start to finish*
 
 ## Optional: a bot that watches the account

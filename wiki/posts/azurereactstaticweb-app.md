@@ -8,7 +8,7 @@ topics: [react-development, azure-hosting, github-integration, static-web-apps]
 tools: [React, GitHub, Azure, Visual Studio Code, GitHub Desktop, Live Server]
 status: current
 checked: "2026-11-05"
-source_hash: "6d2f2fb22ffd"
+source_hash: "fdd58abe79d2"
 generated_by: gemma4:12b
 ---
 

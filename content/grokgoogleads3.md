@@ -29,21 +29,21 @@ uvicorn control_plane.app:app --host 127.0.0.1 --port 8080
 
 The proposer token reads and creates drafts. The approver token, which must differ, is accepted only by `/v1/confirm`.
 
-![](assets/images/grokgoogleads3/p3-01-sqlite-health.png)
+![](assets/images/grokgoogleads3/p3-01-sqlite-health.webp)
 *I called `/v1/health`: it shows `draft_store=sqlite` and counts from the database, all zero at the start*
 
 ## Send alerts to a file or a webhook
 
 `NOTIFY_FILE` receives one line of JSON for each alert. An optional Slack webhook, a web address that accepts messages, receives the same alerts. A CONFIRM sends an alert whenever it runs.
 
-![](assets/images/grokgoogleads3/p3-03-notify-digest.png)
+![](assets/images/grokgoogleads3/p3-03-notify-digest.webp)
 *I added `?notify_out=true` to a seven-day digest request: the alert file holds $7.12 spent, 0 conversions, 2 campaigns*
 
 The CONFIRM code for a new draft goes to this file or webhook, in a message that describes the change from the draft's own arguments. The create-draft response no longer carries it, unless I set `RETURN_CONFIRM_CODE=1` for a demo. A bot that holds only the proposer token cannot approve its own change.
 
 ## Read the record after a CONFIRM
 
-![](assets/images/grokgoogleads3/p3-04-sqlite-audit.png)
+![](assets/images/grokgoogleads3/p3-04-sqlite-audit.webp)
 *I read the two budget changes from Part 2 back from the SQLite audit table: draft, CONFIRM, executed, twice*
 
 A review then found a bug in my own store. When a CONFIRM code was refused, I raised the error inside the database transaction, so the transaction rolled back and the audit row for the refusal was lost. The same happened for an unknown or expired draft. The store now raises after the write is saved. The tests are in [Part 2](/posts/grokgoogleads2/), and the listing at the end is the fixed store.
@@ -57,7 +57,7 @@ curl -s http://127.0.0.1:8080/v1/health
 
 Compose gives the container a `/data` volume, which outlives the container, for the SQLite file and the alert log, and mounts the key file read-only. I first ran it with made-up Ads data (an offline mode that the code here leaves out) and a throwaway token. I made a draft, ran `docker restart`, and then ran `docker compose down` and `up`.
 
-![](assets/images/grokgoogleads3/live-02-docker-api-and-restart.png)
+![](assets/images/grokgoogleads3/live-02-docker-api-and-restart.webp)
 *The draft and its audit event survived the restart and the new container*
 
 The run found three problems in my own files:
@@ -74,14 +74,14 @@ A volume that the old root version created stays root-owned. I simulated that: t
 docker run --rm --user root -v <volume>:/data --entrypoint sh <image> -c "chown -R 10001:10001 /data"
 ```
 
-![](assets/images/grokgoogleads3/live-03-docker-root-owned-volume.png)
+![](assets/images/grokgoogleads3/live-03-docker-root-owned-volume.webp)
 *Before the fix every write failed; after it the earlier draft was still there*
 
 ## Run it against my real account
 
 I used the read-only key from [Part 5](/posts/grokgoogleads5/) instead of my admin key, because it cannot change the account. The container got its own throwaway `.env` and token.
 
-![](assets/images/grokgoogleads3/live-04-docker-real-account.png)
+![](assets/images/grokgoogleads3/live-04-docker-real-account.webp)
 *The container reading my real account; its numbers matched my Mac's*
 
 I made only read calls: health, the digest, the spend guard and the recommendations. The clicks and the cost matched, and the impressions were within five of each other, because Google reports them late. The container logs held no secrets. I did not test the Slack webhook, a write through the container, or a Linux host.

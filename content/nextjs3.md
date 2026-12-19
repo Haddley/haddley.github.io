@@ -22,7 +22,7 @@ I used API routes to create API endpoints inside a Next.js app. I added a file t
 
 I made API routes dynamic, just like regular Next.js pages.
 
-![](assets/images/nextjs3/screen-shot-2021-11-07-at-11.01.28-am-1648x790.png)
+![](assets/images/nextjs3/screen-shot-2021-11-07-at-11.01.28-am-1648x790.webp)
 *Dynamic API Route*
 
 
@@ -30,7 +30,7 @@ I made API routes dynamic, just like regular Next.js pages.
 
 Some pages didn't require login to access.
 
-![](assets/images/nextjs3/screen-shot-2021-11-10-at-7.59.37-am-1830x918.png)
+![](assets/images/nextjs3/screen-shot-2021-11-10-at-7.59.37-am-1830x918.webp)
 *Unprotected page*
 
 
@@ -43,13 +43,13 @@ I used `next-auth` to prevent unauthorized access to protected API methods and p
 
 Here I used [GitHub](https://docs.github.com/en/developers/apps/building-oauth-apps/creating-an-oauth-app) as an authentication provider.
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-12.52.06-pm-1536x1078.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-12.52.06-pm-1536x1078.webp)
 *GitHub Developer Settings*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-12.54.01-pm-1536x1080.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-12.54.01-pm-1536x1080.webp)
 *Register a new OAuth application*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-12.55.08-pm-1536x1078.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-12.55.08-pm-1536x1078.webp)
 *Note the Client ID and Client Secret*
 
 
@@ -67,7 +67,7 @@ I added a `[...nextauth]` API method.
 
 I added a `next-auth/client` Provider to `_app.js`.
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-6.52.44-pm-1436x1152.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-6.52.44-pm-1436x1152.webp)
 *Provider*
 
 
@@ -75,16 +75,16 @@ I added a `next-auth/client` Provider to `_app.js`.
 
 I checked that a valid session existed before returning articles or article details, whether via a REST API call or a web page request.
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.05.14-pm-1536x801.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.05.14-pm-1536x801.webp)
 */api/articles is now protected*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.10.18-pm-1536x803.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.10.18-pm-1536x803.webp)
 */api/articles/4 is now protected*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.52.40-pm-1536x808.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.52.40-pm-1536x808.webp)
 *page /protected is now protected (server-side)*
 
-![](assets/images/nextjs3/screen-shot-2021-11-09-at-2.35.03-pm-1830x922.png)
+![](assets/images/nextjs3/screen-shot-2021-11-09-at-2.35.03-pm-1830x922.webp)
 *page /protected is now protected (client-side)*
 
 
@@ -92,22 +92,22 @@ I checked that a valid session existed before returning articles or article deta
 
 I added "Sign In" and "Sign Out" buttons to the home page.
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.04-pm-1536x803.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.04-pm-1536x803.webp)
 *Sign in*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.15-pm-1536x801.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.15-pm-1536x801.webp)
 *Sign in with GitHub provider*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.26-pm-1536x803.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.26-pm-1536x803.webp)
 *Signed in*
 
 ![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.44-pm-1536x802.webp)
 *authorized*
 
-![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.55-pm-1536x804.png)
+![](assets/images/nextjs3/screen-shot-2021-11-08-at-7.15.55-pm-1536x804.webp)
 *authorized*
 
-![](assets/images/nextjs3/screen-shot-2021-11-10-at-8.26.00-am-1826x922.png)
+![](assets/images/nextjs3/screen-shot-2021-11-10-at-8.26.00-am-1826x922.webp)
 *authorized*
 
 
@@ -121,7 +121,7 @@ Specifying a database is optional — if I didn't need to persist user data or s
 ![](assets/images/nextjs3/screen-shot-2021-11-11-at-7.02.27-am-1836x1196.webp)
 *users*
 
-![](assets/images/nextjs3/screen-shot-2021-11-11-at-10.12.00-am-1836x986.png)
+![](assets/images/nextjs3/screen-shot-2021-11-11-at-10.12.00-am-1836x986.webp)
 *session (with user id and provider)*
 
 ![](assets/images/nextjs3/screen-shot-2021-11-11-at-6.17.31-pm-1734x1146.webp)

@@ -66,12 +66,12 @@ I named the new app "Assets."
 
 The app opened in the app designer with no pages yet.
 
-![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.14.56-AM.png)
+![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.14.56-AM.webp)
 *The Assets app opened in the app designer with no pages yet*
 
 I selected **Add page > Dataverse table** to surface the Asset table in the app.
 
-![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.15.06-AM.png)
+![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.15.06-AM.webp)
 *I selected Add page > Dataverse table*
 
 I picked the Asset table from the list and added it.
@@ -81,12 +81,12 @@ I picked the Asset table from the list and added it.
 
 I selected **Save and Publish** to make the app available to play.
 
-![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.15.46-AM.png)
+![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.15.46-AM.webp)
 *I selected Save and Publish to make the app available*
 
 The published Assets app opened to an empty Active Assets view.
 
-![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.16.34-AM.png)
+![](assets/images/powerapps10/Screenshot-2026-06-16-at-10.16.34-AM.webp)
 *The published Assets app showed an empty Active Assets view*
 
 I created a new Asset record named "Neil's Laptop." Before the first save, the timeline area just prompted me to save the record first.
@@ -150,7 +150,7 @@ Viewed from Contact's side, the same relationship showed up as **Custom** behavi
 
 I added Contact as a page in my Assets app so I could view and edit Contact records directly.
 
-![](assets/images/powerapps10/Screenshot-2026-06-16-at-1.03.11-PM.png)
+![](assets/images/powerapps10/Screenshot-2026-06-16-at-1.03.11-PM.webp)
 *I selected Add page > Dataverse table again, this time for Contact*
 
 ![](assets/images/powerapps10/Screenshot-2026-06-16-at-1.03.29-PM.webp)

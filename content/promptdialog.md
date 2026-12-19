@@ -17,58 +17,58 @@ I built a Business Central Copilot using the PromptDialog page type, which allow
 A Copilot page needs somewhere to type a request, somewhere to show the answer, and a way to try again or keep the result. What buttons would you put on it?
 :::
 
-![](assets/images/promptdialog/screenshot202025-05-2320at206.45.36e280afpm-2136x1380.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at206.45.36e280afpm-2136x1380.webp)
 *I navigated to Business Central https://businesscentral.dynamics.com*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at206.47.10e280afpm-2136x1254.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at206.47.10e280afpm-2136x1254.webp)
 *I created a Sandbox Environment*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.19.02e280afpm-2136x678.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.19.02e280afpm-2136x678.webp)
 *The Sandbox Environment state updated to Active*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.20.05e280afpm-2136x879.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.20.05e280afpm-2136x879.webp)
 *I switched to the CRONUS company in the Sandbox Environment*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at206.29.07e280afpm-2136x634.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at206.29.07e280afpm-2136x634.webp)
 *In Visual Studio Code I selected the View | Command Palette menu item and entered Al:Go!*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at206.30.06e280afpm-2136x148.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at206.30.06e280afpm-2136x148.webp)
 *I entered the Project/Extension name LLM*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at206.30.17e280afpm-2136x147.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at206.30.17e280afpm-2136x147.webp)
 *I selected the latest Business Central version*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at206.32.24e280afpm-2136x325.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at206.32.24e280afpm-2136x325.webp)
 *I selected the Microsoft cloud sandbox option*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.21.47e280afpm-2136x97.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.21.47e280afpm-2136x97.webp)
 *I used the View | Command Palette menu item and entered Al:Download symbols*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.22.04e280afpm-2136x1241.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.22.04e280afpm-2136x1241.webp)
 *I clicked the Copy & Open button*
 
 ![](assets/images/promptdialog/screenshot202025-05-2320at207.23.22e280afpm-2136x1103.webp)
 *I clicked Continue*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.24.24e280afpm-2136x728.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.24.24e280afpm-2136x728.webp)
 *I clicked the Start Debugging menu item*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.25.24e280afpm-2136x744.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.25.24e280afpm-2136x744.webp)
 *The Debugger stopped on the Message statement. I clicked Continue*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.25.43e280afpm-2136x962.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.25.43e280afpm-2136x962.webp)
 *The Message was displayed on the Business Central page*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.30.21e280afpm-2136x592.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.30.21e280afpm-2136x592.webp)
 *I selected the New AL File Wizard right click menu item*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.30.49e280afpm-2136x360.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.30.49e280afpm-2136x360.webp)
 *I selected Page*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.34.20e280afpm-2136x876.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.34.20e280afpm-2136x876.webp)
 *I accepted the Object Id 50100 and entered the page name LLM*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.34.33e280afpm-2136x804.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.34.33e280afpm-2136x804.webp)
 *A page was generated*
 
 :::no-dumb-questions
@@ -81,26 +81,26 @@ A: A page type for Copilot experiences. It has a prompt area for the user's requ
 A: A set of ready-made prompts. My page has one action, Capital City, which fills the prompt with What is the Capital of the country that I choose. The user then edits the text.
 :::
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.48.21e280afpm-2136x905.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.48.21e280afpm-2136x905.webp)
 *I updated the generated page with Prompt Dialog specific AL code*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.51.54e280afpm-2136x641.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.51.54e280afpm-2136x641.webp)
 *I updated the startupObjectId. I clicked Run | Start Debugging*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.52.43e280afpm-2136x1261.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.52.43e280afpm-2136x1261.webp)
 *The Prompt Dialog page was displayed. I selected the Capital City item from the Prompt guide*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.53.19e280afpm-2136x1257.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.53.19e280afpm-2136x1257.webp)
 *I updated the text to What is the Capital of France? and clicked the Generate button*
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.54.07e280afpm-2136x663.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.54.07e280afpm-2136x663.webp)
 *The RunGeneration procedure was executed. This code updated the Output variable/field based on the Prompt*
 
 :::under-the-hood Why this is a good first step
 Both the Generate and the Regenerate actions call the same RunGeneration procedure. That means the page, its buttons and the OK and Cancel handling all work before any AI is involved. When I swap the body of RunGeneration for a real model call, nothing else on the page has to change.
 :::
 
-![](assets/images/promptdialog/screenshot202025-05-2320at207.54.40e280afpm-2136x956.png)
+![](assets/images/promptdialog/screenshot202025-05-2320at207.54.40e280afpm-2136x956.webp)
 *The generated response was displayed*
 
 :::pencil What will the answer be?

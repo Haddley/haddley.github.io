@@ -86,20 +86,20 @@ I used "npm start" to run the GraphQL server.
 $ npm start
 ```
 
-![](assets/images/graphql/screen-shot-2021-03-02-at-10.55.09-pm-1536x778.png)
+![](assets/images/graphql/screen-shot-2021-03-02-at-10.55.09-pm-1536x778.webp)
 *I read books and related author details*
 
-![](assets/images/graphql/screen-shot-2021-03-02-at-10.57.26-pm-1536x782.png)
+![](assets/images/graphql/screen-shot-2021-03-02-at-10.57.26-pm-1536x782.webp)
 *I read data for a single author*
 
 :::under-the-hood How one query returns books and their authors
 A book in the data holds only authorIds, such as [5, 6]. The Book type in server.js has an authors field with its own resolver, which filters the authors list for the ids in that book. The Author type does the same in reverse with its books field. So when a query asks for books and the name of each author, GraphQL calls the books resolver once and then the authors resolver for each book, and it returns the nested result in one response.
 :::
 
-![](assets/images/graphql/screen-shot-2021-03-02-at-11.00.26-pm-1536x780.png)
+![](assets/images/graphql/screen-shot-2021-03-02-at-11.00.26-pm-1536x780.webp)
 *I mutated data by adding an author*
 
-![](assets/images/graphql/screen-shot-2021-03-02-at-11.03.34-pm-1536x785.png)
+![](assets/images/graphql/screen-shot-2021-03-02-at-11.03.34-pm-1536x785.webp)
 *I mutated data by adding a book*
 
 :::pencil What must a client send to add a book?
@@ -133,7 +133,7 @@ $ npm i apollo-boost@0.4.9 graphql@15.4.0 react@17.0.1 react-apollo@3.1.5 react-
 
 The app.js code includes a GraphQL query, an ApolloProvider and a Query.
 
-![](assets/images/graphql/screen-shot-2021-03-02-at-11.52.18-pm-1536x884.png)
+![](assets/images/graphql/screen-shot-2021-03-02-at-11.52.18-pm-1536x884.webp)
 *I navigated to localhost:3000*
 
 

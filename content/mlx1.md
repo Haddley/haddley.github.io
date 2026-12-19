@@ -12,7 +12,7 @@ image: "/assets/images/mlx1/posts-meta.svg"
 
 MLX is an array framework designed for efficient and flexible machine learning research on Apple silicon.
 
-![](assets/images/mlx1/Screenshot-2025-11-06-at-11.44.53-AM.png)
+![](assets/images/mlx1/Screenshot-2025-11-06-at-11.44.53-AM.webp)
 *I created an mlx1 folder.*
 
 ```bash

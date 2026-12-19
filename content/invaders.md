@@ -52,7 +52,7 @@ After the files were created, I opened the game in a browser and nothing appeare
 ![](assets/images/invaders/Screenshot-2026-06-19-at-11.46.42-AM.webp)
 *OpenCode diagnosed the issue: `this.lastTime` was initialised to `0`, causing a huge delta on the first frame that broke the game loop. It changed it to `performance.now()`*
 
-![](assets/images/invaders/Screenshot-2026-06-19-at-11.47.20-AM.png)
+![](assets/images/invaders/Screenshot-2026-06-19-at-11.47.20-AM.webp)
 *The game was running — all three alien types, four shields, the player cannon, score and lives tracking*
 
 The game worked end-to-end, but I noticed the UFO sound kept playing after the saucer flew off screen. I reported the bug.
@@ -105,7 +105,7 @@ The game had a SyntaxError in audio.js — an orphaned function body left by an 
 ![](assets/images/invaders/Screenshot-2026-06-19-at-5.38.06-PM.webp)
 *DeepSeek diagnosed and fixed it: the `playSound()` function header had been separated from its body. It restored the declaration.*
 
-![](assets/images/invaders/Screenshot-2026-06-19-at-5.38.52-PM.png)
+![](assets/images/invaders/Screenshot-2026-06-19-at-5.38.52-PM.webp)
 *The game ran — score 290, UFO crossing the screen, the formation thinned and shields taking hits*
 
 After a few rounds, I noticed the player didn’t reappear after dying. I reported the bug.
@@ -113,7 +113,7 @@ After a few rounds, I noticed the player didn’t reappear after dying. I report
 ![](assets/images/invaders/Screenshot-2026-06-19-at-5.40.00-PM.webp)
 *DeepSeek traced it to the dead-entity filter removing the player before `_handlePlayerRespawn` could push it back. It fixed it by pushing the player back into `this.entities` after respawn.*
 
-![](assets/images/invaders/Screenshot-2026-06-19-at-5.40.35-PM.png)
+![](assets/images/invaders/Screenshot-2026-06-19-at-5.40.35-PM.webp)
 *The fix worked — I played on to 550 points with the UFO still crossing and the formation well thinned*
 
 ![](assets/images/invaders/Screenshot-2026-06-19-at-5.50.41-PM.webp)
@@ -146,7 +146,7 @@ For the third run I used Claude Code with Sonnet 4.6, working from the same PRD 
 ![](assets/images/invaders/Screenshot-2026-06-19-at-1.16.56-PM.webp)
 *Claude Code refined the march tempo in audio.js — the interval now scales dynamically with the number of remaining aliens*
 
-![](assets/images/invaders/Screenshot-2026-06-19-at-2.06.27-PM.png)
+![](assets/images/invaders/Screenshot-2026-06-19-at-2.06.27-PM.webp)
 *I played a round — the formation thinned to about 34 aliens, the shields took damage, and the score reached 260*
 
 ![](assets/images/invaders/Screenshot-2026-06-19-at-1.20.51-PM.webp)

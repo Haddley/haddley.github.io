@@ -16,13 +16,13 @@ I used Spring MVC's ModelAndView class to pass model data to a Thymeleaf view te
 In Part 3 the application returned its todo items as plain text. If you wanted a proper web page instead, who should decide what the page looks like, the Java code or something else? What would the Java code still need to hand over?
 :::
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.18.03-pm-2136x1056.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.18.03-pm-2136x1056.webp)
 *I added thymeleaf, bootstrap and jquery as dependencies*
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.19.57-pm-2136x1053.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.19.57-pm-2136x1053.webp)
 *I added a thymeleaf page (as an alternative to JSP)*
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.21.23-pm-2136x1055.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.21.23-pm-2136x1055.webp)
 *I updated the controller to populate the fetch the todo items and to pass them and the current day of the week to the thymeleaf view.*
 
 :::no-dumb-questions
@@ -39,16 +39,16 @@ A: It is a template engine. I write an HTML page with placeholders, and Thymelea
 A: They supply the styling and the scripts for the page, and I added them to the project as dependencies, as the first screenshot shows.
 :::
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.22.07-pm-2136x963.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.22.07-pm-2136x963.webp)
 *The new home page displays the todo items*
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.30.48-pm-2136x832.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.30.48-pm-2136x832.webp)
 *I updated the controller to handle a delete request*
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.31.38-pm-2136x874.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.31.38-pm-2136x874.webp)
 *I clicked the Delete button on the second todo item*
 
-![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.31.47-pm-2136x876.png)
+![](assets/images/spring-boot-4/screenshot-2023-10-29-at-2.31.47-pm-2136x876.webp)
 *The second todo item was deleted*
 
 :::watch-it A delete link is a GET request

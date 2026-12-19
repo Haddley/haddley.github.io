@@ -17,10 +17,10 @@ Amazon also offers Amazon Elastic Container Service (Amazon ECS) and Amazon Farg
 
 Since Amazon EKS is based on the open-source tool Kubernetes, all applications managed by Amazon EKS are fully compatible with applications managed by any standard Kubernetes environment.
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.20.10-pm-1836x1075.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.20.10-pm-1836x1075.webp)
 *I logged in to aws.amazon.com*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.21.06-pm-1836x1048.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.21.06-pm-1836x1048.webp)
 *I navigated to the AWS Management Console*
 
 
@@ -28,13 +28,13 @@ Since Amazon EKS is based on the open-source tool Kubernetes, all applications m
 
 To demonstrate that I could use the same kubectl client to deploy containers to a laptop or the AWS cloud, I used this Docker Desktop example.
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.16.52-pm-1836x1039.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.16.52-pm-1836x1039.webp)
 *No containers were running*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.17.46-pm-1836x1182.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.17.46-pm-1836x1182.webp)
 *I ran kubectl apply -f ./blog.yaml*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.18.30-pm-1836x1041.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.18.30-pm-1836x1041.webp)
 *The cluster was running*
 
 ![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.18.57-pm-1836x1076.webp)
@@ -45,10 +45,10 @@ To demonstrate that I could use the same kubectl client to deploy containers to 
 
 I used the aws command line tool to manage the Amazon Web Services cloud.
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.06.57-pm-1836x758.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.06.57-pm-1836x758.webp)
 *I created a new AWS access key*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.07.09-pm-1472x456.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.07.09-pm-1472x456.webp)
 *The access key was created*
 
 
@@ -78,10 +78,10 @@ I used eksctl, a simple CLI tool for creating clusters on EKS — Amazon's manag
 ![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.48.33-pm-1836x1091.webp)
 *I found the eksctl project on GitHub*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.48.04-pm-1138x738.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.48.04-pm-1138x738.webp)
 *I installed eksctl*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.52.44-pm-1836x934.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-7.52.44-pm-1836x934.webp)
 *No clusters were running*
 
 
@@ -97,13 +97,13 @@ I used eksctl, a simple CLI tool for creating clusters on EKS — Amazon's manag
 ![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.41.19-pm-1836x1185.webp)
 *I used eksctl to create a cluster (node type t2.nano)*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.43.21-pm-1836x953.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-8.43.21-pm-1836x953.webp)
 *The blog-cluster was being created*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.03.14-pm-1836x951.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.03.14-pm-1836x951.webp)
 *The blog-cluster was active*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.03.31-pm-1836x954.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.03.31-pm-1836x954.webp)
 *The blog-cluster EC2 nodes were created*
 
 ![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.03.56-pm-1836x1188.webp)
@@ -112,7 +112,7 @@ I used eksctl, a simple CLI tool for creating clusters on EKS — Amazon's manag
 
 ## kubectl apply
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.06.36-pm-1836x1180.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.06.36-pm-1836x1180.webp)
 *I used kubectl apply to deploy containers*
 
 
@@ -128,7 +128,7 @@ I used eksctl delete to remove the cluster.
 ![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.38.35-pm-1836x1181.webp)
 *I ran eksctl delete cluster*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.40.30-pm-1836x954.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.40.30-pm-1836x954.webp)
 *The cluster was deleted*
 
 
@@ -136,14 +136,14 @@ I used eksctl delete to remove the cluster.
 
 Publishing AWS access keys is not a great idea, so I deleted mine.
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.47.55-pm-1836x956.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.47.55-pm-1836x956.webp)
 *I selected the Delete link*
 
 ![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.48.09-pm-1836x953.webp)
 *I clicked the Deactivate button*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.49.34-pm-1836x955.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.49.34-pm-1836x955.webp)
 *I confirmed the access key name and clicked Delete*
 
-![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.49.50-pm-1836x956.png)
+![](assets/images/amazonecs/screen-shot-2021-08-12-at-9.49.50-pm-1836x956.webp)
 *The access key was deleted*

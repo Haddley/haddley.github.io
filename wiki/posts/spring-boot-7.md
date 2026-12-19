@@ -9,7 +9,7 @@ topics: [spring-boot, azure-cloud, kubernetes-management, application-scaling]
 tools: [Azure Spring Apps, Kubernetes, Azure Monitor, Azure CLI, Maven, Tomcat]
 status: current
 checked: "2026-11-06"
-source_hash: "29285ac2add9"
+source_hash: "09d5bedaa55b"
 generated_by: gemma4:12b
 ---
 

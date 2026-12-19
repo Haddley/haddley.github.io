@@ -59,7 +59,7 @@ The student is scored on two things at once, and both are surprise scores from [
 I weight the two equally. Before comparing the wheels, I soften both with a [temperature](/posts/minigpt/#temperature-a-bolder-or-a-safer-wheel) of 2, the same kind of setting as in Part 1's step 5, so that the thin slices, the near misses, are big enough to learn from.
 
 
-![](assets/images/minigpt5/notebook-kl.png)
+![](assets/images/minigpt5/notebook-kl.webp)
 *The notebook worked the KL divergence out by hand: 0 for a wheel against itself, and large against an even wheel. Softening with a temperature of 2 shrinks the top slice so the near misses show*
 
 ### The teacher must use the same pieces
@@ -84,7 +84,7 @@ The student is the MLX machine from [Part 4](/posts/minigpt3/), with the origina
 | TinyStories-33M | 33 million | **0.467** | 0.7204 | 23.5 |
 | My MiniGPT-512 | 51 million | 0.644 | **0.6936** | 20.1 |
 
-![](assets/images/minigpt5/p6-eval.png)
+![](assets/images/minigpt5/p6-eval.webp)
 *eval_teacher.py scoring each teacher on its own, on the test stories: the "teacher's own" column above*
 
 GPT-2 and GPT-2 XL learned from text on the web. TinyStories-33M is the largest model released with the TinyStories paper, trained on the whole TinyStories collection: far more stories than my slice of it. My MiniGPT-512 is a wider MiniGPT that I trained on the same practice stories as the student, for 5,000 steps.
@@ -96,7 +96,7 @@ GPT-2 and GPT-2 XL learned from text on the web. TinyStories-33M is the largest 
 ![](assets/images/minigpt5/p6-student.webp)
 *Then the student learned from it. The teacher is loaded once and frozen; only the student's parameters move*
 
-![](assets/images/minigpt5/distill-curves.png)
+![](assets/images/minigpt5/distill-curves.webp)
 *Bits per byte while training. The two web-text teachers stay near the no-teacher line; the two teachers who know the stories pull the student well below it*
 
 ### What the teachers taught
@@ -120,7 +120,7 @@ To test it, I trained MiniGPT-512 again, then the student three times (with Mini
 | taught by TinyStories-33M | 0.47 (72.0%) | **0.96** (62.7%) |
 
 
-![](assets/images/minigpt5/p6-gap.png)
+![](assets/images/minigpt5/p6-gap.webp)
 *measure_gap.py's own output, with the model-loading messages left out*
 
 - **Before any teaching, the student was already much closer to MiniGPT-512.** With no teacher at all, its wheels were less than half as far from MiniGPT-512's as from TinyStories-33M's, and picked the same top slice 70.5% of the time, against 58.8%.

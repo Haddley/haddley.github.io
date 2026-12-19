@@ -9,7 +9,7 @@ topics: [business-central, copilot-experience, prompt-dialog, al-programming]
 tools: [Business Central, Azure OpenAI, AL Language]
 status: current
 checked: "2026-11-06"
-source_hash: "ccfcabe06bbf"
+source_hash: "e8417fed2c31"
 generated_by: gemma4:12b
 ---
 

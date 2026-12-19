@@ -9,7 +9,7 @@ topics: [azure-active-directory, identity-management, guest-user-access, app-reg
 tools: [Microsoft Office 365, Microsoft SharePoint, Microsoft Teams, Azure Portal, Node.js]
 status: current
 checked: "2026-11-05"
-source_hash: "b2ebb536568b"
+source_hash: "2dfc64b1ca1c"
 generated_by: gemma4:12b
 ---
 

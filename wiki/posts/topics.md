@@ -8,7 +8,7 @@ topics: ["copilot-studio", "business-central-connector", "variable-management", 
 tools: ["Microsoft Copilot Studio", "Power Virtual Agents", "Dynamics 365 Business Central", "Microsoft Dataverse"]
 status: current
 checked: "2026-11-26"
-source_hash: "07d34526e6f4"
+source_hash: "f6950faeb02f"
 generated_by: gemma4:12b
 ---
 

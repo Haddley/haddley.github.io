@@ -9,7 +9,7 @@ topics: [backpropagation, hyperparameters, machine-learning-training, transforme
 tools: [PyTorch, Mac Studio, Metal Performance Shaders, Colab]
 status: current
 checked: "2026-11-05"
-source_hash: "420c89a8610d"
+source_hash: "75dee426072a"
 generated_by: gemma4:12b
 ---
 

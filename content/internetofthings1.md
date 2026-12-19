@@ -19,7 +19,7 @@ With the hardware assembled, I created and configured the Internet of Things (Io
 
 An MQTT publish/subscribe broker is at the center of the software configuration. I uploaded code to the ESP8266 that allowed the ESP8266 device to communicate with other devices via the MQTT broker.
 
-![esp8266](/assets/images/internetofthings1/esp8266-512x384.png)
+![esp8266](/assets/images/internetofthings1/esp8266-512x384.webp)
 *ESP8266 with DHT Sensor*
 
 
@@ -31,7 +31,7 @@ To add support for ESP8266 boards to the Arduino IDE, I selected the "Arduino|Pr
 
 http://arduino.esp8266.com/stable/package_esp8266com_index.json
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.23.14-pm-1592x1116.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.23.14-pm-1592x1116.webp)
 *I reviewed Arduino IDE Preferences*
 
 
@@ -39,10 +39,10 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 
 I used the "Tools|Board|Boards Manager..." menu item to install support for the ESP8266 boards.
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.28.06-pm-1108x122.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.28.06-pm-1108x122.webp)
 *I opened Boards Manager...*
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.28.36-pm-1596x894.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.28.36-pm-1596x894.webp)
 *I installed the Boards package*
 
 
@@ -54,7 +54,7 @@ The ESP8266 boards information is maintained in a GitHub repository
 
 Once the boards package was installed, I selected the correct ESP8266 board.
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.36.46-pm-1512x318.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.36.46-pm-1512x318.webp)
 *I selected "NodeMCU (ESP-12E Module)"*
 
 
@@ -64,7 +64,7 @@ I downloaded Arduino libraries using the "Tools|Manage Libraries..." menu item.
 
 The PubSubClient library allows the ESP8266 to connect to an MQTT broker.
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.55.43-pm-1596x902.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.55.43-pm-1596x902.webp)
 *I installed the PubSubClient Library*
 
 
@@ -74,7 +74,7 @@ The PubSubClient library allows the ESP8266 to connect to an MQTT broker.
 
 Once the PubSubClient Library was installed, the mqtt_esp8266 example sketch was added to the "File|Examples" Menu.
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.58.23-pm-906x374.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-9.58.23-pm-906x374.webp)
 *I reviewed an example ESP8266 sketch*
 
 
@@ -97,7 +97,7 @@ The 'eclipse-mosquitto' Docker container image can be used to establish a test M
 $ docker run -it -p 1883:1883 -p 9001:9001 eclipse-mosquitto:1.4.8
 ```
 
-![eclipse-mosquitto](/assets/images/internetofthings1/screen-shot-2021-03-04-at-5.36.09-pm-1132x734.png)
+![eclipse-mosquitto](/assets/images/internetofthings1/screen-shot-2021-03-04-at-5.36.09-pm-1132x734.webp)
 *I ran the eclipse-mosquitto Docker image*
 
 
@@ -105,13 +105,13 @@ $ docker run -it -p 1883:1883 -p 9001:9001 eclipse-mosquitto:1.4.8
 
 Desktop and mobile applications are able to connect to an MQTT broker showing messages that are being published. Desktop and mobile applications allow users to manually publish messages to an MQTT broker.
 
-![](assets/images/internetofthings1/screen-shot-2021-03-04-at-6.25.29-pm-1836x1286.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-04-at-6.25.29-pm-1836x1286.webp)
 *I connected MQTT Explorer to the MQTT broker*
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-11.11.07-pm-622x362.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-11.11.07-pm-622x362.webp)
 *The ESP8266 published "outTopic" messages to the MQTT broker*
 
-![](assets/images/internetofthings1/screen-shot-2021-03-06-at-11.21.28-pm-1616x930.png)
+![](assets/images/internetofthings1/screen-shot-2021-03-06-at-11.21.28-pm-1616x930.webp)
 *I published an "inTopic" message with payload "1" to the MQTT broker and the ESP8266's LED turned on.*
 
 

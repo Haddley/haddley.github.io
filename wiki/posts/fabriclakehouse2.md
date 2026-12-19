@@ -9,7 +9,7 @@ topics: ["data-integration", "dataverse-sync", "fabric-lakehouse", "sql-analytic
 tools: ["Microsoft Fabric", "Dataverse", "Power Apps", "SQL Analytics Endpoint", "Spark", "OneLake"]
 status: current
 checked: "2026-11-27"
-source_hash: "a4de2e6fbfb0"
+source_hash: "3b7e865cf7e3"
 generated_by: gemma4:12b
 ---
 

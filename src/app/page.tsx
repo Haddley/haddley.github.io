@@ -274,7 +274,7 @@ export default async function Home() {
               <div className="image-wrapper">
                 <Link href="/posts/aspnetcoreawseks">
                   <Image 
-                    src="/assets/images/home/amazon-eks-google-chrome-8-16-2021-9-39-05-pm-1644x1069.png"
+                    src="/assets/images/home/amazon-eks-google-chrome-8-16-2021-9-39-05-pm-1644x1069.webp"
                     alt="Amazon EKS"
                     width={600}
                     height={400}

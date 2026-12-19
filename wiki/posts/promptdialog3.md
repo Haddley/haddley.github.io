@@ -9,7 +9,7 @@ topics: [business-central, markdown-rendering, control-add-ins, llm-integration]
 tools: [Business Central, ShowdownJS, JavaScript]
 status: current
 checked: "2026-11-06"
-source_hash: "9649657b911f"
+source_hash: "6eb48feb829d"
 generated_by: gemma4:12b
 ---
 

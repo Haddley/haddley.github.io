@@ -9,7 +9,7 @@ topics: [spring-boot, rest-api, json-serialization, static-content-serving]
 tools: [Spring Boot, Spring Tool Suite, Maven, React, Java]
 status: current
 checked: "2026-11-06"
-source_hash: "7eac4c3c968f"
+source_hash: "2fcf79652fe1"
 generated_by: gemma4:12b
 ---
 

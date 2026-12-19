@@ -9,7 +9,7 @@ topics: [sharepoint-framework, react-components, state-management, typescript-de
 tools: [SharePoint Framework, Microsoft Teams, Microsoft Outlook, TypeScript, React, Yeoman]
 status: current
 checked: "2026-11-06"
-source_hash: "4b58c9e850ce"
+source_hash: "4f4ccd1cce4d"
 generated_by: gemma4:12b
 ---
 

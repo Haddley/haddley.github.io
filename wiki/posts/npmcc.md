@@ -8,7 +8,7 @@ topics: [cpp-integration, npm-publishing, automated-testing, node-js-development
 tools: [npm, C++, mocha, chai, GitHub Actions]
 status: current
 checked: "2026-11-06"
-source_hash: "6e3ddda3d321"
+source_hash: "05312400ef0e"
 generated_by: gemma4:12b
 ---
 

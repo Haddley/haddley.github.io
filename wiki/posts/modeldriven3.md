@@ -9,7 +9,7 @@ topics: [model-driven-apps, javascript-integration, business-process-flows, web-
 tools: [Power Apps, Dynamics 365, JavaScript, Power Apps Component Framework]
 status: current
 checked: "2026-11-05"
-source_hash: "36b2d0e6b0e0"
+source_hash: "3cb9d8f9172c"
 generated_by: gemma4:12b
 ---
 

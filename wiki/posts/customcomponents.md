@@ -8,7 +8,7 @@ topics: [power-apps-components, reusable-ui, custom-properties, event-handling]
 tools: [Power Apps, Power Apps Component Library]
 status: current
 checked: "2026-11-05"
-source_hash: "e516c90fd499"
+source_hash: "4d0a6c758a3d"
 generated_by: gemma4:12b
 ---
 

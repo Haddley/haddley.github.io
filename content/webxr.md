@@ -23,13 +23,13 @@ I created a scene with two Augmented Reality markers. A sphere appears in the ca
 ![](assets/images/webxr/278604232-1195762084291932-2000984922213087796-n-750x1334.jpg)
 *I used a barcode marker*
 
-![](assets/images/webxr/hiro-marker-arjs-472x475.png)
+![](assets/images/webxr/hiro-marker-arjs-472x475.webp)
 *I used the Augmented Reality Marker*
 
-![](assets/images/webxr/marker6-226x226.png)
+![](assets/images/webxr/marker6-226x226.webp)
 *I used a Barcode Marker*
 
-![](assets/images/webxr/qr-code-3-1148x1148.png)
+![](assets/images/webxr/qr-code-3-1148x1148.webp)
 *I embedded a Barcode Marker in a QR Code*
 
 

@@ -9,7 +9,7 @@ topics: [prompt-flow, docker-containers, openai-integration, multi-architecture-
 tools: [Prompt Flow, VS Code, Docker, OpenAI, Gunicorn, Docker Hub]
 status: current
 checked: "2026-11-06"
-source_hash: "dde3d4c104fd"
+source_hash: "4a7c0c8b3334"
 generated_by: gemma4:12b
 ---
 

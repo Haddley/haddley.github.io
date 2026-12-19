@@ -120,7 +120,7 @@ A subagent can report that it has finished when it has not. The planner caught a
 
 And the game plays: the aliens march, both sides shoot, the shields chip, and the cannon respawns when it is hit.
 
-![](assets/images/deepseekharnesshybrid/game.png)
+![](assets/images/deepseekharnesshybrid/game.webp)
 *The finished game, with the cannon standing on the floor and bullets in flight*
 
 **[▶ Play it](/invaders-subagents/index.html)**: Enter to start, the arrow keys or A and D to move, Space to fire.
@@ -135,7 +135,7 @@ The reason is simple. To hand over a small function, the hosted model still has 
 **Q: Why not give the local model bigger pieces, then?**
 A: I tried. When I handed whole parts of this game to subagents, I got a game that passed 91 tests but never drew the cannon. The local model is reliable when a job is small and has one thing to get right.
 
-![](assets/images/deepseekharnesshybrid/big-pieces-game.png)
+![](assets/images/deepseekharnesshybrid/big-pieces-game.webp)
 *An earlier attempt with bigger pieces: 91 passing tests, and no cannon on screen*
 
 **Q: Could an AI check how the game looks?**

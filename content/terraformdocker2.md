@@ -167,12 +167,12 @@ urls = [
 
 I opened `http://localhost:8080`:
 
-![](assets/images/terraformdocker2/step1-first-apply.png)
+![](assets/images/terraformdocker2/step1-first-apply.webp)
 *Version 1.0 of the site, built and started by one apply*
 
 Docker Desktop listed the new container, started from the image Terraform had just built:
 
-![](assets/images/terraformdocker2/docker-desktop-containers-1.png)
+![](assets/images/terraformdocker2/docker-desktop-containers-1.webp)
 *Docker Desktop showed one running container on port 8080. It shortens the name, so I tell the copies apart by their ports*
 
 ## Step 2: change the title and colour
@@ -203,7 +203,7 @@ docker_container.site[0]: Creation complete after 0s
 Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
 ```
 
-![](assets/images/terraformdocker2/step2-title-colour.png)
+![](assets/images/terraformdocker2/step2-title-colour.webp)
 *The title and colour changed, and the version is still 1.0 because the code did not change*
 
 Then I saved the two values in a file called `terraform.tfvars`, so I would not have to type them again. Terraform reads that file automatically. A plan afterwards said: "No changes. Your infrastructure matches the configuration."
@@ -261,7 +261,7 @@ The rebuild took a second or two, because Docker reused the layers it already ha
 ![](assets/images/terraformdocker2/change-flows.svg)
 *One edit to the code flows down the chain: the fingerprint changes, the image is rebuilt, and the container is replaced*
 
-![](assets/images/terraformdocker2/step3-code-change.png)
+![](assets/images/terraformdocker2/step3-code-change.webp)
 *Version 2.0 with the new card, and a new container ID. The title and colour from Step 2 stayed*
 
 ## Step 4: scale to three copies
@@ -291,12 +291,12 @@ Plan: 2 to add, 0 to change, 0 to destroy.
 
 Look at the end of the first line: `0 to change, 0 to destroy`. The container already running was not touched. Terraform added only the two that were missing. Here are the three, side by side:
 
-![](assets/images/terraformdocker2/step4-three-instances.png)
+![](assets/images/terraformdocker2/step4-three-instances.webp)
 *Three copies of the same site. Each has a different container ID, so I can tell they are separate*
 
 Docker Desktop listed the same three containers, all from the same image, on ports 8080, 8081 and 8082:
 
-![](assets/images/terraformdocker2/docker-desktop-containers-3.png)
+![](assets/images/terraformdocker2/docker-desktop-containers-3.webp)
 *Docker Desktop showed three running containers made from one image, with the same container IDs as the three web pages above. It shortens the names, so I tell them apart by the ports*
 
 :::no-dumb-questions
@@ -325,12 +325,12 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 
 Docker Desktop showed the gap straight away. The container on port 8081 had gone:
 
-![](assets/images/terraformdocker2/docker-desktop-containers-drift.png)
+![](assets/images/terraformdocker2/docker-desktop-containers-drift.webp)
 *After I removed copy 2 by hand, Docker Desktop listed only two containers, on ports 8080 and 8082*
 
 Terraform noticed that copy 2 was gone and planned to put back exactly that one. After the apply, `http://localhost:8081` answered again, from a new container:
 
-![](assets/images/terraformdocker2/docker-desktop-containers-restored.png)
+![](assets/images/terraformdocker2/docker-desktop-containers-restored.webp)
 *The apply put copy 2 back, with a new container ID. The other two were not touched*
 
 ## Step 6: clean up
@@ -350,7 +350,7 @@ Destroy complete! Resources: 4 destroyed.
 
 Docker Desktop showed an empty Containers list:
 
-![](assets/images/terraformdocker2/docker-desktop-containers-destroyed.png)
+![](assets/images/terraformdocker2/docker-desktop-containers-destroyed.webp)
 *After destroy, Docker Desktop had no containers left*
 
 Destroy removed the three containers and the image Terraform had built. When I checked Docker, no containers and no `terraform-demo-site` image were left. I did not use `keep_locally` here, so the built image was removed.

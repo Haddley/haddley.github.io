@@ -8,7 +8,7 @@ topics: [webxr, remote-desktop, optics-software, augmented-reality]
 tools: [Quest, MacBook, Node.js, WebRTC, visionOS, Safari]
 status: current
 checked: "2026-11-06"
-source_hash: "0571848c8554"
+source_hash: "fc3c79d6bfbd"
 generated_by: gemma4:12b
 ---
 

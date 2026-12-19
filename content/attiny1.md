@@ -116,7 +116,7 @@ Next came the physical side: the programmer, the chip, and a USB connection.
 
 When I plugged the programmer in, macOS asked whether to let the accessory connect. I allowed it.
 
-![](assets/images/attiny1/usb-accessory-allow.png)
+![](assets/images/attiny1/usb-accessory-allow.webp)
 *macOS asks permission before a USB accessory can connect; I allowed FabISP*
 
 ## Beat 4 — Can you see the chip?

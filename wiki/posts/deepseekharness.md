@@ -9,7 +9,7 @@ topics: [agent-workflows, automated-testing, software-verification, prompt-engin
 tools: [DeepSeek Harness, DeepSeek, Chrome DevTools Protocol, Python]
 status: current
 checked: "2026-11-05"
-source_hash: "562c1530ebc8"
+source_hash: "927fc23554f5"
 generated_by: gemma4:12b
 ---
 

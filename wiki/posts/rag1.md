@@ -9,7 +9,7 @@ topics: [retrieval-augmented-generation, vector-embeddings, model-context-protoc
 tools: [Ollama, Postgres, pgvector, FastAPI, React, Claude Code]
 status: current
 checked: "2026-11-06"
-source_hash: "d8ca6e5861df"
+source_hash: "49a53060b057"
 generated_by: gemma4:12b
 ---
 

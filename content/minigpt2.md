@@ -138,7 +138,7 @@ I trained the same machine three times, once with each tokeniser, on the same st
 | My 8k BPE | 1.9825 | **0.697** | 12.7 minutes |
 | GPT-2 | 1.9736 | 0.700 | 41.8 minutes |
 
-![](assets/images/minigpt2/bpb-comparison.png)
+![](assets/images/minigpt2/bpb-comparison.webp)
 *Bits per byte on the test stories while training. The two BPE runs finish together; the letters run never catches them*
 
 Three things stand out:
@@ -271,7 +271,7 @@ tok.train([os.path.join(DATA, "train.txt")], trainer)
 
 The letters tokeniser is the same one-liner as the notebook's. GPT-2's comes from OpenAI's [`tiktoken`](https://github.com/openai/tiktoken) library, ready made. My own is trained with Hugging Face's [`tokenizers`](https://github.com/huggingface/tokenizers) library, which runs the gluing loop from the exercise above, fast enough to finish in seconds. `ByteLevel` makes it start from single bytes, so any text at all can be spelled out.
 
-![](assets/images/minigpt2/tokenizers-setup.png)
+![](assets/images/minigpt2/tokenizers-setup.webp)
 *Building all three tokenisers, and the first fifteen glues*
 
 ### One interface: `tokenizer.py`
@@ -317,7 +317,7 @@ out = model.generate(idx, args.max_new_tokens, args.temperature, args.top_k)
 print(tok.decode(out[0].tolist()))
 ```
 
-![](assets/images/minigpt2/bpb-table.png)
+![](assets/images/minigpt2/bpb-table.webp)
 *The summary from `compare.py`*
 
 ## Try it yourself

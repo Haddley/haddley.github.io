@@ -9,7 +9,7 @@ topics: ["internet-of-things", "mqtt-protocol", "esp8266-microcontroller", "dock
 tools: ["ESP8266", "DHT11", "Arduino IDE", "PubSubClient", "Eclipse Mosquitto", "MQTT Explorer"]
 status: current
 checked: "2026-11-27"
-source_hash: "82024d5a8112"
+source_hash: "01f3a125c06d"
 generated_by: gemma4:12b
 ---
 

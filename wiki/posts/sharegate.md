@@ -9,7 +9,7 @@ topics: ["sharepoint-migration", "sharegate-installation", "active-directory-con
 tools: ["ShareGate", "Microsoft 365", "Windows Server", "SQL Server", "Azure Portal", "SharePoint Online"]
 status: current
 checked: "2026-11-16"
-source_hash: "17b2c619492b"
+source_hash: "5a863c041338"
 generated_by: gemma4:12b
 ---
 

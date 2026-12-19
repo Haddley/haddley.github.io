@@ -8,7 +8,7 @@ topics: [cross-platform-apps, progressive-web-apps, offline-sync, ionic-framewor
 tools: [Ionic, IndexedDB, Localbase, PouchDB, CouchDB, Azure Storage]
 status: current
 checked: "2026-11-05"
-source_hash: "1ad7d19825a6"
+source_hash: "9c3a5e7d66b7"
 generated_by: gemma4:12b
 ---
 

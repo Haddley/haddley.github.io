@@ -101,7 +101,7 @@ A: For problems with no examples to copy, such as games and robot control, yes. 
 
 The chapter is in the notebook that goes with the book, [18_reinforcement_learning.ipynb](https://github.com/ageron/handson-ml3/blob/main/18_reinforcement_learning.ipynb). I ran everything before the exercise solutions, on my Mac Studio. It took a few hours, because each of the DQN agents plays 600 games, and the last agent had to be run again on its own after the first attempt hung. The animations in the notebook, which show the cart moving, did not display in my screenshots, so I have shown the learning curves instead.
 
-![](assets/images/sklearn18/jupyter-cartpole.png)
+![](assets/images/sklearn18/jupyter-cartpole.webp)
 *The CartPole environment: a cart on a rail, with a pole standing up on it*
 
 ![](assets/images/sklearn18/jupyter-q-values.webp)

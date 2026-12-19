@@ -9,7 +9,7 @@ topics: ["microsoft-fabric", "delta-lake", "sql-analytics", "pyspark-notebooks",
 tools: ["Microsoft Fabric", "SQL analytics endpoint", "PySpark", "OneLake", "Power BI"]
 status: current
 checked: "2026-11-27"
-source_hash: "6834e39e856a"
+source_hash: "602f41f48b83"
 generated_by: gemma4:12b
 ---
 

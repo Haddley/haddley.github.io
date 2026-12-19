@@ -37,14 +37,14 @@ I then added Claude Code to my PATH so the terminal could find the binary:
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 ```
 
-![](assets/images/claudecode/Screenshot-2026-01-20-at-3.52.29-PM.png)
+![](assets/images/claudecode/Screenshot-2026-01-20-at-3.52.29-PM.webp)
 *I added the Claude Code binary to PATH and reloaded the shell*
 
 ## Authenticate
 
 I typed `claude` to launch Claude Code for the first time:
 
-![](assets/images/claudecode/Screenshot-2026-01-20-at-3.56.00-PM.png)
+![](assets/images/claudecode/Screenshot-2026-01-20-at-3.56.00-PM.webp)
 *I ran 'claude' in the terminal to start the first-time setup*
 
 I picked a colour theme:

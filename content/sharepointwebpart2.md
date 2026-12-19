@@ -45,7 +45,7 @@ The Local Workbench does not have a Calendar list, so I navigated to the workben
 ![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-2.53.35-pm-1900x1357.webp)
 *Example Team Site Calendar with sample events*
 
-![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-2.56.27-pm-1900x1357.png)
+![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-2.56.27-pm-1900x1357.webp)
 *Calendar Web Part icon in /layouts/15/workbench.aspx page*
 
 ![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-2.56.52-pm-1900x1213.webp)
@@ -65,7 +65,7 @@ I deployed the web part by copying the .sppkg package to the SharePoint tenant's
 ![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.12.16-pm-1900x1209.webp)
 *I copied the .sppkg package to the SharePoint app catalog*
 
-![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.13.38-pm-1900x1213.png)
+![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.13.38-pm-1900x1213.webp)
 *I added the Calendar Web Part to a SharePoint page*
 
 ![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.13.52-pm-1900x1215.webp)
@@ -74,13 +74,13 @@ I deployed the web part by copying the .sppkg package to the SharePoint tenant's
 ![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.14.12-pm-1900x1208.webp)
 *The Calendar Web Part running in the SharePoint page (in Month mode)*
 
-![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.14.29-pm-1900x1213.png)
+![](assets/images/sharepointwebpart2/screen-shot-2021-02-14-at-3.14.29-pm-1900x1213.webp)
 *The Calendar Web Part running in the SharePoint page (in Agenda mode)*
 
-![](assets/images/sharepointwebpart2/image0-1242x2208.png)
+![](assets/images/sharepointwebpart2/image0-1242x2208.webp)
 *The Calendar Web Part running in the iOS SharePoint app (in Month mode)*
 
-![](assets/images/sharepointwebpart2/image0-2-1242x2208.png)
+![](assets/images/sharepointwebpart2/image0-2-1242x2208.webp)
 *The Calendar Web Part running in the iOS SharePoint app (in Agenda mode)*
 
 

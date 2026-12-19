@@ -9,7 +9,7 @@ topics: [azure-openai, business-central, copilot-capabilities, api-security]
 tools: [Business Central, Azure OpenAI, Copilot]
 status: current
 checked: "2026-11-06"
-source_hash: "f8ecdcda1193"
+source_hash: "bc37240f1485"
 generated_by: gemma4:12b
 ---
 

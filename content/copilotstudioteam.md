@@ -25,7 +25,7 @@ Both agents use the same kind of agent as in [my gingerbread man post](/posts/co
 
 I chose **New agent**, then the first option, Agent, and created the Addition Agent first. Only a published agent can be connected to another one, so the specialist has to exist first.
 
-![](assets/images/copilotstudioteam/agents-list-new-agent.png)
+![](assets/images/copilotstudioteam/agents-list-new-agent.webp)
 *The New agent menu, where I chose the first option, Agent*
 
 Its description does most of the design work:
@@ -48,7 +48,7 @@ I wanted the Math Agent to be the only agent that asks questions, because it is 
 
 The status says that the work is not finished, `missing` names what is absent, and `prompt` is the question to put to the user. The instructions also have examples: "1, 2, 3" gets "Total: 6", "1, 2, X" gets a question about X, and "What is 5 * 3?" gets a polite refusal.
 
-![](assets/images/copilotstudioteam/addition-instructions-examples.png)
+![](assets/images/copilotstudioteam/addition-instructions-examples.webp)
 *Examples in the Addition Agent's instructions, ending with a structured reply for a calling agent*
 
 :::under-the-hood The full Addition Agent instructions
@@ -191,7 +191,7 @@ Nothing in Copilot Studio makes the Addition Agent return that JSON, and nothing
 
 Before connecting anything, I created an evaluation for the Addition Agent. Copilot Studio generated ten conversations: five plain sums and five clarification cases, such as "Can you add together 100, 200, and X?" It took 4 minutes 57 seconds, used 37 credits, and all ten passed.
 
-![](assets/images/copilotstudioteam/addition-evaluation-results.png)
+![](assets/images/copilotstudioteam/addition-evaluation-results.webp)
 *All ten conversations passed General quality*
 
 :::no-dumb-questions
@@ -204,7 +204,7 @@ A: The results page showed 37 credits. Microsoft lists the pay-as-you-go meter a
 
 I published the agent without adding a channel. That is deliberate. The Addition Agent is for another agent, not for people.
 
-![](assets/images/copilotstudioteam/addition-published.png)
+![](assets/images/copilotstudioteam/addition-published.webp)
 *Copilot Studio said that the agent was published, but not on any channel yet*
 
 ## Build the Math Agent and connect the team
@@ -322,7 +322,7 @@ Here are the two sides of the contract together. Neither prompt refers to the ot
 
 On the Build tab, I opened **Connected agents** and selected the plus sign. Only published agents can be connected, and Copilot in Power Apps could not be selected, because it is a classic agent. Then I had to write a description. This is the routing label: it is what the Math Agent's orchestrator reads to decide whether a message belongs to the specialist.
 
-![](assets/images/copilotstudioteam/math-connect-agent-description.png)
+![](assets/images/copilotstudioteam/math-connect-agent-description.webp)
 *Copilot Studio asked for a description of when the Math Agent should use the Addition Agent*
 
 ```PROMPT
@@ -345,12 +345,12 @@ What is the result when you add 20, 30, and Z?
 
 It said "Used tool: Addition Agent", delegated, and then asked me for Z. It did not guess a value and did not add 20 and 30 itself.
 
-![](assets/images/copilotstudioteam/math-preview-asks-for-z.png)
+![](assets/images/copilotstudioteam/math-preview-asks-for-z.webp)
 *The Math Agent delegated, then said "I can't finish the sum yet because Z doesn't have a value. What is the value of Z?"*
 
 I replied 100. The Math Agent used the Addition Agent a second time and said "With Z = 100, the total is 150." The second call is the important one: after I supplied the missing value, the Math Agent sent the finished list back to the specialist instead of doing the sum itself.
 
-![](assets/images/copilotstudioteam/math-preview-total-150.png)
+![](assets/images/copilotstudioteam/math-preview-total-150.webp)
 *The second reply used the Addition Agent again*
 
 ![](assets/images/copilotstudioteam/team-in-motion-part1.svg)
@@ -386,7 +386,7 @@ Not that I can show. The documentation lists connecting a Copilot Studio agent a
 
 The Addition Agent passed on its own, but that does not prove the team works. The handoff can fail in ways that neither agent shows alone, so I evaluated the Math Agent too. Copilot Studio generated ten conversations, most with a placeholder. It took 6 minutes 28 seconds, used 61 credits, and all ten passed.
 
-![](assets/images/copilotstudioteam/math-result-z-is-12.png)
+![](assets/images/copilotstudioteam/math-result-z-is-12.webp)
 *For 20, 30 and Z, the agent asked for Z, the test replied "Z is 12", and the agent gave 62*
 
 :::pencil Spot the gap in the test
@@ -401,7 +401,7 @@ General quality judges whether a reply seems relevant, not whether the loop foll
 
 To see the team as a user sees it, I added the Demo website channel to the Math Agent, which gives it a web page of its own, and asked the same question there. I am not sharing that page. It asked for Z, I replied 15, and it answered "Total: 65 (20 + 30 + 15, using Z = 15)." The wording differs a little from the Preview chat, which is a reminder that these are language models. The pattern held, but the exact text did not.
 
-![](assets/images/copilotstudioteam/demo-website-asks-for-z.png)
+![](assets/images/copilotstudioteam/demo-website-asks-for-z.webp)
 *On the demo website, the agent said "I can't finish the sum without Z. What is the value of Z?"*
 
 :::watch-it An open link costs credits

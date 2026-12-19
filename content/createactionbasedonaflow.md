@@ -56,10 +56,10 @@ A: A Yes/No question that the user answers when they run the flow. The Condition
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-7.47.03-pm-1836x802.webp)
 *I added a "BlockCustomer?" Yes/No input*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.38.06-pm-1836x951.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.38.06-pm-1836x951.webp)
 *I wanted to add a Business Central action.*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.38.23-pm-1836x951.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.38.23-pm-1836x951.webp)
 *I selected the Get record (V3) action*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.38.42-pm-1836x950.webp)
@@ -74,16 +74,16 @@ A: A Yes/No question that the user answers when they run the flow. The Condition
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.39.37-pm-1836x946.webp)
 *I selected the customers table*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.39.51-pm-1836x952.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.39.51-pm-1836x952.webp)
 *I provided {System Id} as the Row Id*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.40.17-pm-1836x947.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.40.17-pm-1836x947.webp)
 *I provided {System Id} as the Row Id*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.40.31-pm-1836x948.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.40.31-pm-1836x948.webp)
 *I selected the Control icon*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.40.51-pm-1836x951.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.40.51-pm-1836x951.webp)
 *I added a Condition action*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.41.08-pm-1836x946.webp)
@@ -92,16 +92,16 @@ A: A Yes/No question that the user answers when they run the flow. The Condition
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.41.25-pm-1836x948.webp)
 *I selected the BlockCustomer? field*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.42.45-pm-1836x952.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.42.45-pm-1836x952.webp)
 *I entered the value "true"*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.43.16-pm-1836x952.webp)
 *I clicked the "Add an action" button in the yes branch of the Condition action*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.43.46-pm-1836x950.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.43.46-pm-1836x950.webp)
 *I selected the Dynamics 365 Business Central icon*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.44.19-pm-1836x949.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.44.19-pm-1836x949.webp)
 *I selected the Update record (V3) action*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.44.38-pm-1836x949.webp)
@@ -116,19 +116,19 @@ A: A Yes/No question that the user answers when they run the flow. The Condition
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.45.24-pm-1836x946.webp)
 *I selected the customers entity*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.46.01-pm-1836x948.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.46.01-pm-1836x948.webp)
 *I set the Row Id value to {System Id}*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.46.28-pm-1836x942.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.46.28-pm-1836x942.webp)
 *I set the Blocked value to "ALL"*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.46.51-pm-1836x954.webp)
 *I added another action to the yes branch of the Condition action*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.47.12-pm-1836x953.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.47.12-pm-1836x953.webp)
 *I selected the Outlook.com icon*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.47.31-pm-1836x948.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.47.31-pm-1836x948.webp)
 *I selected the Send an email (V2) action*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.47.52-pm-1836x955.webp)
@@ -137,31 +137,31 @@ A: A Yes/No question that the user answers when they run the flow. The Condition
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.49.16-pm-1836x951.webp)
 *I set the To field value to the {Email} field from the "selected record"*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.49.32-pm-1836x956.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.49.32-pm-1836x956.webp)
 *I set the To field value to the {Email} field from the "selected record"*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.50.18-pm-1836x951.webp)
 *I set the Subject to Blocked*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.52.19-pm-1836x946.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.52.19-pm-1836x946.webp)
 *I set the email Body to "We have updated..."*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.52.38-pm-1836x953.webp)
 *I clicked the "Add an action" button in the no branch of the Condition action*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.05-pm-1836x956.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.05-pm-1836x956.webp)
 *I selected the Outlook.com icon*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.20-pm-1836x951.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.20-pm-1836x951.webp)
 *I selected the Send an email (V2) action*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.45-pm-1836x955.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.45-pm-1836x955.webp)
 *I set the To field value to the {Email} field from the "selected record"*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.57-pm-1836x950.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.53.57-pm-1836x950.webp)
 *I set the To field value to the {Email} field from the "selected record"*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.54.53-pm-1836x951.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.54.53-pm-1836x951.webp)
 *I set the Subject to "Contact" and the Body to "Please give us..."*
 
 :::under-the-hood The shape of the flow
@@ -171,7 +171,7 @@ The flow starts from the selected customer and the BlockCustomer? answer. It get
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.55.16-pm-1836x944.webp)
 *I clicked the Save button*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.55.41-pm-1836x448.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.55.41-pm-1836x448.webp)
 *Power Automate generated a "Your flow is ready to go..." notification*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.56.23-pm-1836x946.webp)
@@ -195,7 +195,7 @@ The flow starts from the selected customer and the BlockCustomer? answer. It get
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.58.09-pm-1836x952.webp)
 *I reviewed the flow history*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.58.41-pm-1836x953.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.58.41-pm-1836x953.webp)
 *The flow had run (executing the yes branch of the Condition)*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-04-at-6.59.00-pm-1836x953.webp)
@@ -210,7 +210,7 @@ The flow starts from the selected customer and the BlockCustomer? answer. It get
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-7.49.08-am-1836x793.webp)
 *I navigated to the flow details page*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-7.49.51-am-1836x797.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-7.49.51-am-1836x797.webp)
 *I updated the flow name*
 
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-8.06.07-am-1836x800.webp)
@@ -222,7 +222,7 @@ The flow starts from the selected customer and the BlockCustomer? answer. It get
 ![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-7.56.08-am-1836x794.webp)
 *I noticed that the Blocked? flow is not displayed as a menu item in the Items page.*
 
-![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-7.56.29-am-1836x799.png)
+![](assets/images/createactionbasedonaflow/screen-shot-2024-01-05-at-7.56.29-am-1836x799.webp)
 *I noticed that the Blocked? flow is not displayed as a menu item on the Vendor Card*
 
 :::pencil Where will the flow appear?

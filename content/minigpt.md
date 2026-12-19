@@ -1200,7 +1200,7 @@ jupyter notebook MiniGPT_Notebook.ipynb
 
 The commands are joined with `&&`, so they paste into a terminal as one command, and the chain stops at the first step that fails.
 
-![](assets/images/minigpt/local-setup.png)
+![](assets/images/minigpt/local-setup.webp)
 *I cloned the repository and installed the three dependencies plus Jupyter into a fresh virtual environment*
 
 ## Notebook part 1: a minimal GPT model
@@ -1240,7 +1240,7 @@ What is *not* in the checkpoint matters just as much: the hidden states, the que
 
 The first code cell sits directly under the notebook's part 1 heading and sets up everything the rest of the notebook depends on. This is how it looked after I ran it:
 
-![](assets/images/minigpt/first-cell.png)
+![](assets/images/minigpt/first-cell.webp)
 *I ran the first cell. It reported `mps`, the Mac Studio's GPU, because of a small change I made for training, described in [the next post](/posts/minigpt-grown/#using-the-macs-gpu)*
 
 Every line in that cell has a job:
@@ -1338,7 +1338,7 @@ import urllib.request
 urllib.request.urlretrieve("https://haddley.github.io/minigpt-demo/exhibit.pt", "exhibit.pt")
 ```
 
-![](assets/images/minigpt/run-download.png)
+![](assets/images/minigpt/run-download.webp)
 *I ran the cell in a fresh folder, and it downloaded the 3.4 MB checkpoint. The line it prints just confirms the file name*
 
 **Cell 2: build the machine, load the numbers, and run `goo`.**
@@ -1362,7 +1362,7 @@ for p, i in zip(*torch.topk(probs, 4)):
     print(repr(chars[i]), f"{p.item():.1%}")
 ```
 
-![](assets/images/minigpt/run-goo.png)
+![](assets/images/minigpt/run-goo.webp)
 *I ran the cell, and got exactly the chances from step 4: `d` 96.6%*
 
 Each piece has a job:
@@ -1382,7 +1382,7 @@ print(model.lm_head.weight[stoi["d"]][:4])              # the d row of lm_head
 print(model.blocks[0].attn.query.weight.shape)          # block 1's query weights
 ```
 
-![](assets/images/minigpt/run-cards.png)
+![](assets/images/minigpt/run-cards.webp)
 *The IDs from step 1, then the first four numbers of the `g` token embedding, the position 1 embedding, and the `d` row of `lm_head`, and the size of block 1's query weights*
 
 **Cell 4: write, by spinning the wheel.** This loop is a cut-down `generate_text`, with a temperature of 0.8 and no trimming. The first line fixes the random spins, so that with the same version of PyTorch you get exactly the text I got; remove it, and every run writes something different.
@@ -1398,7 +1398,7 @@ for _ in range(200):
 print("".join(chars[i] for i in idx[0].tolist()))
 ```
 
-![](assets/images/minigpt/run-write.png)
+![](assets/images/minigpt/run-write.webp)
 *200 letters, chosen one spin at a time, after `ROMEO:` and a new line*
 
 ### Run it without Python: a GGUF file for llama.cpp

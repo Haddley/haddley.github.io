@@ -148,13 +148,13 @@ Same approval wall as plan and tasks — `check-prerequisites.sh` needed running
 
 I ran the tests myself — 29/29 pass — and walked the browser through it:
 
-![](assets/images/specdriven2/speckit-programmer-default.png)
+![](assets/images/specdriven2/speckit-programmer-default.webp)
 *Programmer Mode's default state — Standard/Programmer and DEC/HEX/OCT/BIN as plain buttons, with no visual indication of which is active*
 
-![](assets/images/specdriven2/speckit-programmer-hex.png)
+![](assets/images/specdriven2/speckit-programmer-hex.webp)
 *255 in Decimal becomes FF on switching to Hexadecimal — matches the spec*
 
-![](assets/images/specdriven2/speckit-programmer-negative.png)
+![](assets/images/specdriven2/speckit-programmer-negative.webp)
 *3 − 5 shows -2 — sign-magnitude, exactly as `research.md` chose*
 
 One real, honest gap I noticed: unlike OpenSpec's implementation, invalid digit keys here are **not visually disabled** — A–F look identical whether they are valid or not for the active base. I checked whether that was actually a bug (clicking "A" while in Decimal mode) — it was not; the press was a genuine no-op, matching the passing test suite. I asked the session whether this was in scope. It pointed me straight to a decision I had not yet read in `research.md`:
@@ -292,10 +292,10 @@ npm test
 
 65/65 pass, including a test asserting the exact corrected value. Then the browser:
 
-![](assets/images/specdriven2/speckit-statistics-entered.png)
+![](assets/images/specdriven2/speckit-statistics-entered.webp)
 *2, 4, 4, 4, 5, 5, 7, 9 entered — "8 data points," each removable, confirming User Story 4 is real, not just specified*
 
-![](assets/images/specdriven2/speckit-statistics-stddev.png)
+![](assets/images/specdriven2/speckit-statistics-stddev.webp)
 *StdDev: 2.1380899353 — matching the hand-verified corrected sample standard deviation exactly*
 
 ```PROMPT

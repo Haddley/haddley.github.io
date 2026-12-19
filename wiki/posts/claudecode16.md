@@ -9,7 +9,7 @@ topics: [claude-code, dataverse-integration, llm-tool-selection, prompt-engineer
 tools: [Claude Code, Microsoft Dataverse, Python SDK, Dataverse CLI, PAC CLI, GitHub Copilot]
 status: current
 checked: "2026-11-05"
-source_hash: "fba18325e9be"
+source_hash: "30363e58f937"
 generated_by: gemma4:12b
 ---
 

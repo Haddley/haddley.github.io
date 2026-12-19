@@ -8,7 +8,7 @@ topics: [power-automate-integration, business-central-automation, conditional-lo
 tools: [Business Central, Power Automate, Outlook.com]
 status: current
 checked: "2026-11-05"
-source_hash: "df9ccdc3f7ac"
+source_hash: "29be375146ef"
 generated_by: gemma4:12b
 ---
 

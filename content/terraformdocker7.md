@@ -121,10 +121,10 @@ Plan: 0 to add, 0 to change, 1 to destroy.
 
 Docker Desktop showed the same thing. With all three copies running, then after the removal:
 
-![](assets/images/terraformdocker7/docker-desktop-for-each-three.png)
+![](assets/images/terraformdocker7/docker-desktop-for-each-three.webp)
 *Three copies, each named by its key*
 
-![](assets/images/terraformdocker7/docker-desktop-for-each-two.png)
+![](assets/images/terraformdocker7/docker-desktop-for-each-two.webp)
 *After removing `green`. `blue` and `amber` kept the container IDs they had before, so Terraform did not touch them*
 
 Use `count` for a number of identical copies, such as three web pods that differ only by name. Use `for_each` when each copy has its own identity, and a copy might be added or removed on its own.

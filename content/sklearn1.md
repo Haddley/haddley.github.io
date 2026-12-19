@@ -110,7 +110,7 @@ Both examples come from the chapter 1 notebook that goes with the book, [01_the_
 ![](assets/images/sklearn1/jupyter-linear-regression-cyprus.webp)
 *The scatter plot of GDP per capita against life satisfaction, and the linear model's prediction for Cyprus: 6.30*
 
-![](assets/images/sklearn1/jupyter-knn-cyprus.png)
+![](assets/images/sklearn1/jupyter-knn-cyprus.webp)
 *I swapped in k-Nearest Neighbors with k = 3, which predicts 6.33 for Cyprus*
 
 :::bullet-points The first models, in short

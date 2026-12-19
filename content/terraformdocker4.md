@@ -307,12 +307,12 @@ service/site   NodePort   10.96.199.118   <none>        80:30080/TCP   17s
 
 I sent requests to `http://localhost:8080` for six seconds. All 51 succeeded, and they were spread across all three pods. One port, three copies: that is the Service load balancing.
 
-![](assets/images/terraformdocker4/step1-first-visit.png)
+![](assets/images/terraformdocker4/step1-first-visit.webp)
 *The site on port 8080. The "Served by container" name is now a pod name, and the visits are counted per pod*
 
 Docker Desktop shows only two containers. The pods are not among them, because they run inside the node:
 
-![](assets/images/terraformdocker4/docker-desktop-containers-kind.png)
+![](assets/images/terraformdocker4/docker-desktop-containers-kind.webp)
 *Docker Desktop: the kind node, which publishes 8080 to its port 30080, and the SQL Server container. The three pods are inside the node container*
 
 ## Step 2: delete a pod
@@ -443,7 +443,7 @@ Version 4.0 and 4.1 answered side by side for about three seconds, and then only
 
 I want to be exact: it was not perfect. One request out of 349 failed, about 12 seconds into the run, as the old pods were being stopped. I did not investigate why. A request that is already in flight when its pod is stopped can fail, and the usual fix is to let a pod finish its requests before it exits. This is much better than replacing containers, but it is not magic.
 
-![](assets/images/terraformdocker4/step5-rolling-update.png)
+![](assets/images/terraformdocker4/step5-rolling-update.webp)
 *Version 4.1 with the new card. The table also lists the pods that no longer exist, because their counts live in the database*
 
 ## Step 6: break one copy
@@ -498,7 +498,7 @@ Destroy complete! Resources: 12 destroyed.
 
 Docker Desktop showed an empty Containers list:
 
-![](assets/images/terraformdocker4/docker-desktop-containers-destroyed.png)
+![](assets/images/terraformdocker4/docker-desktop-containers-destroyed.webp)
 *After destroy, Docker Desktop had no containers left: the kind node and the database were both gone*
 
 The cluster, the namespace, the Deployment, the database container, the volume, the web image and the generated password all went. The `mssql/server` image stayed in my local Docker because I set `keep_locally = true` on it, as in Part 3. The cluster's entry was also removed from my `~/.kube/config`. One thing was left behind: the Docker network called `kind`, which kind creates. I removed it by hand with `docker network rm kind`.

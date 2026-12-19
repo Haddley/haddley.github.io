@@ -32,12 +32,12 @@ The file `google-ads.yaml` is a secret: it holds the client secret and a refresh
 
 I put my customer ID in `.env`, as in [Part 1](/posts/grokgoogleads1/), and ran a read-only call.
 
-![](assets/images/grokgoogleads5/live-09-first-live-ads-api-call.png)
+![](assets/images/grokgoogleads5/live-09-first-live-ads-api-call.webp)
 *My real account through the API. It lists a removed Display campaign that the web page hides.*
 
 I also asked Grok about the account and told it to change nothing. In 12 seconds it found one broad keyword with 43 clicks in a week and no conversions, though my account does not track conversions.
 
-![](assets/images/grokgoogleads5/live-11-grok-with-live-ads.png)
+![](assets/images/grokgoogleads5/live-11-grok-with-live-ads.webp)
 *Grok answering from the real account, with the local agent's read-only functions.*
 
 ## A read-only login for the bot
@@ -52,7 +52,7 @@ Grok Bot work runs on xAI's cloud computer, which has a shell (a command line) a
 
 A validate-only request asks Google whether a change would be allowed, then stops without making it. I did not trust the access level until I sent the same request with each key, setting the campaign to the status that it already has.
 
-![](assets/images/grokgoogleads5/live-15-read-only-key-proof.png)
+![](assets/images/grokgoogleads5/live-15-read-only-key-proof.webp)
 *The same request with two keys. The admin key passes and the bot's key is refused.*
 
 `scripts/check_read_only_key.py` runs this test with both key files. It exits with 0 only when the admin key is accepted and the read-only key is refused for permission, and it prints `INCONCLUSIVE` and exits with 1 if the refusal is about something else, such as 2-Step Verification. This is my run on 15 December 2026:
@@ -71,7 +71,7 @@ The admin key is the control: a refusal about signing in says nothing about perm
 
 I ran the control plane from [Part 2](/posts/grokgoogleads2/) against the real account with the read-only key and used only its read-only endpoints, which need the proposer token. With the read-only key that is a limit, and with an admin key it would only be a rule that I follow.
 
-![](assets/images/grokgoogleads5/live-13-control-plane-live.png)
+![](assets/images/grokgoogleads5/live-13-control-plane-live.webp)
 *Without the token the digest returns 401. With it, the digest and the spend guard return real numbers.*
 
 I created no drafts and no account changes. For a campaign that spends $1 a day I set `MAX_DAILY_BUDGET` to a few dollars: there is no default, and the control plane refuses budget drafts until you set it.
@@ -80,7 +80,7 @@ I created no drafts and no account changes. For a campaign that spends $1 a day 
 
 On my account `/v1/recommend` from [Part 4](/posts/grokgoogleads4/) proposed nothing, even though Grok had already pointed at wasted search terms. Its default limits are $15 of waste for a campaign, $40 for a keyword and $15 for a search term, and my campaign spends $1 a day. My worst junk search term cost 70 cents, far below the line. So I made the limits settings in `.env` (`RECOMMEND_MIN_TERM_WASTE`, `RECOMMEND_MIN_KEYWORD_WASTE` and four more), with the old numbers as defaults. I lowered only the two rules that make notes: 50 cents for a search term and $5 for a keyword. I left the campaign rule at $15 and the budget-trim rule at its defaults, because those two propose real changes, which are pausing a campaign and cutting a budget by 20%. A small test with fake Ads data checks that lowering the note rules never creates a draftable write.
 
-![](assets/images/grokgoogleads5/live-14-recommend-small-account.png)
+![](assets/images/grokgoogleads5/live-14-recommend-small-account.webp)
 *The same endpoint after lowering the limits: two negative-keyword notes, one keyword review and no draftable write.*
 
 ## Set up the bot

@@ -9,7 +9,7 @@ topics: [business-central-integration, dataverse-dataflows, odata-web-services, 
 tools: [Business Central, Dataverse, Power Apps, OData]
 status: current
 checked: "2026-11-05"
-source_hash: "f0f2944f01ef"
+source_hash: "4cfa6a2a6eb1"
 generated_by: gemma4:12b
 ---
 

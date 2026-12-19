@@ -207,13 +207,13 @@ change.
 
 Then the browser:
 
-![](assets/images/specdriven3/bmad-programmer-default.png)
+![](assets/images/specdriven3/bmad-programmer-default.webp)
 *Programmer Mode toggled on via a checkbox (a UI pattern neither OpenSpec nor Spec-Kit used) — DEC active, A–F and the decimal point correctly greyed out*
 
-![](assets/images/specdriven3/bmad-programmer-hex.png)
+![](assets/images/specdriven3/bmad-programmer-hex.webp)
 *255 in Decimal becomes FF in Hexadecimal — matches the spec*
 
-![](assets/images/specdriven3/bmad-programmer-negative.png)
+![](assets/images/specdriven3/bmad-programmer-negative.webp)
 *3 − 5 in Octal shows -2 — sign + magnitude, as chosen — with 8, 9, A–F, and the decimal point all correctly disabled for the active base*
 
 On that last point: BMAD disables invalid keys visually, the same choice OpenSpec made and Spec-Kit explicitly declined (citing YAGNI against the literal wording of its own functional requirement). That makes it two tools out of three that chose to build the affordance beyond the letter of "invalid presses must have no effect" — worth weighing against Spec-Kit's argued case for not doing so, in the final comparison.
@@ -275,17 +275,17 @@ The most interesting line in the whole Review Triage Log, though, is a finding t
 
 I checked this in the browser myself before taking the log's word for it:
 
-![](assets/images/specdriven3/bmad-statistics-entered.png)
+![](assets/images/specdriven3/bmad-statistics-entered.webp)
 *Statistics Mode active with 4, 8, 6 entered — note the ÷, ×, −, +, and = keys are all still enabled, unlike OpenSpec's and Spec-Kit's implementations, which disable them*
 
 The four-function operators are genuinely still live here — a real, deliberate difference from both other tools, which both disable arithmetic while their Statistics mode is active. And this is arguably the most historically accurate of the three interpretations: real Windows Calculator's Statistics box lets you compute an expression in the main display and then click Add to push that result into the data list, rather than forcing you to only ever enter bare numbers. Neither OpenSpec nor Spec-Kit's specs considered this workflow at all; BMAD's review layer noticed it was reachable, checked whether it was actually wrong, and decided it wasn't — which is a materially different (and, on the evidence, better-calibrated) outcome than either silently blocking it or silently allowing it without checking.
 
 The rest checked out:
 
-![](assets/images/specdriven3/bmad-statistics-default.png)
+![](assets/images/specdriven3/bmad-statistics-default.webp)
 *Statistics Mode's default state — Add/Sum/Avg/Std Dev/Clear Data panel, Programmer Mode's checkbox now visible alongside it, mutually exclusive*
 
-![](assets/images/specdriven3/bmad-statistics-stddev.png)
+![](assets/images/specdriven3/bmad-statistics-stddev.webp)
 *4, 8, 6 entered, Std Dev pressed: exactly 2 — the sample standard deviation of that set*
 
 I also confirmed the asymmetric empty-data behavior directly:

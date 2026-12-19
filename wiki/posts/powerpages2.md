@@ -9,7 +9,7 @@ topics: [power-pages, form-metadata, table-permissions, navigation-logic]
 tools: [Power Pages, Dataverse, Basic Form Metadata]
 status: current
 checked: "2026-11-06"
-source_hash: "390ea76fb25f"
+source_hash: "b07b157a94f6"
 generated_by: gemma4:12b
 ---
 

@@ -9,7 +9,7 @@ topics: [edge-computing, machine-learning, internet-of-things, audio-processing]
 tools: [Edge Impulse, Arduino Nano 33 BLE Sense, Arduino IDE, EON Tuner]
 status: current
 checked: "2026-11-05"
-source_hash: "a306e2de22de"
+source_hash: "d6a55d0eba22"
 generated_by: gemma4:12b
 ---
 

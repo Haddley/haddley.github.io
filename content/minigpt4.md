@@ -71,7 +71,7 @@ In both cases the query is turned 20 degrees further than the key: 70 against 50
 ![](assets/images/minigpt4/rope-in-motion.svg)
 *The same clocks, turning. Each hand spins to the angle for its position. The pair at positions 107 and 105 spins nearly three times, and still ends 20 degrees apart.*
 
-![](assets/images/minigpt4/notebook-rope.png)
+![](assets/images/minigpt4/notebook-rope.webp)
 *The notebook turned a real query and key with MLX's RoPE. Pairs with the same gap get the same match, wherever they are in the row*
 
 ### Change 3: an MLP with a gate
@@ -104,7 +104,7 @@ Turning one part off to see what it was doing is called an *ablation*.
 ![](assets/images/minigpt4/ablation-luck.svg)
 *Best bits per byte for each machine. The green band is how far the same new block moved between three random starts, explained [below](#how-much-is-luck): only the 2017 block and the position embeddings land clearly outside it*
 
-![](assets/images/minigpt4/notebook-machines.png)
+![](assets/images/minigpt4/notebook-machines.webp)
 *The follow-along notebook in Jupyter on my Mac, building each machine and counting its numbers. Full keys and values for every head cost 1.2 million more*
 
 ### How much is luck?
@@ -129,7 +129,7 @@ The same design landed anywhere in a band about 0.007 wide. So a difference smal
 - **The gated MLP makes no difference I can measure.** On my first runs it looked like a small win, 0.6717 against 0.6756. Over three random starts each, the averages are 0.6755 against 0.6768: a gap of 0.001, far inside the band. My first run of the new block had simply been the luckiest.
 - **The simpler normalise is not about accuracy.** The old LayerNorm scored 0.6683, slightly *better* than any of the three new-block runs, though only just outside the band, and the two runs took within 5 seconds of each other. RMSNorm is in Llama's design because it saves work in machines with dozens of blocks and billions of numbers. At 6 blocks and 12.6 million numbers, there is nothing to see.
 
-![](assets/images/minigpt4/ablation-curves.png)
+![](assets/images/minigpt4/ablation-curves.webp)
 *Bits per byte while training. The new block and three of its variants run together below the grey 2017 block; the one with position embeddings put back (red) lands on top of it*
 
 :::watch-it
@@ -285,7 +285,7 @@ python train_llama.py --tag gelu_seed2   --seed 2 --mlp gelu
 ![](assets/images/minigpt4/ablation-runs.webp)
 *The five runs. Every machine is close in size except the one with full keys and values, which adds back 1.2 million numbers*
 
-![](assets/images/minigpt4/notebook-training.png)
+![](assets/images/minigpt4/notebook-training.webp)
 *The new block trained in the notebook: 3,000 steps, finishing at 0.6717 bits per byte*
 
 `figures.py` then draws the bar and curve charts above, with Part 4's 2017-block run as the grey baseline.

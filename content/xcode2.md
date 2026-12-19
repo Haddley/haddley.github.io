@@ -21,61 +21,61 @@ I used GLFW (a cross platform library for OpenGL).
 
 I used GLFW to create an application window with a given width and height and the title "Hello World". In a loop, the SwapBuffers function is called until the window is closed.
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.01.51-pm-1478x1044.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.01.51-pm-1478x1044.webp)
 *I created a new Command Line Tool project*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.02.10-pm-1466x1040.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.02.10-pm-1466x1040.webp)
 *I named the project Hello OpenGL*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.02.41-pm-1536x541.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.02.41-pm-1536x541.webp)
 *I reviewed the General Settings*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.02.53-pm-1536x639.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.02.53-pm-1536x639.webp)
 *I reviewed the default hello world code*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.03.16-pm-1536x542.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.03.16-pm-1536x542.webp)
 *I visited the GLFW web site*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.03.31-pm-1536x795.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.03.31-pm-1536x795.webp)
 *I reviewed the Hello OpenGL example*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.04.04-pm-1536x895.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.04.04-pm-1536x895.webp)
 *I saw missing library/header files*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.04.44-pm-1144x180.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.04.44-pm-1144x180.webp)
 *brew install glfw*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.10.58-pm-1140x746.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.10.58-pm-1140x746.webp)
 *installed to folder /opt/homebrew/Cellar/glfw/3.3.8*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.11.40-pm-1536x533.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.11.40-pm-1536x533.webp)
 *I added a reference to /opt/homebrew/Cellar/glfw/3.3.8/ header files*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.06-pm-1536x619.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.06-pm-1536x619.webp)
 */opt/homebrew/Cellar/glfw/3.3.8/include*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.19-pm-1536x528.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.19-pm-1536x528.webp)
 *I added the /opt/homebrew/Cellar/glfw/3.3.8/include reference*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.32-pm-1536x606.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.32-pm-1536x606.webp)
 *I added a reference to libraries*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.53-pm-1536x774.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.12.53-pm-1536x774.webp)
 *I selected OpenGL.framework*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.13.04-pm-1536x541.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.13.04-pm-1536x541.webp)
 *I added items*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.13.14-pm-1536x783.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.13.14-pm-1536x783.webp)
 *I added files*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.15.50-pm-1536x767.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.15.50-pm-1536x767.webp)
 *I added a reference to the dynamically loaded library /opt/homebrew/Cellar/glfw/3.3.8/lib/libglfw.3.3.dylib*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.15.59-pm-1536x562.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.15.59-pm-1536x562.webp)
 *I updated the library references*
 
-![](assets/images/xcode2/screen-shot-2023-03-08-at-12.16.22-pm-1536x892.png)
+![](assets/images/xcode2/screen-shot-2023-03-08-at-12.16.22-pm-1536x892.webp)
 *I ran the Hello OpenGL application*
 
 

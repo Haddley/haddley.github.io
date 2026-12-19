@@ -8,7 +8,7 @@ topics: [web-components, custom-elements, html-templates, web-accessibility]
 tools: [Chrome, Opera, JavaScript, HTML]
 status: current
 checked: "2026-11-06"
-source_hash: "a293640df2cd"
+source_hash: "153b442a5724"
 generated_by: gemma4:12b
 ---
 

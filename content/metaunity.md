@@ -22,7 +22,7 @@ I set up Unity for Meta Quest virtual reality (VR) development. I learned how to
 ![](assets/images/metaunity/Screenshot-2026-02-28-at-7.16.15-PM.webp)
 *I opened the Meta XR Core SDK in Unity from the Asset Store*
 
-![](assets/images/metaunity/Screenshot-2026-02-28-at-7.18.18-PM.png)
+![](assets/images/metaunity/Screenshot-2026-02-28-at-7.18.18-PM.webp)
 *I selected Projects in the left navigation bar, and clicked New project.*
 
 ![](assets/images/metaunity/Screenshot-2026-02-28-at-7.18.55-PM.webp)

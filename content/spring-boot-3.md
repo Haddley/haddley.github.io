@@ -17,34 +17,34 @@ I created a Spring Boot application using Spring Data JPA, which provides high-l
 Think about the last time you wrote code to save a record in a database. How many lines were about your data, and how many were plumbing? What would you hope a framework could write for you?
 :::
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.03.24-am-1836x981.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.03.24-am-1836x981.webp)
 *I created a new GitHub repository haddley-spring-data-jpa*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.04.03-am-1836x911.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.04.03-am-1836x911.webp)
 *I opened the repository using GitHub Desktop*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.04.25-am-1836x956.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.04.25-am-1836x956.webp)
 *I cloned the GitHub repository*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.04.49-am-1830x872.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.04.49-am-1830x872.webp)
 *GitHub repository folder*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.40.07-am-1836x1176.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.40.07-am-1836x1176.webp)
 *I created a new spring boot application springdatajpa*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.16.13-am-1834x864.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.16.13-am-1834x864.webp)
 *I copied the generated files to the GitHub repository folder*
 
 ![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.46.13-am-1836x1018.webp)
 *I updated SpringdatajpaApplication.java so that it would respond to http://localhost/hello requests*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.26.33-am-1836x213.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.26.33-am-1836x213.webp)
 *I accessed http://localhost/hello using my web browser*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.52.00-am-1836x1031.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-10.52.00-am-1836x1031.webp)
 *I created a TodoItem Java class*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-11.10.46-am-1836x407.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-11.10.46-am-1836x407.webp)
 *I created a Spring Data JPA repository interface (based on the TodoItem class)*
 
 :::no-dumb-questions
@@ -61,29 +61,29 @@ A: It tells JPA that TodoItem is a class whose objects are stored in a table. Th
 A: From CrudRepository. The interface has no methods of its own, but it inherits ones such as findAll, findById, save, delete and count, and Spring supplies the implementation when the application starts.
 :::
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-11.17.11-am-1836x1010.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-11.17.11-am-1836x1010.webp)
 *I created a TodoItemDataLoader to ensure that if the repository was empty two new TodoItems would be added as the application started*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.21.33-pm-1836x1013.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.21.33-pm-1836x1013.webp)
 *I updated SpringdatajpaApplication.java to return all of the TodoItems in response to http://localhost/hello requests*
 
 :::under-the-hood How the seed data gets loaded
 TodoItemDataLoader is a component that implements CommandLineRunner, so Spring calls its run method once, as the application starts. The method asks the repository for a count, and only when the count is zero does it save the two items, get the milk and rake the leaves. It then logs how many items there are. That is why the todos list is never empty when I open /todos.
 :::
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.25.12-pm-1836x158.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.25.12-pm-1836x158.webp)
 *I accessed http://localhost/todos using my web browser*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.35.11-pm-1836x537.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.35.11-pm-1836x537.webp)
 *I added text to applications.properties*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.38.23-pm-1836x614.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.38.23-pm-1836x614.webp)
 *I accessed the h2 console (using values jdbc:h2:mem:testdb, sa and password)*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.38.56-pm-1836x1063.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.38.56-pm-1836x1063.webp)
 *I clicked on the TODO_ITEM table*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.39.17-pm-1836x575.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-12.39.17-pm-1836x575.webp)
 *I clicked Run to execute the select query*
 
 :::watch-it The H2 database lives in memory
@@ -98,10 +98,10 @@ It reports 2 each time, because the database starts empty and the loader adds th
 :::
 :::
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-1.16.08-pm-2136x1238.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-1.16.08-pm-2136x1238.webp)
 *I deployed the haddley-spring-data-jpa application to Azure*
 
-![](assets/images/spring-boot-3/screenshot-2023-10-29-at-1.16.29-pm-2136x418.png)
+![](assets/images/spring-boot-3/screenshot-2023-10-29-at-1.16.29-pm-2136x418.webp)
 *I accessed the haddley-spring-data-jpa application hosted in Azure*
 
 :::test-drive Try it yourself

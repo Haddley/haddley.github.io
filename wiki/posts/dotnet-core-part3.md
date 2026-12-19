@@ -9,7 +9,7 @@ topics: [vb-net, asp-net-core, minimal-apis, cross-platform-development]
 tools: [.NET Core, VB.NET, dotnet CLI]
 status: current
 checked: "2026-11-05"
-source_hash: "8b5c5ae933ea"
+source_hash: "b1b5a5b6b4a8"
 generated_by: gemma4:12b
 ---
 

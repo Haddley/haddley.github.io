@@ -33,61 +33,61 @@ $ vi holiday.py
 $ python holiday.py
 ```
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.44.44-am-1362x956.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.44.44-am-1362x956.webp)
 *I opened Raspberry Pi Imager*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.44.54-am-1360x952.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.44.54-am-1360x952.webp)
 *I selected the Micro SD card*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.45.04-am-1354x954.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.45.04-am-1354x954.webp)
 *I clicked YES to include WIFI and logon credentials*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.45.11-am-1358x952.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.45.11-am-1358x952.webp)
 *I clicked YES*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.48.35-am-1362x954.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-10.48.35-am-1362x954.webp)
 *I moved the SD card from the MacBook to the Raspberry Pi*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.33.59-pm-1144x744.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.33.59-pm-1144x744.webp)
 *I plugged in the Raspberry Pi and used ping to access*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.36.24-pm-1132x732.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.36.24-pm-1132x732.webp)
 *I connected to the Raspberry Pi using secure shell (ssh)*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.38.15-pm-1138x740.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.38.15-pm-1138x740.webp)
 *I executed sudo apt-get update*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.39.14-pm-1132x734.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.39.14-pm-1132x734.webp)
 *I executed sudo apt-get dist-upgrade*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-5.56.06-am-1140x746.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-5.56.06-am-1140x746.webp)
 *I created a Python environment, activated it, and ran pip install*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-5.58.01-am-1128x744.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-5.58.01-am-1128x744.webp)
 *I ran pip install opencv-contrib-python and imported cv2 to verify OpenCV was installed*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-5.59.24-am-1130x740.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-5.59.24-am-1130x740.webp)
 *I ran pip install --upgrade luma.oled to install the library for the mini OLED display*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.14-pm-1140x734.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.14-pm-1140x734.webp)
 *I ran sudo raspi-config and selected the Interface Options menu option*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.29-pm-1138x742.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.29-pm-1138x742.webp)
 *I selected the I2C menu option*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.42-pm-1138x736.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.42-pm-1138x736.webp)
 *I selected Yes*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.52-pm-1136x744.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.52.52-pm-1136x744.webp)
 *I selected Ok*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.53.05-pm-1140x734.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-26-at-1.53.05-pm-1140x734.webp)
 *I selected Finish*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-6.01.01-am-1134x738.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-6.01.01-am-1134x738.webp)
 *I downloaded video file from https://pixabay.com/videos/girl-child-snow-snowflakes-window-191152/*
 
-![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-6.01.59-am-1138x742.png)
+![](assets/images/gingerbreadhouse/screenshot-2023-12-27-at-6.01.59-am-1138x742.webp)
 *I created and ran holiday.py. I noted that the cv.imshow("Img", frame) line is commented out*
 
 ![](assets/images/gingerbreadhouse/img-5336-1380x1840.webp)

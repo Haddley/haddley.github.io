@@ -105,7 +105,7 @@ The chapter is in the notebook that goes with the book, [07_ensemble_learning_an
 ![](assets/images/sklearn7/jupyter-gradient-boosting.webp)
 *Gradient boosting: each new tree is trained on the errors the earlier trees left behind, and adding the trees together fits the data better and better*
 
-![](assets/images/sklearn7/jupyter-stacking.png)
+![](assets/images/sklearn7/jupyter-stacking.webp)
 *Stacking trains a final random forest on the three classifiers' predictions, and scored 0.928, the best in the chapter*
 
 :::bullet-points Ensembles, in short

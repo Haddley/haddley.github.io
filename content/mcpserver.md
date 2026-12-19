@@ -18,16 +18,16 @@ Model Context Protocol (MCP) is a framework designed to enhance the reasoning an
 When an AI agent connects to a server, what do you expect the server to offer: prompts, data, or tools? Guess before reading on.
 :::
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.17.09e280afpm-2136x1248.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.17.09e280afpm-2136x1248.webp)
 *In my Prompt flow with Semantic Kernel and Planner post I demonstrated that large language models rely on tools to do maths.*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at201.17.25e280afpm-2136x1373.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at201.17.25e280afpm-2136x1373.webp)
 *The model context protocol Typescript quick start demonstrates how to create a model context protocol server with an addition tool. I added a multiplication tool to the model context protocol sample (see the updated code below).*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.40.02e280afpm-2136x895.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.40.02e280afpm-2136x895.webp)
 *I used the model context protocol inspector to test the server*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.40.23e280afpm-2136x1380.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.40.23e280afpm-2136x1380.webp)
 *I clicked Connect*
 
 :::no-dumb-questions
@@ -36,34 +36,34 @@ When an AI agent connects to a server, what do you expect the server to offer: p
 A: No. The Inspector is a test client. The server runs on its own, and the Inspector only calls its tools so you can check them.
 :::
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.40.34e280afpm-2136x1374.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.40.34e280afpm-2136x1374.webp)
 *I clicked Tools*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.44.46e280afpm-2136x1377.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.44.46e280afpm-2136x1377.webp)
 *I clicked on the mulipy tool, entered arguments and clicked Run Tool*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.47.03e280afpm-2136x432.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.47.03e280afpm-2136x432.webp)
 *I clicked the Visual Studio Code Command Palette menu item and entered mcp*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.47.21e280afpm-2136x328.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.47.21e280afpm-2136x328.webp)
 *I selected Command*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.48.16e280afpm-2136x407.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.48.16e280afpm-2136x407.webp)
 *I entered the command needed to run the mcp server npx -y tsx main.ts*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.48.46e280afpm-2136x301.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.48.46e280afpm-2136x301.webp)
 *I accepted the generated name*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.48.56e280afpm-2136x388.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.48.56e280afpm-2136x388.webp)
 *I selected Workspace*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.49.16e280afpm-1052x504.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.49.16e280afpm-1052x504.webp)
 *I clicked Trust*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.54.49e280afpm-2136x1263.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.54.49e280afpm-2136x1263.webp)
 *I used Visual Studio Code's chat window to ask the Large Language Model to multiply 2134.567 by 653.23*
 
-![](assets/images/mcpserver/screenshot202025-08-1320at2012.55.18e280afpm-2136x1256.png)
+![](assets/images/mcpserver/screenshot202025-08-1320at2012.55.18e280afpm-2136x1256.webp)
 *With the help of the multiply tool the Large Language Model was able to provide the correct answer*
 
 

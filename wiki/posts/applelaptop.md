@@ -8,7 +8,7 @@ topics: [data-science, machine-learning, python-installation, macos-setup]
 tools: [Anaconda, Conda, Jupyter Notebook, Jupyter Lab, Python, Xcode]
 status: current
 checked: "2026-11-05"
-source_hash: "b1b7f3327f4a"
+source_hash: "33bb4a7b809b"
 generated_by: gemma4:12b
 ---
 

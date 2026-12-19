@@ -8,7 +8,7 @@ topics: [sentence-similarity, natural-language-processing, cosine-similarity, se
 tools: [Xenova Transformers, OpenAI]
 status: current
 checked: "2026-11-06"
-source_hash: "c5eebd931632"
+source_hash: "2843d1d491ae"
 generated_by: gemma4:12b
 ---
 

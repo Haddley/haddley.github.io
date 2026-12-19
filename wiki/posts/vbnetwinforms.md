@@ -8,7 +8,7 @@ topics: [vb-net-winforms, asp-net-core-api, json-deserialization, http-client-re
 tools: [Visual Studio, Postman, curl, Newtonsoft.Json, Swagger]
 status: current
 checked: "2026-11-06"
-source_hash: "e64ca74a91cc"
+source_hash: "4933d8d509e0"
 generated_by: gemma4:12b
 ---
 

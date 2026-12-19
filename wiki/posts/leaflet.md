@@ -8,7 +8,7 @@ topics: [geographic-information-systems, interactive-maps, tile-servers, javascr
 tools: [Leaflet, Visual Studio Code, Azure Storage, Safari]
 status: current
 checked: "2026-11-05"
-source_hash: "0584e8264dbe"
+source_hash: "7be7f0d17d45"
 generated_by: gemma4:12b
 ---
 

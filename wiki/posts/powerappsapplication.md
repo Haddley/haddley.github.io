@@ -8,7 +8,7 @@ topics: [power-apps, api-integration, gallery-controls, navigation-logic]
 tools: [Power Apps, Power Apps API]
 status: current
 checked: "2026-11-06"
-source_hash: "83c90c522499"
+source_hash: "61087f5028bd"
 generated_by: gemma4:12b
 ---
 

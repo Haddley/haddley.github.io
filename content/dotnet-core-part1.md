@@ -18,7 +18,7 @@ $ dotnet new gitignore
 $ dotnet run
 ```
 
-![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-3.10.16-pm-1482x960.png)
+![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-3.10.16-pm-1482x960.webp)
 *I reviewed the example Controller*
 
 
@@ -45,7 +45,7 @@ $ dotnet run
 ![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-3.55.12-pm-1836x802.webp)
 *I navigated to https://localhost:5001/books*
 
-![](assets/images/dotnet-core-part1/screen-shot-2021-04-06-at-11.19.46-am-1836x873.png)
+![](assets/images/dotnet-core-part1/screen-shot-2021-04-06-at-11.19.46-am-1836x873.webp)
 *I navigated to https://localhost:5001/books/1788395549*
 
 ![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.13.17-pm-1836x809.webp)
@@ -56,7 +56,7 @@ $ dotnet run
 
 I noticed that by default Swagger is available.
 
-![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.18.49-pm-1834x1328.png)
+![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.18.49-pm-1834x1328.webp)
 *I navigated to https://localhost:5001/swagger/index.html*
 
 
@@ -73,7 +73,7 @@ The static files can be image files, html files and javascript files.
 
 I added "app.UseStaticFiles();" to Startup.cs as shown below.
 
-![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.33.18-pm-644x302.png)
+![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.33.18-pm-644x302.webp)
 *I added app.UseStaticFiles()*
 
 
@@ -81,7 +81,7 @@ I added "app.UseStaticFiles();" to Startup.cs as shown below.
 
 The static files can be a React app that calls the REST API exposed by the (same) Dotnet Core project.
 
-![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.45.21-pm-1836x1255.png)
+![](assets/images/dotnet-core-part1/screen-shot-2021-04-11-at-4.45.21-pm-1836x1255.webp)
 *I ran the React/Dotnet Core app*
 
 

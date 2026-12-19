@@ -13,7 +13,7 @@ Model-driven Power Apps include a built-in Copilot panel that lets users ask nat
 
 I started by creating a new solution called "Contacts" to keep everything organised.
 
-![](assets/images/powerapps9/Screenshot-2026-06-01-at-5.08.27-PM.png)
+![](assets/images/powerapps9/Screenshot-2026-06-01-at-5.08.27-PM.webp)
 *I created a new solution called Contacts*
 
 Inside the solution I went to New > App > Model-driven app.
@@ -38,7 +38,7 @@ I searched for "contact" and selected the Contact table.
 
 The editor showed a live preview of the app with the standard Dynamics 365 navigation.
 
-![](assets/images/powerapps9/Screenshot-2026-06-01-at-5.10.54-PM.png)
+![](assets/images/powerapps9/Screenshot-2026-06-01-at-5.10.54-PM.webp)
 *The app preview showed the Contacts view inside the editor*
 
 When I tried to navigate away, Power Apps asked me to save and publish first.
@@ -48,7 +48,7 @@ When I tried to navigate away, Power Apps asked me to save and publish first.
 
 After publishing, I opened the app and saw the My Active Contacts view — empty for now.
 
-![](assets/images/powerapps9/Screenshot-2026-06-01-at-5.12.06-PM.png)
+![](assets/images/powerapps9/Screenshot-2026-06-01-at-5.12.06-PM.webp)
 *The published Contacts app showed an empty My Active Contacts view*
 
 I opened the Copilot panel on the right, which immediately offered a set of suggested questions about the Contacts table.

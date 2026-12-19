@@ -20,43 +20,43 @@ From the general ledger they would like to analyze their sales by sales person a
 The company wants to analyze its sales by salesperson and by customer group. Where would those labels have to be recorded, and what would stop a user from forgetting them?
 :::
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.19.31-am-1836x948.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.19.31-am-1836x948.webp)
 *I used search to navigate to the Dimensions page*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.20.02-am-1836x543.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.20.02-am-1836x543.webp)
 *I clicked the + New button*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.21.07-am-1836x650.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.21.07-am-1836x650.webp)
 *I entered the code SALESPERSON_NEWLIST and clicked the Dimensions | Dimension Values button*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.23.26-am-1836x747.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.23.26-am-1836x747.webp)
 *I added values AH, BD, etc.*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.29.08-am-1836x651.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.29.08-am-1836x651.webp)
 *I added a dimension with code CUSTOMERGROUP*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.29.35-am-1836x566.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.29.35-am-1836x566.webp)
 *I selected the CUSTOMERGROUP dimension and clicked the Dimension | Account Type Default Dim button*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.30.00-am-1836x472.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.30.00-am-1836x472.webp)
 *I clicked the ... button in the Table ID column*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.30.21-am-1836x871.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.30.21-am-1836x871.webp)
 *I selected the Customer table*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.38.10-am-1836x417.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.38.10-am-1836x417.webp)
 *I selected Code Mandatory in the Value Posting column*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.39.27-am-1836x430.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.39.27-am-1836x430.webp)
 *I selected the SALESPERSON_NEWLIST dimension and clicked the Dimension | Account Type Default Dim button*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.40.06-am-1836x607.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.40.06-am-1836x607.webp)
 *I selected the Salesperson/Purchaser table*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.40.32-am-1836x485.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.40.32-am-1836x485.webp)
 *I selected Code Mandatory in the Value Posting column*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.42.18-am-1836x641.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.42.18-am-1836x641.webp)
 *I used search to navigate to the Dimension Combinations page*
 
 :::no-dumb-questions
@@ -69,22 +69,22 @@ A: A label that I attach to ledger entries so I can analyze them in more than on
 A: I set it in the Value Posting column of the default dimension for the Customer table and for the Salesperson/Purchaser table. As I understand it, it means that a value must be entered whenever something is posted for those records.
 :::
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.44.47-am-1836x950.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.44.47-am-1836x950.webp)
 *I clicked on the _ button in the cell in the CUSTOMERGROUP row and the SALESPERSON_NEWLIST column*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.44.59-am-1836x948.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.44.59-am-1836x948.webp)
 *I selected Limited and clicked OK*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.45.32-am-1836x948.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.45.32-am-1836x948.webp)
 *I noted that a Limited link was now displayed in the cell in the CUSTOMERGROUP row and the SALESPERSON_NEWLIST column, and in the cell in the SALESPERSON_NEWLIST row and the CUSTOMERGROUP column*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.45.50-am-1836x947.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.45.50-am-1836x947.webp)
 *I clicked the Limited link and clicked Yes*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.46.40-am-1836x948.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.46.40-am-1836x948.webp)
 *At this point I realized that the CUSTOMERGROUP dimension had no values*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.55.55-am-1836x737.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.55.55-am-1836x737.webp)
 *I added LARGE, MEDIUM and SMALL values to the CUSTOMERGROUP dimension*
 
 :::pencil Why add values before blocking?
@@ -95,22 +95,22 @@ A blocked combination pairs one dimension value with another, such as AH and MED
 :::
 :::
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.56.37-am-1836x947.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-9.56.37-am-1836x947.webp)
 *I returned to the Dimension Value Combinations page*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.04.08-am-1836x945.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.04.08-am-1836x945.webp)
 *I clicked the _ link in the cell in the row "AH" and column MEDIUM. I clicked the Blocked option and clicked OK*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.04.22-am-1836x948.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.04.22-am-1836x948.webp)
 *I clicked the _ link in the cell in the row "AH" and column LARGE.*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.04.33-am-1836x950.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.04.33-am-1836x950.webp)
 *I clicked the Blocked option and clicked OK*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.06.37-am-1836x949.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.06.37-am-1836x949.webp)
 *I continued blocking combinations...*
 
-![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.07.24-am-1836x950.png)
+![](assets/images/hands-on-lab2.3/screen-shot-2023-12-04-at-10.07.24-am-1836x950.webp)
 *...until the blocked Dimension Value Combinations were all added*
 
 :::test-drive Try it yourself

@@ -9,7 +9,7 @@ topics: [langflow-setup, text-to-speech, python-environment, llm-applications]
 tools: [Langflow, OpenAI, Homebrew, Visual Studio Code, Python, pydub]
 status: current
 checked: "2026-11-05"
-source_hash: "e85847040b2a"
+source_hash: "a64edd91c084"
 generated_by: gemma4:12b
 ---
 

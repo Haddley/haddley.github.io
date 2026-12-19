@@ -70,7 +70,7 @@ The -accept_eula option on New-BCContainer agrees to the end-user licence agreem
 ![](assets/images/devenv/Screenshot-2025-11-17-132015.webp)
 *I reviewed the CRONUS USA, Inc. company*
 
-![](assets/images/devenv/Screenshot-2025-11-17-132103.png)
+![](assets/images/devenv/Screenshot-2025-11-17-132103.webp)
 *I reviewed the Chart of Accounts*
 
 :::test-drive Try it yourself

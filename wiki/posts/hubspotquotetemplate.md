@@ -8,7 +8,7 @@ topics: [hubspot-quotes, child-themes, custom-css, module-cloning]
 tools: [HubSpot, CMS Design Manager]
 status: current
 checked: "2026-11-05"
-source_hash: "8180cca6df94"
+source_hash: "d73f9eed6a9b"
 generated_by: gemma4:12b
 ---
 

@@ -9,7 +9,7 @@ topics: [model-distillation, hard-label-learning, synthetic-data-training, llm-e
 tools: [MLX, Qwen2.5-32B-Instruct, Llama-3.1-70B-Instruct, Hugging Face, Alpaca]
 status: current
 checked: "2026-11-05"
-source_hash: "1ad9d93fcf9a"
+source_hash: "663277205504"
 generated_by: gemma4:12b
 ---
 

@@ -22,10 +22,10 @@ The Leaflet web site provides a quick start tutorial.
 
 To follow the tutorial I created an index.html page using Visual Studio Code.
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-9.01.31-am-1836x610.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-9.01.31-am-1836x610.webp)
 *I used emmet*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-9.01.47-am-1836x604.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-9.01.47-am-1836x604.webp)
 *I created a template HTML page*
 
 
@@ -50,19 +50,19 @@ L.tileLayer('//services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapS
 ![](assets/images/leaflet/screen-shot-2022-02-21-at-10.00.34-am-1836x1102.webp)
 *I viewed index.html from localhost*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-10.07.37-am-1836x847.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-10.07.37-am-1836x847.webp)
 *I deployed index.html to Azure Storage*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-10.08.45-am-1548x254.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-10.08.45-am-1548x254.webp)
 *I created a new Storage Account*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-10.09.01-am-1516x232.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-10.09.01-am-1516x232.webp)
 *I provided a unique name*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-10.09.10-am-952x128.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-10.09.10-am-952x128.webp)
 *The Storage account was created*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-10.09.50-am-954x384.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-10.09.50-am-954x384.webp)
 *I clicked the Browse to website button*
 
 ![](assets/images/leaflet/screen-shot-2022-02-21-at-10.11.31-am-1836x1106.webp)
@@ -81,7 +81,7 @@ The tiles are downloaded from a tile server (arcgisonline.com in this case).
 ![](assets/images/leaflet/screen-shot-2022-02-21-at-10.34.22-am-1836x947.webp)
 *I reviewed network requests*
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-10.35.49-am-1836x947.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-10.35.49-am-1836x947.webp)
 *I reviewed a single tile from arcgisonline.com*
 
 
@@ -148,7 +148,7 @@ I used this code to add a scale control to a map:
 L.control.scale().addTo(map);
 ```
 
-![](assets/images/leaflet/screen-shot-2022-02-21-at-12.58.04-pm-384x132.png)
+![](assets/images/leaflet/screen-shot-2022-02-21-at-12.58.04-pm-384x132.webp)
 *I added a scale control*
 
 

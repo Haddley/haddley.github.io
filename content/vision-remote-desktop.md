@@ -32,7 +32,7 @@ One prism diopter is 1 cm of displacement at 1 m, which is `atan(Δ/100)` ≈ 0.
 
 There is nothing to sideload. A Node server on the Mac captures the screen with `getDisplayMedia`, streams it over WebRTC, and serves a WebXR page that the Quest browser (or Safari on visionOS) opens directly. HTTPS is mandatory — both WebXR and screen capture require a secure context — so the server self-signs a certificate into `certs/` on first run and you accept the warning once at each end.
 
-![](assets/images/vision-remote-desktop/landing-page.png)
+![](assets/images/vision-remote-desktop/landing-page.webp)
 *The whole user interface, such as it is: two links. I open the first on the Mac and share my screen, then the second in the headset. The signaling relay holds one slot per role, and the newest connection wins — so opening the headset page on a second device silently evicts the first, which is worth knowing before you spend ten minutes wondering why the stream went away.*
 
 I keep using the Mac's physical keyboard and mouse. The viewer is deliberately view-only: injecting input would mean a second channel, a permissions story, and a class of bug I did not want in something I use to work.
@@ -66,7 +66,7 @@ Once it is stored that way, where the correction lands becomes a separate, switc
 
 All three deliver the same relative displacement to within about half a degree, which makes switching between them close to a clean A/B of *where* the correction is applied rather than *how much* of it there is.
 
-![](assets/images/vision-remote-desktop/headset-page-controls.png)
+![](assets/images/vision-remote-desktop/headset-page-controls.webp)
 *The headset page before entering the session, with the two mode selectors — which eye receives the correction, and which eye (if any) has its contrast reduced. I captured this in Chrome on the Mac rather than in the headset, which is why both XR modes report "NOT supported" and the button reads "Enter VR": that line is the page telling me what this browser can actually do. On the Quest it reports `immersive-ar` as supported and the button reads "Enter Passthrough".*
 
 Right-only is the default because it won on measurement, not preference. In the measuring rig, right-only beat split in every battery it was tested in, and **split scored worse than applying no correction at all**. That result makes sense in hindsight: the palsy is in one eye, and putting half the roll on the sound eye rotates a world that was never tilted to begin with. Glass has no choice — it has to split, because 11Δ in a single lens is a wedge nobody would wear. Software has no such constraint, and it turns out the constraint was costing something.

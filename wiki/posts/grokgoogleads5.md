@@ -10,7 +10,7 @@ topics: [read-only-login, validate-only, grok-bot-routines, cloud-computer, oaut
 tools: [Grok Bot, Google Ads API, Python, google-ads, OAuth]
 status: current
 checked: "2026-12-16"
-source_hash: "42d8caca7793"
+source_hash: "771250c089ba"
 generated_by: manual
 ---
 

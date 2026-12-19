@@ -8,7 +8,7 @@ topics: [virtual-tables, dataverse-integration, business-central-api, power-apps
 tools: [Microsoft Dynamics 365 Business Central, Microsoft Dataverse, Power Automate, Power Apps]
 status: current
 checked: "2026-11-05"
-source_hash: "de594eab8002"
+source_hash: "19bc1f501d6f"
 generated_by: gemma4:12b
 ---
 

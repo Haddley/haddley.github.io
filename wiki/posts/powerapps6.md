@@ -8,7 +8,7 @@ topics: [microsoft-graph, custom-connectors, canvas-apps, azure-active-directory
 tools: [Microsoft Graph, Power Apps, Azure Active Directory, Graph Explorer]
 status: current
 checked: "2026-11-06"
-source_hash: "b636c390649c"
+source_hash: "c478b5c3aac8"
 generated_by: gemma4:12b
 ---
 

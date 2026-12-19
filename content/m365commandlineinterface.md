@@ -29,22 +29,22 @@ I used these commands to login to Microsoft 365, create a SharePoint Site, revie
 ~$ m365 spo sitedesign apply --webUrl https://haddleyoffice365.sharepoint.com/sites/todoSite --id 789673f0-178d-4c9a-913c-e3187b7e2f13
 ```
 
-![Docker image](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-4.33.38-pm-1134x740.png)
+![Docker image](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-4.33.38-pm-1134x740.webp)
 *I used Docker*
 
-![Login](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-6.00.26-pm-1136x736.png)
+![Login](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-6.00.26-pm-1136x736.webp)
 *I ran m365 login*
 
-![](assets/images/m365commandlineinterface/screen-shot-2022-05-01-at-4.08.39-pm-1424x1118.png)
+![](assets/images/m365commandlineinterface/screen-shot-2022-05-01-at-4.08.39-pm-1424x1118.webp)
 *I logged in successfully*
 
-![Add Site](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-6.29.56-pm-1136x740.png)
+![Add Site](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-6.29.56-pm-1136x740.webp)
 *I added a site*
 
-![Apply Site Design](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-6.31.57-pm-1126x736.png)
+![Apply Site Design](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-6.31.57-pm-1126x736.webp)
 *I applied a Site Design*
 
-![Site with To Do List](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-7.15.43-pm-1836x1075.png)
+![Site with To Do List](/assets/images/m365commandlineinterface/screen-shot-2021-02-22-at-7.15.43-pm-1836x1075.webp)
 *I created a new Site with To Do List*
 
 I used these commands to login to Microsoft 365, create a Teams Team, apply a site design to the newly created Teams/SharePoint sites (adding a ToDo list) and add a channel to the Teams Team:
@@ -56,8 +56,8 @@ I used these commands to login to Microsoft 365, create a Teams Team, apply a si
 ~$ m365 teams channel add --teamName "TeamToDo" --name "Channel" --description "Custom Channel"
 ```
 
-![](assets/images/m365commandlineinterface/screen-shot-2022-05-01-at-5.06.00-pm-1487x828.png)
+![](assets/images/m365commandlineinterface/screen-shot-2022-05-01-at-5.06.00-pm-1487x828.webp)
 *I created a Teams Site*
 
-![](assets/images/m365commandlineinterface/screen-shot-2022-05-01-at-5.11.22-pm-1487x789.png)
+![](assets/images/m365commandlineinterface/screen-shot-2022-05-01-at-5.11.22-pm-1487x789.webp)
 *I created a SharePoint Site with channels*

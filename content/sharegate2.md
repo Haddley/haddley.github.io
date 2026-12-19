@@ -55,7 +55,7 @@ The goal was to prove that ShareGate faithfully migrates not just files but the 
 ![](assets/images/shareGate2/Screenshot-2026-05-02-at-2.26.09-PM.webp)
 *The Documents library settings page opened*
 
-![](assets/images/shareGate2/Screenshot-2026-05-02-at-2.26.28-PM.png)
+![](assets/images/shareGate2/Screenshot-2026-05-02-at-2.26.28-PM.webp)
 *I opened Advanced settings and enabled content type management for the library*
 
 ![](assets/images/shareGate2/Screenshot-2026-05-02-at-2.26.51-PM.webp)

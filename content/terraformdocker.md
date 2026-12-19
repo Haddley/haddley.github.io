@@ -188,7 +188,7 @@ terraform-demo-web  0.0.0.0:8080->80/tcp
 
 I also looked at Docker Desktop. The container Terraform created was listed there, published on port 8080 and using the `nginx:alpine` image:
 
-![](assets/images/terraformdocker/docker-desktop-container-8080.png)
+![](assets/images/terraformdocker/docker-desktop-container-8080.webp)
 *Docker Desktop showed the container Terraform started. Docker Desktop shortens the name, and the port shows it is the one on 8080*
 
 Terraform also wrote a file called `terraform.tfstate`. That file is Terraform's memory. It lists the two resources it created and their IDs, and it is how Terraform knows next time what already exists.
@@ -251,7 +251,7 @@ Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
 
 `curl localhost:8081` returned the page, and `docker ps` showed `0.0.0.0:8081->80/tcp`. Docker Desktop showed the same thing: a different container ID, now on port 8081.
 
-![](assets/images/terraformdocker/docker-desktop-container-8081.png)
+![](assets/images/terraformdocker/docker-desktop-container-8081.webp)
 *After the replacement, Docker Desktop showed a new container ID and port 8081*
 
 ## Step 5: break it by hand

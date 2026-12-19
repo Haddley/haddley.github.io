@@ -9,7 +9,7 @@ topics: [sharepoint-framework, react-hooks, web-part-deployment, rest-apis]
 tools: [React, SharePoint, react-big-calendar, SharePoint Framework]
 status: current
 checked: "2026-11-06"
-source_hash: "f095788807aa"
+source_hash: "8e46be0f6ce4"
 generated_by: gemma4:12b
 ---
 

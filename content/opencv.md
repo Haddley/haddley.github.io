@@ -20,7 +20,7 @@ $ python
 >>> import cv2
 >>> print(cv2.__version__)
 
-![](assets/images/opencv/screen-shot-2023-07-24-at-11.00.04-am-1134x740.png)
+![](assets/images/opencv/screen-shot-2023-07-24-at-11.00.04-am-1134x740.webp)
 *sudo apt install python3-opencv*
 
 
@@ -64,7 +64,7 @@ The TFLite_detection_webcam.py program worked (with line self.stream = cv2.Video
 
 $ sudo raspi-config
 
-![](assets/images/opencv/screen-shot-2023-07-25-at-1.42.15-pm-1434x928.png)
+![](assets/images/opencv/screen-shot-2023-07-25-at-1.42.15-pm-1434x928.webp)
 *TFLite_detection_webcam.py*
 
 ![](assets/images/opencv/20230725-img-3382-1836x1377.webp)
