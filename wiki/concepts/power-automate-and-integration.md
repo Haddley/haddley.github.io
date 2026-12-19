@@ -2,44 +2,45 @@
 type: concept
 slug: power-automate-and-integration
 title: "Power Automate and integration"
-description: "I explore how Power Automate serves as a versatile engine for connecting disparate systems like Business Central, SharePoint, and Dataverse."
+description: "I explore how Power Automate serves as a versatile integration engine to connect diverse systems like SharePoint, Business Central, and Azure AI Foundry."
 posts: [sharepointdevicerequest2, sharepointdevicerequest, powerautomateai, businesscentralbusinessevents, azurefunctionsbc, azurelogicappbc, businesscentralpart25integratingwithdataverseusingdataflows, powerautomatereports, cloudflow, createactionbasedonaflow]
 status: current
-checked: "2026-11-16"
-source_hash: "e21626735cc1"
+checked: "2026-12-19"
+source_hash: "04e5d6a71780"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I explore how Power Automate serves as a versatile engine for connecting disparate systems like Business Central, SharePoint, and Dataverse. These posts demonstrate how to automate complex workflows, handle data transformations, and trigger real-time notifications across the Microsoft Power Platform.
+**Summary.** I explore how Power Automate serves as a versatile integration engine to connect diverse systems like SharePoint, Business Central, and Azure AI Foundry. I demonstrate various methods for data movement, including webhooks, OData feeds, and direct API integrations to automate workflows and notifications.
 
 ## The idea
-- Power Automate connects external systems to Business Central using webhooks, API calls, and custom actions.
-- I use flows to handle data processing, such as converting text to tables or parsing JSON from AI models.
-- Flows automate notifications and status updates across SharePoint lists and Dataverse records.
-- I implement error handling and retry logic to ensure reliable delivery of automated reports and emails.
+- Power Automate connects disparate systems like Business Central and Dataverse using OData and webhooks.
+- I use Power Automate to automate notifications and process data from AI models.
+- I implement custom logic and validation using Power Automate to enhance user experiences in SharePoint.
+- I utilize Power Automate to transform data formats, such as converting JSON text into usable tables.
+- I integrate Power Automate directly into business applications to trigger actions on specific records.
 
 ## Claims
-- Power Automate flows can be initiated directly from the Business Central interface.
-  > "Power Automate flows can be created from the Business Central user interface." — createactionbasedonaflow
-- I used a Cloud Flow to bypass a specific technical limitation when retrieving data from Business Central.
-  > "I used a Cloud Flow to workaround an issue." — cloudflow
 - I integrated the AI model call into the Power Automate workflow.
   > "I added an Azure AI Foundry model call to a Power Automate Flow." — powerautomateai
-- I used a Power Apps form to ensure only an approver can change the status.
-  > "The list uses a custom Power Apps form that locks the Status field so only an approver can change it, keeping the Pending/Approved/Rejected workflow clean." — sharepointdevicerequest
-- I used a Power Automate instant flow to process submissions directly from the app.
-  > "The flow is triggered immediately by the app rather than waiting on a SharePoint list write, so there is no intermediate storage and no list view for users to stumble into." — sharepointdevicerequest2
-- I used a Do until action to ensure the flow retries until success.
-  > "*I added a Do until action to ensure that the flow would retry the HTTP GET and Email actions until the Success variable was set to true*" — powerautomatereports
 - I used the Parse JSON action to extract specific values from the response.
   > "*I used Parse JSON to extract the category, score, confidence and explaination values*" — powerautomateai
-- I used a schema from sample JSON to convert the text into a table.
-  > "The flow's output arrived as text, so Parse value turned it into a table." — cloudflow
+- I used a Cloud Flow to bypass a specific technical limitation by converting text into a table.
+  > "I used a Cloud Flow to workaround an issue." — cloudflow
+- I used a Logic App to connect different applications through a trigger and action mechanism.
+  > "Uses **triggers** (when something happens) → **actions** (then do something)" — azurelogicappbc
+- I used a Power Automate instant flow to process submissions directly from a canvas app.
+  > "That approach is straightforward, but it ties everything to the SharePoint list — the flow only fires when a list item is written, every submission is visible in the list view, and the form can only do what a customised list form supports." — sharepointdevicerequest2
+- I used a Power Automate flow to automatically email a report as a PDF file.
+  > "I created a Flow that emails a Report as a PDF file." — powerautomatereports
+- I used a Power Automate flow to ensure the flow only appears for customer records.
+  > "As the caption says, TABLE18 is the customer table, so the flow appears as a menu item for customers and not for other records." — createactionbasedonaflow
+- I used a Power Automate flow to update the record and send an email based on a user's response.
+  > "In the yes branch, it updates the record with Blocked set to ALL and emails the customer with the subject Blocked." — createactionbasedonaflow
 
 ## Where the posts differ
-- I explored a standalone canvas app for device requests as an alternative to the standard SharePoint form approach.
-  > "The list uses a custom Power Apps form that locks the Status field so only an approver can change it, keeping the Pending/Approved/Rejected workflow clean." — sharepointdevicerequest
+- I show two different ways to handle SharePoint submissions: one using a standard form and another using a canvas app with an instant flow.
+  > "I built a Device Request list in SharePoint Online to let IT staff submit requests for new equipment." — sharepointdevicerequest
   > "That approach is straightforward, but it ties everything to the SharePoint list — the flow only fires when a list item is written, every submission is visible in the list view, and the form can only do what a customised list form supports." — sharepointdevicerequest2
 
 ## What I concluded
-Power Automate is a central tool for bridging data between Business Central, SharePoint, and other external services. By combining flows with Power Apps and Azure services, you can create robust, automated business processes.
+Power Automate provides a robust framework for connecting diverse platforms and automating complex business logic. By choosing the right integration method, such as webhooks or direct actions, you can create seamless workflows across your entire technology stack.

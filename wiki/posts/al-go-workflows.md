@@ -35,6 +35,10 @@ generated_by: gemma4:12b
   > "The Page Scripting tool in Business Central records what I do in the web client, and AL-Go can replay the recording in the build."
 - A green job status does not always mean that an action was successfully performed.
   > "Read the annotations, because a green job can still have done nothing."
+- An end-to-end test, a recorded page script, runs in the build beside the unit tests.
+  > "It built both apps, and all 10 unit tests and the page script passed."
+- After the demo I removed everything that let GitHub sign in to Business Central.
+  > "When I had finished, I removed everything that let GitHub sign in to Business Central."
 
 ## Outcome
 I built a pipeline that builds and tests both apps on each push, replays a page script, and deploys to a sandbox. A release reaches Production when I run Publish To Environment. After the demo I removed the sign-in setup, so the repository no longer deploys.

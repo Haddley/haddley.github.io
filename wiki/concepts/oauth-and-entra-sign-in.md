@@ -5,7 +5,7 @@ title: "OAuth and Microsoft Entra sign-in"
 description: "I use OAuth to sign users and bots in to my own servers and to other services, with Microsoft Entra ID, GitHub and Google as the providers: the client, the resource, the redirect address, the secret and the approval screen."
 posts: [al-go-workflows, grokmath4, grokgoogleads5, grokgoogleads1, grokgoogleadsprivacy, businesscentralmcpclaudecode, configurecopilotsinglesignonforweb, spring-boot-6, customconnectorsappregistrations, azure-active-directory2, azure-active-directory]
 status: current
-checked: "2026-12-16"
+checked: "2026-12-17"
 manual: true
 ---
 
@@ -28,6 +28,8 @@ manual: true
 - With no user signed in, the app takes an application permission, which an administrator grants.
   > "*I chose Application permissions and ticked Automation.ReadWrite.All*" — al-go-workflows
   > "*I clicked Grant admin consent*" — al-go-workflows
+- After the demo I deleted that app registration, and Azure can restore it for 30 days.
+  > "I deleted the app registration in the Azure portal. Azure can restore a deleted registration for 30 days." — al-go-workflows
 - In OAuth an application accesses a resource on behalf of a user.
   > "In OAuth 2 an application accesses a resource on behalf of a user." — customconnectorsappregistrations
 - With GitHub as the provider, my application never sees the user's password.

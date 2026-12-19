@@ -5,12 +5,12 @@ title: "Raspberry Pi"
 description: "I use the Raspberry Pi for a wide range of projects including retro gaming, voice-controlled assistants, and IoT management."
 posts: [picade, voicekit4, voicekit3, voicekit2, voicekit, gingerbreadhouse, sh1106, pi1, 3dprinting2, internetofthings2]
 status: current
-checked: "2026-11-27"
-source_hash: "a40eed3b3df7"
+checked: "2026-12-19"
+source_hash: "77d8102115d4"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I use the Raspberry Pi for a wide range of projects including retro gaming, voice-controlled assistants, and IoT management. These posts demonstrate how I integrate the hardware with various sensors, displays, and network protocols to create functional devices.
+**Summary.** I use the Raspberry Pi for a wide range of projects including retro gaming, voice-controlled assistants, and IoT management. These posts demonstrate how I integrate the hardware with various sensors, displays, and network protocols to create functional systems.
 
 ## The idea
 - I use the Raspberry Pi to build retro gaming consoles and custom hardware mounts.
@@ -38,8 +38,8 @@ generated_by: gemma4:12b
   > "I created the service file by typing:" — voicekit4
 - I used Node-RED to send and receive messages from an MQTT broker.
   > "Node-RED can be used to publish messages to an MQTT broker." — internetofthings2
-- I used the Raspberry Pi Imager to configure connectivity for immediate remote access.
-  > "I used the Imager's advanced features to customise the connectivity settings, which let me remotely access the Raspberry Pi immediately after powering it on for the first time." — pi1
+- I used a custom mount to hold a Raspberry Pi 4 and a mini breadboard together.
+  > "The finished mount keeps the Raspberry Pi and the breadboard together." — 3dprinting2
 
 ## What I concluded
-The Raspberry Pi serves as a versatile platform for everything from hardware prototyping to complex software integration. My projects show that it is an effective tool for creating interactive systems, automated devices, and custom electronics.
+The Raspberry Pi serves as a versatile platform for everything from hardware prototyping to complex software integration. My projects show that it is an effective tool for creating interactive devices, automated systems, and networked IoT solutions.
