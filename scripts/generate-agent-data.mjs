@@ -3,7 +3,7 @@
  * Run via: node scripts/generate-agent-data.mjs
  * Also runs automatically as part of the prebuild step.
  */
-import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
+import { readdir, readFile, writeFile, mkdir, unlink } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import matter from 'gray-matter';
@@ -65,6 +65,18 @@ async function run() {
   await writeFile(OUTPUT_FILE, JSON.stringify({ posts, generatedAt: new Date().toISOString() }, null, 2));
   console.log(`agent-data.json: ${posts.length} posts written`);
   console.log(`agent-posts/: ${posts.length} individual post files written to ${POSTS_DIR}`);
+
+  // Delete the copy of any post that is no longer visible (hidden, on hold, renamed or removed).
+  // Everything in public/ is published, so a stale copy would keep the post text on the live site.
+  const visibleSlugs = new Set(posts.map(p => p.slug));
+  let pruned = 0;
+  for (const file of await readdir(POSTS_DIR)) {
+    if (file.endsWith('.json') && !visibleSlugs.has(file.slice(0, -'.json'.length))) {
+      await unlink(join(POSTS_DIR, file));
+      pruned++;
+    }
+  }
+  console.log(`agent-posts/: ${pruned} stale files for posts that are not visible deleted`);
   await writeWikiData(new Set(posts.map(p => p.slug)));
 }
 

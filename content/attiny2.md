@@ -7,6 +7,8 @@ categories: ["AI","IOT"]
 image: "/assets/images/attiny2/posts-meta.svg"
 tags: "claude-code, attiny85, interrupts, tinkercad, hall-sensor, e-bike"
 hidden: true
+hold: true
+hold_note: "Do not publish. Reason and release condition are in the private repo blog-workbench, notes/holds.md"
 slug: "attiny2"
 ---
 

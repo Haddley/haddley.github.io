@@ -6,6 +6,8 @@ date: "2026-10-23"
 categories: ["IOT","3D printing"]
 tags: "attiny85, e-bike, prototype-board, terminal-blocks, openscad"
 hidden: true
+hold: true
+hold_note: "Do not publish. Reason and release condition are in the private repo blog-workbench, notes/holds.md"
 slug: "attiny4"
 image: "/assets/images/attiny4/posts-meta.svg"
 ---
