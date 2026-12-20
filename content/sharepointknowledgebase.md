@@ -349,6 +349,8 @@ I also used a wiki in an experiment that gives information about Minnesota DWI l
 
 An AI drafted the wiki claims, each with a word-for-word quote from a statute or court decision, and a script checks that each quote is in its source. The advisor works from rules written in Python, which were derived from the wiki. A script can check that each citation appears in the wiki, but nothing compares the figures in the code with the quotes.
 
+![Animated: an AI drafts wiki claims from statutes and court decisions, a script checks each quote, rules in Python are derived from the wiki, and the advisor applies them to a question. The answer cites statutes and cases, never the wiki.](assets/images/sharepointknowledgebase/dwi-wiki.svg)
+
 The first half is similar to SharePoint Knowledge Base: documents are turned into pages before anyone asks a question. The second half is different. A knowledge base is meant to be read and used by people and agents, while my wiki is a step on the way to rules in code. My wiki also has a quote check and ranks statutes above other sources, and I did not find either one described for the preview.
 
 It is an experiment, and no lawyer has reviewed the rules.
