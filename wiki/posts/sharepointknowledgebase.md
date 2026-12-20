@@ -22,8 +22,8 @@ generated_by: gemma4:12b
 ## Claims
 - The system transforms scattered team information into a small set of linked pages.
   > "The idea is to turn those sources into **a small set of linked pages** about the team's guidance, decisions and procedures."
-- The pages are created before they are needed to provide context for Copilot and agents.
-  > "**The pages are written before they are needed.** This is the difference from asking Copilot a question about the files."
+- Copilot writes the pages when someone asks for them, and that person can say which questions the pages should answer.
+  > "**The pages are written when someone asks for them.** That person can say which questions the pages should answer."
 - Access to a page does not follow from access to the underlying source files.
   > "Access to a page does not follow from access to the files behind it:"
 - The SharePoint Knowledge Base is currently in a preview state.

@@ -9,7 +9,7 @@ hidden: false
 slug: "sharepointknowledgebase"
 ---
 
-![Animated: Copilot reads sources (files, email and meetings) and writes linked pages. The pages are written first, when someone asks. People and agents read them later, as often as needed.](assets/images/sharepointknowledgebase/idea.svg)
+![Animated: Copilot reads sources (files, email and meetings) and writes linked pages. The pages are written when someone asks for them. People and agents read them later, as often as needed.](assets/images/sharepointknowledgebase/idea.svg)
 
 Microsoft is previewing [SharePoint Knowledge Base](https://learn.microsoft.com/sharepoint/sharepoint-knowledge-base). It is a set of linked pages that Copilot writes from what a team already has. In Microsoft's words:
 
@@ -27,7 +27,7 @@ What a team knows is spread over files, email and meetings, and some of it is ou
 
 The idea is to turn those sources into **a small set of linked pages** about the team's guidance, decisions and procedures. People read the pages, and Copilot and agents use them as context. The hope is that answering from those pages works better than searching through everything. Microsoft tells the owner to review them, but I found nothing that says a page must be checked before it is used.
 
-**The pages are written before they are needed.** This is the difference from asking Copilot a question about the files.
+**The pages are written when someone asks for them.** That person can say which questions the pages should answer. Later, people and agents can read the same pages. By default, they change only when someone asks for an update, edits them or imports content.
 
 | | When | How often |
 |---|---|---|
@@ -351,7 +351,7 @@ An AI drafted the wiki claims, each with a word-for-word quote from a statute or
 
 ![Animated: an AI drafts wiki claims from statutes and court decisions, a script checks each quote, rules in Python are derived from the wiki, and the advisor applies them to a question. The answer cites statutes and cases, never the wiki.](assets/images/sharepointknowledgebase/dwi-wiki.svg)
 
-The first half is similar to SharePoint Knowledge Base: documents are turned into pages before anyone asks a question. The second half is different. A knowledge base is meant to be read and used by people and agents, while my wiki is a step on the way to rules in code. My wiki also has a quote check and ranks statutes above other sources, and I did not find either one described for the preview.
+The first half is similar to SharePoint Knowledge Base: an AI turns source documents into pages. The second half is different. A knowledge base is meant to be read and used by people and agents, while my wiki is a step on the way to rules in code. My wiki also has a quote check and ranks statutes above other sources, and I did not find either one described for the preview.
 
 It is an experiment, and no lawyer has reviewed the rules.
 
