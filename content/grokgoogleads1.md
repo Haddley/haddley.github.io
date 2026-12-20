@@ -29,7 +29,7 @@ My account is small: one search campaign, "Search - Game Night", with a daily bu
 
 Grok never touches Google Ads itself. With every request my program sends Grok a list of tools, which are named Python functions such as `list_campaigns`. When a question needs one, Grok asks my program to run it, and my program runs it and sends the result back for Grok to explain. This is called function calling ([xAI docs](https://docs.x.ai/developers/tools/function-calling)).
 
-My program is a small harness: the software around the model that holds the conversation, runs the tools and sends the results to Grok ([DeepSeek Harness, Part 4](/posts/deepseekharnessaccounting/) describes a harness in one picture). With Grok, the tools and a system prompt, it is an agent, which is why I call it the local agent.
+My program is a small harness: the software around the model that holds the conversation, runs the tools and sends the results to Grok. With Grok, the tools and a system prompt, it is an agent, which is why I call it the local agent.
 
 ```text
 You (terminal)

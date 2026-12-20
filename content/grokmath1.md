@@ -21,7 +21,7 @@ The program needs no key, token or login.
 Three words first. The rest of the series uses them in this way.
 
 - **Model.** The language model. It reads and writes text, and it cannot run anything itself.
-- **Harness.** The software around a model. It holds the conversation, runs the tools and decides which of the model's requests are allowed to run ([DeepSeek Harness, Part 4](/posts/deepseekharnessaccounting/) shows the loop in one picture). Grok Bot is a general-purpose harness.
+- **Harness.** The software around a model. It holds the conversation, runs the tools and decides which of the model's requests are allowed to run. Grok Bot is a general-purpose harness.
 - **Agent.** A harness with a model, instructions and tools added. My Math bot is one.
 
 A tool is something that a harness runs when the model suggests it. The model sees a list of tools, and when it needs one it replies with a request to call it, with the arguments. The harness makes the call and sends the result back to the model. Exact arithmetic is a good tool to give a bot, because a model is not reliable at it alone.
