@@ -18,12 +18,14 @@ export interface PageContext {
 
 /**
  * Works out what "this page" means from the address. Post pages are /posts/<slug>/, category pages
- * /categories/<slug>/ (and /posts/category/<slug>/), topic pages /topics/<slug>/.
+ * /categories/<slug>/ (and /posts/category/<slug>/), topic pages /topics/<slug>/. The wiki pages
+ * /wiki/posts/<slug>/ and /wiki/topics/<slug>/ count as the post or topic they describe.
  */
 export function describePage(pathname: string, posts: PagePost[]): PageContext {
-  const postMatch = pathname.match(/^\/posts\/([^/]+)\/?$/);
+  // A wiki page about a post or a topic stands for that post or topic
+  const postMatch = pathname.match(/^\/(?:wiki\/)?posts\/([^/]+)\/?$/);
   const categoryMatch = pathname.match(/^\/(?:categories|posts\/category)\/([^/]+)\/?$/);
-  const topicMatch = pathname.match(/^\/topics\/([^/]+)\/?$/);
+  const topicMatch = pathname.match(/^\/(?:wiki\/)?topics\/([^/]+)\/?$/);
 
   if (postMatch && postMatch[1] !== 'category') {
     const slug = postMatch[1];
@@ -60,6 +62,13 @@ export function describePage(pathname: string, posts: PagePost[]): PageContext {
       currentSlug: '',
     };
   }
+  if (pathname.startsWith('/wiki')) {
+    return {
+      pageContext: 'wiki graph',
+      pageRule: '(2b) The user is on the wiki graph, which shows how posts and topic pages link. For questions about a subject use search_wiki.',
+      currentSlug: '',
+    };
+  }
   if (pathname.startsWith('/posts')) return { pageContext: 'blog post listing', pageRule: '', currentSlug: '' };
   if (pathname.startsWith('/categories')) return { pageContext: 'categories overview', pageRule: '', currentSlug: '' };
   return { pageContext: 'home page', pageRule: '', currentSlug: '' };
@@ -67,6 +76,7 @@ export function describePage(pathname: string, posts: PagePost[]): PageContext {
 
 /** One-tap questions for the empty chat, chosen to match the page. */
 export function starterQuestions(pathname: string): string[] {
+  if (/^\/wiki\/(posts|topics)\//.test(pathname)) return starterQuestions(pathname.replace('/wiki', ''));
   if (/^\/posts\/category\//.test(pathname)) return starterQuestions(pathname.replace('/posts/category/', '/categories/'));
   if (/^\/posts\/[^/]+\/?$/.test(pathname)) return ['Summarise this post', 'Which of your posts are related to this one?'];
   if (/^\/categories\/[^/]+\/?$/.test(pathname)) return ['Summarise this category', 'Which of these posts should I read first?'];

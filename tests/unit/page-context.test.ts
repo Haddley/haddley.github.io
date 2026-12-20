@@ -24,6 +24,13 @@ describe('describePage', () => {
     expect(describePage('/categories/power-platform/', posts).pageContext).toBe('"Power Platform" category page');
   });
 
+  it('treats a wiki page as the post or topic it describes', () => {
+    expect(describePage('/wiki/posts/docker/', posts).currentSlug).toBe('docker');
+    expect(describePage('/wiki/topics/docker/', posts).pageRule).toContain('call get_topic with topic "docker"');
+    expect(describePage('/wiki/', posts).pageContext).toBe('wiki graph');
+    expect(starterQuestions('/wiki/posts/docker/')).toEqual(starterQuestions('/posts/docker/'));
+  });
+
   it('still understands the older /posts/category/<slug>/ address', () => {
     expect(describePage('/posts/category/azure/', posts).pageContext).toBe('"Azure" category page');
   });

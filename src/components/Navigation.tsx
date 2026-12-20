@@ -50,6 +50,11 @@ export default function Navigation() {
                   Topics
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link href="/wiki" className="nav-link link display-4">
+                  Wiki
+                </Link>
+              </li>
             </ul>
             
             <div className="icons-menu">

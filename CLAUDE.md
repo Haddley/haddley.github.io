@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev          # Start development server
 npm run build        # Sync images + build static export
 npm run lint         # Run ESLint
+npm run check-links  # Find links to missing or hidden posts
 npm run sync-images  # Copy content/assets/ to public/assets/
 npm start            # Serve the built ./out directory
 ```
@@ -39,6 +40,7 @@ The slug is derived from the filename by default; posts also support a `visible:
 - `/posts/[slug]` → `src/app/posts/[slug]/page.tsx` (individual post, statically generated)
 - `/posts/category/[slug]` → category-filtered listing
 - `/categories` → categories overview
+- `/wiki` → the wiki in `wiki/` as a graph (`src/components/wiki/`); `/wiki/posts/[slug]` and `/wiki/topics/[slug]` → its pages; `/wiki/graph.json` → the graph data, written at build time. Read only, and no model is called
 
 **Data layer** (`src/lib/`):
 - `posts.ts` — loads and filters Markdown files from `/content/`
@@ -163,6 +165,8 @@ All code and follow-along workbooks live in the minigpt-series repo, named by pa
 ## Internal Links
 
 When linking to other posts within Markdown content, always use absolute root-relative paths — never relative `.html` file references. Relative links like `machineLearning1.html` resolve incorrectly against the current post's URL.
+
+`npm run build` first runs `scripts/check-links.mjs`, which stops the build (and so the deploy) when a visible post, a topic page or a page in `src/` links to a missing or hidden post, category or topic page. It does not check `#anchors`. Before hiding or removing a post, remove the links to it.
 
 Use: `[Link text](/posts/<slug>/)`
 Not: `[Link text](otherPost.html)`

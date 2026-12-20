@@ -90,6 +90,8 @@ async function ask(title, description, sentences, retryNote = '') {
   const numbered = sentences.map(s => `[${s.id}] ${s.text}`).join('\n');
   const prompt = `You are writing a wiki page for one of Neil Haddley's blog posts. Write in the first person as Neil ("I built..."), in plain active voice, with no contractions.
 
+Say that I tried, tested, evaluated, analysed or implemented something only when the post says that I did it. Reading documentation about a product is not evaluating it.
+
 Post title: ${title}
 Post description: ${description}
 

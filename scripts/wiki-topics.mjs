@@ -58,7 +58,7 @@ const SCHEMA = {
 
 async function ask(title, members, note = '') {
   const body = members.map(m => `## ${m.title} (${m.date})\n${m.summary}\n${m.claims.map(c => `[${c.id}] ${c.text}`).join('\n')}`).join('\n\n');
-  const prompt = `You are writing a topic page for Neil Haddley's blog on the topic "${title}". It summarises what several of his posts say about the topic. Write in the first person as Neil, in plain active voice, with no contractions. Use ONLY the posts below.
+  const prompt = `You are writing a topic page for Neil Haddley's blog on the topic "${title}". It summarises what several of his posts say about the topic. Write in the first person as Neil, in plain active voice, with no contractions. Use ONLY the posts below. Say that I tried, tested, evaluated, analysed or implemented something only when a post says that I did it. Reading documentation about a product is not evaluating it.
 
 ${body}
 

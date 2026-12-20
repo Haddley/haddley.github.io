@@ -3,50 +3,40 @@ type: post
 slug: grokgoogleads1
 title: "Google Ads with Grok (Part 1)"
 date: "2026-12-14"
-series: Google Ads with Grok
 part: 1
-builds_on: []
-topics: [function-calling, google-ads-api, oauth, local-agent, negative-keywords]
-tools: [Grok, xAI API, Google Ads API, Python, google-ads]
+builds_on: ["grokgoogleads5", "grokgoogleads2", "grokgoogleads4", "grokgoogleads3"]
+topics: ["function-calling", "llm-agents", "google-ads-api", "python-automation"]
+tools: ["Grok", "xAI", "Python", "Google Ads API", "bash", "zsh"]
 status: current
-checked: "2026-12-16"
-source_hash: "c2cc6c29761d"
-generated_by: manual
+checked: "2026-12-20"
+source_hash: "57310fbfdda2"
+generated_by: gemma4:12b
 ---
 
-**Summary.** I built a local agent: a terminal program where I ask about my Google Ads campaign in plain English and Grok asks for Python tools that my program runs to read the account and, if I ask, change it. The post covers setup, the key file warning, the tools Grok can ask for and the one live change I made from this program, two exact-match negative keywords. The code is at the end of the post.
+**Summary.** I built a terminal-based local agent that uses Grok to interact with a real Google Ads account. The system allows Grok to call Python functions to read and modify campaign data directly through a local harness.
 
 ## What I did
-- I set up a Python 3.12 environment, an xAI key and a Google Ads connection.
-- I asked for the campaign list, seven-day performance and the keywords that cost the most.
-- I looked at the seven tools that change the account, which have no CONFIRM code.
-- I added two exact-match negative keywords with my admin login, after a validate-only check.
-- I tested the keyword tools only with offline tests and validate-only requests.
+- I built a terminal program that acts as a local agent for Grok.
+- I implemented function calling so Grok can request and run Python tools.
+- I integrated the Google Ads API to allow the agent to modify live campaigns.
+- I developed a multi-part system including a control plane and a read-only bot.
 
 ## Claims
-- Function calling lets Grok ask my program to run a named tool.
-  > "my program sends Grok a list of tools, which are named Python functions such as list_campaigns"
-- The local agent changes the account at once, with no confirmation code.
-  > "There is no second step in the code. When Grok asks for one of them, my program runs it and the change happens in Google Ads at once, with no CONFIRM code."
-- Two things changed on the live account.
-  > "Two things changed on the live account: the budget in Part 2 and the two negative keywords in this post."
-- The key file is a serious secret.
-  > "Anyone who has this file can read my ad account, and with an admin login can change it and spend my money, until I revoke the access at"
-- The read-only login was refused for a campaign change, and the admin key was accepted.
-  > "Google refused it with ACTION_NOT_PERMITTED and accepted it from the admin key."
-- Google counts days in the account's time zone, which differed from my Mac clock.
-  > "Google counts days in the account's time zone (America/Chicago) and my Mac clock was several hours ahead"
-- The two negative keywords came from search terms that cost $1.23 in seven days.
-  > "Together they cost $1.23 in seven days and recorded no conversions."
-- The real negative keyword call reported two created.
-  > "both exact match. It reported two created."
-- The keyword tools were not used to change a real keyword.
-  > "I tested these tools with offline tests and validate-only requests. I did not change a real keyword."
-- No developer token is needed.
-  > "Google ended developer tokens on 9 September 2026, so there is no step for one."
+- The local agent allows Grok to perform actions on a live account without a confirmation code.
+  > "When Grok asks for one of them, my program runs it and the change happens in Google Ads at once, with no CONFIRM code."
+- I used a specific Python version because the standard library did not support the Google Ads package on my hardware.
+  > "I used 3.12, because the `google-ads` package did not support my Mac's default, 3.15, when I wrote this."
+- The local agent includes a safety check to refuse any budget over 10,000 units.
+  > "The local agent refuses any single budget over 10,000 account currency units, which is far too high for a $1 a day campaign."
+- I used a specific configuration to ensure the refresh token does not expire after seven days.
+  > "I also set the OAuth consent screen to **In production**, because the refresh token of an app left in Testing mode expires after seven days."
+- The system prompt instructs Grok to prefer exact match types for keywords.
+  > "My system prompt tells Grok to prefer exact."
+- I verified the connection by ensuring the campaign list matched the Google Ads web page.
+  > "I checked that my `XAI_API_KEY` worked on a live call and that the campaign list matched the Google Ads web page."
 
 ## Outcome
-A working local agent that answers questions about a real account and can change it. Its write tools have no second check, which is why Parts 2 to 5 follow.
+I built a terminal program that enables Grok to act as an agent capable of managing a real Google Ads account through Python tools.
 
 ## Caveats
-The keyword tools were tested offline and with validate-only calls, and only the negative keyword function ran live, from Python and not from the chat. The control plane in Parts 2 to 4 is not connected to this agent. The read-only login was tested with one kind of change. The terminal screenshots were drawn by a script from real output with IDs, keys and email addresses masked. Python 3.15 was not supported by the google-ads package when I wrote the post.
+I cannot yet say if the specific negative keywords improved performance because I need more weeks of data.

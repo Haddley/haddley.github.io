@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "slug": "sharepointknowledgebase",
+      "title": "SharePoint Knowledge Base",
+      "description": "The idea behind the SharePoint Knowledge Base preview, how Copilot builds and updates the pages, who can see what, the limits of the preview, and how committed Microsoft looks",
+      "date": "2026-12-20",
+      "categories": [
+        "Microsoft 365",
+        "AI"
+      ],
+      "tags": "sharepoint, copilot, knowledge-base, markdown, frontier-program"
+    },
+    {
       "slug": "al-go-workflows",
       "title": "AL-Go workflows",
       "description": "Build, test, deploy and release",
@@ -3737,5 +3748,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-19T22:53:09.353Z"
+  "generatedAt": "2026-12-20T09:02:32.437Z"
 }
