@@ -10,6 +10,7 @@ topics: ["terraform", "remote-state", "postgresql", "kubernetes"]
 tools: ["Terraform", "PostgreSQL", "Docker Desktop", "kind"]
 status: current
 checked: "2026-11-30"
+source_hash: "3545d3cd8233"
 ---
 
 **Summary.** I move the state of Part 5's four directories from local files into PostgreSQL, using Terraform's pg backend. I test the lock, per-directory credentials, a killed apply and a teammate's fresh clone.

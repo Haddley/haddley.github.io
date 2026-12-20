@@ -19,7 +19,7 @@ Microsoft is previewing [SharePoint Knowledge Base](https://learn.microsoft.com/
 
 Which emails and meetings it can reach is not spelled out, and I come back to that below.
 
-I checked Microsoft's pages on 20 December 2026. I read them in two ways. The **documentation** says what the preview does. The **announcement** shows the direction of travel, so I do not take it as a description of what is there today. Where the wording matters, I quote it exactly. It is a preview, so details may change.
+I checked Microsoft's pages on 20 and 21 December 2026. I read them in two ways. The **documentation** says what the preview does. The **announcement** shows the direction of travel, so I do not take it as a description of what is there today. Where the wording matters, I quote it exactly. It is a preview, so details may change.
 
 ## The idea
 
@@ -35,7 +35,7 @@ The idea is to turn those sources into **a small set of linked pages** about the
 | Pages are updated | When someone asks, or edits them | Only then by default, in the preview |
 | Pages are read | Later, when a person or an agent needs an answer | As often as needed |
 
-Writing and updating with Copilot uses Copilot Credits. Microsoft says that people can still read the pages when no credits are available, which means a person opening a page. An agent that reads a page and answers from it uses tokens every time, and someone pays for them. Microsoft includes some Copilot use in the licence price and [bills other use in credits](https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business). [Autopilot is billed in credits](https://learn.microsoft.com/copilot/autopilot/requirements). Asking Copilot about the pages needs a Microsoft 365 Copilot licence, and I did not find a statement of whether those questions also use credits.
+Writing and updating with Copilot uses Copilot Credits. Microsoft says that people can still read the pages when no credits are available. That sentence is about people. An agent that reads a page and answers from it uses tokens every time, and someone pays for them. Microsoft includes some Copilot use in the licence price and [bills other use in credits](https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business). [Autopilot is billed in credits](https://learn.microsoft.com/copilot/autopilot/requirements). Asking Copilot about the pages needs a Microsoft 365 Copilot licence, and I did not find a statement of whether those questions also use credits.
 
 A knowledge base is a special library on a SharePoint site:
 
@@ -90,9 +90,9 @@ Whatever gets in, **everyone who can open the knowledge base can see it**.
 
 **4. People read it and ask questions.**
 
-**5. You keep it current.** You can add sources, or ask Copilot to check for updates from the sources. You can ask it to summarise the proposed changes before it changes a page.
+**5. You keep it current.** You can add sources, or ask Copilot to check for updates from the sources. You can ask it to summarise the proposed changes before it changes a page. Asking and updating need different permissions. To "Ask Copilot to answer questions by reading KB pages" you need "Permission to view the KB pages". To "Add sources, update KB pages, or check health with Copilot" you need "Permission to edit the knowledge base, and access to your sources", according to Microsoft's [permissions table](https://support.microsoft.com/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base). So a person who can only view the pages can ask a question, but cannot bring the pages up to date first. [Checking for source updates uses Copilot Credits](https://learn.microsoft.com/sharepoint/sharepoint-knowledge-base), and so does making them. I found nothing that says a reader is told when a page is behind its sources.
 
-![Animated: Copilot builds knowledge base pages from files, email and meetings. When a file changes, the pages stay as they were until someone asks Copilot to update them.](assets/images/sharepointknowledgebase/updates.svg)
+![Animated: Copilot builds knowledge base pages from files, email and meetings. By default, when a file changes, the pages stay as they were until someone asks Copilot to update them.](assets/images/sharepointknowledgebase/updates.svg)
 
 This is a place where the two read very differently. The documentation says:
 
@@ -124,7 +124,7 @@ To see the screens, Microsoft has screenshots of [creating and updating with Cop
 
 **Why it might help.** An agent that has only the raw files has to search them again for every question. Linked pages do some of that work once. Microsoft calls the pages "agent-friendly markdown files", but the announcement does not say why it chose Markdown. My own view: it is plain text with headings and links, so a person and a model can both read it.
 
-**Is it the LLM Wiki idea?** The shape is the same: source documents in, linked Markdown pages out. The method may not be. The announcement does not mention Andrej Karpathy or LLM Wiki. It talks about a "knowledge compilation engine" and a "knowledge base corpus map", and lists more work "building on our corpus map approach" as coming. A corpus map comes from the research below. I cannot tell how much of it is in the preview.
+**Is it the LLM Wiki idea?** The shape is the same: source documents in, linked Markdown pages out. The method may not be. The announcement does not mention Andrej Karpathy or LLM Wiki. It talks about a "knowledge compilation engine" and a "knowledge base corpus map", and lists more work "building on our corpus map approach" as coming. A corpus is a collection of documents, and the term corpus map comes from the research below. The paper defines it as "a navigation layer that organizes the corpus around its recurring entities". In practice, there is a page for each person, project or other thing that appears in several documents, and that page links to those documents. I cannot tell how much of this is in the preview.
 
 **Microsoft's figure.** The announcement says:
 
@@ -150,7 +150,7 @@ These are the overall scores across three test sets with GPT-5.5:
 | An LLM Wiki | 64.5 | 0.63 |
 | A corpus map | **72.6** | **0.43** |
 
-With GPT-5.5, the paper's LLM Wiki **used fewer tokens but did not give better answers** than the raw files. The corpus map did better on both. It builds a page for each person or thing that appears in several documents, and that page **links to every document that mentions it**.
+With GPT-5.5, the paper's LLM Wiki **used fewer tokens but did not give better answers** than the raw files. The corpus map did better on both. Its pages add to the documents instead of replacing them, and each one **links to every document that mentions its subject**.
 
 This is one paper, and its authors are testing their own method. I take it as a reason to keep links from every page back to its sources, not as proof that the product works. The paper does not test SharePoint Knowledge Base, and I have not found an independent test of the product.
 
@@ -170,7 +170,7 @@ This is one paper, and its authors are testing their own method. I take it as a 
 
 A knowledge base belongs to a **site**, not to a person. By default site members can edit it and site visitors can read it. Access to a page does not follow from access to the files behind it:
 
-| Situation | What happens |
+| Situation | What I expect from the documentation |
 |---|---|
 | I can open the Word document, but I have no access to the site | I cannot read the knowledge base. I can still read a single page if someone shares it with me |
 | I have access to the site, but I cannot open the Word document | I can read what Copilot took from it. The link to the document does not open |
@@ -199,7 +199,7 @@ Before I added a source, I would ask two questions. Is everyone who can read thi
 | A Microsoft 365 Copilot licence | To use Copilot in SharePoint |
 | Permission on the site | To create and edit the pages |
 
-Copilot in SharePoint asks me to approve the credit use before a task, and afterwards I can type `/cost` to see how many it used. Autopilot does not use that approval step. Microsoft's Fabric documentation gives the price of a Copilot Credit as [US$0.01](https://learn.microsoft.com/fabric/enterprise/copilot-credits-workspaces#pricing-and-usage). That is not a Knowledge Base page, and Microsoft also sells credits in advance at a discount. The Knowledge Base pages that I read do not say how many credits a task takes, so I would try one small task and check.
+Copilot in SharePoint asks you to approve the credit use before a task, and afterwards you can type `/cost` to see how many it used. Autopilot does not use that approval step. Microsoft's Fabric documentation gives the price of a Copilot Credit as [US$0.01](https://learn.microsoft.com/fabric/enterprise/copilot-credits-workspaces#pricing-and-usage). That is not a Knowledge Base page, and Microsoft also sells credits in advance at a discount. The Knowledge Base pages that I read do not say how many credits a task takes, so I would try one small task and check.
 
 ## Limits of the preview, and what Microsoft says is coming
 
@@ -259,7 +259,7 @@ A call recap published on 2 December answers a question about lifecycle manageme
 >
 > [Community call recap](https://techcommunity.microsoft.com/blog/drivingadoptionblog/sharepoint-flexible-sections--knowledge-base-november-2026-champions-community-c/4578829)
 
-The same recap says that better automatic ingestion is being developed. There is documentation for administrators and users, and a way to import from Confluence and from classic SharePoint wikis. Classic pages [become read-only](https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation) for existing organisations from 1 October 2028, although that page does not name the knowledge base as the replacement. Using it costs Copilot Credits, so I assume that Microsoft would like people to use it.
+The same recap says that better automatic ingestion is being developed. There is documentation for administrators and users, and a way to import from Confluence and from classic SharePoint wikis. Classic pages [become read-only](https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation) for existing organisations from 1 October 2028, although that page does not name the knowledge base as the replacement. Creating and updating a knowledge base with Copilot costs Copilot Credits, so I assume that Microsoft would like people to use it.
 
 **Microsoft has tried something like this before**
 
@@ -317,7 +317,16 @@ By default, neither changes by itself. With one person that is easy to remember.
 
 ### An AI Agent for a client
 
-I have not evaluated SharePoint Knowledge Base, and I have not analysed how Copilot processes email. I have, however, built an AI Agent for a client that implements this type of pattern in a very powerful, secure and cost-effective way.
+I have not used SharePoint Knowledge Base, although I have read what I could find from Microsoft about it. I have not analysed how Copilot processes email. I have, however, built an AI Agent for a client that implements this type of pattern.
+
+It is built on a customised version of Microsoft Dynamics 365 Sales and on Microsoft SharePoint, and it stores its wiki pages in Microsoft Dataverse.
+
+- The agent is told to check facts against the live records and documents, which win over a wiki page.
+- The agent can draft a page. A person reviews it and saves it as a draft or as verified.
+- A page keeps links to the records and documents that it was built from.
+- A warning shows when newer material has arrived since a page was written.
+
+Like a knowledge base, a shared page does not take on the permissions of its sources. Dataverse [security roles](https://learn.microsoft.com/power-platform/admin/security-roles-privileges) control who can read it, so the design relies on those readers already being able to see the underlying data.
 
 ### The wiki behind my blog assistant
 
@@ -332,16 +341,16 @@ The assistant used to search titles and tags. That finds a post called "Docker",
 The quotes are what make me trust it:
 
 - Every claim on a post page comes with a quote from the post.
-- The model picks sentence numbers, and a program copies the words, so the model never types a quote.
+- For most pages, the model picks sentence numbers and a program copies the words, so the model never types a quote.
 - A script checks that every quote is in the post, and the check runs before each deploy. On 20 December 2026 it passed 2,300 quotes, from 332 post pages and 25 topic pages.
 
-**The wiki is rebuilt when a post changes.** Each page records a fingerprint of its post. When I run `npm run wiki`, it rewrites the pages for new and changed posts, and the topic pages that use them.
+**The wiki is updated after a post changes.** Each page records a fingerprint of its post. When I run `npm run wiki`, it writes pages for new posts, rewrites the pages whose post changed, and updates most of the topic pages that use them. Eight topic pages are kept by hand, and the command leaves them alone.
 
-![Animated: a post changes, npm run wiki rewrites its page and topic pages, an audit checks every quote, and the site is deployed. A missing quote stops the build.](assets/images/sharepointknowledgebase/wiki-current.svg)
+![Animated: a post changes, npm run wiki rewrites its page and most topic pages that use it, an audit checks every quote, and the site is deployed. A missing quote stops the build.](assets/images/sharepointknowledgebase/wiki-current.svg)
 
-Like a knowledge base, my wiki needs someone to run the update. What it adds is a list of the pages that are behind their posts, and a build that stops when a quote has gone. I did not find either one described for the preview.
+Like a knowledge base, my wiki needs someone to run the update. What it adds is a list of the post pages that are behind their posts, and a build that stops when a quote has gone. I did not find either one described for the preview.
 
-That does not prove that a summary is right, but I can follow each claim back to a sentence that I wrote. Microsoft's health check for a knowledge base looks for incomplete source references, and Microsoft says that it "doesn’t verify accuracy". I would like to know whether a knowledge base can quote its sources and check the quotes in the same way.
+That does not prove that a summary is right, but I can follow each claim back to a sentence in my post. Microsoft's health check for a knowledge base looks for incomplete source references, and Microsoft says that it "doesn’t verify accuracy". I would like to know whether a knowledge base can quote its sources and check the quotes in the same way.
 
 ### The wiki in my DWI advisor experiment
 

@@ -8,6 +8,7 @@ import { useWikiGraph } from './useWikiGraph';
 import styles from './wiki.module.css';
 
 const EMPTY: WikiGraphData = { nodes: [], links: [] };
+const TIMELAPSE_MS = 12000;
 
 const SLIDERS: { group: 'Display' | 'Forces'; key: keyof Omit<GraphSettings, 'arrows'>; label: string; min: number; max: number; step: number }[] = [
   { group: 'Display', key: 'textFade', label: 'Text fade threshold', min: 0.2, max: 3, step: 0.1 },
@@ -27,32 +28,38 @@ export default function WikiGraphView() {
   const [category, setCategory] = useState('');
   const [panel, setPanel] = useState(false);
   const [fitSignal, setFitSignal] = useState(0);
-  const [shown, setShown] = useState<number | null>(null);   // nodes revealed by the time-lapse
+  const [playing, setPlaying] = useState(false);             // the time-lapse
+  const [shown, setShown] = useState<number | null>(null);   // nodes revealed by it so far
 
   // ?q=tag opens the graph already searched
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get('q');
     if (query) setFilter(f => ({ ...f, query }));
-    setPanel(window.innerWidth >= 900);
   }, []);
 
   const filtered = useMemo(() => (data ? filterGraph(data, filter) : EMPTY), [data, filter]);
   const order = useMemo(() => timelineOrder(filtered), [filtered]);
-  const graph = useMemo(() => {
-    if (shown === null) return filtered;
-    const visible = new Set(order.slice(0, shown));
-    return {
-      nodes: filtered.nodes.filter(n => visible.has(n.id)),
-      links: filtered.links.filter(l => visible.has(l.source) && visible.has(l.target)),
-    };
-  }, [filtered, order, shown]);
+  // The time-lapse keeps the whole layout and camera still and only reveals nodes, so the scale does not jump
+  const revealed = useMemo(() => (shown === null ? undefined : new Set(order.slice(0, shown))), [order, shown]);
+  const counts = useMemo(() => (revealed
+    ? { nodes: revealed.size, links: filtered.links.filter(l => revealed.has(l.source) && revealed.has(l.target)).length }
+    : { nodes: filtered.nodes.length, links: filtered.links.length }), [filtered, revealed]);
 
+  // Plays the whole time-lapse in TIMELAPSE_MS, following the screen's own frames so that it runs evenly
   useEffect(() => {
-    if (shown === null) return;
-    if (shown >= order.length) { setShown(null); return; }
-    const timer = setTimeout(() => setShown(shown + Math.max(1, Math.ceil(order.length / 120))), 90);
-    return () => clearTimeout(timer);
-  }, [shown, order]);
+    if (!playing) { setShown(null); return; }
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const count = Math.floor((order.length * (now - start)) / TIMELAPSE_MS);
+      if (count >= order.length) { setPlaying(false); return; }
+      setShown(Math.max(0, count));
+      frame = requestAnimationFrame(tick);
+    };
+    setShown(0);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, order]);
 
   const categories = useMemo(() => [...new Set((data?.nodes ?? []).map(n => n.category).filter((c): c is string => !!c))].sort(), [data]);
 
@@ -73,7 +80,7 @@ export default function WikiGraphView() {
   return (
     <div className={styles.graphPage}>
       <h1 className={styles.srOnly}>Wiki graph</h1>
-      {data && <GraphCanvas graph={graph} settings={settings} category={category || undefined} fitSignal={fitSignal} onOpen={open} />}
+      {data && <GraphCanvas graph={filtered} revealed={revealed} settings={settings} category={category || undefined} fitSignal={fitSignal} onOpen={open} />}
       {!data && <p className={styles.graphMessage}>{failed ? 'The graph could not be loaded. Try reloading the page.' : 'Loading the wiki…'}</p>}
 
       <div className={styles.graphBar}>
@@ -87,7 +94,7 @@ export default function WikiGraphView() {
         />
         <button type="button" className={styles.button} aria-expanded={panel} onClick={() => setPanel(p => !p)}>Settings</button>
         <button type="button" className={styles.button} onClick={() => setFitSignal(n => n + 1)}>Fit</button>
-        <button type="button" className={styles.button} onClick={() => setShown(s => (s === null ? 1 : null))}>{shown === null ? 'Animate' : 'Stop'}</button>
+        <button type="button" className={styles.button} onClick={() => setPlaying(p => !p)}>{playing ? 'Stop' : 'Animate'}</button>
       </div>
 
       {panel && (
@@ -132,7 +139,7 @@ export default function WikiGraphView() {
         </div>
       )}
 
-      <p className={styles.status} aria-live="polite">{data ? `${graph.nodes.length} nodes, ${graph.links.length} links` : ''}</p>
+      <p className={styles.status} aria-live="polite">{data ? `${counts.nodes} nodes, ${counts.links} links` : ''}</p>
     </div>
   );
 }

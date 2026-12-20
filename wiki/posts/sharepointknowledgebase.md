@@ -3,38 +3,38 @@ type: post
 slug: sharepointknowledgebase
 title: "SharePoint Knowledge Base"
 date: "2026-12-20"
-builds_on: ["localagent2"]
-topics: ["knowledge-management", "copilot-integration", "llm-wiki-pattern", "information-architecture"]
-tools: ["SharePoint", "Copilot", "Autopilot", "Claude Code"]
+builds_on: ["localagent2", "azurefoundryagent7", "azurefoundryagent8"]
+topics: ["sharepoint-knowledge-base", "copilot-integration", "llm-wiki-pattern", "information-architecture"]
+tools: ["SharePoint", "Microsoft Copilot", "Microsoft Dynamics 365", "Microsoft Dataverse", "Claude Code"]
 status: current
 checked: "2026-12-20"
-source_hash: "992d92b991b6"
+source_hash: "e43d477d9570"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I describe the SharePoint Knowledge Base preview from Microsoft's documentation and announcement. I compare it with the LLM Wiki pattern, and set out its limits and how committed Microsoft looks. I have not evaluated the preview.
+**Summary.** I explore the Microsoft preview of SharePoint Knowledge Base, which uses Copilot to transform scattered team information into a structured set of linked pages. I compare this approach to the LLM Wiki pattern and discuss the current limitations and future outlook of the feature.
 
 ## What I did
-- I read Microsoft's documentation and announcements about SharePoint Knowledge Base.
-- I compared it with the LLM Wiki pattern.
-- I set out its limits, its permissions and what I could not find out.
+- I reviewed Microsoft's documentation and announcements regarding the SharePoint Knowledge Base preview.
+- I compared the SharePoint Knowledge Base architecture to the LLM Wiki pattern.
+- I described the wikis and the AI Agent that I have built.
 
 ## Claims
-- The system transforms scattered team information into a small set of linked pages.
+- The SharePoint Knowledge Base uses Copilot to turn scattered files, emails, and meetings into a small set of linked pages.
   > "The idea is to turn those sources into **a small set of linked pages** about the team's guidance, decisions and procedures."
-- Copilot writes the pages when someone asks for them, and that person can say which questions the pages should answer.
-  > "**The pages are written when someone asks for them.** That person can say which questions the pages should answer."
-- Access to a page does not follow from access to the underlying source files.
+- The system allows users to define the purpose, sources, and questions the knowledge base should address.
+  > "In Copilot in SharePoint you give it a name, a purpose, links to the sources, the questions it should answer and how to organise it."
+- Access to a knowledge base page does not automatically follow the permissions of the underlying source files.
   > "Access to a page does not follow from access to the files behind it:"
-- The SharePoint Knowledge Base is currently in a preview state.
-  > "Microsoft is previewing SharePoint Knowledge Base."
-- I have not evaluated the SharePoint Knowledge Base or analyzed how Copilot processes email.
-  > "I have not evaluated SharePoint Knowledge Base, and I have not analysed how Copilot processes email."
-- I built an AI Agent for a client that implements this pattern in a secure and cost-effective way.
-  > "I have, however, built an AI Agent for a client that implements this type of pattern in a very powerful, secure and cost-effective way."
+- I have built an AI Agent for a client that implements a similar pattern using Dynamics 365 and SharePoint.
+  > "I have, however, built an AI Agent for a client that implements this type of pattern."
+- I have not used the SharePoint Knowledge Base feature myself.
+  > "I have not used SharePoint Knowledge Base, although I have read what I could find from Microsoft about it."
+- The current preview does not provide a date for general availability.
+  > "It gives no date for general availability."
 
 ## Outcome
-The shape of SharePoint Knowledge Base matches the LLM Wiki pattern: source documents go in and linked Markdown pages come out. Separately, I have built an AI Agent for a client that implements this type of pattern.
+I concluded that while the SharePoint Knowledge Base follows a promising pattern for organizing information, it is currently in a preview state with several unknown variables regarding its future availability and cost structure.
 
 ## Caveats
-I have not evaluated SharePoint Knowledge Base, and I have not analysed how Copilot processes email.
+I have not analyzed how Copilot processes email or used the specific SharePoint Knowledge Base feature myself.

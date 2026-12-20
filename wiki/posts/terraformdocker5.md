@@ -10,6 +10,7 @@ topics: ["terraform", "kubernetes", "modules", "environments"]
 tools: ["Terraform", "Kubernetes", "kind", "git"]
 status: current
 checked: "2026-11-30"
+source_hash: "a129bcb8393f"
 ---
 
 **Summary.** I run the site as dev, UAT and prod namespaces on one Kubernetes cluster, deployed from separate Terraform directories that pin a tagged version of one shared module. A change goes through UAT feedback before the fixed version is released to prod.

@@ -8,6 +8,7 @@ topics: [webllm, webgpu, ollama, agent-loop, prompt-based-tool-calling, quantisa
 tools: [WebLLM, Ollama, Qwen, React, Jina]
 status: partly-outdated
 checked: "2026-11-06"
+source_hash: "e63030ff7dd9"
 ---
 
 **Summary.** The 💬 assistant on this blog runs an agent loop in the visitor's browser, with tools over the post data, and with two interchangeable model backends: WebLLM in the browser, or a hosted Ollama server.

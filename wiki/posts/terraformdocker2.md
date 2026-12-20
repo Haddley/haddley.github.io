@@ -10,6 +10,7 @@ topics: ["terraform", "docker", "aspnet-core"]
 tools: ["Terraform", "Docker Desktop", "ASP.NET Core"]
 status: current
 checked: "2026-11-30"
+source_hash: "d1ad0efd01d8"
 ---
 
 **Summary.** I put a small C# web site into Terraform on Docker Desktop. I change its title and colour, then its code, then scale it to three copies, and look at what Terraform replaces each time.

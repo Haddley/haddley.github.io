@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS: GraphSettings = {
 export const NODE_COLOURS = { post: '#5b8fd9', topic: '#c98500', tag: '#199e70' } as const;
 const HIGHLIGHT = '#f59e0b';
 const BACKGROUND = '#0f1b2d';
+const APPEAR_MS = 700;        // how long a node takes to fade and grow in during the time-lapse
 
 type Node = WikiNode & SimulationNodeDatum & { x: number; y: number; degree: number };
 type Link = { source: Node; target: Node; kind: string };
@@ -38,6 +39,7 @@ interface Props {
   settings: GraphSettings;
   onOpen: (id: string) => void;
   currentId?: string;            // the page being read, drawn highlighted
+  revealed?: Set<string>;        // during the time-lapse, the nodes drawn so far; the layout stays put
   category?: string;             // highlight the posts of one category
   compact?: boolean;             // the small local graph: the wheel scrolls the page unless Ctrl is held
   onHover?: (node: WikiNode | null) => void;
@@ -57,10 +59,10 @@ export default function GraphCanvas(props: Props) {
     return () => { created.destroy(); engine.current = null; };
   }, []);
 
-  const { graph, settings, currentId, category, fitSignal } = props;
+  const { graph, settings, currentId, category, fitSignal, revealed } = props;
   useEffect(() => { engine.current?.setGraph(graph); }, [graph]);
   useEffect(() => { engine.current?.setForces(); }, [settings]);
-  useEffect(() => { engine.current?.redraw(); }, [currentId, category]);
+  useEffect(() => { engine.current?.redraw(); }, [currentId, category, revealed]);
   useEffect(() => { engine.current?.refit(); }, [fitSignal]);
 
   return (
@@ -89,6 +91,8 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
   let lit: Node | null = null;             // the node the highlight is fading around
   let fade = 0;
   let frame = 0;
+  let timeline = false;                    // the time-lapse is running
+  const born = new Map<string, number>();  // when the time-lapse first showed each node
   let dragged: Node | null = null;
   let panning = false;
   let moved = 0;
@@ -187,7 +191,24 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
   }
 
   function draw() {
-    const { settings, currentId, category, compact } = propsRef.current!;
+    const { settings, currentId, category, compact, revealed } = propsRef.current!;
+    const now = performance.now();
+    if (revealed) {
+      if (!timeline) born.clear();
+      for (const id of revealed) if (!born.has(id)) born.set(id, now);
+    } else if (timeline) {
+      for (const n of nodes) if (!born.has(n.id)) born.set(n.id, now);   // stopped early: fade the rest in
+    }
+    timeline = !!revealed;
+    let appearing = false;
+    /** 0 when a node has just been revealed, 1 once it is fully there (eased). */
+    const appear = (id: string) => {
+      const since = born.get(id);
+      if (since === undefined || calm.matches) return 1;
+      const t = Math.min(1, (now - since) / APPEAR_MS);
+      if (t < 1) appearing = true;
+      return 1 - (1 - t) ** 3;
+    };
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.fillStyle = BACKGROUND;
     context.fillRect(0, 0, width, height);
@@ -198,8 +219,10 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
     const scale = Math.min(Math.max(view.k, 0.45), 2);
 
     for (const { source, target, kind } of links) {
+      if (revealed && !(revealed.has(source.id) && revealed.has(target.id))) continue;
+      const here = Math.min(appear(source.id), appear(target.id));
       const on = lit !== null && (source === lit || target === lit);
-      context.globalAlpha = on ? 0.4 + 0.6 * fade : 0.4 * (1 - 0.85 * fade);
+      context.globalAlpha = (on ? 0.4 + 0.6 * fade : 0.4 * (1 - 0.85 * fade)) * here;
       context.strokeStyle = on && fade > 0.3 ? HIGHLIGHT : '#8ea3c4';
       context.lineWidth = settings.linkThickness * Math.min(Math.max(view.k, 0.6), 1.6);
       context.beginPath();
@@ -224,11 +247,13 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
     context.textAlign = 'center';
     context.textBaseline = 'top';
     for (const n of nodes) {
-      const x = sx(n), y = sy(n), r = radius(n) * scale;
+      if (revealed && !revealed.has(n.id)) continue;
+      const here = appear(n.id);
+      const x = sx(n), y = sy(n), r = radius(n) * scale * (0.3 + 0.7 * here);
       if (x < -100 || y < -100 || x > width + 100 || y > height + 100) continue;
       const dimmed = category ? n.category !== category : false;
       const strong = n.id === currentId || (!!category && n.category === category);
-      context.globalAlpha = (dimmed ? 0.22 : 1) * (isLit(n) ? 1 : 1 - 0.85 * fade);
+      context.globalAlpha = (dimmed ? 0.22 : 1) * (isLit(n) ? 1 : 1 - 0.85 * fade) * here;
       context.fillStyle = strong || (n === lit && fade > 0.3) ? HIGHLIGHT : NODE_COLOURS[n.type];
       context.beginPath();
       context.arc(x, y, r, 0, Math.PI * 2);
@@ -247,7 +272,7 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
       if (isLit(n)) alpha = Math.max(alpha, fade);
       if (alpha <= 0.02) continue;
       const label = n.title.length > 44 ? `${n.title.slice(0, 42)}…` : n.title;
-      context.globalAlpha = alpha;
+      context.globalAlpha = alpha * here;
       context.lineWidth = 3;
       context.strokeStyle = BACKGROUND;
       context.strokeText(label, x, y + r + 3);
@@ -255,6 +280,7 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
       context.fillText(label, x, y + r + 3);
     }
     context.globalAlpha = 1;
+    if (appearing) redraw();
   }
 
   // ---- pointer, wheel and size --------------------------------------------------------------------------
@@ -268,6 +294,7 @@ function createEngine(wrap: HTMLDivElement, canvas: HTMLCanvasElement, propsRef:
     let best: Node | null = null, bestDistance = Infinity;
     const scale = Math.min(Math.max(view.k, 0.45), 2);
     for (const n of nodes) {
+      if (propsRef.current!.revealed && !propsRef.current!.revealed.has(n.id)) continue;
       const distance = Math.hypot(n.x * view.k + view.x - x, n.y * view.k + view.y - y);
       if (distance <= radius(n) * scale + 6 && distance < bestDistance) { best = n; bestDistance = distance; }
     }

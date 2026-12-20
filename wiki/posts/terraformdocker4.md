@@ -10,6 +10,7 @@ topics: ["terraform", "kubernetes", "kind"]
 tools: ["Terraform", "Kubernetes", "kind", "kubectl"]
 status: current
 checked: "2026-11-30"
+source_hash: "2e6ee34f1ed2"
 ---
 
 **Summary.** I let Terraform create a Kubernetes cluster and the objects in it. Then I delete a pod, delete a Deployment, scale, roll out new code and break a copy, to see what Terraform does and what Kubernetes does.

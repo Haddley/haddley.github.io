@@ -49,7 +49,9 @@ function sentencesOf(body) {
     }
     const text = line.replace(/^([-*]|\d+\.)\s+/, '').replace(/^>\s*/, '');
     for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-Z0-9`*"\[(])/)) {
-      const s = sentence.trim();
+      let s = sentence.trim();
+      // Splitting can cut a bold run in half, which would leave stray asterisks in the quote
+      if (s.split('**').length % 2 === 0) s = s.replaceAll('**', '');
       if (s.length >= 30 && s.length <= 420 && !/^\*?[A-Za-z0-9 ,'-]{0,40}\*?$/.test(s) && !s.includes('"')) out.push({ text: s, section });
     }
   }

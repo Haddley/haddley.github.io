@@ -2,40 +2,40 @@
 type: concept
 slug: claude-code
 title: "Claude Code"
-description: "I use Claude Code as a versatile tool to automate complex tasks ranging from hardware programming and 3D design to software development and data integration."
+description: "I use Claude Code to automate complex tasks ranging from hardware programming and 3D design to software development."
 posts: [claudecode17, singsaber, 3dprinting3, claudecode16, attiny1, specdriven3, specdriven4, specdriven1, specdriven2, businesscentralmcpclaudecode]
 status: current
-checked: "2026-12-19"
-source_hash: "ef8d4e551cca"
+checked: "2026-12-20"
+source_hash: "fcaca5288f9d"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I use Claude Code as a versatile tool to automate complex tasks ranging from hardware programming and 3D design to software development and data integration. It assists me in navigating technical hurdles like toolchain configurations, hardware constraints, and complex integration workflows.
+**Summary.** I use Claude Code to automate complex tasks ranging from hardware programming and 3D design to software development. It integrates with various systems through the Model Context Protocol and can be compared against other spec-driven AI tools to evaluate its capabilities.
 
 ## The idea
-- Claude Code automates repetitive tasks like beatmap creation and 3D model design.
-- It helps navigate hardware programming by suggesting correct toolchains and identifying configuration issues.
-- I use it to integrate external systems through the Model Context Protocol.
-- It serves as a partner in comparing and selecting different AI development workflows.
-- It can be used to build custom skills that outperform official plugins for specific offline tasks.
+- Claude Code automates repetitive tasks like creating beatmaps and integrating lyrics into games.
+- It assists in hardware projects by helping to program microcontrollers and design 3D-printed enclosures.
+- It integrates with external systems via the Model Context Protocol to access live data.
+- It can be compared against other tools to evaluate its performance in spec-driven development.
+- It works alongside custom skills and official plugins to perform specific tasks like XML generation.
 
 ## Claims
 - I used Claude Code to automate the creation of beatmaps and the integration of timed lyrics.
   > "It runs in a VR headset's web browser with nothing to install, and its code is published under the MIT licence." — singsaber
-- I designed 3D models with Claude Code after measuring the original from a photo.
+- I designed 3D printed parts with Claude Code after measuring the original from a photo.
   > "The bar has no hole in the middle." — 3dprinting3
-- Claude Code helped me program an ATtiny85 by suggesting the correct Homebrew tap and identifying fuse settings.
+- I used Claude Code to program a bare ATtiny85 through a USB programmer.
   > "It asked me to choose, and it recommended trusting the osx-cross/avr tap." — attiny1
-- I connect Claude Code to a built-in Model Context Protocol server in Business Central.
-  > "Business Central now ships its own Model Context Protocol (MCP) server, built directly into the product." — businesscentralmcpclaudecode
-- My custom skill is better for offline work than the official Dataverse plugin.
-  > "My instructions have a long numbered list of rules about exactly those failures, and I learned every one of them the hard way." — claudecode16
-- Claude Code uses a project-scoped .mcp.json file for specific configurations.
+- Claude Code uses a project-scoped .mcp.json file to connect to the Model Context Protocol.
   > "Claude Desktop reads its MCP servers from `claude_desktop_config.json`; Claude Code reads them from a project-scoped `.mcp.json` file instead, the same file my earlier RAG series used for a local MCP server." — businesscentralmcpclaudecode
-- Claude Code can help manage hardware constraints like limited space and specific cable paths.
-  > "There is also not a lot of room between where the light will be mounted and the rear mudguard." — 3dprinting3
-- Claude Code can assist in developing complex software features like Programmer and Statistics modes.
-  > "The calculation engine (`calculator-logic.js`) is separated from the DOM wiring (`calculator.js`), so it is directly testable: twelve tests cover the four operations, chained entry, decimal input, and division by zero." — specdriven1
+- I compared the official Microsoft Dataverse plugin for Claude Code to my custom-built skill.
+  > "The Dataverse MCP server handles simple reads and small writes, the Python SDK handles bulk work, the Dataverse CLI handles data commands, and the PAC CLI handles solutions and tenant operations." — claudecode16
+- The official plugin for Claude Code performs environment-first updates.
+  > "Its metadata skill is environment-first: it makes changes in the environment and exports the XML, instead of writing XML by hand as my `dv-generate` skill does." — claudecode16
+- The Model Context Protocol server provides live data even though the tools are read-only.
+  > "The server exposes its pages as read-only tools, but they still return live data from your company." — businesscentralmcpclaudecode
+- I used a specific configuration to limit the tools available to Claude Code.
+  > "To control exactly which APIs Claude Code could see, I created a new configuration instead of relying on the dynamic default." — businesscentralmcpclaudecode
 
 ## What I concluded
-Claude Code functions as a powerful multi-purpose assistant that bridges the gap between software, hardware, and data systems. It excels when I use it to automate repetitive logic, navigate complex configurations, and integrate external data sources.
+Claude Code serves as a versatile assistant for both physical engineering and software development. It provides a flexible framework that can be extended with custom skills and external protocols to handle diverse technical requirements.

@@ -10,6 +10,7 @@ topics: ["terraform", "infrastructure-as-code", "docker"]
 tools: ["Terraform", "Docker Desktop", "nginx"]
 status: current
 checked: "2026-11-30"
+source_hash: "e8149b6506f3"
 ---
 
 **Summary.** I write one small Terraform file that pulls the public nginx image and runs it in Docker Desktop. I then use plan, apply, a port change, a container deleted by hand and destroy to see how Terraform behaves.

@@ -10,6 +10,7 @@ topics: ["terraform", "kubernetes", "terraform-test", "ci-cd"]
 tools: ["Terraform", "Kubernetes", "PostgreSQL", "GitHub Actions"]
 status: current
 checked: "2026-11-30"
+source_hash: "cf8c2b5e2410"
 ---
 
 **Summary.** I try five Terraform odds and ends on the Kubernetes environments from the series: for_each against count, terraform test for the shared module, a pipeline with a gate before prod, a data source that reads another directory's state, and terraform import.

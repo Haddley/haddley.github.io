@@ -10,6 +10,7 @@ topics: ["terraform", "docker", "sql-server", "t-sql"]
 tools: ["Terraform", "SQL Server", "Docker Desktop", "T-SQL"]
 status: current
 checked: "2026-11-30"
+source_hash: "528c17a9b6c3"
 ---
 
 **Summary.** I add a SQL Server container to the C# site, write the data access as T-SQL stored procedures, and watch what Terraform replaces, keeps and refuses to destroy.

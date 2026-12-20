@@ -10,6 +10,7 @@ topics: [rules-first-design, minnesota-dwi, citations, llm-comparison, cost-per-
 tools: [Ollama, qwen2.5, GPT-5.5, DeepSeek, Azure Container Apps]
 status: current
 checked: "2026-11-06"
+source_hash: "8dc3acdf4f2a"
 ---
 
 **Summary.** I put three first-degree felony DWI cases to six advisors and scored five points that the Minnesota statutes settle. A rules-first advisor, which uses a small model only to read the person's words, got every point right and cited the section for each.

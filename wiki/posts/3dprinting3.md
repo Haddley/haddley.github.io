@@ -10,6 +10,7 @@ topics: [openscad, reverse-engineering, image-fitting, rear-light, parametric-de
 tools: [OpenSCAD, Claude Code, Bambu Studio]
 status: current
 checked: "2026-11-06"
+source_hash: "02e8832cdb7d"
 ---
 
 **Summary.** I printed a new back half for a rear light, in two versions: one that fits the small gap behind a bike mudguard, and one that lets the cable leave through the side. I designed them with Claude Code and measured the original from a photo. Design 2 is the one on the bike.

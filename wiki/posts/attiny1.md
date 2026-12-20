@@ -10,6 +10,7 @@ topics: [attiny85, avrdude, microcontroller-fuses, toolchain-setup, hardware-ver
 tools: [Claude Code, Tinkercad, avrdude, Homebrew, Tiny AVR Programmer]
 status: current
 checked: "2026-11-06"
+source_hash: "ec48d7e12023"
 ---
 
 **Summary.** I used Claude Code to program a bare ATtiny85 through a USB programmer on an Apple Silicon Mac, after simulating the circuit in Tinkercad. The surprises were in the toolchain and the fuse settings, not the wiring.
