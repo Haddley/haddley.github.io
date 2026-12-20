@@ -343,6 +343,16 @@ Like a knowledge base, my wiki needs someone to run the update. What it adds is 
 
 That does not prove that a summary is right, but I can follow each claim back to a sentence that I wrote. Microsoft's health check for a knowledge base looks for incomplete source references, and Microsoft says that it "doesn’t verify accuracy". I would like to know whether a knowledge base can quote its sources and check the quotes in the same way.
 
+### The wiki in my DWI advisor experiment
+
+I also used a wiki in an experiment that gives information about Minnesota DWI law. I described how it is built in [Azure Foundry Agent (Part 6)](/posts/azurefoundryagent7/), and I tested the advisor in [Part 7](/posts/azurefoundryagent8/).
+
+An AI drafted the wiki claims, each with a word-for-word quote from a statute or court decision, and a script checks that each quote is in its source. The advisor works from rules written in Python, which were derived from the wiki. A script can check that each citation appears in the wiki, but nothing compares the figures in the code with the quotes.
+
+The first half is similar to SharePoint Knowledge Base: documents are turned into pages before anyone asks a question. The second half is different. A knowledge base is meant to be read and used by people and agents, while my wiki is a step on the way to rules in code. My wiki also has a quote check and ranks statutes above other sources, and I did not find either one described for the preview.
+
+It is an experiment, and no lawyer has reviewed the rules.
+
 ## References
 
 - [Plan and set up SharePoint Knowledge Base (preview)](https://learn.microsoft.com/sharepoint/sharepoint-knowledge-base)
