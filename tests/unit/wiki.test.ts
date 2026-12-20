@@ -23,15 +23,20 @@ const graph: WikiGraphData = {
 const ids = (g: WikiGraphData) => g.nodes.map(n => n.id);
 
 describe('wiki graph', () => {
-  it('hides tags until asked, and can hide orphans', () => {
-    expect(ids(filterGraph(graph, DEFAULT_FILTER))).toEqual(['posts/one', 'posts/two', 'posts/alone', 'topics/docker']);
-    expect(ids(filterGraph(graph, { ...DEFAULT_FILTER, orphans: false }))).toEqual(['posts/one', 'posts/two', 'topics/docker']);
+  it('shows tags by default, can hide them, and can hide orphans', () => {
+    expect(ids(filterGraph(graph, DEFAULT_FILTER))).toEqual(['posts/one', 'posts/two', 'posts/alone', 'topics/docker', 'tags/containers']);
+    expect(ids(filterGraph(graph, { ...DEFAULT_FILTER, tags: false }))).toEqual(['posts/one', 'posts/two', 'posts/alone', 'topics/docker']);
+    expect(ids(filterGraph(graph, { ...DEFAULT_FILTER, orphans: false }))).toEqual(['posts/one', 'posts/two', 'topics/docker', 'tags/containers']);
   });
 
   it('searches titles, categories and tags, and keeps only links between matches', () => {
     expect(ids(filterGraph(graph, { ...DEFAULT_FILTER, query: 'docker devops' }))).toEqual(['posts/one', 'posts/two']);
-    expect(ids(filterGraph(graph, { ...DEFAULT_FILTER, query: 'containers' }))).toEqual(['posts/one']);
-    expect(filterGraph(graph, { ...DEFAULT_FILTER, query: 'containers' }).links).toEqual([]);
+    const noTags = { ...DEFAULT_FILTER, tags: false, query: 'containers' };
+    expect(ids(filterGraph(graph, noTags))).toEqual(['posts/one']);
+    expect(filterGraph(graph, noTags).links).toEqual([]);
+    // With tags shown, the tag itself matches, and its link to the post stays
+    expect(ids(filterGraph(graph, { ...DEFAULT_FILTER, query: 'containers' }))).toEqual(['posts/one', 'tags/containers']);
+    expect(filterGraph(graph, { ...DEFAULT_FILTER, query: 'containers' }).links).toHaveLength(1);
   });
 
   it('finds the neighbours of a page to a depth, in both directions', () => {

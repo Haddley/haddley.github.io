@@ -29,7 +29,7 @@ export interface WikiFilter {
   orphans: boolean;
 }
 
-export const DEFAULT_FILTER: WikiFilter = { query: '', topics: true, tags: false, orphans: true };
+export const DEFAULT_FILTER: WikiFilter = { query: '', topics: true, tags: true, orphans: true };
 
 /** The document page for a node. Tags have no page. */
 export function wikiHref(id: string): string | null {

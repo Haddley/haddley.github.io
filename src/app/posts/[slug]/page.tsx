@@ -4,6 +4,7 @@ import { getPostById, getAllPosts, getSeriesNavigation } from '@/lib/posts';
 import { getMarkdownPost } from '@/lib/markdown';
 import { categoryNameToSlug } from '@/lib/categories';
 import { getTopicsForPost } from '@/lib/topics';
+import { loadWiki } from '@/lib/wiki';
 import { getCategoryCount } from '@/lib/category-counts';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -67,6 +68,8 @@ export default async function PostPage({ params }: PostPageProps) {
   const markdownPost = await getMarkdownPost(slug);
   const { name: seriesName, previous, next } = await getSeriesNavigation(post);
   const topics = getTopicsForPost(slug);
+  // Not every post has a wiki page: a post with too little text to summarise has none
+  const hasWikiPage = (await loadWiki()).docs.has(`posts/${slug}`);
 
   return (
     <>
@@ -135,6 +138,24 @@ export default async function PostPage({ params }: PostPageProps) {
                     {topic.title}
                   </Link>
                 ))}
+                {hasWikiPage && (
+                  <Link
+                    href={`/wiki/posts/${slug}/`}
+                    prefetch={false}
+                    title="The wiki page for this post: its claims, each with a quote, and links to related pages"
+                    style={{
+                      background: 'rgba(245, 158, 11, 0.12)',
+                      color: '#92400e',
+                      padding: '4px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.85rem',
+                      fontWeight: '600',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Wiki page
+                  </Link>
+                )}
                 {post.tags && (Array.isArray(post.tags) ? post.tags : [post.tags]).filter(Boolean).length > 0 && (
                   <>
                     {(Array.isArray(post.tags) ? post.tags : [post.tags]).filter(Boolean).map((tag) => (
