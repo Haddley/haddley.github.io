@@ -35,7 +35,7 @@ The idea is to turn those sources into **a small set of linked pages** about the
 | Pages are updated | When someone asks, or edits them | Only then by default, in the preview |
 | Pages are read | Later, when a person or an agent needs an answer | As often as needed |
 
-Writing and updating with Copilot uses Copilot Credits. The pages can still be read when no credits are available.
+Writing and updating with Copilot uses Copilot Credits. Microsoft says that people can still read the pages when no credits are available, which means a person opening a page. An agent that reads a page and answers from it uses tokens every time, and someone pays for them. Microsoft includes some Copilot use in the licence price and [bills other use in credits](https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business). [Autopilot is billed in credits](https://learn.microsoft.com/copilot/autopilot/requirements). Asking Copilot about the pages needs a Microsoft 365 Copilot licence, and I did not find a statement of whether those questions also use credits.
 
 A knowledge base is a special library on a SharePoint site:
 
