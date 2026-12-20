@@ -144,17 +144,46 @@ These are the overall scores across three test sets with GPT-5.5:
 
 ![Animated chart. Answer quality: raw files 66.1, LLM Wiki 64.5, corpus map 72.6. Input tokens per question relative to raw files: 1.00, 0.63 and 0.43.](assets/images/sharepointknowledgebase/results.svg)
 
-| What the agent had | Quality (higher is better) | Input tokens per question |
+| What the agent had | Quality (higher is better) | Input tokens compared with raw files |
 |---|---|---|
 | The raw files | 66.1 | 1.00 (the baseline) |
 | An LLM Wiki | 64.5 | 0.63 |
 | A corpus map | **72.6** | **0.43** |
+
+How to read the table. Tokens are the pieces of text a model reads. The paper counts the input tokens the agent used across all its steps to answer one question, then divides by the count for the raw files, so the raw files are 1.00 by definition. A value of 0.43 means a little under half as many tokens as the raw files, not 0.43 of one token. The paper combines the three test sets with a geometric mean. Quality is an average of several scores for each test set, such as whether the agent found the right documents and how a model judged the correctness and completeness of the answer. It is not a percentage of answers that were right.
 
 With GPT-5.5, the paper's LLM Wiki **used fewer tokens but did not give better answers** than the raw files. The corpus map did better on both. Its pages add to the documents instead of replacing them, and each one **links to every document that mentions its subject**.
 
 This is one paper, and its authors are testing their own method. I take it as a reason to keep links from every page back to its sources, not as proof that the product works. The paper does not test SharePoint Knowledge Base, and I have not found an independent test of the product.
 
 **Building the pages costs money too.** For one test set of 2,819 documents, the paper reports US$4,732 to build its corpus map with GPT-5.5 and US$75 with a smaller model. When GPT-5.5 answered the questions, quality was 76.6 with the expensive map, 73.6 with the cheap one and 65.6 with the raw files. These are the paper's model costs, not Copilot prices.
+
+:::fireside-chat The paper's LLM Wiki meets the corpus map
+
+**LLM Wiki:** In the paper, the model writes linked pages from the documents, and the agent reads my pages.
+
+**Corpus map:** I keep the documents. My pages are about the things that appear in them, such as a person or a project, and each page links to every document that mentions its subject.
+
+**LLM Wiki:** Across the three test sets with GPT-5.5, I used 0.63 of the raw files' input tokens.
+
+**Corpus map:** I used 0.43, and my quality score was 72.6 against your 64.5.
+
+**LLM Wiki:** The raw files scored 66.1, so I did slightly worse than having no help at all.
+
+**Corpus map:** That is what the table says. The paper does not tell us that this is the only reason I did better, so I would not claim it.
+
+**LLM Wiki:** Building you was not cheap. On one test set it cost US$4,732 with GPT-5.5.
+
+**Corpus map:** Or US$75 with a smaller model, and the answers scored 73.6 instead of 76.6. Both are still above the raw files at 65.6.
+
+**LLM Wiki:** Microsoft's announcement mentions you. Are you inside SharePoint Knowledge Base?
+
+**Corpus map:** The announcement labels its results chart "the knowledge base corpus map" and lists "building on our corpus map approach" as coming work. It says the pages are made by a "knowledge compilation engine", but it does not describe how that engine works.
+
+**LLM Wiki:** So the announcement connects you to the product, and the detail is missing.
+
+**Corpus map:** Yes. Microsoft has not said enough about the inside of the product for me to say how much of me is in the preview. The paper tests me, not the product.
+:::
 
 ## Who can see what
 
@@ -363,6 +392,36 @@ An AI drafted the wiki claims, each with a word-for-word quote from a statute or
 The first half is similar to SharePoint Knowledge Base: an AI turns source documents into pages. The second half is different. A knowledge base is meant to be read and used by people and agents, while my wiki is a step on the way to rules in code. My wiki also has a quote check and ranks statutes above other sources, and I did not find either one described for the preview.
 
 It is an experiment, and no lawyer has reviewed the rules.
+
+## An aside: is it a second brain?
+
+People often call this pattern a "second brain". I met the phrase in a YouTube Short with the title ["The CEOs of Y Combinator and Obsidian just put their second brain tools on GitHub completely free."](https://www.youtube.com/shorts/eQ7DDLUAuNs) Many tutorials on the LLM Wiki use it too.
+
+:::brain-power
+Before you read on: who writes the pages of a second brain, and who reads them?
+:::
+
+The phrase comes from Tiago Forte's 2022 book *Building a Second Brain*, which is about notes that you write and organise yourself. I checked the sources I have been quoting. Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) does not use it. It calls the idea "a pattern for building personal knowledge bases using LLMs". Microsoft's announcement and documentation do not use it, and neither does the paper. So the label comes from other people, not from the sources.
+
+:::no-dumb-questions
+**Q: If people use the name, does it matter?**
+
+A: A little. A second brain sounds like something you build for yourself, and the gist describes that case: "You never (or rarely) write the wiki yourself — the LLM writes and maintains all of it." A SharePoint knowledge base is meant for a team, with permissions and credits. The wiki on this site is meant to be read by anyone.
+
+**Q: So what would you call it?**
+
+A: I would rather say who writes the pages, who reads them and how someone checks them. "Brain" says none of that.
+
+**Q: Is a second brain a better way to think?**
+
+A: I do not know, and I have not seen a test of it. The paper in this post tests how well an agent answers questions, not how well a person thinks.
+:::
+
+:::bullet-points
+- "Second brain" comes from a 2022 book about notes you write yourself.
+- Karpathy, Microsoft and the paper do not use the phrase.
+- Ask who writes the pages, who reads them and how they are checked.
+:::
 
 ## References
 
