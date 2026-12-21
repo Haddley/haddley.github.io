@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "slug": "invadersgrok",
+      "title": "Space Invaders with Grok",
+      "description": "Giving Grok 4.5 in DeepSeek Harness the same PRD and PDD that I gave three other tools, and playing the Space Invaders game it built from one prompt",
+      "date": "2026-12-21",
+      "categories": [
+        "AI",
+        "JavaScript"
+      ],
+      "tags": "grok, deepseek-harness, vibe-coding, game-development, canvas"
+    },
+    {
       "slug": "sharepointknowledgebase",
       "title": "SharePoint Knowledge Base",
       "description": "The idea behind the SharePoint Knowledge Base preview, how Copilot builds and updates the pages, who can see what, the limits of the preview, and how committed Microsoft looks",
@@ -3748,5 +3759,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-20T23:12:09.592Z"
+  "generatedAt": "2026-12-21T00:17:16.794Z"
 }

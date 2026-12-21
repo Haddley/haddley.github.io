@@ -4,7 +4,7 @@ description: "Giving Grok 4.5 in DeepSeek Harness the same PRD and PDD that I ga
 date: "2026-12-21"
 categories: ["AI", "JavaScript"]
 tags: "grok, deepseek-harness, vibe-coding, game-development, canvas"
-hidden: true
+hidden: false
 slug: "invadersgrok"
 image: "/assets/images/invadersgrok/game.webp"
 ---
