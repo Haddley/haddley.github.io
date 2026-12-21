@@ -6,7 +6,7 @@ import {
   ALIEN_SHOOT_INTERVAL, MAX_WAVE_DESCENT,
   LIVES, RESPAWN_DELAY, SHIELD_COUNT, SHIELD_Y, SHIELD_COLS, SHIELD_BLOCK,
   UFO_MIN_INTERVAL, UFO_MAX_INTERVAL,
-  WAVE_TRANSITION_MS, GROUND_Y,
+  WAVE_TRANSITION_MS, GROUND_Y, PLAYER_Y, PLAYER_HEIGHT,
   COLOR_BG, COLOR_HUD, COLOR_PLAYER, COLOR_EXPLOSION,
 } from './constants.js';
 import { audio } from './audio.js';
@@ -521,8 +521,10 @@ export class GameEngine {
     ctx.strokeStyle = COLOR_PLAYER;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(0, GROUND_Y + 20);
-    ctx.lineTo(CANVAS_WIDTH, GROUND_Y + 20);
+    // Drawn just below the cannon, so the cannon stands on the line
+    const lineY = PLAYER_Y + PLAYER_HEIGHT + 1;
+    ctx.moveTo(0, lineY);
+    ctx.lineTo(CANVAS_WIDTH, lineY);
     ctx.stroke();
   }
 

@@ -25,8 +25,8 @@ generated_by: gemma4:12b
   > "I chose Grok 4.5 with High effort."
 - The model produced a playable game with 14 files in one turn.
   > "It built a playable game in one turn, with 14 files."
-- The ground line incorrectly crosses the cannon.
-  > "One thing looks wrong: the ground line crosses the cannon."
+- The ground line crossed the cannon, and I had Claude Code move it below the cannon.
+  > "The ground line crossed the cannon. I had Claude Code move it below the cannon."
 - I have only played one round of the game.
   > "I have played one round, so I cannot say yet whether it has the bugs the earlier builds had."
 - The game features synthesized audio.
@@ -35,7 +35,7 @@ generated_by: gemma4:12b
   > "The hi-score is kept in `localStorage`."
 
 ## Outcome
-Grok 4.5 built a playable version of Space Invaders from a single prompt. Its own summary lists shields, a mystery UFO and synthesised sound, and I have played one round. One thing looks wrong: the ground line crosses the cannon.
+Grok 4.5 built a playable version of Space Invaders from a single prompt. Its own summary lists shields, a mystery UFO and synthesised sound, and I have played one round. The ground line crossed the cannon, and I had Claude Code move it below.
 
 ## Caveats
 I do not know if the game has specific bugs like the UFO sound issue because I have not tested it as extensively as previous builds.

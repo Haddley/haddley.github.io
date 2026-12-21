@@ -11,7 +11,7 @@ image: "/assets/images/invadersgrok/game.webp"
 
 I have built the same Space Invaders game with several tools. In [the first Space Invaders post](/posts/invaders/) I used OpenCode and Claude Code. In [DeepSeek Harness](/posts/deepseekharness/) I used a harness that runs its own tools. This time I used DeepSeek Harness again, but I chose Grok 4.5 as the model.
 
-You can [play the game that Grok built](/invaders-grok/index.html). Click Start, use the arrow keys or A and D to move, and press Space to fire.
+You can [play the game that Grok built](/invaders-grok/index.html), with one small fix that I describe below. Click Start, use the arrow keys or A and D to move, and press Space to fire.
 
 ## The setup
 
@@ -57,9 +57,14 @@ The reply also said to serve the folder over HTTP, because ES modules need it.
 I played a round. The three kinds of alien, the four shields, the UFO, the score and the lives all appeared.
 
 ![](assets/images/invadersgrok/game.webp)
-*A round in progress: score 140, hi-score 50, wave 1 and 3 lives*
+*A round in progress, before the fix: score 140, hi-score 50, wave 1 and 3 lives*
 
-There is one odd thing. A green horizontal line crosses the cannon instead of running underneath it. In `engine.js` the code draws the ground line 10 pixels below the top of the cannon, and the cannon is 24 pixels tall. I have not fixed it, so the game is exactly what Grok produced.
+There was one odd thing. A green horizontal line crossed the cannon instead of running underneath it. In `engine.js` the code drew the ground line 10 pixels below the top of the cannon, and the cannon is 24 pixels tall.
+
+Afterwards I asked Claude Code to fix it. It moved the line to just below the cannon, which is a change of a few lines in `engine.js`. The rule that ends the game when an alien reaches the ground is separate, and it is unchanged. The game that you can play has this fix.
+
+![](assets/images/invadersgrok/ground-line-fixed.webp)
+*After the fix, the cannon stands on the line*
 
 I have not tested the game as much as the earlier ones. In those builds I found the bugs by playing, and I do not yet know whether this one has the UFO sound that keeps playing after the saucer leaves the screen.
 
@@ -68,7 +73,7 @@ For one prompt, I think it is a good result.
 :::bullet-points Recap
 - I gave Grok 4.5, running in DeepSeek Harness, the same PRD, PDD and prompt as the earlier builds.
 - It built a playable game in one turn, with 14 files.
-- One thing looks wrong: the ground line crosses the cannon.
+- The ground line crossed the cannon. I had Claude Code move it below the cannon.
 - I have played one round, so I cannot say yet whether it has the bugs the earlier builds had.
 :::
 
