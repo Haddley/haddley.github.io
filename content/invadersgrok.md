@@ -6,7 +6,7 @@ categories: ["AI", "JavaScript"]
 tags: "grok, deepseek-harness, vibe-coding, game-development, canvas"
 hidden: false
 slug: "invadersgrok"
-image: "/assets/images/invadersgrok/game.webp"
+image: "/assets/images/invadersgrok/poster.svg"
 ---
 
 I have built the same Space Invaders game with several tools. In [the first Space Invaders post](/posts/invaders/) I used OpenCode and Claude Code. In [DeepSeek Harness](/posts/deepseekharness/) I used a harness that runs its own tools. This time I used DeepSeek Harness again, but I chose Grok 4.5 as the model.
