@@ -1,164 +1,150 @@
-/**
- * Web Audio API synthesizer — no external audio files.
- */
 class AudioManager {
   constructor() {
-    this.ctx = null;
-    this.unlocked = false;
-    this.marchStep = 0;
-    this.ufoNodes = null; // { osc, lfo, lfoGain, gain }
-  }
-
-  _ensure() {
-    if (!this.ctx) {
+    try {
       this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {
+      this.ctx = null;
     }
-    return this.ctx;
+    // Doubled from the classic 160/130/110/100 Hz originals so the fundamentals
+    // are audible on laptop speakers (which roll off below ~200 Hz).
+    this.marchNotes = [320, 260, 220, 190];
+    this.ufoSource = null;
   }
 
-  unlock() {
-    const ctx = this._ensure();
-    if (ctx.state === 'suspended') {
-      ctx.resume();
-    }
-    this.unlocked = true;
+  resume() {
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
   }
 
-  /** Square blip 800→200 Hz, 150 ms */
+  _ready() {
+    return this.ctx && this.ctx.state === 'running';
+  }
+
+  // All scheduling uses currentTime + 0.05 so events always land in the future
+  // relative to the audio thread's block position.
+  _t() {
+    return this.ctx.currentTime + 0.05;
+  }
+
   playShoot() {
-    if (!this.unlocked) return;
-    const ctx = this._ensure();
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(800, now);
-    osc.frequency.exponentialRampToValueAtTime(200, now + 0.15);
-    gain.gain.setValueAtTime(0.15, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    if (!this._ready()) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.16);
+    gain.connect(this.ctx.destination);
+    osc.type = 'square';
+    const t = this._t();
+    osc.frequency.setValueAtTime(800, t);
+    osc.frequency.exponentialRampToValueAtTime(200, t + 0.12);
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+    osc.start(t);
+    osc.stop(t + 0.15);
   }
 
-  /** White noise bandpass burst, 350 ms */
   playAlienDeath() {
-    if (!this.unlocked) return;
-    this._noiseBurst({ filterType: 'bandpass', freq: 600, duration: 0.35, volume: 0.3 });
-  }
-
-  /** White noise lowpass, 900 ms */
-  playPlayerDeath() {
-    if (!this.unlocked) return;
-    this._noiseBurst({ filterType: 'lowpass', freq: 600, duration: 0.9, volume: 0.4 });
-  }
-
-  _noiseBurst({ filterType, freq, duration, volume }) {
-    const ctx = this._ensure();
-    const now = ctx.currentTime;
-    const sampleRate = ctx.sampleRate;
-    const length = Math.floor(sampleRate * duration);
-    const buffer = ctx.createBuffer(1, length, sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-    const src = ctx.createBufferSource();
-    src.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = filterType;
-    filter.frequency.value = freq;
-    filter.Q.value = 1.5;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(volume, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    if (!this._ready()) return;
+    const len = Math.floor(this.ctx.sampleRate * 0.35);
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 600;
+    filter.Q.value = 1;
+    const gain = this.ctx.createGain();
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
-    src.start(now);
-    src.stop(now + duration + 0.01);
+    gain.connect(this.ctx.destination);
+    const t = this._t();
+    gain.gain.setValueAtTime(0.5, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    src.start(t);
+    src.stop(t + 0.35);
   }
 
-  /**
-   * Four-note march sequence. Call once per beat.
-   * Notes: 320, 260, 220, 190 Hz (doubled from arcade for laptop speakers).
-   */
-  playMarch() {
-    if (!this.unlocked) return;
-    const notes = [320, 260, 220, 190];
-    const freq = notes[this.marchStep % 4];
-    this.marchStep++;
+  playPlayerDeath() {
+    if (!this._ready()) return;
+    const len = Math.floor(this.ctx.sampleRate * 0.9);
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 600;
+    const gain = this.ctx.createGain();
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+    const t = this._t();
+    gain.gain.setValueAtTime(0.6, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+    src.start(t);
+    src.stop(t + 0.9);
+  }
 
-    const ctx = this._ensure();
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.12, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+  playMarch(step) {
+    if (!this._ready()) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.09);
+    gain.connect(this.ctx.destination);
+    osc.type = 'square';
+    osc.frequency.value = this.marchNotes[step % 4];
+    const t = this._t();
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    osc.start(t);
+    osc.stop(t + 0.08);
   }
 
-  /** Continuous LFO-modulated sawtooth while UFO is alive */
-  startUfo() {
-    if (!this.unlocked) return;
-    this.stopUfo();
-    const ctx = this._ensure();
-    const osc = ctx.createOscillator();
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    const gain = ctx.createGain();
-
-    osc.type = 'sawtooth';
-    osc.frequency.value = 400;
-
-    lfo.type = 'sine';
-    lfo.frequency.value = 8;
-    lfoGain.gain.value = 120; // ±120 Hz
+  startUFO() {
+    if (!this.ctx || this.ufoSource) return;
+    const osc = this.ctx.createOscillator();
+    const lfo = this.ctx.createOscillator();
+    const lfoGain = this.ctx.createGain();
+    const gain = this.ctx.createGain();
     lfo.connect(lfoGain);
     lfoGain.connect(osc.frequency);
-
-    gain.gain.value = 0.08;
     osc.connect(gain);
-    gain.connect(ctx.destination);
-
+    gain.connect(this.ctx.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.value = 400;
+    lfo.type = 'sine';
+    lfo.frequency.value = 8;
+    lfoGain.gain.value = 120;
+    gain.gain.value = 0.07;
     osc.start();
     lfo.start();
-    this.ufoNodes = { osc, lfo, lfoGain, gain };
+    this.ufoSource = { osc, lfo };
   }
 
-  stopUfo() {
-    if (!this.ufoNodes) return;
-    try {
-      this.ufoNodes.osc.stop();
-      this.ufoNodes.lfo.stop();
-    } catch (_) { /* already stopped */ }
-    this.ufoNodes = null;
+  stopUFO() {
+    if (!this.ufoSource) return;
+    try { this.ufoSource.osc.stop(); } catch (e) {}
+    try { this.ufoSource.lfo.stop(); } catch (e) {}
+    this.ufoSource = null;
   }
 
-  /** Square 700→80 Hz, 500 ms */
-  playUfoDeath() {
-    if (!this.unlocked) return;
-    this.stopUfo();
-    const ctx = this._ensure();
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(700, now);
-    osc.frequency.exponentialRampToValueAtTime(80, now + 0.5);
-    gain.gain.setValueAtTime(0.2, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+  playUFODeath() {
+    this.stopUFO();
+    if (!this._ready()) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.51);
+    gain.connect(this.ctx.destination);
+    osc.type = 'square';
+    const t = this._t();
+    osc.frequency.setValueAtTime(700, t);
+    osc.frequency.exponentialRampToValueAtTime(80, t + 0.5);
+    gain.gain.setValueAtTime(0.2, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+    osc.start(t);
+    osc.stop(t + 0.5);
   }
 }
 
-export const audio = new AudioManager();
+export default new AudioManager();

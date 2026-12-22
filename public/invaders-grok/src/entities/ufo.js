@@ -1,45 +1,25 @@
 import { Entity } from './entity.js';
-import {
-  UFO_WIDTH, UFO_HEIGHT, UFO_SPEED, UFO_Y, UFO_SCORES,
-  CANVAS_WIDTH, COLOR_UFO,
-} from '../constants.js';
-import { drawSprite, UFO_SPRITE } from '../sprites.js';
-import { audio } from '../audio.js';
+import { CANVAS_WIDTH, UFO_WIDTH, UFO_HEIGHT, UFO_Y, UFO_SPEED } from '../constants.js';
+import { UFO_PIXELS, drawSprite } from '../sprites.js';
 
-/**
- * Mystery UFO — flies across the top once, then dies off-screen.
- */
-export class Ufo extends Entity {
-  /**
-   * @param {1|-1} direction  1 = left→right, -1 = right→left
-   */
-  constructor(direction = 1) {
+const SCORE_VALUES = [50, 100, 150, 300];
+
+export class UFO extends Entity {
+  constructor(direction) {
     const x = direction === 1 ? -UFO_WIDTH : CANVAS_WIDTH;
     super(x, UFO_Y, UFO_WIDTH, UFO_HEIGHT);
     this.direction = direction;
-    this.scoreValue = UFO_SCORES[Math.floor(Math.random() * UFO_SCORES.length)];
-    audio.startUfo();
+    this.scoreValue = SCORE_VALUES[Math.floor(Math.random() * SCORE_VALUES.length)];
   }
 
   update(deltaTime) {
-    this.x += UFO_SPEED * this.direction * deltaTime;
-    if (this.direction === 1 && this.x > CANVAS_WIDTH) {
+    this.x += UFO_SPEED * this.direction;
+    if (this.x > CANVAS_WIDTH + this.width || this.x < -this.width) {
       this.dead = true;
-      audio.stopUfo();
-    } else if (this.direction === -1 && this.x + this.width < 0) {
-      this.dead = true;
-      audio.stopUfo();
     }
   }
 
   draw(ctx) {
-    if (this.dead) return;
-    drawSprite(ctx, this.x, this.y, this.width, this.height, UFO_SPRITE, COLOR_UFO);
-  }
-
-  /** Called when shot — stop loop sound. */
-  destroy() {
-    this.dead = true;
-    audio.stopUfo();
+    drawSprite(ctx, this.x, this.y, this.width, this.height, UFO_PIXELS, '#f55');
   }
 }

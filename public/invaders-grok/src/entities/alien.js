@@ -1,47 +1,28 @@
 import { Entity } from './entity.js';
-import {
-  ALIEN_WIDTH, ALIEN_HEIGHT,
-  COLOR_ALIEN_SQUID, COLOR_ALIEN_CRAB, COLOR_ALIEN_OCTOPUS,
-  ALIEN_SCORES,
-} from '../constants.js';
-import { drawSprite, ALIEN_A, ALIEN_B, ALIEN_C } from '../sprites.js';
+import { ALIEN_WIDTH, ALIEN_HEIGHT } from '../constants.js';
+import { ALIEN_A, ALIEN_B, ALIEN_C, drawSprite } from '../sprites.js';
 
-/**
- * Alien entity. Movement is engine-managed; update() is a no-op.
- */
+// Row 0–1 squid (30), 2–3 crab (20), 4 octopus (10)
+const ALIEN_TYPES = [
+  { frames: ALIEN_A, color: '#0ff', score: 30 },
+  { frames: ALIEN_A, color: '#0ff', score: 30 },
+  { frames: ALIEN_B, color: '#ff0', score: 20 },
+  { frames: ALIEN_B, color: '#ff0', score: 20 },
+  { frames: ALIEN_C, color: '#f0f', score: 10 },
+];
+
 export class Alien extends Entity {
-  /**
-   * @param {number} x
-   * @param {number} y
-   * @param {number} row  0 = top
-   * @param {number} col
-   */
-  constructor(x, y, row, col) {
+  constructor(x, y, row = 0) {
     super(x, y, ALIEN_WIDTH, ALIEN_HEIGHT);
-    this.row = row;
-    this.col = col;
-
-    // Type by row: 0–1 squid, 2–3 crab, 4 octopus
-    if (row <= 1) {
-      this.type = 'squid';
-      this.frames = ALIEN_A;
-      this.color = COLOR_ALIEN_SQUID;
-      this.scoreValue = ALIEN_SCORES.squid;
-    } else if (row <= 3) {
-      this.type = 'crab';
-      this.frames = ALIEN_B;
-      this.color = COLOR_ALIEN_CRAB;
-      this.scoreValue = ALIEN_SCORES.crab;
-    } else {
-      this.type = 'octopus';
-      this.frames = ALIEN_C;
-      this.color = COLOR_ALIEN_OCTOPUS;
-      this.scoreValue = ALIEN_SCORES.octopus;
-    }
+    const type = ALIEN_TYPES[Math.min(row, ALIEN_TYPES.length - 1)];
+    this.frames = type.frames;
+    this.color = type.color;
+    this.scoreValue = type.score;
   }
 
-  /** Engine moves aliens as a group — entity update is intentionally empty. */
-  update(_deltaTime) {}
+  update(deltaTime) {
+    // Movement is engine-managed so the swarm stays synchronized
+  }
 
   draw(ctx) {
     if (this.dead) return;

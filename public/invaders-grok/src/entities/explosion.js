@@ -1,38 +1,44 @@
 import { Entity } from './entity.js';
-import { COLOR_EXPLOSION } from '../constants.js';
-import { drawSprite, EXPLOSION_SPRITE } from '../sprites.js';
 
-/** Short-lived explosion sprite. */
 export class Explosion extends Entity {
-  /**
-   * @param {number} x
-   * @param {number} y
-   * @param {number} [w=36]
-   * @param {number} [h=24]
-   * @param {number} [duration=300] ms
-   * @param {string} [color]
-   */
-  constructor(x, y, w = 36, h = 24, duration = 300, color = COLOR_EXPLOSION) {
+  constructor(x, y, w, h, color, count = 8, duration = 500) {
     super(x, y, w, h);
+    this.timer = 0;
     this.duration = duration;
-    this.age = 0;
     this.color = color;
+    this.particles = [];
+    const cx = w / 2;
+    const cy = h / 2;
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 2;
+      const speed = 0.8 + Math.random() * 1.4;
+      this.particles.push({
+        x: cx,
+        y: cy,
+        dx: Math.cos(angle) * speed,
+        dy: Math.sin(angle) * speed,
+      });
+    }
   }
 
   update(deltaTime) {
-    this.age += deltaTime;
-    if (this.age >= this.duration) {
+    this.timer += deltaTime;
+    if (this.timer >= this.duration) {
       this.dead = true;
+      return;
+    }
+    for (const p of this.particles) {
+      p.x += p.dx;
+      p.y += p.dy;
     }
   }
 
   draw(ctx) {
-    if (this.dead) return;
-    // Fade out
-    const alpha = 1 - this.age / this.duration;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, alpha);
-    drawSprite(ctx, this.x, this.y, this.width, this.height, EXPLOSION_SPRITE, this.color);
-    ctx.restore();
+    ctx.globalAlpha = 1 - this.timer / this.duration;
+    ctx.fillStyle = this.color;
+    for (const p of this.particles) {
+      ctx.fillRect(this.x + p.x - 2, this.y + p.y - 2, 4, 4);
+    }
+    ctx.globalAlpha = 1;
   }
 }

@@ -1,86 +1,46 @@
 import { Entity } from './entity.js';
-import {
-  PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, PLAYER_Y,
-  CANVAS_WIDTH, COLOR_PLAYER, INVULNERABLE_DURATION,
-} from '../constants.js';
-import { drawSprite, PLAYER_SPRITE } from '../sprites.js';
-import { input } from '../input.js';
+import { PLAYER_SPEED, CANVAS_WIDTH, PLAYER_HEIGHT, PLAYER_WIDTH } from '../constants.js';
+import input from '../input.js';
 import { Bullet } from './bullet.js';
-import { audio } from '../audio.js';
+import { PLAYER_PIXELS, drawSprite } from '../sprites.js';
+import audio from '../audio.js';
 
 export class Player extends Entity {
-  /**
-   * @param {import('../engine.js').GameEngine} engine
-   */
-  constructor(engine) {
-    const x = (CANVAS_WIDTH - PLAYER_WIDTH) / 2;
-    super(x, PLAYER_Y, PLAYER_WIDTH, PLAYER_HEIGHT);
+  constructor(x, y, engine) {
+    super(x, y, PLAYER_WIDTH, PLAYER_HEIGHT);
     this.engine = engine;
-    this.invulnerableUntil = 0;
-    this.visible = true;
-    this._fireLatch = false; // edge-trigger fire so holding space does not spam
-  }
-
-  /** Grant post-respawn invulnerability. */
-  makeInvulnerable(now = performance.now()) {
-    this.invulnerableUntil = now + INVULNERABLE_DURATION;
-  }
-
-  get isInvulnerable() {
-    return performance.now() < this.invulnerableUntil;
+    this.invulnerable = false;
+    this.invulnerableTimer = 0;
   }
 
   update(deltaTime) {
     if (this.dead) return;
 
-    // Movement
-    if (input.left) {
-      this.x -= PLAYER_SPEED * deltaTime;
+    if (this.invulnerable) {
+      this.invulnerableTimer -= deltaTime;
+      if (this.invulnerableTimer <= 0) this.invulnerable = false;
     }
-    if (input.right) {
-      this.x += PLAYER_SPEED * deltaTime;
-    }
-    // Clamp to canvas
+
+    const left = input.isPressed('ArrowLeft') || input.isPressed('KeyA');
+    const right = input.isPressed('ArrowRight') || input.isPressed('KeyD');
+    if (left) this.x -= PLAYER_SPEED;
+    if (right) this.x += PLAYER_SPEED;
+
     if (this.x < 0) this.x = 0;
     if (this.x + this.width > CANVAS_WIDTH) this.x = CANVAS_WIDTH - this.width;
 
-    // Fire — one bullet at a time, edge-triggered
-    const wantsFire = input.fire;
-    if (wantsFire && !this._fireLatch) {
-      this._tryFire();
+    // One bullet in flight at a time (PRD 4.2)
+    const bulletInFlight = this.engine.entities.some((e) => e instanceof Bullet && !e.dead);
+    if (input.isPressed('Space') && !bulletInFlight) {
+      this.engine.entities.push(new Bullet(this.x + this.width / 2 - 2, this.y));
+      audio.playShoot();
     }
-    this._fireLatch = wantsFire;
-
-    // Blink while invulnerable
-    if (this.isInvulnerable) {
-      this.visible = Math.floor(performance.now() / 100) % 2 === 0;
-    } else {
-      this.visible = true;
-    }
-  }
-
-  _tryFire() {
-    // Only one player bullet in flight
-    const hasBullet = this.engine.entities.some((e) => e instanceof Bullet && !e.dead);
-    if (hasBullet) return;
-
-    const bx = this.cx - 1.5;
-    const by = this.y - 12;
-    this.engine.spawn(new Bullet(bx, by));
-    audio.playShoot();
   }
 
   draw(ctx) {
-    if (this.dead || !this.visible) return;
-    drawSprite(ctx, this.x, this.y, this.width, this.height, PLAYER_SPRITE, COLOR_PLAYER);
-  }
-
-  /** Reset position after respawn. */
-  respawn() {
-    this.dead = false;
-    this.x = (CANVAS_WIDTH - PLAYER_WIDTH) / 2;
-    this.y = PLAYER_Y;
-    this.makeInvulnerable();
-    this._fireLatch = false;
+    if (this.dead) return;
+    // Blink while invulnerable
+    if (this.invulnerable && Math.floor(Date.now() / 100) % 2 === 0) return;
+    drawSprite(ctx, this.x, this.y, this.width, this.height, PLAYER_PIXELS, '#0f0');
   }
 }

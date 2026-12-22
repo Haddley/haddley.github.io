@@ -1,192 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Space Invaders</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #050508;
-      --panel: #0a0a12;
-      --green: #00ff66;
-      --cyan: #00e5ff;
-      --text: #e8e8ef;
-      --muted: #8a8a9a;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      height: 100%;
-      background: radial-gradient(ellipse at 50% 0%, #12121c 0%, var(--bg) 60%);
-      color: var(--text);
-      font-family: "Courier New", Courier, monospace;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      user-select: none;
-    }
-
-    h1 {
-      font-size: 1.1rem;
-      letter-spacing: 0.35em;
-      color: var(--green);
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-      text-shadow: 0 0 12px rgba(0, 255, 102, 0.45);
-    }
-
-    .frame {
-      position: relative;
-      border: 2px solid #1c1c2a;
-      box-shadow:
-        0 0 0 1px #000,
-        0 12px 40px rgba(0, 0, 0, 0.55),
-        0 0 60px rgba(0, 255, 102, 0.08);
-      background: #000;
-    }
-
-    #game {
-      display: block;
-      width: 800px;
-      height: 600px;
-      image-rendering: pixelated;
-      background: #000;
-    }
-
-    /* HUD bar above canvas */
-    .hud {
-      width: 800px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 0.5rem;
-      padding: 0.55rem 0.75rem;
-      background: var(--panel);
-      border: 2px solid #1c1c2a;
-      border-bottom: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-    }
-
-    .hud .label {
-      color: var(--muted);
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .hud .value {
-      color: var(--green);
-      font-weight: bold;
-      font-size: 1.05rem;
-    }
-
-    .hud .hi .value { color: var(--cyan); }
-
-    /* Overlay */
-    #overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.78);
-      text-align: center;
-      padding: 2rem;
-      gap: 1rem;
-      z-index: 2;
-    }
-
-    #overlay.hidden { display: none; }
-
-    #overlay-title {
-      font-size: 2.4rem;
-      letter-spacing: 0.2em;
-      color: var(--green);
-      text-shadow: 0 0 18px rgba(0, 255, 102, 0.5);
-    }
-
-    #overlay-msg {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 28rem;
-      line-height: 1.5;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 1rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 0.7rem 1.6rem;
-      border: 2px solid var(--green);
-      background: transparent;
-      color: var(--green);
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-    }
-
-    button:hover, button:focus-visible {
-      background: var(--green);
-      color: #000;
-      box-shadow: 0 0 24px rgba(0, 255, 102, 0.45);
-      outline: none;
-    }
-
-    button.hidden { display: none; }
-
-    .hint {
-      margin-top: 0.85rem;
-      color: var(--muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-    }
-
-    @media (max-width: 840px) {
-      .hud, #game { width: 100%; max-width: 100vw; }
-      #game { height: auto; aspect-ratio: 4 / 3; }
-      .hud { width: min(800px, 100vw); }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Space Invaders</h1>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-overlay">
+            <div id="score-board">
+                <span>Score: <span id="score">0</span></span>
+                <span id="hi-score-display">Hi: <span id="hi-score">0</span></span>
+                <span>Wave: <span id="wave-count">1</span></span>
+                <span id="lives-display">Lives: <span id="lives-count">3</span></span>
+            </div>
+            <div id="message-screen" class="hidden">
+                <h1 id="message-text">GAME OVER</h1>
+                <p id="final-score-text"></p>
+                <button id="restart-btn">Restart Game</button>
+            </div>
+        </div>
+    </div>
 
-  <div class="hud">
-    <div>
-      <div class="label">Score</div>
-      <div class="value" id="hud-score">00000</div>
-    </div>
-    <div class="hi">
-      <div class="label">Hi-Score</div>
-      <div class="value" id="hud-hi">00000</div>
-    </div>
-    <div>
-      <div class="label">Wave</div>
-      <div class="value" id="hud-wave">1</div>
-    </div>
-    <div>
-      <div class="label">Lives</div>
-      <div class="value" id="hud-lives">3</div>
-    </div>
-  </div>
-
-  <div class="frame">
-    <canvas id="game" width="800" height="600" aria-label="Space Invaders game canvas"></canvas>
-    <div id="overlay">
-      <div id="overlay-title">SPACE INVADERS</div>
-      <div id="overlay-msg">Arrow keys / A D to move · Space to fire</div>
-      <button type="button" id="btn-start">Start</button>
-      <button type="button" id="btn-restart" class="hidden">Restart</button>
-    </div>
-  </div>
-
-  <p class="hint">Desktop browser · no install · hi-score saved locally</p>
-
-  <script type="module" src="./src/engine.js"></script>
+    <script type="module" src="src/engine.js"></script>
 </body>
 </html>

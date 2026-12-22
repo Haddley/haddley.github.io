@@ -1,142 +1,103 @@
-/**
- * Pixel-art sprites as arrays of strings.
- * 'X' = filled pixel, ' ' = empty.
- * Each cell is drawn as a 3×3 rectangle.
- */
+export const PLAYER_PIXELS = [
+  '     X     ',
+  '    XXX    ',
+  'XXXXXXXXXXX',
+  'XXXXXXXXXXX',
+  ' X       X ',
+];
 
-const PX = 3;
-
-/** Squid — top two rows (type A) */
+// Top 2 rows — squid
 export const ALIEN_A = [
-  // frame 0
   [
-    '    XX    ',
-    '   XXXX   ',
-    '  XXXXXX  ',
-    ' XX XX XX ',
-    'XXXXXXXXXX',
-    'X XXXXXX X',
-    'X X    X X',
-    '   XX XX  ',
+    '  X     X  ',
+    '   X   X   ',
+    '  XXXXXXX  ',
+    ' XX XXX XX ',
+    'XXXXXXXXXXX',
+    ' X XXXXX X ',
+    ' X X   X X ',
+    '    X X    ',
   ],
-  // frame 1
   [
-    '    XX    ',
-    '   XXXX   ',
-    '  XXXXXX  ',
-    ' XX XX XX ',
-    'XXXXXXXXXX',
-    '  X XXXX X',
-    '  X    X  ',
-    ' X      X ',
+    '  X     X  ',
+    'X  X   X  X',
+    'X XXXXXXX X',
+    'XXX XXX XXX',
+    'XXXXXXXXXXX',
+    '  XXXXXXX  ',
+    ' X       X ',
+    'X         X',
   ],
 ];
 
-/** Crab — middle two rows (type B) */
+// Middle 2 rows — crab
 export const ALIEN_B = [
   [
-    '  X    X  ',
-    '   X  X   ',
-    '  XXXXXX  ',
-    ' XX XX XX ',
-    'XXXXXXXXXX',
-    'X XXXXXX X',
-    'X X    X X',
-    '  XX  XX  ',
+    ' X       X ',
+    '  X     X  ',
+    '  XXXXXXX  ',
+    ' XX X X XX ',
+    'XXXXXXXXXXX',
+    'XX X   X XX',
+    'X  XXXXX  X',
+    '   X   X   ',
   ],
   [
-    '  X    X  ',
-    ' X X  X X ',
-    ' X XXXX X ',
-    ' XXXXXXXX ',
-    'XXXXXXXXXX',
-    '  XXXXXX  ',
-    '  X    X  ',
-    ' X      X ',
+    ' X       X ',
+    'X X     X X',
+    'X XXXXXXX X',
+    ' XXX X XXX ',
+    'XXXXXXXXXXX',
+    ' X XXXXX X ',
+    '  XX   XX  ',
+    ' X       X ',
   ],
 ];
 
-/** Octopus — bottom row (type C) */
+// Bottom row — octopus
 export const ALIEN_C = [
   [
-    '   XXXX   ',
-    ' XXXXXXXX ',
-    'XXXXXXXXXX',
-    'XXX XX XXX',
-    'XXXXXXXXXX',
-    '  XX  XX  ',
-    ' XX XX XX ',
-    'XX      XX',
+    '   X   X   ',
+    '    X X    ',
+    '   XXXXX   ',
+    '  XX X XX  ',
+    ' XXXXXXXXX ',
+    'X X     X X',
+    'X         X',
+    ' X X   X X ',
   ],
   [
-    '   XXXX   ',
-    ' XXXXXXXX ',
-    'XXXXXXXXXX',
-    'XXX XX XXX',
-    'XXXXXXXXXX',
-    '  XX  XX  ',
-    ' XX    XX ',
-    '  XX  XX  ',
+    '   X   X   ',
+    '  X     X  ',
+    '   XXXXX   ',
+    '  XX X XX  ',
+    ' XXXXXXXXX ',
+    ' XX     XX ',
+    'X  X   X  X',
+    '   X   X   ',
   ],
 ];
 
-/** Player cannon */
-export const PLAYER_SPRITE = [
-  '      X      ',
-  '     XXX     ',
-  '     XXX     ',
-  ' XXXXXXXXXXX ',
-  'XXXXXXXXXXXXX',
-  'XXXXXXXXXXXXX',
-  'XXXXXXXXXXXXX',
+// Classic flying saucer — 12 wide × 5 tall
+export const UFO_PIXELS = [
+  '   XXXXXX   ',
+  ' XXXXXXXXXX ',
+  'XX XXXXXX XX',
+  ' XXXXXXXXXX ',
+  '  XX    XX  ',
 ];
 
-/** UFO / mystery ship */
-export const UFO_SPRITE = [
-  '     XXXXXX     ',
-  '   XXXXXXXXXX   ',
-  '  XXXXXXXXXXXX  ',
-  ' XX XX XX XX XX ',
-  'XXXXXXXXXXXXXXXX',
-  '  XXX  XX  XXX  ',
-  '   X        X   ',
-];
-
-/** Small explosion (alien) */
-export const EXPLOSION_SPRITE = [
-  '  X  X  X  ',
-  ' X X X X X ',
-  '  XXXXXXX  ',
-  ' XX X X XX ',
-  '  XXXXXXX  ',
-  ' X X X X X ',
-  '  X  X  X  ',
-];
-
-/**
- * Draw a sprite centered in the given bounding box.
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} x  entity left
- * @param {number} y  entity top
- * @param {number} w  entity width
- * @param {number} h  entity height
- * @param {string[]} pixels  rows of 'X' / ' '
- * @param {string} color
- */
 export function drawSprite(ctx, x, y, w, h, pixels, color) {
   const rows = pixels.length;
   const cols = pixels[0].length;
-  const spriteW = cols * PX;
-  const spriteH = rows * PX;
-  const ox = x + (w - spriteW) / 2;
-  const oy = y + (h - spriteH) / 2;
-
+  const pixelSize = 3;
+  const ox = Math.floor((w - cols * pixelSize) / 2);
+  const oy = Math.floor((h - rows * pixelSize) / 2);
   ctx.fillStyle = color;
   for (let r = 0; r < rows; r++) {
-    const row = pixels[r];
     for (let c = 0; c < cols; c++) {
-      if (row[c] === 'X') {
-        ctx.fillRect(ox + c * PX, oy + r * PX, PX, PX);
+      if (pixels[r][c] === 'X') {
+        ctx.fillRect(x + ox + c * pixelSize, y + oy + r * pixelSize, pixelSize, pixelSize);
       }
     }
   }
