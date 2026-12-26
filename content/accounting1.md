@@ -214,7 +214,7 @@ QuickBooks showed nothing due until I gave the Georgia agency a filing frequency
 ![](assets/images/accounting1/bc-sales-tax-report.jpg)
 *Business Central's report for the Atlanta rate*
 
-The ERPNext columns matched its ledger. For Odoo I added up the journal lines for each tax myself. The other test companies hold more sales. That is why the Business Central report shows 738.25.
+The ERPNext columns matched its ledger. For Odoo I added up the journal lines for each tax myself. This Business Central company also holds other test sales. That is why its report shows 738.25.
 
 ## How many steps
 

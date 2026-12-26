@@ -37,7 +37,7 @@ The answer depends on how much I sell there.
 
 ### Selling inside California
 
-The [base rate](https://cdtfa.ca.gov/taxes-and-fees/know-your-rate.htm) is 7.25%, and cities and counties add district taxes. A business that sells more than $500,000 a year in California [charges the rate where the goods are delivered](https://cdtfa.ca.gov/formspubs/pub105/special-situations.htm). In Stockton that is 9%.
+The [base rate](https://cdtfa.ca.gov/taxes-and-fees/know-your-rate.htm) is 7.25%, and cities and counties add district taxes. A business that sells more than $500,000 a year in California [charges the rate where the goods are delivered](https://cdtfa.ca.gov/formspubs/pub105/special-situations.htm). In Stockton that is 9%, on the state's [rate list](https://cdtfa.ca.gov/taxes-and-fees/rates.aspx), which also gives 8.75% for Sacramento.
 
 I assumed that my California business was that big. A smaller business with nothing in Stockton [may charge 7.25%](https://cdtfa.ca.gov/formspubs/pub105/special-situations.htm), and the customer then generally owes the rest.
 
@@ -96,7 +96,7 @@ My Atlanta business has nothing in California and sells less than the threshold 
 
 ### Delivery charges
 
-Georgia taxes them. California [does not](https://cdtfa.ca.gov/formspubs/pub100/applying-sales-tax.htm), if a carrier delivers and I charge no more than it cost. I tried this only in QuickBooks, which did not tax delivery in California.
+Georgia taxes them. California [does not](https://cdtfa.ca.gov/formspubs/pub100/applying-sales-tax.htm), if a carrier delivers, I show the delivery charge separately on the invoice, and I charge no more than it cost. I tried this only in QuickBooks, which did not tax delivery in California.
 
 ## QuickBooks Online
 

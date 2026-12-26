@@ -32,7 +32,7 @@ In Georgia the rate depends on where the buyer receives the goods. The rates are
 
 The one cent for Sandy Springs is rounding, because the exact figure is 11.625.
 
-**Why does Tennessee get nothing?** My Atlanta business has no presence there. Such a seller has to register for Tennessee tax only once it [makes $100,000 or more in sales to Tennessee customers](https://revenue.support.tn.gov/hc/en-us/articles/360057677332-RS-1-Sales-Threshold-for-Out-of-State-Dealers) in the previous 12 months. Exempt sales count towards that, and sales for resale do not. I assumed that mine are below it. My customer may owe Tennessee use tax.
+**Why does Tennessee get nothing?** My Atlanta business has no presence there. Such a seller has to register for Tennessee tax only once it [makes $100,000 or more in sales to Tennessee customers](https://revenue.support.tn.gov/hc/en-us/articles/360057677332-RS-1-Sales-Threshold-for-Out-of-State-Dealers). Exempt sales count towards that, and sales for resale do not. I assumed that mine are below it. My customer may owe Tennessee use tax.
 
 ## QuickBooks Online
 
@@ -64,14 +64,14 @@ ERPNext reads the city only from an address that is ticked as a shipping address
 :::
 
 ![](assets/images/accounting2/erpnext-eight-cases.jpg)
-*The invoices in ERPNext*
+*The invoices in ERPNext. The top seven are the sales in the table.*
 
 ## Odoo
 
 I made a tax for each rate, and fiscal positions that choose one. A fiscal position can match a state or a range of ZIP codes, but not a city or a county. It uses the customer's address, so I set the pickup by hand on the invoice.
 
 ![](assets/images/accounting2/odoo-eight-cases.jpg)
-*The invoices in Odoo*
+*The invoices in Odoo. INV/2026/00007 to 00013 are the sales in the table.*
 
 ## Business Central
 

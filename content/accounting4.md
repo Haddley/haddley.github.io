@@ -64,7 +64,7 @@ ERPNext is the cheapest on paper. I ran it on my own computer, which cost nothin
 
 ## Filing the tax return
 
-Filing on the [Georgia Tax Center](https://dor.georgia.gov/taxes/sales-use-tax) website is free, whichever package I use.
+Whichever package I use, I can file and pay on the [Georgia Tax Center](https://dor.georgia.gov/taxes/sales-use-tax) website myself.
 
 QuickBooks can also file for me. Intuit's Georgia page gives [40.00 for each filing](https://quickbooks.intuit.com/accounting/sales-tax/calculator/georgia/), and its help page says that I [need a subscription called Sales Tax Essentials](https://quickbooks.intuit.com/learn-support/en-us/help-article/state-taxes/faq-filing-taxes/L7id93G7F_US_en_US). I did not find the price of that subscription. Filing each month would be at least 480.00 a year. I have not used it.
 
