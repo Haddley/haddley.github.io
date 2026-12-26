@@ -1,6 +1,6 @@
 ---
 title: "Copilot Studio: What One Question Costs"
-description: "One question to a Copilot Studio agent cost between $0.85 and $0.94 in two runs. The same question in DeepSeek Harness, using DeepSeek V4.1 Flash, got an answer of the same quality for about 3 cents, which is 27 to 30 times cheaper. A second question cost the Copilot agent a fifth as much, so the gap there was about 8 times."
+description: "One question cost $0.02 on a standard-harness Copilot Studio agent, about $0.03 in DeepSeek Harness with DeepSeek V4.1 Flash, and $0.85 to $0.94 on a Copilot-harness agent. All three answers were right on both facts. A second question cost the Copilot-harness agent a fifth as much, so the gap there was about 8 times."
 date: "2026-12-22"
 categories: ["AI", "Power Platform"]
 tags: "copilot-studio, copilot-credits, deepseek, pay-as-you-go, web-search"
@@ -9,12 +9,26 @@ image: "/assets/images/copilotstudioresearch1/poster.svg"
 hidden: false
 ---
 
-I asked three setups the same question about Copilot Studio, and all three gave answers that were right on the two facts that I checked. The cost was very different:
+I asked three setups the same question about Copilot Studio. All three gave answers that were right on the two facts that I checked, so the only real difference was the cost of one question:
 
-- **Microsoft Copilot harness agent:** between $0.85 and $0.94 for one answer (84.59 and 94.31 Copilot Credits in two runs). The admin center billed the two reruns at 107.06 credits, about 4% more than the meters showed.
-- **DeepSeek V4.1 Flash in DeepSeek Harness:** about 3 cents a run ($0.031, measured on three runs). That makes the Copilot harness about 27 to 30 times dearer per question.
-- **Standard-harness Copilot Studio agent:** 2 credits, $0.02, for one answer. The admin center billed my three runs through a published page at 6.00 credits in total, and Azure shows $0.06 for them. That is Microsoft's rate for a generative answer. Test chat is not billed. It makes the Copilot harness about 42 to 47 times dearer per question than this agent, on this one question.
-- **A second question:** it cost the Copilot-harness agent 18.3 credits ($0.18) and DeepSeek about $0.024, so the gap was about 8 times there.
+| Setup | Cost of one question | Where the figure comes from |
+|---|---|---|
+| **Standard-harness agent** (the older Copilot Studio kind) | **$0.02** (2 credits) | The admin center billed my three published runs at 6.00 credits. Azure shows $0.06. |
+| **DeepSeek V4.1 Flash** in DeepSeek Harness | **about $0.03** | Measured on three runs. At peak hours the price doubles, so about $0.06. |
+| **Copilot-harness agent** (the newer Copilot Studio kind) | **$0.85 to $0.94** (84.59 and 94.31 credits) | Two Preview runs. The admin center billed my two reruns at 107.06 credits, about 4% more than the meters showed. |
+
+So the standard-harness agent is the cheapest, DeepSeek is a cent or so dearer, and the Copilot-harness agent costs about 27 to 30 times as much as DeepSeek and about 42 to 47 times as much as the standard-harness agent. Two cautions. The standard-harness figure comes from three runs of one question, so a different question may cost more. And the "$0.02" is Microsoft's flat rate of 2 credits for a generated answer, which is what the report billed even though it labels the usage "Classic answer", for a reason that I do not know.
+
+A second question cost the Copilot-harness agent 18.3 credits ($0.18) and DeepSeek about $0.024, so the gap there was about 8 times.
+
+:::watch-it Two meanings of "standard harness" in this post
+I use the words "standard harness" in two ways, and mixing them up is the easiest way to get lost.
+
+- **What the question was about.** I asked "How many characters can the standard harness's instructions have, and does it support skills?" That is a question *about* the standard harness.
+- **What ran the agent.** The first agent that I built, which answered the question, runs *on* the Copilot harness. Later I built a second agent that runs on the standard harness, and I asked it the same question.
+
+So when the post says "the Copilot-harness agent" or "the standard-harness agent", it means the kind of agent that answered, not the topic of the question.
+:::
 
 A harness is the program around the model. It sends the model the instructions and the question, runs the tools that the model asks for (here, web searches and page reads), and repeats until there is an answer. Copilot Studio has two:
 

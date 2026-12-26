@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" width="960" height="592" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Who pays the sales tax to the state</title><desc>Three transactions. When I sell, the customer pays me 150.00 and 13.35 of tax, and I pay the 13.35 to the state of Georgia. When Dogwood charges me tax, I pay it 56.50 and 5.03, and Dogwood pays the 5.03 to the state. When Cumberland does not charge tax, I pay it 56.50 and pay 5.03 of use tax to the state myself.</desc>
+<style>.bg{fill:#0f1b2d}.box{fill:#162740;stroke-width:2}.t{fill:#e8f0fb;font-size:17px;font-weight:700}.s{fill:#9fb3cc;font-size:14px}.cap{fill:#e8f0fb;font-size:16px}.p{fill:#0f1b2d;font-size:15px;font-weight:700}
+@keyframes r1{0.00%{opacity:1}100.00%{opacity:1}}.r1{animation:r1 22s infinite}
+@keyframes p1{0.00%{transform:translate(-325px,0px)}4.55%{transform:translate(-325px,0px)}11.82%{transform:translate(0px,0px)}100.00%{transform:translate(0px,0px)}}.p1{animation:p1 22s infinite}
+@keyframes t1{0.00%{transform:translate(-599px,0px)}4.55%{transform:translate(-599px,0px)}11.82%{transform:translate(-274px,0px)}18.18%{transform:translate(-274px,0px)}24.55%{transform:translate(0px,0px)}100.00%{transform:translate(0px,0px)}}.t1{animation:t1 22s infinite}
+@keyframes c1{0.00%{opacity:0}23.64%{opacity:0}25.91%{opacity:1}100.00%{opacity:1}}.c1{animation:c1 22s infinite}
+@keyframes r2{0.00%{opacity:.3}28.18%{opacity:.3}29.55%{opacity:1}100.00%{opacity:1}}.r2{animation:r2 22s infinite}
+@keyframes p2{0.00%{transform:translate(325px,0px)}34.09%{transform:translate(325px,0px)}41.36%{transform:translate(0px,0px)}100.00%{transform:translate(0px,0px)}}.p2{animation:p2 22s infinite}
+@keyframes t2{0.00%{transform:translate(-274px,0px)}34.09%{transform:translate(-274px,0px)}41.36%{transform:translate(-599px,0px)}45.00%{transform:translate(-599px,0px)}47.27%{transform:translate(-599px,-110px)}54.55%{transform:translate(0px,-110px)}56.82%{transform:translate(0px,0px)}100.00%{transform:translate(0px,0px)}}.t2{animation:t2 22s infinite}
+@keyframes c2{0.00%{opacity:0}55.91%{opacity:0}58.18%{opacity:1}100.00%{opacity:1}}.c2{animation:c2 22s infinite}
+@keyframes r3{0.00%{opacity:.3}60.00%{opacity:.3}61.36%{opacity:1}100.00%{opacity:1}}.r3{animation:r3 22s infinite}
+@keyframes p3{0.00%{transform:translate(274px,0px)}65.91%{transform:translate(274px,0px)}73.18%{transform:translate(0px,0px)}100.00%{transform:translate(0px,0px)}}.p3{animation:p3 22s infinite}
+@keyframes t3{0.00%{transform:translate(-274px,0px)}75.45%{transform:translate(-274px,0px)}81.82%{transform:translate(0px,0px)}100.00%{transform:translate(0px,0px)}}.t3{animation:t3 22s infinite}
+@keyframes c3{0.00%{opacity:0}80.91%{opacity:0}83.18%{opacity:1}100.00%{opacity:1}}.c3{animation:c3 22s infinite}
+@media (prefers-reduced-motion:reduce){.r1{animation:none;opacity:1}.p1{animation:none;transform:none}.t1{animation:none;transform:none}.c1{animation:none;opacity:1}.r2{animation:none;opacity:1}.p2{animation:none;transform:none}.t2{animation:none;transform:none}.c2{animation:none;opacity:1}.r3{animation:none;opacity:1}.p3{animation:none;transform:none}.t3{animation:none;transform:none}.c3{animation:none;opacity:1}}</style>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eb4ef"/></marker><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs>
+<rect class="bg" width="960" height="592" rx="18"/>
+<text class="t" x="40" y="44" style="font-size:20px">Who pays the tax to the state?</text>
+<rect x="690" y="26" width="18" height="18" rx="9" fill="#5eb4ef"/><text class="s" x="716" y="40">price</text><rect x="780" y="26" width="18" height="18" rx="9" fill="#fbbf24"/><text class="s" x="806" y="40">tax</text>
+<g class="r1">
+<rect class="box" x="40" y="84" width="230" height="96" rx="12" stroke="#5eb4ef"/><text class="t" x="155.0" y="111" text-anchor="middle">Peachtree Joinery</text><text class="s" x="155.0" y="130" text-anchor="middle">my customer</text>
+<rect class="box" x="365" y="84" width="230" height="96" rx="12" stroke="#c084fc"/><text class="t" x="480.0" y="111" text-anchor="middle">My business</text><text class="s" x="480.0" y="130" text-anchor="middle">sells the goods</text>
+<rect class="box" x="690" y="84" width="230" height="96" rx="12" stroke="#fbbf24"/><text class="t" x="805.0" y="111" text-anchor="middle">State of Georgia</text><text class="s" x="805.0" y="130" text-anchor="middle"></text>
+<path d="M272 132 L360 132" fill="none" stroke="#5eb4ef" stroke-width="3" marker-end="url(#b)"/>
+<path d="M597 132 L685 132" fill="none" stroke="#fbbf24" stroke-width="3" marker-end="url(#a)"/>
+<g class="p1"><rect x="387" y="140" width="84" height="28" rx="14" fill="#5eb4ef"/><text x="429" y="159" text-anchor="middle" class="p">150.00</text></g>
+<g class="t1"><rect x="763" y="140" width="84" height="28" rx="14" fill="#fbbf24"/><text x="805" y="159" text-anchor="middle" class="p">13.35</text></g>
+<text class="cap c1" x="480" y="206" text-anchor="middle">I charge the tax, hold it, and pay it to the state.</text>
+</g>
+<g class="r2">
+<rect class="box" x="40" y="282" width="230" height="96" rx="12" stroke="#5eb4ef"/><text class="t" x="155.0" y="309" text-anchor="middle">Dogwood, Atlanta</text><text class="s" x="155.0" y="328" text-anchor="middle">charges the tax</text>
+<rect class="box" x="365" y="282" width="230" height="96" rx="12" stroke="#c084fc"/><text class="t" x="480.0" y="309" text-anchor="middle">My business</text><text class="s" x="480.0" y="328" text-anchor="middle">buys supplies</text>
+<rect class="box" x="690" y="282" width="230" height="96" rx="12" stroke="#fbbf24"/><text class="t" x="805.0" y="309" text-anchor="middle">State of Georgia</text><text class="s" x="805.0" y="328" text-anchor="middle"></text>
+<path d="M363 330 L275 330" fill="none" stroke="#5eb4ef" stroke-width="3" marker-end="url(#b)"/>
+<path d="M155 280 V252 Q155 242 165 242 H795 Q805 242 805 252 V276" fill="none" stroke="#fbbf24" stroke-width="3" marker-end="url(#a)"/>
+<g class="p2"><rect x="62" y="338" width="84" height="28" rx="14" fill="#5eb4ef"/><text x="104" y="357" text-anchor="middle" class="p">56.50</text></g>
+<g class="t2"><rect x="763" y="338" width="84" height="28" rx="14" fill="#fbbf24"/><text x="805" y="357" text-anchor="middle" class="p">5.03</text></g>
+<text class="cap c2" x="480" y="404" text-anchor="middle">The supplier charges me the tax and pays it to the state.</text>
+</g>
+<g class="r3">
+<rect class="box" x="40" y="446" width="230" height="96" rx="12" stroke="#5eb4ef"/><text class="t" x="155.0" y="473" text-anchor="middle">Cumberland, Tennessee</text><text class="s" x="155.0" y="492" text-anchor="middle">does not charge the tax</text>
+<rect class="box" x="365" y="446" width="230" height="96" rx="12" stroke="#c084fc"/><text class="t" x="480.0" y="473" text-anchor="middle">My business</text><text class="s" x="480.0" y="492" text-anchor="middle">buys supplies</text>
+<rect class="box" x="690" y="446" width="230" height="96" rx="12" stroke="#fbbf24"/><text class="t" x="805.0" y="473" text-anchor="middle">State of Georgia</text><text class="s" x="805.0" y="492" text-anchor="middle"></text>
+<path d="M363 494 L275 494" fill="none" stroke="#5eb4ef" stroke-width="3" marker-end="url(#b)"/>
+<path d="M597 494 L685 494" fill="none" stroke="#fbbf24" stroke-width="3" marker-end="url(#a)"/>
+<g class="p3"><rect x="113" y="502" width="84" height="28" rx="14" fill="#5eb4ef"/><text x="155" y="521" text-anchor="middle" class="p">56.50</text></g>
+<g class="t3"><rect x="763" y="502" width="84" height="28" rx="14" fill="#fbbf24"/><text x="805" y="521" text-anchor="middle" class="p">5.03</text></g>
+<text class="cap c3" x="480" y="568" text-anchor="middle">Nobody charged me, so I pay the tax to the state myself. This is use tax.</text>
+</g>
+</svg>

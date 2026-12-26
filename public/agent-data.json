@@ -1,9 +1,39 @@
 {
   "posts": [
     {
+      "slug": "accounting2",
+      "title": "Accounting Software for a Small Business, Part 2",
+      "description": "The Atlanta business from Part 1 sells to customers in other places, and I check which sales tax QuickBooks Online, Business Central, ERPNext and Odoo charge",
+      "date": "2026-12-26",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, sales-tax, quickbooks-online, odoo, erpnext"
+    },
+    {
+      "slug": "accounting3",
+      "title": "Accounting Software for a Small Business, Part 3",
+      "description": "I sold and bought between Georgia and California in QuickBooks Online, Business Central, ERPNext and Odoo, and checked which sales tax and use tax each one handled",
+      "date": "2026-12-26",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, sales-tax, use-tax, quickbooks-online, odoo, erpnext"
+    },
+    {
+      "slug": "accounting1",
+      "title": "Accounting Software for a Small Business, Part 1",
+      "description": "I did the same jobs in QuickBooks Online, Business Central, ERPNext and Odoo for a small business in Atlanta, and checked how each one worked out and booked the Georgia sales tax",
+      "date": "2026-12-25",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, sales-tax, quickbooks-online, odoo, erpnext"
+    },
+    {
       "slug": "copilotstudioresearch1",
       "title": "Copilot Studio: What One Question Costs",
-      "description": "One question to a Copilot Studio agent cost between $0.85 and $0.94 in two runs. The same question in DeepSeek Harness, using DeepSeek V4.1 Flash, got an answer of the same quality for about 3 cents, which is 27 to 30 times cheaper. A second question cost the Copilot agent a fifth as much, so the gap there was about 8 times.",
+      "description": "One question cost $0.02 on a standard-harness Copilot Studio agent, about $0.03 in DeepSeek Harness with DeepSeek V4.1 Flash, and $0.85 to $0.94 on a Copilot-harness agent. All three answers were right on both facts. A second question cost the Copilot-harness agent a fifth as much, so the gap there was about 8 times.",
       "date": "2026-12-22",
       "categories": [
         "AI",
@@ -3770,5 +3800,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-26T00:40:30.321Z"
+  "generatedAt": "2026-12-26T06:37:04.327Z"
 }

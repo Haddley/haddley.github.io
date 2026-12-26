@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>Rough number of steps to set up the Georgia tax and do the same jobs in four accounting packages</title><style>@keyframes grow{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}@keyframes fade{0%,70%{opacity:0}100%{opacity:1}}.b{transform-box:fill-box;transform-origin:left center;animation:grow 5s ease-out both infinite alternate}.t{animation:fade 5s ease-out both infinite alternate}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style><rect width="120" height="120" rx="22" fill="#0f1b2d"/>
+<path d="M12,14 V102" stroke="#3b4a63" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect class="b" style="animation-delay:0.3s" x="14" y="22" width="45.0" height="10" rx="3" fill="#5be8f0"/>
+<rect class="b" style="animation-delay:0.8s" x="14" y="42" width="85.8" height="10" rx="3" fill="#ffb43a"/>
+<rect class="b" style="animation-delay:1.3s" x="14" y="62" width="52.8" height="10" rx="3" fill="#e04be0"/>
+<rect class="b" style="animation-delay:1.8s" x="14" y="82" width="59.4" height="10" rx="3" fill="#f2e04a"/>
+<path class="t" d="M92,106 L96,110 L104,101" stroke="#5be8f0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

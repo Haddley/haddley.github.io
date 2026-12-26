@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>One shop in Atlanta delivers to three places, each with its own sales tax rate</title>
+<path d="M30,60 L64,24" stroke="#5be8f0" stroke-width="2.5" stroke-linecap="round" fill="none"/><g><circle cx="69" cy="24" r="5" fill="#5be8f0"/><text x="78" y="28.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#5be8f0">8.9%</text></g>
+<path d="M30,60 L64,60" stroke="#ffb43a" stroke-width="2.5" stroke-linecap="round" fill="none"/><g><circle cx="69" cy="60" r="5" fill="#ffb43a"/><text x="78" y="64.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ffb43a">8%</text></g>
+<path d="M30,60 L64,96" stroke="#e04be0" stroke-width="2.5" stroke-linecap="round" fill="none"/><g><circle cx="69" cy="96" r="5" fill="#e04be0"/><text x="78" y="100.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e04be0">7.75%</text></g>
+<path d="M8,58 L20,47 L32,58 V74 H8 Z" fill="#f2e04a"/><rect x="17" y="64" width="6" height="10" fill="#3b4a63"/>
+</svg>
