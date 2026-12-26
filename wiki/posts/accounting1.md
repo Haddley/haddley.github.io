@@ -21,8 +21,8 @@ generated_by: gemma4:12b
 - I tracked the number of clicks and entries required for common tasks in each system.
 
 ## Claims
-- Only QuickBooks automatically looked up the tax rate based on the address.
-  > "Only QuickBooks looked up the tax rate."
+- Only QuickBooks knew the tax rates, and worked them out from the address.
+  > "Only QuickBooks knew the tax rates."
 - Business Central was the only system that calculated use tax in a single step.
   > "Business Central did it in one step."
 - Odoo assigned a 15% tax rate because I omitted the state during setup.

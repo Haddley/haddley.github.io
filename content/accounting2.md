@@ -41,6 +41,9 @@ I saw this with the customer in Sandy Springs. With only a billing address on th
 
 Here is why. Georgia taxes a sale at the place where the buyer receives the goods:
 
+![](assets/images/accounting2/where-received.svg)
+*The same 150.00 sale, delivered, collected, and delivered with only a billing address*
+
 | What happens | Where the buyer receives the goods | Rate |
 |---|---|---|
 | I deliver to the customer | Sandy Springs | 7.75% |

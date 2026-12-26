@@ -14,7 +14,7 @@ I did the same everyday jobs in four accounting packages: QuickBooks Online, Bus
 **The short answer:**
 
 - All four gave the tax that I expected, once I had set them up correctly.
-- Only QuickBooks looked up the tax rate. In the other three I typed it in.
+- Only QuickBooks knew the tax rates. It worked out the rate from the address. In the other three I typed each rate in.
 - Only Business Central worked out use tax. That is the tax I pay myself when a supplier does not charge it.
 
 This is an example and not tax advice.
@@ -66,7 +66,15 @@ Unlike VAT or GST, I do not claim back the tax on my own purchases. That is gene
 
 ### QuickBooks Online
 
-I used Intuit's Test Drive sample company and changed its address to Atlanta. I did not type a rate. QuickBooks looked it up from the address and showed 8.90%. [Part 2](/posts/accounting2/) shows which address it uses.
+I used Intuit's Test Drive sample company and changed its address to Atlanta. I did not type a rate anywhere. QuickBooks holds the rates itself, and showed 8.90% on the invoice.
+
+| What decides the rate | |
+|---|---|
+| The customer's ship-to address | Used when the invoice has one |
+| My business address | Used only when there is no ship-to address |
+| The state's tax agency | QuickBooks charges a state's tax only while its agency is active |
+
+It does not work out use tax. [Part 2](/posts/accounting2/) shows what happens when the ship-to address is missing.
 
 ![](assets/images/accounting1/qbo-invoice-taxable.jpg)
 *QuickBooks showed Taxable (8.90%) on the invoice line*
