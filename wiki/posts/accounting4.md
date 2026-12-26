@@ -27,8 +27,8 @@ generated_by: gemma4:12b
   > "**QuickBooks**, if I want the least work."
 - Odoo is the best choice if I want to pay less and do not mind manual data entry.
   > "**Odoo**, if I want to pay less and do not mind typing the rates in."
-- Business Central is only the best choice if I expect to outgrow the other systems.
-  > "**Business Central**, only if I expected to outgrow the others."
+- I would choose Business Central if I expected to need things that the business does not need today, such as stock in two warehouses or approval of bills.
+  > "**Business Central**, if I expected to need things that the business does not need today"
 - I did not run any of the four systems for a real month.
   > "I did not run any of the four for a real month."
 - The license is only part of the total cost.
