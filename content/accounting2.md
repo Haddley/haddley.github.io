@@ -83,7 +83,7 @@ Business Central does not look at the address. I made a tax area for each rate a
 
 A mistake in the setup did not give a warning in any package.
 
-- ERPNext and Odoo charged every customer the Atlanta rate at first, because I had made it the default. After I removed the default, a customer with a ticked shipping address and no matching rule got no tax.
+- ERPNext and Odoo charged every customer the Atlanta rate at first, because I had made it the default. After I removed the default in ERPNext, a customer with a ticked shipping address and no matching rule got no tax.
 - Business Central charged no tax on the first Decatur invoice, because I had typed the wrong start date for the rate.
 - QuickBooks charged the Atlanta rate when the ship-to address was missing.
 
@@ -93,3 +93,5 @@ So I would check the tax on the first invoice to each new place.
 
 - QuickBooks' rates for more than these three places in Georgia.
 - Add-ons that look up rates for ERPNext, Odoo and Business Central.
+
+Next, in [Part 3](/posts/accounting3/), I sell and buy between Georgia and California.

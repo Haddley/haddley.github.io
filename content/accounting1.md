@@ -114,7 +114,7 @@ I created the customer, invoiced 10 units and recorded the payment. The sum is:
 |---|---|
 | 10 units at 15.00 | 150.00 |
 | Sales tax, 8.9% of 150.00 | 13.35 |
-| The customer pays | 163.35 |
+| Invoice total | 163.35 |
 
 All four invoices came to 163.35.
 
@@ -187,15 +187,24 @@ The return needs the tax for each county and city, so I ran what each package ha
 
 | | QuickBooks | Business Central | ERPNext | Odoo |
 |---|---|---|---|---|
-| Report | Not tested | Sales Taxes Collected | Sales Register | None found |
-| Split by rate or place | | Yes, by tax jurisdiction | Yes, a column for each tax account | |
-| Sales with no tax | | Exempt and nontaxable columns | No column of their own | |
-| Use tax | | Included, when switched on | Not in this report | |
+| Report | Sales tax liability report | Sales Taxes Collected | Sales Register | None found |
+| Split by rate or place | Yes, by state, county, city and district | Yes, by tax jurisdiction | Yes, a column for each tax account | |
+| Sales with no tax | One column for nontaxable and exempt | Exempt and nontaxable columns | No column of their own | |
+| Use tax | Not tested | Included, when switched on | Not in this report | |
+
+![](assets/images/accounting1/qbo-sales-tax-report.jpg)
+*The QuickBooks report for three sales: Atlanta, Sandy Springs and the reseller*
+
+The QuickBooks report comes from a fresh copy of the sample company. It shows 24.98, which is 13.35 for Atlanta plus 11.63 for Sandy Springs. The reseller's 150.00 is in the nontaxable column. The return summary gave a due date of 20 January 2027.
+
+:::watch-it Set the filing frequency
+QuickBooks showed nothing due until I gave the Georgia agency a filing frequency and a start date.
+:::
 
 ![](assets/images/accounting1/bc-sales-tax-report.jpg)
 *Business Central's report for the Atlanta rate*
 
-The ERPNext columns matched its ledger. For Odoo I added up the journal lines for each tax myself. The test companies hold other sales too. That is why the Business Central report shows 738.25 and not 13.35.
+The ERPNext columns matched its ledger. For Odoo I added up the journal lines for each tax myself. The other test companies hold more sales. That is why the Business Central report shows 738.25.
 
 ## How many steps
 
@@ -215,7 +224,7 @@ Treat the numbers as a rough guide. Claude Code drove the browser, once in each 
 ## What I have not tested
 
 - QuickBooks with a new company. The sample company already had sales tax switched on.
-- The QuickBooks tax reports, and filing a return from any of these reports.
+- Filing a return from any of these reports.
 - Lowering the tax for a payment discount. Georgia leaves a cash discount out of the taxable price, but Business Central left the tax at 13.35. It has a setting called [Adjust for Payment Discount](https://learn.microsoft.com/dynamics365/business-central/localfunctionality/unitedstates/how-to-set-up-unrealized-sales-tax-and-sales-payment-discounts) on the tax jurisdiction, which I had not switched on and did not try.
 - Two small districts in downtown Atlanta that have their own rows on the rate chart. I could not confirm that both Atlanta addresses are outside them.
 - Bank feeds, reconciliation, correcting a paid invoice and locking a period.

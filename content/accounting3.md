@@ -147,7 +147,7 @@ I booked use tax with a journal entry.
 | | QuickBooks | Business Central | ERPNext | Odoo |
 |---|---|---|---|---|
 | Finds the rate | By itself | I typed it | I typed it | I typed it, apart from the state default |
-| Sale below the threshold | No active agency | Tax Liable off | No matching rule | A no-tax rule, or a default of 0% |
+| Sale below the threshold | No active agency | Tax Liable off | No matching rule | A no-tax rule |
 | Use tax | Journal entry | Tick on the bill | Journal entry | Journal entry |
 
 QuickBooks was the easiest, because it found the rates. None of the four stopped me from charging the wrong tax. I still have to know where I must collect.
