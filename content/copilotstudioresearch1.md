@@ -19,6 +19,8 @@ I asked three setups the same question about Copilot Studio. All three gave answ
 
 So the standard-harness agent is the cheapest, DeepSeek is a cent or so dearer, and the Copilot-harness agent costs about 27 to 30 times as much as DeepSeek and about 42 to 47 times as much as the standard-harness agent. Two cautions. The standard-harness figure comes from three runs of one question, so a different question may cost more. And the "$0.02" is Microsoft's flat rate of 2 credits for a generated answer, which is what the report billed even though it labels the usage "Classic answer", for a reason that I do not know.
 
+That flat rate is not the whole price for every standard-harness agent. When a reasoning model runs the agent, Microsoft adds 10 credits for every 1,000 billed tokens. Its own illustrative example comes to 141 credits for one follow-up message, or 461 for the same question in a new conversation, before the flat rates are added ([reasoning model billing rates](https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#reasoning-model-billing-rates), read on 27 December 2026). My agent used "GPT Chat Latest" with deep reasoning off, and I did not test a reasoning model.
+
 A second question cost the Copilot-harness agent 18.3 credits ($0.18) and DeepSeek about $0.024, so the gap there was about 8 times.
 
 :::watch-it Two meanings of "standard harness" in this post
@@ -523,7 +525,7 @@ The new harness adds things that my question did not use. These are longer-runni
 
 ## What it would cost a company, and what I would advise
 
-All of these figures are arithmetic from my own measurements and from Microsoft's published rates. They are estimates, not quotes. The Copilot-harness figure comes from one run. The standard-harness figure is 2 credits a question, from 6.00 billed credits over three runs of one question. Pay-as-you-go is $0.01 a credit. A prepaid pack is 25,000 credits for $200 a month, and I read that price second-hand.
+All of these figures are arithmetic from my own measurements and from Microsoft's published rates. They are estimates, not quotes. The Copilot-harness figure comes from one run. The standard-harness figure is 2 credits a question, from 6.00 billed credits over three runs of one question, without a reasoning model. Pay-as-you-go is $0.01 a credit. A prepaid pack is 25,000 credits for $200 a month, and I read that price second-hand.
 
 | Questions a month | Copilot harness (94.31 credits each) | Standard harness (2 credits each, billed) | DeepSeek Harness (about $0.031 each) |
 |---|---|---|---|
