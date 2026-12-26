@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "slug": "copilotstudioresearch1",
+      "title": "Copilot Studio: What One Question Costs",
+      "description": "One question to a Copilot Studio agent cost between $0.85 and $0.94 in two runs. The same question in DeepSeek Harness, using DeepSeek V4.1 Flash, got an answer of the same quality for about 3 cents, which is 27 to 30 times cheaper. A second question cost the Copilot agent a fifth as much, so the gap there was about 8 times.",
+      "date": "2026-12-22",
+      "categories": [
+        "AI",
+        "Power Platform"
+      ],
+      "tags": "copilot-studio, copilot-credits, deepseek, pay-as-you-go, web-search"
+    },
+    {
       "slug": "invadersgrok",
       "title": "Space Invaders with Grok",
       "description": "Giving Grok 4.5 in DeepSeek Harness the same PRD and PDD that I gave three other tools, and playing the Space Invaders game it built in about two minutes",
@@ -3759,5 +3770,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-22T05:38:31.452Z"
+  "generatedAt": "2026-12-26T00:40:30.321Z"
 }
