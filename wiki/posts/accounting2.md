@@ -4,11 +4,11 @@ slug: accounting2
 title: "Accounting Software for a Small Business, Part 2"
 date: "2026-12-26"
 builds_on: ["accounting1", "accounting3"]
-topics: ["sales-tax-calculation", "accounting-software-comparison", "e-commerce-tax-rules"]
+topics: ["sales-tax-calculation", "accounting-software-comparison", "e-commerce-tax-rules", "software-configuration"]
 tools: ["QuickBooks Online", "Microsoft Dynamics 365 Business Central", "ERPNext", "Odoo"]
 status: current
 checked: "2026-12-26"
-source_hash: "a16fd2b0ba15"
+source_hash: "eed1e77fe66a"
 generated_by: gemma4:12b
 ---
 
@@ -17,8 +17,8 @@ generated_by: gemma4:12b
 ## What I did
 - I tested four different accounting packages to see how they select the correct sales tax.
 - I configured tax rules and templates in ERPNext and Odoo.
-- I adjusted settings in QuickBooks to handle shipping addresses.
-- I configured tax areas in Business Central.
+- I set up tax areas in Business Central.
+- I adjusted settings in QuickBooks to handle shipping addresses and tax exemptions.
 - I identified and corrected configuration errors in each system.
 
 ## Claims
@@ -26,7 +26,7 @@ generated_by: gemma4:12b
   > "All four gave the tax that I expected, after some fixes that I describe below."
 - QuickBooks uses the ship-to address to determine the tax rate.
   > "QuickBooks looks up the rate for the ship-to address on the invoice."
-- ERPNext requires a ticked shipping address to match specific city rules.
+- ERPNext requires a ticked shipping address to read the city for tax rules.
   > "ERPNext reads the city only from an address that is ticked as a shipping address."
 - Business Central uses tax areas to determine the rate for each customer.
   > "I made a tax area for each rate and chose one for each customer."
@@ -36,7 +36,7 @@ generated_by: gemma4:12b
   > "Business Central charged no tax on the first Decatur invoice, because I had typed the wrong start date for the rate."
 
 ## Outcome
-I determined that each software package requires unique configuration steps to correctly calculate sales tax based on the buyer's location.
+I determined that each software package requires unique configuration steps to correctly calculate multi-state sales tax. I also identified specific edge cases where missing data or incorrect dates caused calculation errors.
 
 ## Caveats
 This post is an example and does not constitute tax advice.

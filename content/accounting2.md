@@ -94,4 +94,4 @@ So I would check the tax on the first invoice to each new place.
 - QuickBooks' rates for more than these three places in Georgia.
 - Add-ons that look up rates for ERPNext, Odoo and Business Central.
 
-Next, in [Part 3](/posts/accounting3/), I sell and buy between Georgia and California.
+Next, in [Part 3](/posts/accounting3/), I sell and buy between Georgia and California. [Part 4](/posts/accounting4/) looks at what each package costs.

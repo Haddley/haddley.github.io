@@ -167,3 +167,5 @@ QuickBooks was the easiest, because it found the rates. None of the four stopped
 
 - A supplier in the other state that does charge tax. I expect its bill to work like Dogwood's in [Part 1](/posts/accounting1/), but I did not run it.
 - Filing a return in either state.
+
+Next, in [Part 4](/posts/accounting4/), I look at what each package costs.

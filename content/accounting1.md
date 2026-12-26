@@ -238,4 +238,4 @@ Treat the numbers as a rough guide. Claude Code drove the browser, once in each 
 - Two small districts in downtown Atlanta that have their own rows on the rate chart. I could not confirm that both Atlanta addresses are outside them.
 - Bank feeds, reconciliation, correcting a paid invoice and locking a period.
 
-Next, in [Part 2](/posts/accounting2/), the same business sells to customers in other places.
+Next, in [Part 2](/posts/accounting2/), the same business sells to customers in other places. [Part 4](/posts/accounting4/) looks at what each package costs.
