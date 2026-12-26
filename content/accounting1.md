@@ -59,6 +59,8 @@ There are three everyday cases where tax is due. In each one the tax ends up wit
 - **I buy from a supplier that charges tax.** I pay the supplier, and the supplier pays the state. The tax is part of my cost.
 - **I buy from a supplier that does not charge tax.** I pay the tax to the state myself. This is called [use tax](https://dor.georgia.gov/taxes/sales-use-tax/what-subject-sales-and-use-tax). It is also part of my cost.
 
+All of it goes to the state on one return, including the city and county shares. The state [passes those on](https://dor.georgia.gov/local-government-services/distributions-section/distributions-faqs).
+
 The rate depends on where the buyer receives the goods. For a delivery in the City of Atlanta it is 8.9%, from the Georgia Department of Revenue's [rate chart](https://dor.georgia.gov/document/document/general-rate-chart-effective-october-1-2026-through-december-31-2026/download). I [report and pay](https://dor.georgia.gov/taxes/business-taxes/sales-use-tax/file-pay) by the 20th of the next month.
 
 Unlike VAT or GST, I do not claim back the tax on my own purchases. That is general US practice, although I did not find a Georgia page that says so.
