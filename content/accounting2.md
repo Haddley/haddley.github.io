@@ -44,12 +44,7 @@ Here is why. Georgia taxes a sale at the place where the buyer receives the good
 ![](assets/images/accounting2/where-received.svg)
 *The same 150.00 sale, delivered, collected, and delivered with only a billing address*
 
-| What happens | Where the buyer receives the goods | Rate |
-|---|---|---|
-| I deliver to the customer | Sandy Springs | 7.75% |
-| The customer collects from my shop | Atlanta | 8.9% |
-
-A billing address says where to send the bill, not where the goods go. With no ship-to address, QuickBooks behaved like the second row, as if the customer had come to my shop. I was delivering, so 8.90% was wrong: on 150.00 I would have charged 13.35 and not 11.63.
+A billing address says where to send the bill, not where the goods go. With no ship-to address, QuickBooks behaved as if the customer had collected from my shop. I was delivering, so 8.90% was wrong: on 150.00 I would have charged 13.35 and not 11.63.
 
 :::watch-it Keep the ship-to address on
 QuickBooks fills in the ship-to address only while **Settings > Sales > Shipping** is on. Clicking **Remove shipping info** on one invoice turns that setting off for every new invoice. I did this for the customer who was collecting from my shop, and the next invoice had no ship-to address. For a pickup, leave shipping on and type the shop's address as the ship-to.

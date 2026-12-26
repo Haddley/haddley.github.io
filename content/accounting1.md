@@ -41,9 +41,10 @@ The rest of this post is about scenario 1.
 | My business | 100 Marietta Street NW, Atlanta, GA 30303 | Sells goods, and receives the goods that it buys here |
 | Peachtree Joinery, the customer | 120 Peachtree Street NE, Atlanta, GA 30303 | Buys goods for its own use, delivered to this address |
 | Dogwood Office Supply | 75 Piedmont Avenue NE, Atlanta, GA 30303 | Supplies me and charges Georgia sales tax |
-| Cumberland Paper Co. | 300 Union Street, Nashville, TN 37201 | Supplies me. Sells too little into Georgia to have to charge Georgia tax |
+| Cumberland Paper Co. | 300 Union Street, Nashville, TN 37201 | Supplies me and does not charge Georgia tax, for the reason below |
+| Georgia Furniture Resale, a second customer | Georgia | Buys goods to sell them again |
 
-Peachtree Joinery uses what it buys, so I charge it tax. A customer that buys goods to sell them again is different.
+Peachtree Joinery uses what it buys, so I charge it tax. Georgia Furniture Resale sells on what it buys, which is different.
 
 Why does Cumberland not charge Georgia tax? I assumed that it has no shop, staff or stock in Georgia, and that it delivers only a little to Georgia. Such a seller has to collect the tax only once its deliveries into Georgia, in this year or last year, pass [either of two limits](https://dor.georgia.gov/document/document-sut-pb/sut-2019-02/download): more than $100,000, or 200 or more sales. Cumberland is under both.
 
@@ -115,7 +116,7 @@ I created the customer, invoiced 10 units and recorded the payment. The sum is:
 | Sales tax, 8.9% of 150.00 | 13.35 |
 | The customer pays | 163.35 |
 
-All four came to 163.35.
+All four invoices came to 163.35.
 
 ![](assets/images/accounting1/bc-invoice.jpg)
 *The Business Central invoice before I posted it*
@@ -123,7 +124,7 @@ All four came to 163.35.
 Two things surprised me:
 
 - Odoo labelled the tax "Tax 15%" in the invoice totals. That is the name of a tax group, not the rate.
-- Business Central took off a 2% payment discount by itself.
+- Business Central took off a 2% payment discount by itself. The customer paid 160.08, the 3.27 went to a discount account, and the tax stayed at 13.35.
 
 ## A supplier that charges tax
 
@@ -178,7 +179,7 @@ QuickBooks and ERPNext each gave me a trial balance and a balance sheet that bal
 ![](assets/images/accounting1/erpnext-trial-balance.jpg)
 *The ERPNext trial balance, with the 13.35 of sales tax*
 
-My Odoo install has only the Invoicing app, which has neither report. I could check single invoices with **Journal Items**. I did not rerun the reports in Business Central after setting the Georgia rate.
+My Odoo install has only the Invoicing app, which has neither report. I could check single invoices with **Journal Items**. In Business Central I ran only the tax report below.
 
 ## The tax reports
 
@@ -194,11 +195,11 @@ The return needs the tax for each county and city, so I ran what each package ha
 ![](assets/images/accounting1/bc-sales-tax-report.jpg)
 *Business Central's report for the Atlanta rate*
 
-The ERPNext columns matched its ledger. For Odoo I added up the journal lines for each tax myself. The test companies hold sales from later tests too, so these totals are larger than one 13.35 sale.
+The ERPNext columns matched its ledger. For Odoo I added up the journal lines for each tax myself. The test companies hold other sales too. That is why the Business Central report shows 738.25 and not 13.35.
 
 ## How many steps
 
-I counted each click and each typed entry for the first Atlanta sale and for the bill from the supplier that charges tax. Use tax and the reseller are not counted.
+I counted each click and each typed entry for the first Atlanta sale and for the bill from the supplier that charges tax. Use tax and the reseller are not counted. The Business Central counts come from an earlier run with a larger sale.
 
 Treat the numbers as a rough guide. Claude Code drove the browser, once in each package, and the counts include its wrong turns. Someone who knows the package would need fewer.
 
@@ -215,7 +216,7 @@ Treat the numbers as a rough guide. Claude Code drove the browser, once in each 
 
 - QuickBooks with a new company. The sample company already had sales tax switched on.
 - The QuickBooks tax reports, and filing a return from any of these reports.
-- Whether a payment discount lowers the tax. Georgia leaves a cash discount out of the taxable price, and Business Central gave a 2% discount. I did not check what it did with the tax.
+- Lowering the tax for a payment discount. Georgia leaves a cash discount out of the taxable price, but Business Central left the tax at 13.35. It has a setting called [Adjust for Payment Discount](https://learn.microsoft.com/dynamics365/business-central/localfunctionality/unitedstates/how-to-set-up-unrealized-sales-tax-and-sales-payment-discounts) on the tax jurisdiction, which I had not switched on and did not try.
 - Two small districts in downtown Atlanta that have their own rows on the rate chart. I could not confirm that both Atlanta addresses are outside them.
 - Bank feeds, reconciliation, correcting a paid invoice and locking a period.
 
