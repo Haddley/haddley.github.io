@@ -1,5 +1,6 @@
 ---
-title: "Accounting Software for a Small Business, Part 3"
+title: "Accounting Software and US Sales Tax for a Small Business"
+part: 3
 description: "I sold and bought between Georgia and California in QuickBooks Online, Business Central, ERPNext and Odoo, and checked which sales tax and use tax each one handled"
 date: "2026-12-26"
 categories: ["Business Central"]

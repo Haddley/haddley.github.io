@@ -1,41 +1,42 @@
 ---
 type: post
 slug: accounting4
-title: "Accounting Software for a Small Business, Part 4"
+title: "Accounting Software and US Sales Tax for a Small Business (Part 4)"
 date: "2026-12-27"
-builds_on: ["accounting1", "accounting2", "accounting3"]
-topics: ["accounting-software-costs", "small-business-finance", "software-comparison", "tax-filing-automation"]
+part: 4
+builds_on: ["accounting1", "accounting2", "accounting3", "accounting5"]
+topics: ["accounting-software-costs", "sales-tax-filing", "inventory-management", "software-licensing-models"]
 tools: ["QuickBooks Online", "Microsoft Dynamics 365 Business Central", "ERPNext", "Odoo"]
 status: current
 checked: "2026-12-26"
-source_hash: "9ec82c89b786"
+source_hash: "c39a9e5851b2"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I calculate the monthly costs for four different accounting packages for a hypothetical small business. I evaluate the trade-offs between software costs, manual labor, and the inclusion of features like stock tracking.
+**Summary.** I calculate the monthly costs for QuickBooks Online, Business Central, ERPNext, and Odoo for a small business. I evaluate the trade-offs between software costs, manual effort, and advanced features like stock tracking and multi-company support.
 
 ## What I did
-- I researched the list prices for QuickBooks, Business Central, ERPNext, and Odoo.
-- I analyzed the costs of additional features like stock tracking and accountant access.
-- I compared the costs of filing taxes across different platforms.
+- I researched the list prices for four accounting packages.
+- I identified the specific license requirements for stock tracking and multi-company features.
+- I compared the costs of filing sales tax for each platform.
 - I evaluated the trade-offs between automation and manual data entry.
 
 ## Claims
 - ERPNext is the least expensive option on paper.
   > "ERPNext is the cheapest on paper."
-- QuickBooks is the best choice if I want the least amount of work.
-  > "**QuickBooks**, if I want the least work."
-- Odoo is the best choice if I want to pay less and do not mind manual data entry.
+- Business Central is the most expensive option before accounting for partner fees.
+  > "Business Central cost the most here, before paying a partner."
+- QuickBooks can automate the filing process for a fee.
+  > "QuickBooks can also file for me."
+- Odoo is a cheaper alternative if I do not mind entering tax rates manually.
   > "**Odoo**, if I want to pay less and do not mind typing the rates in."
-- I would choose Business Central if I expected to need things that the business does not need today, such as stock in two warehouses or approval of bills.
-  > "**Business Central**, if I expected to need things that the business does not need today"
-- I did not run any of the four systems for a real month.
+- I did not run any of the four systems for a full month.
   > "I did not run any of the four for a real month."
-- The license is only part of the total cost.
-  > "The licence is only part of the cost."
+- I did not price the cost of professional help for setting up the software.
+  > "I did not price help with setting up for any of the four."
 
 ## Outcome
-I concluded that the best software depends on whether I prioritize automation, cost, or scalability. I determined that ERPNext is the cheapest while QuickBooks offers the most automation.
+I concluded that the best choice depends on whether the user prioritizes automation, cost, or advanced features like multi-company support.
 
 ## Caveats
-I did not run any of the four systems for a real month of business.
+I did not run any of the four systems for a real month.

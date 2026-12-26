@@ -1,10 +1,11 @@
 ---
-title: "Accounting Software for a Mid-Size Business, Part 2: Control"
+title: "Accounting Software for a Mid-Size Business"
+part: 2
 description: "I tested profit by department, approving a supplier bill, and locking a month in ERPNext, Odoo and Business Central"
 date: "2026-12-27"
 categories: ["Business Central"]
 tags: "accounting, approvals, business-central, odoo, erpnext"
-hidden: true
+hidden: false
 slug: "accounting6"
 image: "/assets/images/accounting6/poster.svg"
 ---

@@ -1,10 +1,11 @@
 ---
-title: "Accounting Software for a Mid-Size Business, Part 3: Two Companies"
+title: "Accounting Software for a Mid-Size Business"
+part: 3
 description: "I sold goods from my Georgia company to my California company and then reported both together in ERPNext, Odoo and Business Central"
 date: "2026-12-27"
 categories: ["Business Central"]
 tags: "accounting, intercompany, consolidation, business-central, odoo, erpnext"
-hidden: true
+hidden: false
 slug: "accounting7"
 image: "/assets/images/accounting7/poster.svg"
 ---

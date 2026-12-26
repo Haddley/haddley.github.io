@@ -2,7 +2,7 @@
   "posts": [
     {
       "slug": "accounting4",
-      "title": "Accounting Software for a Small Business, Part 4",
+      "title": "Accounting Software and US Sales Tax for a Small Business (Part 4)",
       "description": "What QuickBooks Online, Business Central, ERPNext and Odoo would cost each month for my small made-up business, and what the licence price leaves out",
       "date": "2026-12-27",
       "categories": [
@@ -11,18 +11,38 @@
       "tags": "accounting, pricing, quickbooks-online, odoo, erpnext"
     },
     {
-      "slug": "accounting2",
-      "title": "Accounting Software for a Small Business, Part 2",
-      "description": "The Atlanta business from Part 1 sells to customers in other places, and I check which sales tax QuickBooks Online, Business Central, ERPNext and Odoo charge",
-      "date": "2026-12-26",
+      "slug": "accounting7",
+      "title": "Accounting Software for a Mid-Size Business (Part 3)",
+      "description": "I sold goods from my Georgia company to my California company and then reported both together in ERPNext, Odoo and Business Central",
+      "date": "2026-12-27",
       "categories": [
         "Business Central"
       ],
-      "tags": "accounting, sales-tax, quickbooks-online, odoo, erpnext"
+      "tags": "accounting, intercompany, consolidation, business-central, odoo, erpnext"
+    },
+    {
+      "slug": "accounting6",
+      "title": "Accounting Software for a Mid-Size Business (Part 2)",
+      "description": "I tested profit by department, approving a supplier bill, and locking a month in ERPNext, Odoo and Business Central",
+      "date": "2026-12-27",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, approvals, business-central, odoo, erpnext"
+    },
+    {
+      "slug": "accounting5",
+      "title": "Accounting Software for a Mid-Size Business (Part 1)",
+      "description": "I worked out the cost of goods sold, moved stock between two warehouses and corrected a stock count in ERPNext, Odoo and Business Central",
+      "date": "2026-12-27",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, inventory, business-central, odoo, erpnext"
     },
     {
       "slug": "accounting3",
-      "title": "Accounting Software for a Small Business, Part 3",
+      "title": "Accounting Software and US Sales Tax for a Small Business (Part 3)",
       "description": "I sold and bought between Georgia and California in QuickBooks Online, Business Central, ERPNext and Odoo, and checked which sales tax and use tax each one handled",
       "date": "2026-12-26",
       "categories": [
@@ -31,8 +51,18 @@
       "tags": "accounting, sales-tax, use-tax, quickbooks-online, odoo, erpnext"
     },
     {
+      "slug": "accounting2",
+      "title": "Accounting Software and US Sales Tax for a Small Business (Part 2)",
+      "description": "The Atlanta business from Part 1 sells to customers in other places, and I check which sales tax QuickBooks Online, Business Central, ERPNext and Odoo charge",
+      "date": "2026-12-26",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, sales-tax, quickbooks-online, odoo, erpnext"
+    },
+    {
       "slug": "accounting1",
-      "title": "Accounting Software for a Small Business, Part 1",
+      "title": "Accounting Software and US Sales Tax for a Small Business (Part 1)",
       "description": "I did the same jobs in QuickBooks Online, Business Central, ERPNext and Odoo for a small business in Atlanta, and checked how each one worked out and booked the Georgia sales tax",
       "date": "2026-12-25",
       "categories": [
@@ -3810,5 +3840,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-26T17:00:47.061Z"
+  "generatedAt": "2026-12-26T22:27:36.037Z"
 }

@@ -1,5 +1,6 @@
 ---
-title: "Accounting Software for a Small Business, Part 1"
+title: "Accounting Software and US Sales Tax for a Small Business"
+part: 1
 description: "I did the same jobs in QuickBooks Online, Business Central, ERPNext and Odoo for a small business in Atlanta, and checked how each one worked out and booked the Georgia sales tax"
 date: "2026-12-25"
 categories: ["Business Central"]
@@ -236,6 +237,7 @@ Treat the numbers as a rough guide. Claude Code drove the browser, once in each 
 - Filing a return from any of these reports.
 - Lowering the tax for a payment discount. Georgia leaves a cash discount out of the taxable price, but Business Central left the tax at 13.35. It has a setting called [Adjust for Payment Discount](https://learn.microsoft.com/dynamics365/business-central/localfunctionality/unitedstates/how-to-set-up-unrealized-sales-tax-and-sales-payment-discounts) on the tax jurisdiction, which I had not switched on and did not try.
 - Two small districts in downtown Atlanta that have their own rows on the rate chart. I could not confirm that both Atlanta addresses are outside them.
-- Bank feeds, reconciliation, correcting a paid invoice and locking a period.
+- Bank feeds, reconciliation and correcting a paid invoice.
+- Locking a period. [The mid-size series](/posts/accounting6/) tests that in three of the four packages.
 
 Next, in [Part 2](/posts/accounting2/), the same business sells to customers in other places. [Part 4](/posts/accounting4/) looks at what each package costs.

@@ -2,41 +2,45 @@
 type: concept
 slug: kubernetes
 title: "Kubernetes"
-description: "I use Kubernetes to manage and scale containerized applications across local environments and cloud platforms like Amazon EKS."
+description: "I use Kubernetes to manage and scale containerized applications across various environments, including local setups and Amazon EKS."
 posts: [terraformdocker5, terraformdocker6, terraformdocker7, terraformdocker4, sails3, aspnetcoreawseks, amazoneks, kubernetes]
 status: current
-checked: "2026-12-20"
-source_hash: "eb9aa0bab7db"
+checked: "2026-12-26"
+source_hash: "6c8dbfdc08da"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I use Kubernetes to manage and scale containerized applications across local environments and cloud platforms like Amazon EKS. I demonstrate how to deploy workloads using both command line instructions and configuration files while managing infrastructure with Terraform.
+**Summary.** I use Kubernetes to manage and scale containerized applications across various environments, including local setups and Amazon EKS. I demonstrate how to deploy workloads using both command line instructions and configuration files while managing infrastructure with tools like Terraform and eksctl.
 
 ## The idea
-- Kubernetes manages containerized workloads and allows for scaling and rolling updates.
-- I use kubectl to deploy images and manage containers on both local machines and in the cloud.
-- I use namespaces to separate objects within a single Kubernetes cluster.
-- I use Terraform to manage Kubernetes resources and infrastructure.
-- I use Docker images to package applications for deployment on Kubernetes.
+- Kubernetes manages and scales containerized applications.
+- I deploy containers using both kubectl commands and YAML configuration files.
+- I use Amazon EKS to manage containerized applications in a production-ready environment.
+- I use Terraform to manage Kubernetes objects and infrastructure.
+- Kubernetes allows for running multiple copies of a container image as pods.
 
 ## Claims
-- I used the kubectl client to deploy containers.
+- Kubernetes allows for the management and scaling of containerized applications.
+  > "I used Amazon Elastic Kubernetes Service (Amazon EKS) to deploy, manage, and scale containerized applications using Kubernetes on AWS." — amazoneks
+- I used the kubectl command to deploy containers.
   > "*I used kubectl apply to deploy containers*" — amazoneks
 - I used a YAML file to deploy the container.
   > "Or I created a file called blog.yaml and used this command:" — kubernetes
-- I used Amazon EKS to manage and scale containerized applications.
-  > "I used Amazon Elastic Kubernetes Service (Amazon EKS) to deploy, manage, and scale containerized applications using Kubernetes on AWS." — aspnetcoreawseks
-- I used the eksctl tool to create the cluster.
-  > "*I ran eksctl create cluster --name dotnetapi*" — aspnetcoreawseks
-- Namespaces separate objects, not the cluster.
-  > "One cluster for all three. Namespaces separate the objects, and they do not separate the cluster." — terraformdocker5
 - I used the kubectl command to deploy the application to the cluster.
   > "I used kubectl to deploy the application to the cluster." — sails3
+- I used the eksctl tool to create the cluster.
+  > "*I ran eksctl create cluster --name dotnetapi*" — aspnetcoreawseks
+- I used Terraform to manage Kubernetes objects.
+  > "Terraform cannot create it, and I did not switch it on." — terraformdocker4
+- I ran the image in two pods.
+  > "*I ran the Docker image in two Kubernetes pods.*" — kubernetes
+- I used a specific command to deploy the container image.
+  > "I deployed the haddley/blog container image using these commands:" — kubernetes
 
 ## Where the posts differ
-- I used different tools to create the cluster depending on the specific project requirements.
+- I used different tools to create the cluster, such as eksctl for EKS and Terraform for local environments.
   > "*I ran eksctl create cluster --name dotnetapi*" — aspnetcoreawseks
-  > "I used eksctl, a simple CLI tool for creating clusters on Amazon EKS." — amazoneks
+  > "Terraform cannot create it, and I did not switch it on." — terraformdocker4
 
 ## What I concluded
-Kubernetes provides a robust way to manage and scale containerized applications across various environments. I use a combination of kubectl, Terraform, and managed services like Amazon EKS to implement these deployments.
+Kubernetes provides a robust framework for managing containerized workloads through various deployment methods and infrastructure tools. My posts show that these practices remain consistent whether I am working on a local machine or a cloud provider like Amazon EKS.

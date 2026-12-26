@@ -1,10 +1,11 @@
 ---
-title: "Accounting Software for a Mid-Size Business, Part 1: Stock"
+title: "Accounting Software for a Mid-Size Business"
+part: 1
 description: "I worked out the cost of goods sold, moved stock between two warehouses and corrected a stock count in ERPNext, Odoo and Business Central"
 date: "2026-12-27"
 categories: ["Business Central"]
 tags: "accounting, inventory, business-central, odoo, erpnext"
-hidden: true
+hidden: false
 slug: "accounting5"
 image: "/assets/images/accounting5/poster.svg"
 ---
