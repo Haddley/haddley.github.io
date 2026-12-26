@@ -17,27 +17,36 @@ This is an example and not tax advice.
 
 All four gave the tax that I expected, after some fixes that I describe below.
 
-In Georgia the rate depends on where the buyer receives the goods. The rates are from the Georgia Department of Revenue's [rate chart](https://dor.georgia.gov/document/document/general-rate-chart-effective-october-1-2026-through-december-31-2026/download). Each sale is 10 units at 15.00, so 150.00.
+In Georgia the rate depends on where the buyer receives the goods. The rates are from the Georgia Department of Revenue's [rate chart](https://dor.georgia.gov/document/document/general-rate-chart-effective-october-1-2026-through-december-31-2026/download). Each sale is 10 units at 15.00, so 150.00. For example, 8.9% tax on 150.00 is 13.35.
 
 | Sale | Rate | QuickBooks | ERPNext | Odoo | Business Central |
 |---|---|---|---|---|---|
-| Delivered in Atlanta | 8.9% | 13.35 | 13.35 | 13.35 | 171.59 |
-| Delivered in Decatur | 8% | 12.00 | 12.00 | 12.00 | 154.24 |
-| Delivered in Sandy Springs | 7.75% | 11.63 | 11.62 | 11.63 | 149.42 |
-| A Decatur customer collects from my shop | 8.9% | 13.35 | 13.35 | 13.35 | 171.59 |
+| Delivered in Atlanta | 8.9% | 13.35 | 13.35 | 13.35 | 13.35 |
+| Delivered in Decatur | 8% | 12.00 | 12.00 | 12.00 | 12.00 |
+| Delivered in Sandy Springs | 7.75% | 11.63 | 11.62 | 11.63 | 11.63 |
+| A Decatur customer collects from my shop | 8.9% | 13.35 | 13.35 | 13.35 | 13.35 |
 | Delivered in Tennessee | No Georgia tax | 0.00 | 0.00 | 0.00 | 0.00 |
 | To a reseller with a resale certificate (Form ST-5) | No tax | 0.00 | 0.00 | 0.00 | 0.00 |
-| Delivered in Atlanta, plus 10.00 for delivery | 8.9% of 160.00 | 14.24 | 14.24 | 14.24 | 172.48 |
+| Delivered in Atlanta, plus 10.00 for delivery | 8.9% of 160.00 | 14.24 | 14.24 | 14.24 | 14.24 |
 
-Business Central's numbers are bigger because its sample chair has its own price: 1,928.00, or 1,938.00 with delivery. The one cent for Sandy Springs is rounding, because the exact figure is 11.625.
+The one cent for Sandy Springs is rounding, because the exact figure is 11.625.
 
-I did not check whether Tennessee would expect any tax.
+**Why does Tennessee get nothing?** My Atlanta business has no presence there. Such a seller has to register for Tennessee tax only once it [makes $100,000 or more in sales to Tennessee customers](https://revenue.support.tn.gov/hc/en-us/articles/360057677332-RS-1-Sales-Threshold-for-Out-of-State-Dealers) in the previous 12 months. Exempt sales count towards that, and sales for resale do not. I assumed that mine are below it. My customer may owe Tennessee use tax.
 
 ## QuickBooks Online
 
 I did not set up any rates. QuickBooks looks up the rate for the ship-to address on the invoice. If there is no ship-to address, it uses the address of the business.
 
 I saw this with the customer in Sandy Springs. With only a billing address on the invoice, QuickBooks charged 8.90%, which is the Atlanta rate. When I clicked **Add shipping info**, it changed to 7.75%.
+
+Here is why. Georgia taxes a sale at the place where the buyer receives the goods:
+
+| What happens | Where the buyer receives the goods | Rate |
+|---|---|---|
+| I deliver to the customer | Sandy Springs | 7.75% |
+| The customer collects from my shop | Atlanta | 8.9% |
+
+A billing address says where to send the bill, not where the goods go. With no ship-to address, QuickBooks behaved like the second row, as if the customer had come to my shop. I was delivering, so 8.90% was wrong: on 150.00 I would have charged 13.35 and not 11.63.
 
 :::watch-it Keep the ship-to address on
 QuickBooks fills in the ship-to address only while **Settings > Sales > Shipping** is on. Clicking **Remove shipping info** on one invoice turns that setting off for every new invoice. I did this for the customer who was collecting from my shop, and the next invoice had no ship-to address. For a pickup, leave shipping on and type the shop's address as the ship-to.

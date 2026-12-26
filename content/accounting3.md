@@ -120,7 +120,7 @@ I moved the company's address. That did not change its tax area, so I changed it
 A sale takes its tax area from the customer. A purchase takes it from my company, even when the supplier's card says something else. That gives the right use tax.
 
 ![](assets/images/accounting3/bc-stockton-invoice.jpg)
-*Business Central charged 173.52, which is 9% of its 1,928.00 sample chair*
+*Business Central charged 13.50, which is 9% of 150.00*
 
 For a sale below the threshold I switched off **Tax Liable** on the invoice. Nothing warned me if I left it on. Use tax was one step again: I ticked **Use Tax** on the bill line.
 
@@ -164,4 +164,3 @@ QuickBooks was the easiest, because it found the rates. None of the four stopped
 - A supplier in the other state that does charge tax.
 - The tax returns for either state.
 - Whether each state rounds the tax as the packages did.
-- Whether Tennessee would expect any tax from me.

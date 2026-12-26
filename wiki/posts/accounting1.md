@@ -5,37 +5,37 @@ title: "Accounting Software for a Small Business, Part 1"
 date: "2026-12-25"
 builds_on: []
 topics: ["sales-tax-calculation", "use-tax-accounting", "software-comparison", "accounting-automation"]
-tools: ["QuickBooks Online", "Microsoft Dynamics 365 Business Central", "ERPNext", "Odoo", "Claude Code"]
+tools: ["QuickBooks Online", "Microsoft Dynamics 365 Business Central", "ERPNext", "Odoo"]
 status: current
 checked: "2026-12-26"
-source_hash: "7ed8173e66fc"
+source_hash: "a2d4e55ae32a"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I performed the same accounting tasks in QuickBooks Online, Business Central, ERPNext, and Odoo for a small business in Atlanta. I evaluated how each system handled sales tax and use tax calculations for various transactions.
+**Summary.** I performed the same accounting tasks across QuickBooks Online, Business Central, ERPNext, and Odoo to compare how they handle sales tax. I found that while all systems produced the correct tax amounts, they differed significantly in how they automated calculations and handled use tax.
 
 ## What I did
-- I performed identical daily tasks across four different accounting packages.
-- I set up and tested sales tax calculations for a fictional Atlanta business.
-- I compared how each system handled use tax for suppliers who do not charge tax.
-- I counted the number of clicks and entries required for specific transactions in each system.
+- I performed identical daily accounting tasks in four different software packages.
+- I configured and tested sales tax rules for a fictional business in Atlanta.
+- I compared how each system handled purchase tax and use tax.
+- I tracked the number of clicks and entries required for common tasks in each system.
 
 ## Claims
 - Only QuickBooks automatically looked up the tax rate based on the address.
   > "Only QuickBooks looked up the tax rate."
-- Business Central is the only system that calculated use tax in a single step.
-  > "Only Business Central worked out use tax."
-- For Georgia, Odoo's code sets up only the state's 4% rate, so I would still have to type the Atlanta rate.
-  > "That leaves out the city and county tax, so I would still have to type 8.9%."
-- I used the ERPNext API because I could not add the account from the standard screens.
-  > "I could not add the account from the screens in this trial, so I used ERPNext's API."
+- Business Central was the only system that calculated use tax in a single step.
+  > "Business Central did it in one step."
+- Odoo assigned a 15% tax rate because I omitted the state during setup.
+  > "Odoo had given my company a generic 15% tax, because I had not entered its state when I created it."
 - Business Central automatically applied a 2% payment discount.
   > "Business Central took off a 2% payment discount by itself."
-- I used a tool to drive the browser which resulted in higher entry counts.
-  > "Claude Code drove the browser, so they are higher than a practised person would need."
+- I had to manually enter journal entries for use tax in QuickBooks, ERPNext, and Odoo.
+  > "In QuickBooks, ERPNext and Odoo I entered the bill and then made a journal entry for the use tax by hand."
+- I used the ERPNext API to create a tax account because I could not do it from the screen.
+  > "I could not add the account from the screens in this trial, so I used ERPNext's API."
 
 ## Outcome
-I concluded that while all four systems produced the correct tax amounts, they differed significantly in their automation of tax lookups and use tax entries.
+I concluded that while all four systems can accurately book Georgia sales tax, Business Central provided the most automated workflow for use tax.
 
 ## Caveats
-I did not check how Business Central handled the tax calculation after I updated the Georgia rate.
+The data provided is an example and does not constitute professional tax advice.

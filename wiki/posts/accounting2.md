@@ -4,38 +4,38 @@ slug: accounting2
 title: "Accounting Software for a Small Business, Part 2"
 date: "2026-12-26"
 builds_on: ["accounting1", "accounting3"]
-topics: ["sales-tax-calculation", "accounting-software-comparison", "e-commerce-tax-rules", "software-configuration"]
+topics: ["sales-tax-calculation", "accounting-software-configuration", "e-commerce-tax-rules"]
 tools: ["QuickBooks Online", "Microsoft Dynamics 365 Business Central", "ERPNext", "Odoo"]
 status: current
 checked: "2026-12-26"
-source_hash: "49eaf2d15510"
+source_hash: "fc9ffa14c93d"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I tested how QuickBooks Online, Business Central, ERPNext, and Odoo calculate sales tax for a business selling to different locations. I found that each system requires specific configurations to correctly identify the appropriate tax rates based on shipping addresses and rules.
+**Summary.** I tested how QuickBooks Online, Business Central, ERPNext, and Odoo calculate sales tax for a business selling to different locations. I found that each system handles shipping addresses and tax rules differently, which can lead to incorrect rates if not configured correctly.
 
 ## What I did
 - I tested four different accounting packages to see how they select the correct sales tax.
-- I configured tax templates, rules, and fiscal positions for ERPNext and Odoo.
-- I adjusted settings in QuickBooks to manage ship-to address logic.
-- I identified and corrected configuration errors in each system to ensure accurate tax calculations.
+- I configured specific tax rules and templates in ERPNext and Odoo.
+- I adjusted settings in QuickBooks to handle shipping addresses.
+- I identified specific configuration errors that caused incorrect tax calculations in each system.
 
 ## Claims
-- All four systems provided the expected tax rates after I implemented specific fixes.
-  > "All four gave the tax that I expected, after some fixes that I describe below."
 - QuickBooks uses the ship-to address to determine the tax rate.
   > "QuickBooks looks up the rate for the ship-to address on the invoice."
-- ERPNext charged the incorrect rate because my county rule took priority over my city rule.
+- ERPNext charged the wrong rate because my county rule took priority over my city rule.
   > "My county rule beat my city rule, so ERPNext charged 7.75% and not 8.9%."
-- Business Central failed to charge tax on one invoice because I entered the wrong start date.
+- Odoo used the customer address and required manual entry for pickups.
+  > "It uses the customer's address, so I set the pickup by hand on the invoice."
+- Business Central failed to charge tax on one invoice because of an incorrect start date.
   > "Business Central charged no tax on the first Decatur invoice, because I had typed the wrong start date for the rate."
-- Odoo and ERPNext initially charged the default Atlanta rate for every customer.
+- ERPNext and Odoo initially charged the wrong rate because I set a default.
   > "ERPNext and Odoo charged every customer the Atlanta rate at first, because I had made it the default."
-- QuickBooks charged the Atlanta rate when the ship-to address was missing.
-  > "QuickBooks charged the Atlanta rate when the ship-to address was missing."
+- I would check the tax on the first invoice to each new location.
+  > "So I would check the tax on the first invoice to each new place."
 
 ## Outcome
-I determined that each software package requires unique configuration steps to handle multi-state sales tax correctly. I successfully configured all four systems to produce the expected tax amounts.
+I determined that each software package requires specific configurations to correctly handle multi-state sales tax. I concluded that I must verify the tax on the first invoice to any new location.
 
 ## Caveats
-I did not check whether Tennessee would expect any tax.
+This post is an example and not tax advice.
