@@ -71,11 +71,13 @@ If the supplier does not charge tax, I owe [use tax](https://cdtfa.ca.gov/taxes-
 
 | Scenario | Sale of 150.00, below the threshold | Sale of 150.00, over it | Use tax on a bill of 56.50 |
 |---|---|---|---|
-| 2 | Not tested | 13.50 | 4.94 on the Nashville bill |
+| 2 | Does not apply, as I am in California | 13.50 | 4.94 on the Nashville bill |
 | 3 | 0.00 | 13.50 | 5.03 on each bill |
 | 4 | 0.00 | 13.35 | 4.94 on each bill |
 
 In scenario 2 the Sacramento supplier charged the 4.94 on its own bill.
+
+The cents in this post follow each state's rounding rule. [Georgia](https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-560-12-1-.05) rounds up when the third decimal is more than 4, and [California](https://cdtfa.ca.gov/lawguides/vol1/sutr/1700.html) rounds half a cent or more up. So 56.50 at 8.9%, which is 5.0285, becomes 5.03.
 
 :::pencil Sharpen your pencil
 My Atlanta business has nothing in California and sells less than the threshold there.
@@ -144,11 +146,13 @@ I booked use tax with a journal entry.
 
 ## What I took from this
 
+In these runs I booked use tax in ERPNext and Odoo with journal entries. Both can also work it out on the bill, as [Part 1](/posts/accounting1/) now shows.
+
 | | QuickBooks | Business Central | ERPNext | Odoo |
 |---|---|---|---|---|
 | Finds the rate | By itself | I typed it | I typed it | I typed it, apart from the state default |
 | Sale below the threshold | No active agency | Tax Liable off | No matching rule | A no-tax rule |
-| Use tax | Journal entry | Tick on the bill | Journal entry | Journal entry |
+| Use tax | Journal entry | Tick on the bill | A tax on the bill | A tax on the bill |
 
 QuickBooks was the easiest, because it found the rates. None of the four stopped me from charging the wrong tax. I still have to know where I must collect.
 
@@ -161,6 +165,5 @@ QuickBooks was the easiest, because it found the rates. None of the four stopped
 
 ## What I have not tested
 
-- A supplier in the other state that does charge tax.
-- The tax returns for either state.
-- Whether each state rounds the tax as the packages did.
+- A supplier in the other state that does charge tax. I expect its bill to work like Dogwood's in [Part 1](/posts/accounting1/), but I did not run it.
+- Filing a return in either state.

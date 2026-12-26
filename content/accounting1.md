@@ -15,7 +15,7 @@ I did the same everyday jobs in four accounting packages: QuickBooks Online, Bus
 
 - All four gave the tax that I expected, once I had set them up correctly.
 - Only QuickBooks knew the tax rates. It worked out the rate from the address. In the other three I typed each rate in.
-- Only Business Central worked out use tax. That is the tax I pay myself when a supplier does not charge it.
+- Business Central, ERPNext and Odoo can work out use tax on the bill. QuickBooks did not, in my test. Use tax is the tax I pay myself when a supplier does not charge it.
 
 This is an example and not tax advice.
 
@@ -41,8 +41,8 @@ The rest of this post is about scenario 1.
 | My business | 100 Marietta Street NW, Atlanta, GA 30303 | Sells goods, and receives the goods that it buys here |
 | Peachtree Joinery, the customer | 120 Peachtree Street NE, Atlanta, GA 30303 | Buys goods for its own use, delivered to this address |
 | Dogwood Office Supply | 75 Piedmont Avenue NE, Atlanta, GA 30303 | Supplies me and charges Georgia sales tax |
-| Cumberland Paper Co. | 300 Union Street, Nashville, TN 37201 | Supplies me and does not charge Georgia tax, for the reason below |
-| Georgia Furniture Resale, a second customer | Georgia | Buys goods to sell them again |
+| Cumberland Paper Co. | 300 Union Street, Nashville, TN 37201 | Supplies me and does not charge Georgia tax, because it sells too little into Georgia to have to |
+| Georgia Furniture Resale, a second customer | 200 Peachtree Street NW, Atlanta, GA 30303 | Buys goods to sell them again |
 
 Peachtree Joinery uses what it buys, so I charge it tax. Georgia Furniture Resale sells on what it buys, which is different.
 
@@ -59,11 +59,11 @@ There are three everyday cases where tax is due. In each one the tax ends up wit
 - **I buy from a supplier that charges tax.** I pay the supplier, and the supplier pays the state. The tax is part of my cost.
 - **I buy from a supplier that does not charge tax.** I pay the tax to the state myself. This is called [use tax](https://dor.georgia.gov/taxes/sales-use-tax/what-subject-sales-and-use-tax). It is also part of my cost.
 
-All of it goes to the state on one return, including the city and county shares. The state [passes those on](https://dor.georgia.gov/local-government-services/distributions-section/distributions-faqs).
+All of it goes to the state on one return, including the local part. The state [passes that on](https://dor.georgia.gov/local-government-services) to counties, cities, school systems and MARTA, the Atlanta transit system.
 
 The rate depends on where the buyer receives the goods. For a delivery in the City of Atlanta it is 8.9%, from the Georgia Department of Revenue's [rate chart](https://dor.georgia.gov/document/document/general-rate-chart-effective-october-1-2026-through-december-31-2026/download). I [report and pay](https://dor.georgia.gov/taxes/business-taxes/sales-use-tax/file-pay) by the 20th of the next month.
 
-Unlike VAT or GST, I do not claim back the tax on my own purchases. That is general US practice, although I did not find a Georgia page that says so.
+Many countries outside the USA have VAT or GST instead, and a registered business there usually claims back the tax on what it buys. With Georgia sales tax, I do not claim it back. That is general US practice, although I did not find a Georgia page that says so.
 
 ## Setting up the tax
 
@@ -77,7 +77,7 @@ I used Intuit's Test Drive sample company and changed its address to Atlanta. I 
 | My business address | Used only when there is no ship-to address |
 | The state's tax agency | QuickBooks charges a state's tax only while its agency is active |
 
-It does not work out use tax. [Part 2](/posts/accounting2/) shows what happens when the ship-to address is missing.
+It did not work out use tax. I saved a bill of 56.50 from a supplier that charged no tax, and the Georgia return stayed at 0.00. Intuit says that [use tax can be added when filing the return](https://quickbooks.intuit.com/learn-support/en-us/help-article/state-taxes/faq-filing-taxes/L7id93G7F_US_en_US) through its paid filing service, which I have not tried. [Part 2](/posts/accounting2/) shows what happens when the ship-to address is missing.
 
 ![](assets/images/accounting1/qbo-invoice-taxable.jpg)
 *QuickBooks showed Taxable (8.90%) on the invoice line*
@@ -125,7 +125,7 @@ All four invoices came to 163.35.
 
 Two things surprised me:
 
-- Odoo labelled the tax "Tax 15%" in the invoice totals. That is the name of a tax group, not the rate.
+- Odoo at first labelled the tax "Tax 15%" in the invoice totals, although it charged 8.9%. My new tax had gone into a tax group with that name. I moved it to a new group called Sales Tax, under **Advanced Options** on the tax.
 - Business Central took off a 2% payment discount by itself. The customer paid 160.08, the 3.27 went to a discount account, and the tax stayed at 13.35.
 
 ## A supplier that charges tax
@@ -142,9 +142,16 @@ Dogwood's bill is 56.50 plus 5.03 of tax.
 
 ## A supplier that does not charge tax
 
-Cumberland's bill is 56.50, and I owe the 5.03 of use tax. In QuickBooks, ERPNext and Odoo I entered the bill and then made a journal entry for the use tax by hand.
+Cumberland's bill is 56.50, and I owe the 5.03 of use tax. In QuickBooks I entered the bill and then made a journal entry for the use tax by hand.
 
-Business Central did it in one step. I ticked **Use Tax** on the bill line. It booked the 5.03 as a cost and as tax that I owe, and I still owed the supplier 56.50. It took some finding:
+The other three can do it on the bill. Each booked the 5.03 as a cost and as tax that I owe, and I still owed the supplier 56.50.
+
+- **ERPNext:** a purchase tax template with two 8.9% rows. One row is **Add**, to a cost account. The other is **Deduct**, to the use tax account.
+- **Odoo:** a purchase tax of 8.9% with two tax lines, 100% to a cost account and -100% to the tax that I owe.
+
+I set up and tested those two with a script, not on the screen.
+
+In Business Central I ticked **Use Tax** on the bill line. It took some finding:
 
 1. The **Use Tax** column is hidden. I added it with **Personalize**.
 2. The bill has to be **Tax Liable**, even though the supplier charges nothing.
@@ -171,7 +178,7 @@ No package checked the certificate. That is my job.
 |---|---|---|---|---|
 | Tax on my sale | Georgia Department of Revenue Payable, an account it made itself | The tax jurisdiction's account. I did not open the ledger entry | The tax account that I made | The tax account that I made |
 | Tax a supplier charged | Inside the expense | Inside the expense | A separate expense account | A separate expense account |
-| Use tax | My journal entry | Booked with the bill | My journal entry | My journal entry |
+| Use tax | My journal entry | Booked with the bill | Booked with the bill | Booked with the bill |
 
 QuickBooks and ERPNext each gave me a trial balance and a balance sheet that balanced.
 
@@ -192,7 +199,7 @@ The return needs the tax for each county and city, so I ran what each package ha
 | Report | Sales tax liability report | Sales Taxes Collected | Sales Register | None found |
 | Split by rate or place | Yes, by state, county, city and district | Yes, by tax jurisdiction | Yes, a column for each tax account | |
 | Sales with no tax | One column for nontaxable and exempt | Exempt and nontaxable columns | No column of their own | |
-| Use tax | Not tested | Included, when switched on | Not in this report | |
+| Use tax | Not added from my bill | Included, when switched on | Not in this report | |
 
 ![](assets/images/accounting1/qbo-sales-tax-report.jpg)
 *The QuickBooks report for three sales: Atlanta, Sandy Springs and the reseller*
