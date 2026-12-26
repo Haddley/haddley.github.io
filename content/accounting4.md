@@ -74,6 +74,6 @@ For this business:
 - **QuickBooks**, if I want the least work. It costs more than Odoo or ERPNext, but it found the tax rates.
 - **Odoo**, if I want to pay less and do not mind typing the rates in.
 - **ERPNext**, if someone is happy to look after it.
-- **Business Central**, if I expected to need things that the business does not need today: a second company that sells to the first, stock in two warehouses, an approval before a bill is paid, or profit shown by department. Odoo and ERPNext may do these too, which I have not tested yet. It cost the most here, before paying a partner.
+- **Business Central**, if I expected to need things that the business does not need today: a second company that sells to the first, stock in two warehouses, an approval before a bill is paid, or profit shown by department. I have since tested those four jobs. ERPNext did them all, although I had to build the approval step myself. The free edition of Odoo handled the warehouses and the departments, but I had to enter the second company's bill by hand, and I found no approval step for a bill. Business Central cost the most here, before paying a partner.
 
 This is my judgement from a small test with made-up data. I did not run any of the four for a real month.
