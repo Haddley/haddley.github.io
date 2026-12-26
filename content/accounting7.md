@@ -31,7 +31,7 @@ I did not check what the paid edition of Odoo does here.
 
 ## Reporting both together
 
-California has not sold the goods yet. Seen as one business, I have not sold anything: I moved my own stock. So the combined report has to remove four things.
+California has not sold the goods yet. Seen as one business, I have not sold anything: I moved my own stock. So the combined report has to remove five figures.
 
 | | Georgia | California | Remove | Together |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ None of these includes help with setting up, training or support from a partner.
 
 ## Which I would choose
 
-- **Business Central**, if I wanted stock, approvals, departments and two companies in one product, and had a partner to set it up. It had the most to configure.
+- **Business Central**, if the business could pay for it and had a partner to set it up. It had the most to configure.
 - **ERPNext**, if someone in the business was willing to look after it. It cost the least and needed the least work for two companies, but its approval workflow caught me out.
 - **Odoo**, only after trying the Enterprise edition. I tested the free one, and it was missing the combined statements and the approval step that I wanted.
 

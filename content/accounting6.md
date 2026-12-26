@@ -65,6 +65,8 @@ I changed a supplier's details and then looked for the old value.
 - **ERPNext** and **Odoo** kept a history without any setup, in Odoo for the fields that it tracks.
 - **Business Central** did not. Its change log was off. I switched it on and chose which tables to record. Changes made before that are not there.
 
+In ERPNext, the Administrator role also has permission to delete history records. I did not try deleting one, but I would check who holds that role before relying on the history.
+
 ## Locking a month
 
 I locked November, and then tried to post into it.

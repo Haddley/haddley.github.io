@@ -15,7 +15,7 @@ I did the same everyday jobs in four accounting packages: QuickBooks Online, Bus
 **The short answer:**
 
 - All four gave the tax that I expected, once I had set them up correctly.
-- Only QuickBooks knew the tax rates. It worked out the rate from the address. In the other three I typed each rate in.
+- Only QuickBooks knew the local rates. It worked out the rate from the address. In the other three I typed each rate in.
 - Business Central, ERPNext and Odoo can work out use tax on the bill. QuickBooks did not, in my test. Use tax is the tax I pay myself when a supplier does not charge it.
 
 This is an example and not tax advice.
@@ -203,7 +203,7 @@ The return needs the tax for each county and city, so I ran what each package ha
 | Use tax | Not added from my bill | Included, when switched on | Not in this report | |
 
 ![](assets/images/accounting1/qbo-sales-tax-report.jpg)
-*The QuickBooks report for three sales: Atlanta, Sandy Springs and the reseller*
+*The QuickBooks report for three sales: Atlanta, Sandy Springs (which Part 2 covers) and the reseller*
 
 The QuickBooks report comes from a fresh copy of the sample company. It shows 24.98, which is 13.35 for Atlanta plus 11.63 for Sandy Springs. The reseller's 150.00 is in the nontaxable column. The return summary gave a due date of 20 January 2027.
 

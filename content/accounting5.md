@@ -59,7 +59,7 @@ I counted 4 units of each item where the books said 5. The stock should fall fro
 | The 23.00 went to | Stock Adjustment | Nowhere yet | Cost of Materials |
 
 ![](assets/images/accounting5/erpnext-stock-count.jpg)
-*I entered my count of 4 and 4 in ERPNext, which showed a difference of 23.00 against Stock Adjustment*
+*My script entered a count of 4 and 4 in ERPNext, which showed a difference of 23.00 against Stock Adjustment*
 
 ![](assets/images/accounting5/business-central-count-entries.jpg)
 *I posted the count in Business Central, which took out one unit of each item, at 12.00 and 11.00*
@@ -71,7 +71,7 @@ In my Odoo database the "Inventory adjustment" location had no Loss Account. Wit
 I set the Loss Account to Cost of Goods Sold and counted again. Each count then posted at once, and the loss reduced the profit.
 
 ![](assets/images/accounting5/odoo-loss-account.jpg)
-*I set the Loss Account on the Inventory adjustment location in Odoo to Cost of Goods Sold*
+*The Inventory adjustment location in Odoo, after my script set its Loss Account to Cost of Goods Sold*
 
 :::bullet-points
 - Costing: all three were right.
