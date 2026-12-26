@@ -61,7 +61,7 @@ I used aws configure to set credentials.
 ```
 
 AWS Access Key ID [None]: AKIAXXXXXXXXXXXXXXXX
-AWS Secret Access Key [None]: iBXYnPPUTp+enyaVU2xvXXXXXXXXXXXXXXXXXXXX
+AWS Secret Access Key [None]: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 Default region name [None]:
 Default output format [None]:
 
