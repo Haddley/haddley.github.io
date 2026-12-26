@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "slug": "accounting4",
+      "title": "Accounting Software for a Small Business, Part 4",
+      "description": "What QuickBooks Online, Business Central, ERPNext and Odoo would cost each month for my small made-up business, and what the licence price leaves out",
+      "date": "2026-12-27",
+      "categories": [
+        "Business Central"
+      ],
+      "tags": "accounting, pricing, quickbooks-online, odoo, erpnext"
+    },
+    {
       "slug": "accounting2",
       "title": "Accounting Software for a Small Business, Part 2",
       "description": "The Atlanta business from Part 1 sells to customers in other places, and I check which sales tax QuickBooks Online, Business Central, ERPNext and Odoo charge",
@@ -3800,5 +3810,5 @@
       "tags": "rest-api, node, express"
     }
   ],
-  "generatedAt": "2026-12-26T15:20:58.395Z"
+  "generatedAt": "2026-12-26T15:28:14.287Z"
 }
