@@ -2,7 +2,32 @@
   "permissions": {
     "allow": [
       "ClaudeInChromeDomain(grok.com)",
-      "ClaudeInChromeDomain(docs.grok.com)"
+      "ClaudeInChromeDomain(docs.grok.com)",
+      "ClaudeInChromeDomain(localhost)",
+      "ClaudeInChromeDomain(github.com)",
+      "Read(//Users/neilhaddley/Documents/GitHub/blog-workbench/drafts/qb-series/**)",
+      "Bash(python3 -)",
+      "ClaudeInChromeDomain(qbo.intuit.com)",
+      "ClaudeInChromeDomain(go.xero.com)",
+      "ClaudeInChromeDomain(login.xero.com)",
+      "ClaudeInChromeDomain(www.xero.com)",
+      "WebSearch",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(node scripts/check-links.mjs)",
+      "Bash(npm run *)",
+      "Bash(docker volume *)",
+      "Read(//Users/neilhaddley/Documents/GitHub/blog-workbench/**)",
+      "Bash(curl -s -X POST http://127.0.0.1:8069/web/database/list -H 'Content-Type: application/json' -d '{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":{}}')",
+      "ClaudeInChromeDomain(127.0.0.1:8081)",
+      "ClaudeInChromeDomain(127.0.0.1:8069)",
+      "Bash(docker exec *)",
+      "Bash(code -r /Users/neilhaddley/Documents/GitHub/blog-workbench/trials/odoo/admin-password.txt)",
+      "Bash(open -a \"Visual Studio Code\" /Users/neilhaddley/Documents/GitHub/blog-workbench/trials/odoo/admin-password.txt)",
+      "WebFetch(domain:dor.georgia.gov)",
+      "Bash(python3 -I -)",
+      "mcp__mslearn__microsoft_docs_search",
+      "WebFetch(domain:law.justia.com)",
+      "WebFetch(domain:law.onecle.com)"
     ]
   },
   "hooks": {
