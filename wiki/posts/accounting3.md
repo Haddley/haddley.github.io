@@ -5,38 +5,40 @@ title: "Accounting Software and US Sales Tax for a Small Business (Part 3)"
 date: "2026-12-26"
 part: 3
 builds_on: ["accounting1"]
-topics: ["sales-tax", "use-tax", "economic-nexus", "accounting-software-comparison"]
+topics: ["sales-tax", "use-tax", "economic-nexus", "tax-rounding-rules"]
 tools: ["QuickBooks Online", "Business Central", "ERPNext", "Odoo"]
 status: current
-checked: "2026-12-26"
-source_hash: "7c1fd7f49962"
+checked: "2026-12-27"
+source_hash: "799db0bb1c1d"
 generated_by: gemma4:12b
 ---
 
-**Summary.** I tested how QuickBooks Online, Business Central, ERPNext, and Odoo handle sales tax and use tax for transactions between Georgia and California. I found that while the software tools vary in ease of use, none of them prevent a user from charging the incorrect tax rate.
+**Summary.** I tested how QuickBooks Online, Business Central, ERPNext, and Odoo handle sales tax and use tax for transactions between Georgia and California. I found that while all four systems can calculate the correct rates, they differ in how they require configuration and handle specific rules.
 
 ## What I did
-- I performed transactions between Georgia and California in four different accounting systems.
+- I sold and bought goods between Georgia and California in four different accounting systems.
 - I tested how each system handles sales tax versus use tax.
-- I manually configured tax rules and fiscal positions to simulate different business sizes.
-- I compared the accuracy and ease of use of the different platforms.
+- I configured specific tax rules and fiscal positions to match state requirements.
+- I verified the rounding rules for both Georgia and California.
 
 ## Claims
-- QuickBooks Online automatically finds the correct tax rates for different locations.
-  > "QuickBooks was the easiest, because it found the rates."
-- ERPNext ignored the city in my rules and applied the wrong rate to a California customer.
+- All four systems charged the expected sales tax rate, though some required manual fixes.
+  > "All four charged the expected sales tax rate, although ERPNext and Odoo needed the fixes described below."
+- Business Central calculated the tax for a specific chair correctly.
+  > "In Business Central the sale in scenario 4 was a 1,928.00 chair, taxed at 171.59."
+- QuickBooks did not tax the delivery in California.
+  > "I tried this only in QuickBooks, which did not tax delivery in California."
+- ERPNext ignored the city in my rules and charged the wrong rate.
   > "ERPNext then ignored the city in my rules, and charged the Atlanta rate to a customer in California."
-- Odoo applied the wrong tax rate to a sale in Georgia because of the rule order.
-  > "A sale to Georgia also got California's 7.25%."
-- I had to manually enter the tax rates for the other three systems.
-  > "In the other three I typed them."
-- None of the four systems prevented me from charging the wrong tax.
-  > "None of the four stopped me from charging the wrong tax."
-- I used journal entries to book use tax in ERPNext and Odoo.
-  > "In these runs I booked use tax in ERPNext and Odoo with journal entries."
+- Odoo defaulted to a 7.25% tax rate.
+  > "Odoo set 7.25% as its default tax."
+- Odoo requires a specific fiscal position to apply the correct rate for a Stockton ZIP code.
+  > "I added a fiscal position for the Stockton ZIP code at 9%."
+- QuickBooks was the easiest to use because it automatically found the rates.
+  > "QuickBooks was the easiest, because it found the rates."
 
 ## Outcome
-I concluded that while QuickBooks is the easiest for finding rates, all four systems require the user to be diligent to ensure the correct tax is collected.
+I concluded that while all four systems can handle the required tax calculations, they vary in ease of use and the amount of manual configuration required to ensure accuracy.
 
 ## Caveats
 This post is an example and does not constitute tax advice.

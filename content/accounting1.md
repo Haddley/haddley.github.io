@@ -218,7 +218,7 @@ The ERPNext columns matched its ledger. For Odoo I added up the journal lines fo
 
 ## How many steps
 
-I counted each click and each typed entry for the first Atlanta sale and for the bill from the supplier that charges tax. Use tax and the reseller are not counted. The Business Central counts come from an earlier run with a larger sale.
+I counted each click and each typed entry for the first Atlanta sale and for the bill from the supplier that charges tax. Use tax and the reseller are not counted. For ERPNext and Odoo, the setup count also includes creating the product. The Business Central counts come from an earlier run with a larger sale.
 
 Treat the numbers as a rough guide. Claude Code drove the browser, once in each package, and the counts include its wrong turns. Someone who knows the package would need fewer.
 

@@ -22,7 +22,7 @@ I ran the same eight jobs in three packages: ERPNext, Odoo and Business Central.
 
 ## Cost of goods sold
 
-I bought 10 units at 10.00, then 10 more at 12.00, and sold 15. I worked out the answer by hand first.
+I made two items, one for each costing method. For each one, I bought 10 units at 10.00, then 10 more at 12.00, and sold 15. I worked out the answers by hand first.
 
 | Costing method | Cost of goods sold | Stock left |
 |---|---|---|

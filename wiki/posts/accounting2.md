@@ -8,8 +8,8 @@ builds_on: ["accounting1", "accounting3"]
 topics: ["sales-tax-calculation", "accounting-software-comparison", "tax-rule-configuration"]
 tools: ["QuickBooks Online", "Microsoft Dynamics 365 Business Central", "ERPNext", "Odoo"]
 status: current
-checked: "2026-12-26"
-source_hash: "47c89b33d71b"
+checked: "2026-12-27"
+source_hash: "a035a4349f2b"
 generated_by: gemma4:12b
 ---
 
@@ -25,19 +25,19 @@ generated_by: gemma4:12b
 ## Claims
 - QuickBooks uses the ship-to address to determine the tax rate.
   > "QuickBooks looks up the rate for the ship-to address on the invoice."
-- ERPNext uses a rule priority system to select the correct tax rate.
+- ERPNext uses a rule priority system to determine the tax rate.
   > "My county rule beat my city rule, so ERPNext charged 7.75% and not 8.9%."
-- Odoo uses fiscal positions to match a state or a range of ZIP codes.
-  > "A fiscal position can match a state or a range of ZIP codes, but not a city or a county."
+- Odoo uses fiscal positions to select the correct tax rate.
+  > "I made a tax for each rate, and fiscal positions that choose one."
 - Business Central uses tax areas to determine the rate for each customer.
   > "I made a tax area for each rate and chose one for each customer."
 - A mistake in the setup did not give a warning in any package.
   > "A mistake in the setup did not give a warning in any package."
-- Business Central charged no tax on the first Decatur invoice because of an incorrect start date.
-  > "Business Central charged no tax on the first Decatur invoice, because I had typed the wrong start date for the rate."
+- I would check the tax on the first invoice to each new place.
+  > "So I would check the tax on the first invoice to each new place."
 
 ## Outcome
-I determined that all four systems provide the expected tax rates once I implemented the specific configurations required by each platform.
+I determined that all four systems can provide the correct tax rate once I implemented the specific configurations required by each platform.
 
 ## Caveats
-This post is an example and does not constitute tax advice.
+This post is an example and not tax advice.

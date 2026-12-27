@@ -5,11 +5,11 @@ title: "Accounting Software for a Mid-Size Business (Part 1)"
 date: "2026-12-27"
 part: 1
 builds_on: ["accounting1", "accounting6"]
-topics: ["cost-of-goods-sold", "inventory-management", "stock-counting", "accounting-software-comparison"]
+topics: ["cost-of-goods-sold", "inventory-management", "stock-transfers", "stock-counts"]
 tools: ["ERPNext", "Odoo", "Business Central"]
 status: current
-checked: "2026-12-26"
-source_hash: "c8b6ed4a6386"
+checked: "2026-12-27"
+source_hash: "2397626b92a1"
 generated_by: gemma4:12b
 ---
 
@@ -17,24 +17,24 @@ generated_by: gemma4:12b
 
 ## What I did
 - I performed three specific stock jobs in ERPNext, Odoo, and Business Central.
-- I calculated the cost of goods sold by hand before comparing it to the software results.
+- I calculated the cost of goods sold for items using two different costing methods.
 - I moved stock between two warehouses to verify value consistency.
-- I performed a stock count and adjusted the ledger in all three systems.
+- I performed a stock count to correct inventory levels and adjust the ledger.
 
 ## Claims
-- All three systems produced the correct figures for the stock tasks.
+- All three systems produced the correct figures for the stock jobs.
   > "**The short answer:** all three gave the right figures."
 - Odoo required a specific setting to show a stock count as a loss.
   > "Odoo needed one setting before a stock count showed up as a loss."
-- Business Central required a manual stock closing entry to move the difference to the ledger.
+- Business Central required a stock closing entry to move the difference to the ledger.
   > "The difference reached the ledger only when I posted a stock closing entry, and it went to an asset account, not a cost."
 - The stock transfer did not change the total value of the items.
   > "Transfers: all three kept the value the same."
-- I used the API for ERPNext and Odoo but used the screen interface for Business Central.
-  > "I used the screens in Business Central."
+- I used the API for ERPNext and Odoo but used the screen for Business Central.
+  > "I drove ERPNext and Odoo through their APIs, which means by script."
 
 ## Outcome
-I concluded that all three systems correctly calculated costs and maintained values during transfers. I identified specific configuration steps needed in Odoo and Business Central to ensure stock counts correctly impact the ledger.
+I concluded that all three systems correctly calculated costs and handled transfers, though they required different configurations for stock counts.
 
 ## Caveats
 I did not test goods that are in transit or freight added to the cost.

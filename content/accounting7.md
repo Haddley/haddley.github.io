@@ -22,7 +22,7 @@ Georgia bought 10 units at 12.00 and sold them to California at 20.00. Both sets
 |---|---|---|---|
 | Both companies agree at 200.00 | Yes | Yes | Yes |
 | California bill made from the Georgia invoice | Yes, one action | No, I entered it | Yes, send and then accept |
-| Setup | Internal customer and supplier | Nothing special | Intercompany codes, a customer and a supplier in each |
+| Setup | Internal customer and supplier | Nothing special | Intercompany codes, a customer in Georgia and a supplier in California |
 
 I did not check what the paid edition of Odoo does here.
 

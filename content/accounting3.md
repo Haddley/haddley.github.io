@@ -78,6 +78,8 @@ If the supplier does not charge tax, I owe [use tax](https://cdtfa.ca.gov/taxes-
 
 In scenario 2 the Sacramento supplier charged the 4.94 on its own bill.
 
+All four charged the expected sales tax rate, although ERPNext and Odoo needed the fixes described below. In Business Central the sale in scenario 4 was a 1,928.00 chair, taxed at 171.59.
+
 The cents in this post follow each state's rounding rule. [Georgia](https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-560-12-1-.05) rounds up when the third decimal is more than 4, and [California](https://cdtfa.ca.gov/lawguides/vol1/sutr/1700.html) rounds half a cent or more up. So 56.50 at 8.9%, which is 5.0285, becomes 5.03.
 
 :::pencil Sharpen your pencil
@@ -107,7 +109,7 @@ I changed the sample company's address and typed no rates. QuickBooks charged 9%
 
 It did not ask how much my business sells. It collects tax for a state while that state's tax agency is active.
 
-To test a sale below the threshold, I made the agency inactive. That takes effect the next day. The invoice then showed no tax and a warning, and I could still save it.
+To test a sale below the threshold, I made the other state's agency inactive. That takes effect the next day. The invoice then showed no tax and a warning, and I could still save it.
 
 ![](assets/images/accounting3/qbo-cannot-calculate.jpg)
 *With no agency for Georgia, QuickBooks could not calculate the tax*
