@@ -145,6 +145,8 @@ Dogwood's bill is 56.50 plus 5.03 of tax.
 
 Cumberland's bill is 56.50, and I owe the 5.03 of use tax. In QuickBooks I entered the bill and then made a journal entry for the use tax by hand.
 
+In another test run, I did this on the bill itself. A second line added 5.03 to Office Expenses, and a third line took 5.03 to GA Use Tax Payable, so the bill stayed at 56.50. I still worked out the 5.03 myself.
+
 The other three can do it on the bill. Each booked the 5.03 as a cost and as tax that I owe, and I still owed the supplier 56.50.
 
 - **ERPNext:** a purchase tax template with two 8.9% rows. One row is **Add**, to a cost account. The other is **Deduct**, to the use tax account.
